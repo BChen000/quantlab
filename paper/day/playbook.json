@@ -1,36 +1,68 @@
 {
  "strategies": {
-  "news_breakout": {
-   "status": "testing",
-   "idea": "Company news plus unusually heavy trading today. Buy only if the price climbs above the high of its first five minutes.",
-   "entry": "above the first_5min_high",
-   "exit": "tight stop, let it run to the close",
-   "source": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4729284",
-   "known_problem": "Written by people who teach day trading. It used faster prices than our 15-minute-late ones."
+  "filing_first": {
+   "entry": "now",
+   "exit": "wide stop and target, or the close",
+   "idea": "An SEC filing from last night or this morning holds a hard number that matters (large contract, raised forecast, debt paid off) and few headlines mention it yet.",
+   "known_problem": "Our own idea. No study behind it.",
+   "record": {
+    "against_scan": null,
+    "average_gain": null,
+    "average_paper_gain": null,
+    "luck": null,
+    "trades": 0,
+    "wins": 0
+   },
+   "source": "https://www.sec.gov/search-filings",
+   "status": "testing"
   },
   "good_news_drift": {
-   "status": "testing",
-   "idea": "Clearly good, specific company news that small-stock investors have been slow to price in. Buy now, sell at the close.",
    "entry": "now",
    "exit": "wide stop and target, or the close",
+   "idea": "Clearly good, specific company news that small-stock investors have been slow to price in. Buy now, sell at the close.",
+   "known_problem": "The gains shrank each year from 2021 to 2024 and vanished at a cost of 0.2% per round trip. Our stocks cost about 0.3%.",
+   "record": {
+    "against_scan": null,
+    "average_gain": null,
+    "average_paper_gain": null,
+    "luck": null,
+    "trades": 0,
+    "wins": 0
+   },
    "source": "https://arxiv.org/abs/2304.07619",
-   "known_problem": "The gains shrank each year from 2021 to 2024 and vanished at a cost of 0.2% per round trip. Our stocks cost about 0.3%."
+   "status": "testing"
+  },
+  "news_breakout": {
+   "entry": "above the first_5min_high",
+   "exit": "tight stop, let it run to the close",
+   "idea": "Company news plus unusually heavy trading today. Buy only if the price climbs above the high of its first five minutes.",
+   "known_problem": "Written by people who teach day trading. It used faster prices than our 15-minute-late ones.",
+   "record": {
+    "against_scan": null,
+    "average_gain": null,
+    "average_paper_gain": null,
+    "luck": null,
+    "trades": 0,
+    "wins": 0
+   },
+   "source": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4729284",
+   "status": "testing"
   },
   "no_news_bounce": {
-   "status": "testing",
-   "idea": "A sharp fall this morning with no news or filing behind it. Buy and expect part of the fall to come back.",
    "entry": "now, after checking that there really is no news",
    "exit": "target about half of the fall",
+   "idea": "A sharp fall this morning with no news or filing behind it. Buy and expect part of the fall to come back.",
+   "known_problem": "The study looked at months, not hours. Using it inside one day is a guess.",
+   "record": {
+    "against_scan": null,
+    "average_gain": null,
+    "average_paper_gain": null,
+    "luck": null,
+    "trades": 0,
+    "wins": 0
+   },
    "source": "https://doi.org/10.1016/S0304-405X(03)00146-6",
-   "known_problem": "The study looked at months, not hours. Using it inside one day is a guess."
-  },
-  "filing_first": {
-   "status": "testing",
-   "idea": "An SEC filing from last night or this morning holds a hard number that matters (large contract, raised forecast, debt paid off) and few headlines mention it yet.",
-   "entry": "now",
-   "exit": "wide stop and target, or the close",
-   "source": "https://www.sec.gov/search-filings",
-   "known_problem": "Our own idea. No study behind it."
+   "status": "testing"
   }
  }
 }
