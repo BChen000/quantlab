@@ -8,12 +8,12 @@ on:
       mode:
         description: What to do
         type: choice
-        options: [scan, trade, close, grade, clean, look]
+        options: [scan, trade, close, grade, clean, look, rehearse]
         default: scan
 permissions:
   contents: write
 concurrency:
-  group: ${{ contains(fromJSON('["scan","grade","look"]'), inputs.mode || 'close') && format('day-{0}', inputs.mode) || 'day-orders' }}
+  group: ${{ contains(fromJSON('["scan","grade","look","rehearse"]'), inputs.mode || 'close') && format('day-{0}', inputs.mode) || 'day-orders' }}
   cancel-in-progress: false
 jobs:
   run:

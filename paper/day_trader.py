@@ -51,9 +51,12 @@ def trading_cost(price, dollars, vol):
 SPREAD = json.load(open(g.path('day/spread_model.json')))['b']
 
 
-def scan():
+def scan(rehearse=False):
     is_open, now, close, zone = clock()
-    if not is_open:
+    if rehearse:
+        past = g.must(g.req('GET', g.TRADE + '/calendar', dict(start=str(now.date() - dt.timedelta(8)), end=str(now.date() - dt.timedelta(1)))), 'market calendar')
+        now = dt.datetime.fromisoformat(past[-1]['date'] + 'T10:12:00')
+    elif not is_open:
         print('Market is closed. No scan.')
         return
     today = now.strftime('%Y-%m-%d')
@@ -107,7 +110,12 @@ def scan():
             continue
         rows.append(dict(ticker=s, name=assets[s], price=b[-1][4], gap_pct=round(gap * 100, 1), move_pct=round(move * 100, 1), times_normal_volume=round(busy, 1), first_5min_high=max(v[2] for v in first), first_5min_low=min(v[3] for v in first), usual_dollars_a_day=round(x['dollars']), usual_daily_move_pct=round(x['vol'] * 100, 1), cost_to_buy_and_sell_pct=round(trading_cost(b[-1][4], x['dollars'], x['vol']) * 100, 2), news=news.get(s, [])))
     rows.sort(key=lambda r: -(math.log1p(r['times_normal_volume']) * (2 if r['news'] else 1) * (1 + min(abs(r['move_pct']), 20) / 20)))
-    save('scan.json', dict(date=today, prices_as_of=seen.strftime('%H:%M'), niche_stocks=len(niche), candidates=rows[:SCAN_SIZE]))
+    if rehearse:
+        print('Rehearsal for', now, 'nothing saved')
+        for x in rows[:12]:
+            print({k: v for k, v in x.items() if k not in ('name', 'news')}, 'news:', len(x['news']))
+    else:
+        save('scan.json', dict(date=today, prices_as_of=seen.strftime('%H:%M'), niche_stocks=len(niche), candidates=rows[:SCAN_SIZE]))
     print(f'{len(niche)} small stocks checked, {len(rows)} active today, {sum(bool(r["news"]) for r in rows[:SCAN_SIZE])} of the top {len(rows[:SCAN_SIZE])} have news')
 
 
@@ -359,4 +367,4 @@ if __name__ == '__main__':
     if not os.environ.get('ALPACA_KEY') or not os.environ.get('ALPACA_SECRET'):
         print('No paper keys yet. Nothing was sent.')
     else:
-        {'--scan': scan, '--trade': trade, '--close': finish, '--grade': grade}[sys.argv[1]]()
+        {'--scan': scan, '--trade': trade, '--close': finish, '--grade': grade, '--rehearse': lambda: scan(True)}[sys.argv[1]]()
