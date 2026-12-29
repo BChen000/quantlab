@@ -27,7 +27,7 @@ Add an empty file called `STOP` in this folder. No new orders are sent while it 
 - Dividends are left out of both lines in `STATUS.md`.
 - It does not test 2023 to 2026. It reads recent prices only to check price, volume and trading history, and never works out how the rule did before the start day.
 
-The bot rebuilds `companies.csv` from SEC company reports every three weeks or so. If SEC can't be reached it keeps the old list, and it refuses to pick stocks from a list older than 100 days.
+The bot rebuilds `companies.csv` from SEC company reports every three weeks or so. SEC only answers scripts that give a contact email, so add one more secret, `SEC_CONTACT`, with an email address. It is sent only to SEC. If SEC can't be reached it keeps the old list, and it refuses to pick stocks from a list older than 100 days.
 
 It ignores anything else in the account, such as crypto. It stops if the account is short of buying power.
 

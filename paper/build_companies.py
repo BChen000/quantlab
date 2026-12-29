@@ -3,7 +3,8 @@ from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('LIST_DIR', HERE)
-AGENT = os.environ.get('SEC_AGENT') or 'quantlab-paper-test (https://github.com/BChen000/quantlab)'
+CONTACT = os.environ.get('SEC_CONTACT', '').strip()
+AGENT = f'quantlab paper test {CONTACT}'
 REFRESH_AFTER, FRESH_REPORT, SMALLEST, SAME = 20, 183, 1500, 0.7
 GROSS = ['GrossProfit']
 SALES = ['Revenues', 'SalesRevenueNet', 'RevenueFromContractWithCustomerExcludingAssessedTax']
@@ -88,6 +89,9 @@ def main():
     age = (today - dt.date.fromisoformat(open(g).read().strip())).days if os.path.exists(g) else 999
     if age < REFRESH_AFTER and '--force' not in sys.argv:
         print(f'Company list is {age} days old. No refresh needed.')
+        return
+    if '@' not in CONTACT:
+        print(f'Company list is {age} days old. Add SEC_CONTACT (an email address) so SEC allows the refresh.')
         return
     rows, codes, why = build(today)
     old = {r['ticker'] for r in csv.DictReader(open(f))} if os.path.exists(f) else set()
