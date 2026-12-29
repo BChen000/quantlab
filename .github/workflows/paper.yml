@@ -8,6 +8,10 @@ on:
         description: Show the picks without sending orders
         type: boolean
         default: false
+      look:
+        description: Only show what kinds of positions the account holds
+        type: boolean
+        default: false
       refresh:
         description: Rebuild the company list now
         type: boolean
@@ -28,6 +32,12 @@ jobs:
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
         run: python3 paper/build_companies.py ${{ inputs.refresh && '--force' || '' }}
+      - name: Look
+        if: ${{ inputs.look }}
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python3 paper/clean.py
       - name: Practice
         if: ${{ inputs.practice }}
         env:
@@ -35,13 +45,13 @@ jobs:
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
         run: python3 paper/gp_paper.py
       - name: Pick
-        if: ${{ !inputs.practice }}
+        if: ${{ !inputs.practice && !inputs.look }}
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
         run: python3 paper/gp_paper.py --plan
       - name: Save the plan
-        if: ${{ !inputs.practice }}
+        if: ${{ !inputs.practice && !inputs.look }}
         run: |
           git config user.name "paper-test"
           git config user.email "paper-test@users.noreply.github.com"
@@ -50,7 +60,7 @@ jobs:
           git pull --rebase
           git push
       - name: Send paper orders
-        if: ${{ !inputs.practice }}
+        if: ${{ !inputs.practice && !inputs.look }}
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}

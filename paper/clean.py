@@ -1,0 +1,33 @@
+import sys
+from collections import Counter
+
+import gp_paper as g
+
+
+def main():
+    acct = g.must(g.req('GET', g.TRADE + '/account'), 'account check')
+    if not str(acct.get('account_number', '')).startswith('PA'):
+        sys.exit('Stopped: this is not a paper account.')
+    owned = {s for f, _, _ in g.BOOKS.values() for s in ((g.load(f, None) or {}).get('held') or {})} if hasattr(g, 'BOOKS') else set((g.load('state.json', None) or {}).get('held') or {})
+    day = g.load('day/state.json', None) or {}
+    owned |= set(day.get('open') or {})
+    p = g.must(g.req('GET', g.TRADE + '/positions'), 'positions')
+    o = g.must(g.req('GET', g.TRADE + '/orders', dict(status='open', limit=500)), 'orders')
+    print('Kinds of positions:', dict(Counter(x['asset_class'] for x in p)), 'open orders:', dict(Counter(x['asset_class'] for x in o)))
+    old = [x for x in p if x['asset_class'] == 'us_equity' and x['symbol'] not in owned]
+    print('Stock positions that are not from these bots:', len(old))
+    if '--sell' not in sys.argv:
+        return
+    if not g.must(g.req('GET', g.TRADE + '/clock'), 'market clock')['is_open']:
+        print('Market is closed, nothing sold.')
+        return
+    for x in o:
+        if x['asset_class'] == 'us_equity' and x['client_order_id'][:3] not in ('GP-', 'AI-', 'DT-'):
+            g.req('DELETE', g.TRADE + '/orders/' + x['id'])
+    for x in old:
+        r = g.req('DELETE', g.TRADE + '/positions/' + x['symbol'])
+        print('Sold' if 'error' not in r else 'Failed', x['symbol'])
+
+
+if __name__ == '__main__':
+    main()
