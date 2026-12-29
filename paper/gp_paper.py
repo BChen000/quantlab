@@ -222,9 +222,16 @@ def main():
         due = False
     positions = {p['symbol']: p for p in must(req('GET', TRADE + '/positions'), 'positions')}
     if state:
+        last_price = state.setdefault('last_price', {})
         for s in list(state['held']):
-            if s in positions and not any(o['symbol'] == s and not o['done'] for o in state['orders'].values()):
+            if any(o['symbol'] == s and not o['done'] for o in state['orders'].values()):
+                continue
+            if s in positions:
                 state['held'][s] = float(positions[s]['qty'])
+                last_price[s] = float(positions[s]['current_price'])
+            elif s in last_price:
+                state['cash'] += state['held'].pop(s) * last_price.pop(s)
+                print(f'{s} is no longer in the account, so its last value was moved to cash.')
     worth = lambda: state['cash'] + sum(q * float(positions[s]['current_price']) for s, q in state['held'].items() if s in positions)
     if due and not stop:
         if (d - dt.date.fromisoformat(made)).days > MAX_LIST_AGE:
@@ -243,6 +250,9 @@ def main():
         value = worth() if state else START_CASH
         price.update({s: float(positions[s]['current_price']) for s in held if s in positions})
         sells, buys = plan({s: v for s, v in score.items() if s not in clash}, price, held, value)
+        need = sum(q * price[t] for t, q in buys) - sum(held[s] * price.get(s, 0) for s in sells)
+        if need > float(acct.get('buying_power') or 0):
+            sys.exit('Stopped: the paper account does not have enough buying power. No orders sent.')
         print('SELL', sells)
         print('BUY', [f'{q} {t}' for t, q in buys])
         if not live:

@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '30 18 * * 1-5'
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: Rebuild the company list now
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -14,6 +19,9 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Refresh the company list when it is old
+        continue-on-error: true
+        run: python3 paper/build_companies.py ${{ inputs.refresh && '--force' || '' }}
       - name: Pick
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
