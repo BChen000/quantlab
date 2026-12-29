@@ -28,3 +28,6 @@ venv/
 **/secrets/
 **/cache/
 **/.git/
+
+!Dot/legacy/*/src/quantlab/data/
+!Dot/legacy/*/src/quantlab/data/**
