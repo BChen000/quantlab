@@ -58,6 +58,7 @@ def load(name, default):
 
 
 def save(name, x):
+    os.makedirs(os.path.dirname(path(name)), exist_ok=True)
     with open(path(name) + '.tmp', 'w') as f:
         json.dump(x, f, indent=1, sort_keys=True)
     os.replace(path(name) + '.tmp', path(name))
