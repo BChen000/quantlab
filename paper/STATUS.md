@@ -4,8 +4,8 @@ Fake money only. Updated 2026-12-29. Started 2026-12-29 with $10,000 each.
 
 | Portfolio | Now | Gain | Stocks | Cash |
 |---|---|---|---|---|
-| Plain rule (tracked, no orders) | $9,944 | -0.6% | 34 | $1,715 |
-| AI investor | $9,950 | -0.5% | 34 | $1,715 |
+| Plain rule (tracked, no orders) | $9,918 | -0.8% | 39 | $473 |
+| AI investor | $9,912 | -0.9% | 39 | $473 |
 | Average small stock it could have picked | | +0.0% | | |
 
 - Days recorded: 1. A few months cannot prove or disprove either one.
@@ -14,12 +14,14 @@ Fake money only. Updated 2026-12-29. Started 2026-12-29 with $10,000 each.
 
 ## Plain rule (tracked, no orders)
 
-Orders not fully filled lately: BKTI (buy): the real order did not fill, BRCC (buy): the real order did not fill, MKTW (buy): the real order did not fill, OFLX (buy): the real order did not fill, SMID (buy): the real order did not fill, TREE (buy): the real order did not fill.
+Orders not fully filled lately: SMID (buy): waiting.
 
 | Stock | Shares | Company |
 |---|---|---|
 | AGNT | 102 | AGNT Inc. |
 | ATLC | 3 | Atlanticus Holdings Corp |
+| BKTI | 4 | BK Technologies Corp |
+| BRCC | 34 | BRC Inc. |
 | BSET | 13 | BASSETT FURNITURE INDUSTRIES INC |
 | BYRN | 99 | Byrna Technologies Inc. |
 | CMPR | 4 | CIMPRESS plc |
@@ -37,6 +39,7 @@ Orders not fully filled lately: BKTI (buy): the real order did not fill, BRCC (b
 | KRMD | 67 | KORU Medical Systems Inc. |
 | LFMD | 116 | LifeMD Inc. |
 | LFVN | 68 | Lifevantage Corp |
+| MKTW | 13 | MARKETWISE INC. |
 | MYGN | 44 | MYRIAD GENETICS INC |
 | NATR | 24 | NATURES SUNSHINE PRODUCTS INC |
 | NRDS | 32 | NERDWALLET INC. |
@@ -44,23 +47,27 @@ Orders not fully filled lately: BKTI (buy): the real order did not fill, BRCC (b
 | NSSC | 8 | NAPCO SECURITY TECHNOLOGIES INC |
 | NUS | 48 | NU SKIN ENTERPRISES INC. |
 | OCC | 22 | OPTICAL CABLE CORP |
+| OFLX | 12 | Omega Flex Inc. |
 | OSS | 40 | ONE STOP SYSTEMS INC. |
 | PNRG | 1 | PRIMEENERGY RESOURCES CORP |
 | PSIX | 6 | POWER SOLUTIONS INTERNATIONAL INC. |
 | RCEL | 12 | AVITA Medical Inc. |
 | SFIX | 68 | Stitch Fix Inc. |
 | SMP | 6 | STANDARD MOTOR PRODUCTS INC. |
+| TREE | 7 | LendingTree Inc. |
 | TZOO | 35 | TRAVELZOO |
 | USNA | 13 | USANA HEALTH SCIENCES INC |
 
 ## AI investor
 
-Orders not fully filled lately: BKTI (buy): waiting, BRCC (buy): waiting, MKTW (buy): waiting, OFLX (buy): waiting, SMID (buy): waiting, TREE (buy): waiting.
+Orders not fully filled lately: SMID (buy): waiting.
 
 | Stock | Shares | Company |
 |---|---|---|
 | AGNT | 102 | AGNT Inc. |
 | ATLC | 3 | Atlanticus Holdings Corp |
+| BKTI | 4 | BK Technologies Corp |
+| BRCC | 34 | BRC Inc. |
 | BSET | 13 | BASSETT FURNITURE INDUSTRIES INC |
 | BYRN | 99 | Byrna Technologies Inc. |
 | CMPR | 4 | CIMPRESS plc |
@@ -78,6 +85,7 @@ Orders not fully filled lately: BKTI (buy): waiting, BRCC (buy): waiting, MKTW (
 | KRMD | 67 | KORU Medical Systems Inc. |
 | LFMD | 116 | LifeMD Inc. |
 | LFVN | 68 | Lifevantage Corp |
+| MKTW | 13 | MARKETWISE INC. |
 | MYGN | 44 | MYRIAD GENETICS INC |
 | NATR | 24 | NATURES SUNSHINE PRODUCTS INC |
 | NRDS | 32 | NERDWALLET INC. |
@@ -85,11 +93,13 @@ Orders not fully filled lately: BKTI (buy): waiting, BRCC (buy): waiting, MKTW (
 | NSSC | 8 | NAPCO SECURITY TECHNOLOGIES INC |
 | NUS | 48 | NU SKIN ENTERPRISES INC. |
 | OCC | 22 | OPTICAL CABLE CORP |
+| OFLX | 12 | Omega Flex Inc. |
 | OSS | 40 | ONE STOP SYSTEMS INC. |
 | PNRG | 1 | PRIMEENERGY RESOURCES CORP |
 | PSIX | 6 | POWER SOLUTIONS INTERNATIONAL INC. |
 | RCEL | 12 | AVITA Medical Inc. |
 | SFIX | 68 | Stitch Fix Inc. |
 | SMP | 6 | STANDARD MOTOR PRODUCTS INC. |
+| TREE | 7 | LendingTree Inc. |
 | TZOO | 35 | TRAVELZOO |
 | USNA | 13 | USANA HEALTH SCIENCES INC |

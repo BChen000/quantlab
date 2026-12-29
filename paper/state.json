@@ -10,6 +10,16 @@
    "cost": 219.14999999999998,
    "got": 0.0
   },
+  "BKTI": {
+   "bought": "2026-12-29",
+   "cost": 244.0,
+   "got": 0.0
+  },
+  "BRCC": {
+   "bought": "2026-12-29",
+   "cost": 252.96,
+   "got": 0.0
+  },
   "BSET": {
    "bought": "2026-12-29",
    "cost": 240.36999999999998,
@@ -95,6 +105,11 @@
    "cost": 250.24,
    "got": 0.0
   },
+  "MKTW": {
+   "bought": "2026-12-29",
+   "cost": 243.75,
+   "got": 0.0
+  },
   "MYGN": {
    "bought": "2026-12-29",
    "cost": 249.48,
@@ -130,6 +145,11 @@
    "cost": 246.84,
    "got": 0.0
   },
+  "OFLX": {
+   "bought": "2026-12-29",
+   "cost": 252.95999999999998,
+   "got": 0.0
+  },
   "OSS": {
    "bought": "2026-12-29",
    "cost": 254.4,
@@ -158,6 +178,11 @@
   "SMP": {
    "bought": "2026-12-29",
    "cost": 248.57999999999998,
+   "got": 0.0
+  },
+  "TREE": {
+   "bought": "2026-12-29",
+   "cost": 247.86999999999998,
    "got": 0.0
   },
   "TZOO": {
@@ -726,10 +751,12 @@
    "ZUMZ"
   ]
  },
- "cash": 1714.5099999999993,
+ "cash": 472.96999999999923,
  "held": {
   "AGNT": 102.0,
   "ATLC": 3.0,
+  "BKTI": 4.0,
+  "BRCC": 34.0,
   "BSET": 13.0,
   "BYRN": 99.0,
   "CMPR": 4.0,
@@ -747,6 +774,7 @@
   "KRMD": 67.0,
   "LFMD": 116.0,
   "LFVN": 68.0,
+  "MKTW": 13.0,
   "MYGN": 44.0,
   "NATR": 24.0,
   "NRDS": 32.0,
@@ -754,23 +782,65 @@
   "NSSC": 8.0,
   "NUS": 48.0,
   "OCC": 22.0,
+  "OFLX": 12.0,
   "OSS": 40.0,
   "PNRG": 1.0,
   "PSIX": 6.0,
   "RCEL": 12.0,
   "SFIX": 68.0,
   "SMP": 6.0,
+  "TREE": 7.0,
   "TZOO": 35.0,
   "USNA": 13.0
  },
  "history": [
   [
    "2026-12-29",
-   9943.99,
+   9918.49,
    1.0
   ]
  ],
- "last_price": {},
+ "last_price": {
+  "AGNT": 2.36,
+  "ATLC": 71.65,
+  "BKTI": 60.42,
+  "BRCC": 7.22,
+  "BSET": 18.24,
+  "BYRN": 2.55,
+  "CMPR": 50.18,
+  "CRCT": 10.48,
+  "ECOR": 5.589,
+  "EVC": 10.005,
+  "EVER": 27.005,
+  "FC": 11.19,
+  "FOXF": 16.265,
+  "GCO": 30.46,
+  "GIC": 45.66,
+  "GNE": 19.15,
+  "HLIT": 11.265,
+  "JAKK": 30.8,
+  "KRMD": 3.69,
+  "LFMD": 2.075,
+  "LFVN": 3.465,
+  "MKTW": 18.9,
+  "MYGN": 5.735,
+  "NATR": 10.34,
+  "NRDS": 7.68,
+  "NRXS": 4.93,
+  "NSSC": 31.24,
+  "NUS": 5.175,
+  "OCC": 11.34,
+  "OFLX": 20.84,
+  "OSS": 5.89,
+  "PNRG": 246.25,
+  "PSIX": 35.975,
+  "RCEL": 20.02,
+  "SFIX": 3.6603,
+  "SMP": 41.24,
+  "TREE": 35.97,
+  "TZOO": 6.83,
+  "USNA": 18.52
+ },
  "names": {
   "AGNT": "AGNT Inc.",
   "ATLC": "Atlanticus Holdings Corp",
@@ -839,23 +909,23 @@
   },
   "GP-2026-12-29-buy-BKTI": {
    "asked": 4,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 4.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 61.0,
+   "sent": true,
    "side": "buy",
    "symbol": "BKTI"
   },
   "GP-2026-12-29-buy-BRCC": {
    "asked": 34,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 34.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 7.44,
+   "sent": true,
    "side": "buy",
    "symbol": "BRCC"
   },
@@ -1048,12 +1118,12 @@
   },
   "GP-2026-12-29-buy-MKTW": {
    "asked": 13,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 13.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 18.75,
+   "sent": true,
    "side": "buy",
    "symbol": "MKTW"
   },
@@ -1136,12 +1206,12 @@
   },
   "GP-2026-12-29-buy-OFLX": {
    "asked": 12,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 12.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 21.08,
+   "sent": true,
    "side": "buy",
    "symbol": "OFLX"
   },
@@ -1224,12 +1294,12 @@
   },
   "GP-2026-12-29-buy-TREE": {
    "asked": 7,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 7.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 35.41,
+   "sent": true,
    "side": "buy",
    "symbol": "TREE"
   },
