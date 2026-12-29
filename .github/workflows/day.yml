@@ -31,6 +31,7 @@ jobs:
           case "$MODE" in
             clean) python3 -u paper/clean.py --sell ;;
             look) python3 -u paper/clean.py ;;
+            scan) if [ -f paper/CLEAN_ONCE ]; then python3 -u paper/clean.py --sell; fi; python3 -u paper/day_trader.py --scan ;;
             *) python3 -u paper/day_trader.py --$MODE ;;
           esac
       - name: Save

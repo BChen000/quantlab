@@ -1,3 +1,4 @@
+import os
 import sys
 from collections import Counter
 
@@ -25,9 +26,13 @@ def main():
     for x in o:
         if x['asset_class'] == 'us_equity' and x['client_order_id'][:3] not in ('GP-', 'AI-', 'DT-'):
             g.req('DELETE', g.TRADE + '/orders/' + x['id'])
+    failed = 0
     for x in old:
         r = g.req('DELETE', g.TRADE + '/positions/' + x['symbol'])
-        print('Sold' if 'error' not in r else 'Failed', x['symbol'])
+        failed += 'error' in r
+        print('Failed to sell' if 'error' in r else 'Sold', x['symbol'])
+    if not failed and os.path.exists(g.path('CLEAN_ONCE')):
+        os.remove(g.path('CLEAN_ONCE'))
 
 
 if __name__ == '__main__':
