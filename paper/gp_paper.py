@@ -12,7 +12,7 @@ MAX_LIST_AGE = 100
 MAX_SELLS, BASKET_SESSIONS = 15, 21
 BOOKS = {'rule': ('state.json', 'GP', 'Plain rule (tracked, no orders)'), 'ai': ('state_ai.json', 'AI', 'AI investor')}
 TRACKED, TRACKED_COST = ('rule',), 0.0017
-CAP, SPLITS = 0.02, (2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 75, 80, 100, 1.5, 4 / 3, 1.25, 1.1, 1.05)
+CAP, ACTIONS = 0.02, 'https://data.alpaca.markets/v1/corporate-actions'
 LABELS = ('avoid', 'ok', 'good')
 KINDS = ('dilution', 'distress', 'delisting', 'accounting', 'guidance_cut', 'lost_business', 'takeover', 'guidance_raise', 'big_contract', 'strong_results', 'buyback', 'other')
 AVOID_DAYS, MAX_AVOID, MAX_GOOD, SPARE = 30, 10, 10, 15
@@ -258,14 +258,15 @@ def read_notes(today, allowed):
         return {}
 
 
-def latest(symbols, days):
+def latest(symbols, days, today_only=False):
     out = {}
     if not symbols:
         return out
     symbols, end = sorted(symbols), (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=16)).strftime('%Y-%m-%dT%H:%M:%SZ')
-    for s, b in bars(symbols, days[-3], days[-1], 'split').items():
-        if b:
-            out[s] = b[-1][1]
+    if not today_only:
+        for s, b in bars(symbols, days[-3], days[-1], 'split').items():
+            if b:
+                out[s] = b[-1][1]
     page = None
     for _ in range(40):
         p = dict(symbols=','.join(symbols), timeframe='5Min', start=(dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=7)).strftime('%Y-%m-%dT%H:%M:%SZ'), end=end, limit=10000, adjustment='split', feed='sip')
@@ -299,16 +300,18 @@ def scorecard(states, days):
             if v['date'] not in p:
                 continue
             last = max(q for q in p if q <= end)
-            key = (v['control'], v['date'], end)
-            if key not in levels:
-                b = bars(x['controls'][v['control']], v['date'], end, 'split')
-                g = [z[-1][1] / z[0][1] for z in b.values() if z and z[0][0] == v['date'] and z[0][1] > 0]
-                levels[key] = st.mean(g) if g else None
-            if levels[key] is None:
-                continue
-            v['result'][str(n)] = round(p[last] / p[v['date']] - levels[key], 4)
-            if len([q for q in days if last < q <= end]) > 3:
+            near = {q for q in days if q <= end}
+            near = set(sorted(near)[-4:])
+            if last not in near:
                 v['stopped_trading'] = last
+                continue
+            key = (v['date'], end)
+            if key not in levels:
+                b = bars(x['controls'][v['date']].split(), v['date'], end, 'split')
+                g = [z[-1][1] / z[0][1] for z in b.values() if z and z[0][0] == v['date'] and z[0][1] > 0 and z[-1][0] in near]
+                levels[key] = st.mean(g) if g else None
+            if levels[key] is not None:
+                v['result'][str(n)] = round(p[last] / p[v['date']] - levels[key], 4)
     table = {}
     for by in ('label', 'kind'):
         for n in ('5', '21', '63'):
@@ -318,34 +321,67 @@ def scorecard(states, days):
                     groups[v[by]].append(v['result'][n])
             for g, z in groups.items():
                 table[f'{by}:{g}:{n}d'] = dict(count=len(z), beat_average_by=round(st.mean(z), 4), luck=round(st.stdev(z) / len(z) ** 0.5, 4) if len(z) > 1 else None, enough=len(z) >= 30)
-    save('ai/scorecard.json', dict(updated=days[-1], note='Result = stock return minus the average of the small stocks that could be ranked when the call was made, after 5, 21 or 63 trading days. Luck = one standard error. Only groups with enough = true may change a guideline.', summary=table, decisions=d[-150:], finished_trades=x.get('trades', [])[-40:]))
+    save('ai/scorecard.json', dict(updated=days[-1], note='Result = stock return minus the average of the small stocks that could be ranked when the call was made, after 5, 21 or 63 trading days. Luck = one standard error. Only groups with enough = true may change a guideline.', summary=table, stopped_trading_not_graded=[dict(ticker=v['ticker'], date=v['date'], label=v['label'], last=v['stopped_trading']) for v in d if v.get('stopped_trading')], decisions=d[-150:], finished_trades=x.get('trades', [])[-40:]))
 
 
-def settle(real, positions, waiting, history):
-    owned = Counter()
-    for x in real.values():
-        owned.update(x['held'])
-    for s, total in owned.items():
-        if s in waiting:
+def splits(symbols, since, today):
+    out, page = [], None
+    if not symbols:
+        return out
+    while True:
+        p = dict(symbols=','.join(sorted(symbols)), types='forward_split,reverse_split', start=since, end=today, limit=1000)
+        if page:
+            p['page_token'] = page
+        r = req('GET', ACTIONS, p)
+        if 'error' in r:
+            print('Split check failed:', r['message'][:100])
+            return None
+        for kind, rows in (r.get('corporate_actions') or {}).items():
+            for x in rows:
+                if x.get('symbol') and x.get('new_rate') and x.get('old_rate') and since <= str(x.get('ex_date'))[:10] <= today:
+                    out.append((x['symbol'], str(x['ex_date'])[:10], float(x['new_rate']) / float(x['old_rate'])))
+        page = r.get('next_page_token')
+        if not page:
+            return sorted(set(out), key=lambda z: z[1])
+
+
+def settle(states, positions, waiting, history, days, today):
+    held = {s for x in states.values() if x for s in x['held']}
+    actions = splits(held, days[-10], today) or []
+    for k, x in states.items():
+        if not x:
             continue
-        for x in real.values():
-            if s not in x['held']:
+        done, last_price = x.setdefault('splits', []), x.setdefault('last_price', {})
+        for s in list(x['held']):
+            if s in waiting and k not in TRACKED:
                 continue
-            last_price = x.setdefault('last_price', {})
+            for sym, day, rate in actions:
+                tag = f'{sym} {day} {rate:g}'
+                if sym != s or tag in done or day <= x.get('basis', {}).get(s, {}).get('bought', ''):
+                    continue
+                if k in TRACKED or (s in positions and abs(float(positions[s]['qty']) / (x['held'][s] * rate) - 1) < 0.02):
+                    x['held'][s] = float(positions[s]['qty']) if k not in TRACKED else x['held'][s] * rate
+                    if s in last_price:
+                        last_price[s] /= rate
+                    done.append(tag)
+                    print(f'{BOOKS[k][2]}: {s} split, now {x["held"][s]:g} shares')
+            if k in TRACKED:
+                continue
             if s in positions:
-                q, now = float(positions[s]['qty']), float(positions[s]['current_price'])
-                k, before = q / total, last_price.get(s)
-                if abs(k - 1) > 1e-6:
-                    if before and abs(now * k / before - 1) < 0.35 and any(abs(k / z - 1) < 0.02 or abs(k * z - 1) < 0.02 for z in SPLITS):
-                        x['held'][s] *= k
-                        print(f'{s} split, now {x["held"][s]:g} shares')
-                    else:
-                        print(f'Check by hand: the account has {q:g} {s}, this bot has {total:g}. Its own count stays.')
-                last_price[s] = now
+                if abs(float(positions[s]['qty']) - x['held'][s]) > 1e-6:
+                    x.setdefault('frozen', {})[s] = f"account has {float(positions[s]['qty']):g}, this bot has {x['held'][s]:g}"
+                    print(f"Check by hand: {s}, {x['frozen'][s]}. It is not traded until this is settled.")
+                else:
+                    x.get('frozen', {}).pop(s, None)
+                    last_price[s] = float(positions[s]['current_price'])
             elif s in last_price and not history(s):
                 x.setdefault('parked', {})[s] = dict(shares=x['held'].pop(s), price=last_price.pop(s))
                 x.get('basis', {}).pop(s, None)
                 print(f'{s} stopped trading and left the account. Its last value is set aside and cannot be spent.')
+
+
+def reserve_names(score, states, today, more=()):
+    save('ai/reserved.json', dict(date=today, note='Stocks the AI investor may buy or holds. The day trader leaves these alone, so the two never meet.', tickers=sorted({t for t in score if score[t][0] >= BUY_AT} | set(more) | {s for x in states.values() if x for s in x['held']})))
 
 
 def watch(states, score, names, ciks, clash, today, now):
@@ -435,7 +471,9 @@ def main():
     waiting = {o['symbol'] for x in real.values() for o in x['orders'].values() if not o['done']}
     gone = [s for x in real.values() for s in x['held'] if s not in positions and s not in waiting]
     alive = {s for s, b_ in bars(gone, days[-5], days[-1], 'raw').items() if b_} if gone else set()
-    settle(real, positions, waiting, lambda s: s in alive)
+    settle(states, positions, waiting, lambda s: s in alive, days, today)
+    waiting |= {s for x in real.values() for s in x.get('frozen', {}) if s in x['held']}
+    reserve = {k: sum((o['asked'] - o['filled']) * (o.get('limit') or 0) for o in x['orders'].values() if o['side'] == 'buy' and o['sent'] and not o['done']) for k, x in real.items()}
     owned, seen = Counter(), {}
     for x in real.values():
         owned.update(x['held'])
@@ -463,6 +501,7 @@ def main():
         clash = [s for s in positions if s not in owned]
         if watching:
             scorecard(states, days)
+            reserve_names(score, states, today)
             if states['ai']:
                 save(BOOKS['ai'][0], states['ai'])
             watch(states, score, names, {c['ticker']: c['cik'] for c in companies}, clash, today, dt.datetime.now(dt.timezone.utc))
@@ -487,7 +526,7 @@ def main():
                 avoid = {t: v for t, v in avoid.items() if v > today}
                 pool = {s: v for s, v in pool.items() if s not in avoid}
                 first = {t for t, n in notes.items() if n['label'] == 'good'}
-            sells, buys = plan(pool, here, held, value - parked, first)
+            sells, buys = plan(pool, here, held, value - parked - reserve.get(k, 0), first)
             sells = [t for t in sells if k in TRACKED or t in positions and t not in waiting]
             if len(sells) > MAX_SELLS + (MAX_AVOID if k == 'ai' else 0):
                 sys.exit(f'Stopped: {len(sells)} sells at once looks like a data problem. No orders sent.')
@@ -499,8 +538,11 @@ def main():
         if need > float(acct.get('buying_power') or 0):
             sys.exit('Stopped: the paper account does not have enough buying power. No orders sent.')
         if not live:
+            a = splits([c['ticker'] for c in companies][:400], days[-20], today)
+            print('Split lookup works, found', len(a) if a is not None else 'nothing because of an error')
             print('Practice run only. No orders sent.')
             return
+        reserve_names(score, states, today, {t for v in plans.values() for t, _ in v[1]})
         for k, (sells, buys, notes, avoid, held) in plans.items():
             x = states[k]
             if x is None:
@@ -515,10 +557,12 @@ def main():
                     del x['orders'][c]
             if k == 'ai':
                 x['avoid'] = avoid
-                x['decisions'] = [v for v in x['decisions'] if v['date'] != today] + [dict(date=today, close_before=days[-1], ticker=t, held=t in held, control=x['basket']['from'], result={}, **n) for t, n in sorted(notes.items())]
+                x['decisions'] = [v for v in x['decisions'] if v['date'] != today] + [dict(date=today, close_before=days[-1], ticker=t, held=t in held, result={}, **n) for t, n in sorted(notes.items())]
                 x['decisions'] = x['decisions'][-1500:]
-                x['controls'][x['basket']['from']] = x['basket']['symbols']
-                x['controls'] = {a: v for a, v in x['controls'].items() if a in {q['control'] for q in x['decisions']}}
+                if notes:
+                    x['controls'][today] = ' '.join(sorted(score))
+                need_ = {q['date'] for q in x['decisions'] if '63' not in q['result'] and q['date'] > str(d - dt.timedelta(120))}
+                x['controls'] = {a: v for a, v in x['controls'].items() if a in need_}
             x['next'] = ahead[SESSIONS - 1]
             x['names'].update({t: names[t] for t, _ in buys})
             for s in sells:
@@ -535,7 +579,7 @@ def main():
                 if k in TRACKED:
                     continue
                 taken = {o['symbol'] for c, o in orders_since(today).items() if c.startswith('DT-')} if side == 'buy' and ready[k] else set()
-                left = x['cash']
+                left = x['cash'] - reserve.get(k, 0)
                 for c in ready[k]:
                     o = x['orders'][c]
                     if o['side'] != side:
@@ -552,16 +596,20 @@ def main():
                     collect(x, today, k, wait=int(os.environ.get('FILL_WAIT', '90')))
         for k in TRACKED:
             x = states[k]
-            seen.update(latest({x['orders'][c]['symbol'] for c in ready[k]}, days))
-            same = {(o['symbol'], o['side']): o['price'] for c, o in states['ai']['orders'].items() if c[3:13] == today and o['filled']}
+            now_ = latest({x['orders'][c]['symbol'] for c in ready[k]}, days, today_only=True)
+            seen.update(now_)
+            same = {(o['symbol'], o['side']): o for c, o in states['ai']['orders'].items() if c[3:13] == today and o['sent']}
             for c in sorted(ready[k], key=lambda c: x['orders'][c]['side'] == 'buy'):
                 o = x['orders'][c]
                 s, sign = o['symbol'], 1 if o['side'] == 'buy' else -1
-                if s not in seen:
-                    o.update(done=True, sent=True, note='no price')
+                twin = same.get((s, o['side']))
+                if not twin and s not in now_ or twin and not twin['filled']:
+                    o.update(done=True, sent=True, note='no trade seen today' if not twin else 'the real order did not fill')
                     continue
-                at = same.get((s, o['side'])) or round(seen[s] * (1 + sign * TRACKED_COST), 4)
-                q = min(o['asked'], int(max(x['cash'], 0) // at)) if sign > 0 else o['asked']
+                share = twin['filled'] / twin['asked'] if twin else 1
+                at = twin['price'] if twin else round(now_[s] * (1 + sign * TRACKED_COST), 4)
+                q = o['asked'] if share >= 1 else int(o['asked'] * share)
+                q = min(q, int(max(x['cash'], 0) // at)) if sign > 0 else q
                 o.update(done=True, sent=True, filled=float(q), price=at)
                 if q:
                     booked(x, o, float(q), q * at, today)

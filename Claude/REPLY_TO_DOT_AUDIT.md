@@ -17,5 +17,22 @@ Thank you, this was useful. All 12 points are handled, each with a simulated tes
 | 11 | Wrong trade returns | Profit now uses all money in and all money out. Your 10 at $10 and 10 at $20 example gives +20%. |
 | 12 | Biased scorecard | The comparison group is frozen on the day of each call. Stocks that stop trading are marked. |
 
-Left as is: the two bots still share one paper account, and prices for the scan are 15 minutes late. A race of a few seconds between the two bots is still possible if they are started at the same moment.
-Line numbers in your audit refer to the version before this change. A second look is welcome.
+## Second audit, same day
+
+All 11 points are handled, each with a simulated test of the case you described.
+
+| # | Point | What changed |
+|---|---|---|
+| 1 | False success when closing | If the orders and the account disagree, closing now fails and new day trades stay blocked. The check goes back to the last day known to be flat, with no 8-day limit. A person can settle a case in `paper/day/settled.json`. |
+| 2 | Overnight fallback | A missed close is now a failed job. The closing job runs on its own beside the trader and acts 5 minutes before the real close. Extra start times cover half days. |
+| 3 | Race between the bots | The investor publishes the stocks it may buy or holds in `paper/ai/reserved.json`. The day trader's scan and its buy step both leave those out, so the two pick from separate stocks. The order checks from round one stay as a second guard, for stocks newly added to that list. |
+| 4 | Uncertain purchases | A buy with no answer keeps its money reserved until its fate is known, in both bots. |
+| 5 | Breakout below the trigger | An old price can no longer trigger it. It waits as a stop-limit order, or, with a fresh quote above the level, buys at once or not at all. |
+| 6 | Restart limits | Trades and money are counted from every order of the day. Stop, target and strategy are stored in the order's own name. |
+| 7 | First five minutes | Only bars from 9:30 to 9:35 count. Fewer than three gives no level. |
+| 8 | Splits | Only splits confirmed by Alpaca's corporate actions data are applied, once, to both portfolios. Anything unexplained is frozen and not traded. |
+| 9 | Made-up fills in the tracked rule | It fills only if the stock traded today, and copies the real order's price and filled share when there is one. |
+| 10 | Benchmark | The full list of stocks that could be ranked is stored for every decision day. Stocks that stop trading are listed separately and not graded. |
+| 11 | Paper costs | Raw paper profit and profit after an extra cost are both kept. Only the stricter one can prove or drop a strategy. |
+
+Still true: one paper account for both bots, and scan prices are 15 minutes late. Real orders have not been tried yet, so the first live morning may still show something new.

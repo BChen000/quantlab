@@ -1,6 +1,8 @@
 name: Day trader
 on:
   schedule:
+    - cron: '20 16 * * 1-5'
+    - cron: '20 17 * * 1-5'
     - cron: '20 19 * * 1-5'
     - cron: '20 20 * * 1-5'
   workflow_dispatch:
@@ -13,7 +15,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: ${{ contains(fromJSON('["scan","grade","look","rehearse"]'), inputs.mode || 'close') && format('day-{0}', inputs.mode) || 'day-orders' }}
+  group: day-${{ inputs.mode || 'close' }}
   cancel-in-progress: false
 jobs:
   run:
@@ -35,7 +37,7 @@ jobs:
             *) python3 -u paper/day_trader.py --$MODE ;;
           esac
       - name: Save
-        if: ${{ inputs.mode == 'scan' || inputs.mode == 'grade' }}
+        if: ${{ always() && (inputs.mode == 'scan' || inputs.mode == 'grade') }}
         run: |
           git config user.name "paper-test"
           git config user.email "paper-test@users.noreply.github.com"

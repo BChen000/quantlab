@@ -1,4 +1,4 @@
-import datetime as dt, json, math, os, statistics as st, subprocess, sys, time
+import datetime as dt, json, math, os, re, statistics as st, subprocess, sys, time
 from collections import defaultdict
 
 import gp_paper as g
@@ -8,6 +8,7 @@ DAY_LOSS, FLAT_BEFORE, ENTRY_LIMIT = 0.04, 10, 120
 STOP, TARGET = (1.0, 10.0), (1.0, 30.0)
 ENOUGH, SCAN_SIZE, DELAY = 30, 40, 16
 CAP, FRESH, LAST_ENTRY, QUICK = 0.01, 120, 14, 10
+FIRST_DAY, WATCHDOG_BEFORE, EXTRA_COST = '2026-12-28', 5, 0.5
 DONE = ('filled', 'canceled', 'expired', 'rejected', 'done_for_day', 'replaced')
 
 
@@ -74,7 +75,7 @@ def scan(rehearse=False):
         leftovers(today)
     assets = {a['symbol']: a['name'] for a in g.must(g.req('GET', g.TRADE + '/assets', dict(status='active', asset_class='us_equity')), 'stock list') if a.get('tradable') and a.get('exchange') in ('NYSE', 'NASDAQ', 'AMEX') and not g.NOT_COMMON.search(a['name']) and a['symbol'].isalpha()}
     daily = g.bars(assets, days[-21], days[-1], 'split')
-    taken = {p['symbol'] for p in g.must(g.req('GET', g.TRADE + '/positions'), 'positions')}
+    taken = set(account()) | set(g.load('ai/reserved.json', {}).get('tickers', []))
     niche = {}
     for s, b in daily.items():
         if len(b) < 18 or b[-1][0] != days[-1] or s in taken:
@@ -101,18 +102,19 @@ def scan(rehearse=False):
         page = r.get('next_page_token')
         if not page:
             break
-    part = max((seen - opened).seconds / 60, 5) / 390
+    part, five = max((seen - opened).seconds / 60, 5) / 390, utc(opened + dt.timedelta(minutes=5), zone)
     rows = []
     for s, x in niche.items():
         b = live.get(s)
         if not b:
             continue
-        first = b[:5]
+        first = [v for v in b if v[0] < five]
+        whole = len(first) >= 3
         gap, move = b[0][1] / x['last'] - 1, b[-1][4] / x['last'] - 1
         busy = sum(v[5] for v in b) / max(x['shares'] * part, 1)
         if b[-1][4] < g.MIN_PRICE or not (news.get(s) or (busy >= 3 and abs(move) >= 0.03)):
             continue
-        rows.append(dict(ticker=s, name=assets[s], price=b[-1][4], gap_pct=round(gap * 100, 1), move_pct=round(move * 100, 1), times_normal_volume=round(busy, 1), first_5min_high=max(v[2] for v in first), first_5min_low=min(v[3] for v in first), usual_dollars_a_day=round(x['dollars']), usual_daily_move_pct=round(x['vol'] * 100, 1), cost_to_buy_and_sell_pct=round(trading_cost(b[-1][4], x['dollars'], x['vol']) * 100, 2), news=news.get(s, [])))
+        rows.append(dict(ticker=s, name=assets[s], price=b[-1][4], gap_pct=round(gap * 100, 1), move_pct=round(move * 100, 1), times_normal_volume=round(busy, 1), first_5min_high=max(v[2] for v in first) if whole else None, first_5min_low=min(v[3] for v in first) if whole else None, usual_dollars_a_day=round(x['dollars']), usual_daily_move_pct=round(x['vol'] * 100, 1), cost_to_buy_and_sell_pct=round(trading_cost(b[-1][4], x['dollars'], x['vol']) * 100, 2), news=news.get(s, [])))
     rows.sort(key=lambda r: -(math.log1p(r['times_normal_volume']) * (2 if r['news'] else 1) * (1 + min(abs(r['move_pct']), 20) / 20)))
     if rehearse:
         print('Rehearsal for', now, 'nothing saved')
@@ -145,8 +147,14 @@ def book(day, orders=None):
         c = o['client_order_id']
         if not c.startswith('DT-' + day):
             continue
-        x = out.setdefault(o['symbol'], dict(bought=0.0, paid=0.0, sold=0.0, got=0.0, working=[], buying=False, time=None, guarded=False, guards=0))
+        x = out.setdefault(o['symbol'], dict(bought=0.0, paid=0.0, sold=0.0, got=0.0, working=[], buying=False, time=None, guarded=False, guards=0, asked=0.0, stop=None, target=None, strategy=None))
         x['guards'] += c[14] == 'O'
+        if c[14] == 'B':
+            tail = c[16 + len(o['symbol']) + 1:].split('-', 2)
+            if len(tail) == 3:
+                x['stop'], x['target'], x['strategy'] = int(tail[0]) / 100, int(tail[1]) / 100, tail[2]
+            if o['status'] not in DONE:
+                x['asked'] += (float(o['qty']) - float(o.get('filled_qty') or 0)) * float(o.get('limit_price') or 0)
         for z in [o] + (o.get('legs') or []):
             q, p = float(z.get('filled_qty') or 0), float(z.get('filled_avg_price') or 0)
             side = 'bought' if z['side'] == 'buy' else 'sold'
@@ -168,15 +176,20 @@ def account():
 
 
 def order(cid, **body):
-    r = g.req('POST', g.TRADE + '/orders', body=dict(client_order_id=cid, time_in_force='day', **body))
+    r = g.req('POST', g.TRADE + '/orders', body={**dict(client_order_id=cid, time_in_force='day'), **body})
     if 'error' not in r:
-        return r.get('status') != 'rejected'
-    if r['error'] == 0 or 'client_order_id' in r['message']:
-        o = g.req('GET', g.TRADE + '/orders:by_client_order_id', dict(client_order_id=cid))
-        if 'error' not in o and (o['status'] not in DONE or float(o.get('filled_qty') or 0) > 0):
-            return True
+        return 'no' if r.get('status') == 'rejected' else 'yes'
+    if r['error'] in (0, 1) or r['error'] >= 500 or 'client_order_id' in r['message']:
+        for _ in range(3):
+            o = g.req('GET', g.TRADE + '/orders:by_client_order_id', dict(client_order_id=cid))
+            if 'error' not in o:
+                return 'yes' if o['status'] not in DONE or float(o.get('filled_qty') or 0) > 0 else 'no'
+            time.sleep(3)
+        if r['error'] in (0, 1) or r['error'] >= 500:
+            print('No answer about', cid, 'so its money stays reserved')
+            return 'unknown'
     print('Order refused:', cid, r['message'][:160])
-    return False
+    return 'no'
 
 
 def tick(p):
@@ -199,22 +212,24 @@ def to_close(x, own):
     return q if q and (q > 0) == (x['open'] > 0) else 0
 
 
+def settled(day):
+    return set(load('settled.json', {}).get(day, []))
+
+
 def flatten(day, symbols=None):
+    ok = settled(day)
     for k in range(12):
-        b = {s: x for s, x in book(day).items() if symbols is None or s in symbols}
+        b = {s: x for s, x in book(day).items() if (symbols is None or s in symbols) and s not in ok}
+        if all(not x['open'] and not x['working'] for x in b.values()):
+            return True
         own = {s: float(p['qty']) for s, p in account().items()}
         busy = [i for x in b.values() for i in x['working']]
-        if not busy and not any(to_close(x, own.get(s, 0)) for s, x in b.items()):
-            lost = [s for s, x in b.items() if x['open']]
-            if lost:
-                print('Check by hand, the account does not hold what the orders say:', lost)
-            return True
         if k % 3 == 0:
             for i in busy:
                 g.req('DELETE', g.TRADE + '/orders/' + i)
             if busy:
                 time.sleep(3)
-                b = {s: x for s, x in book(day).items() if symbols is None or s in symbols}
+                b = {s: x for s, x in book(day).items() if s in b}
                 own = {s: float(p['qty']) for s, p in account().items()}
             for s, x in b.items():
                 q = 0 if x['working'] else to_close(x, own.get(s, 0))
@@ -223,16 +238,20 @@ def flatten(day, symbols=None):
                 elif q < 0:
                     order(f'DT-{day}-C-{s}-{int(time.time())}', symbol=s, qty=f'{-q:g}', side='buy', type='market')
         time.sleep(5)
-    print('STILL OPEN after many tries:', {s: x['open'] for s, x in book(day).items() if x['open']})
+    own = {s: float(p['qty']) for s, p in account().items()}
+    print('NOT CLOSED:', {s: f"orders say {x['open']:g}, account has {own.get(s, 0):g}" for s, x in book(day).items() if (x['open'] or x['working']) and s not in ok})
     return False
 
 
 def leftovers(today):
-    orders, good = all_orders(str(dt.date.fromisoformat(today) - dt.timedelta(8))), True
+    since = load('flat.json', {}).get('through', FIRST_DAY)
+    orders, good = all_orders(since), True
     for day in sorted({o['client_order_id'][3:13] for o in orders if o['client_order_id'].startswith('DT-')}):
-        if day < today and any(x['open'] or x['working'] for x in book(day, orders).values()):
+        if day < today and any((x['open'] or x['working']) and s not in settled(day) for s, x in book(day, orders).items()):
             print('Closing day trades left from', day)
             good = flatten(day) and good
+    if good:
+        save('flat.json', dict(through=today))
     return good
 
 
@@ -287,8 +306,9 @@ def trade():
     began, flat_at, b = now, close - dt.timedelta(minutes=FLAT_BEFORE), book(today)
     cutoff = min(now.replace(hour=LAST_ENTRY, minute=0, second=0), flat_at - dt.timedelta(minutes=60))
     budget = CASH + sum(v['made'] for v in load('state.json', {}).get('days', {}).values())
-    spent = sum(picks[s]['size'] for s in b if s in picks)
-    others = {o['symbol'] for o in all_orders(today) if not o['client_order_id'].startswith('DT-')} | set((g.load(g.BOOKS['ai'][0], None) or {}).get('held') or {}) | set(account())
+    spent = sum(x['paid'] + x['asked'] for x in b.values())
+    count = len(b)
+    others = {o['symbol'] for o in all_orders(today) if not o['client_order_id'].startswith('DT-')} | set((g.load(g.BOOKS['ai'][0], None) or {}).get('held') or {}) | set(account()) | set(g.load('ai/reserved.json', {}).get('tickers', []))
     fresh = quote(list(picks))
     for s, p in picks.items():
         if s in b:
@@ -296,34 +316,40 @@ def trade():
         if now >= cutoff:
             print('Too late in the day for new trades.')
             break
+        if count >= MAX_TRADES:
+            print('Already', MAX_TRADES, 'trades today.')
+            break
         if s in others:
             print(s, 'is already used by the other bot, skipped')
             continue
         at, room = (fresh[s], CAP / 2) if s in fresh else (p['price'], CAP * 2)
-        if p['level'] and p['level'] > at:
+        top, body = at * (1 + room), {}
+        if p['level'] and s in fresh and at >= p['level']:
+            top = p['level'] * (1 + 2 * CAP)
+            if at > top:
+                print(s, 'already ran past the entry price, skipped')
+                continue
+            body = dict(type='limit', limit_price=tick(top), time_in_force='ioc')
+        elif p['level']:
             top = p['level'] * (1 + CAP)
             body = dict(type='stop_limit', stop_price=tick(p['level']), limit_price=tick(top))
         else:
-            top = at * (1 + room)
-            if p['level']:
-                top = min(top, p['level'] * (1 + 2 * CAP))
-                if at > top:
-                    print(s, 'already ran past the entry price, skipped')
-                    continue
             body = dict(type='limit', limit_price=tick(top))
         q = int(p['size'] // top)
         if q < 1 or spent + q * top > budget:
             print(s, 'does not fit the money left, skipped')
             continue
-        if order(f'DT-{today}-B-{s}', symbol=s, qty=str(q), side='buy', **body):
+        if order(f"DT-{today}-B-{s}-{round(p['stop'] * 100)}-{round(p['target'] * 100)}-{re.sub('[^a-z0-9_]', '_', p['strategy'].lower())[:40]}", symbol=s, qty=str(q), side='buy', **body) != 'no':
             spent += q * top
+            count += 1
     time.sleep(4)
     limit, rounds, clean = int(os.environ.get('RUN_MINUTES', '325')), 0, True
     while True:
         is_open, now, close, *_ = clock()
-        if not is_open:
-            break
         b, rounds = book(today), rounds + 1
+        if not is_open:
+            clean = all(not x['open'] and not x['working'] for x in b.values())
+            break
         if now >= flat_at:
             clean = flatten(today)
             break
@@ -346,10 +372,11 @@ def trade():
             if x['buying'] and (x['bought'] > 0 or now >= cutoff or waited > (ENTRY_LIMIT if p and p['level'] else QUICK)):
                 for i in x['working']:
                     g.req('DELETE', g.TRADE + '/orders/' + i)
-            if x['open'] <= 0 or not p:
+            stop, target = x['stop'] or (p or {}).get('stop', STOP[0]), x['target'] or (p or {}).get('target', TARGET[1])
+            if x['open'] <= 0:
                 continue
             cost = x['paid'] / x['bought']
-            low, high = cost * (1 - p['stop'] / 100), cost * (1 + p['target'] / 100)
+            low, high = cost * (1 - stop / 100), cost * (1 + target / 100)
             at = mark.get(s, cost)
             slack = 0.01 if x['guarded'] else 0
             if at <= low * (1 - slack) or at >= high * (1 + slack):
@@ -370,17 +397,22 @@ def trade():
 
 def finish():
     is_open, now, close, *_ = clock()
+    today = now.strftime('%Y-%m-%d')
     left = (close - now).total_seconds() / 60
-    if not is_open or left > 75:
+    if is_open and left > 75:
         print('Nothing to close now.')
         return
-    while left > FLAT_BEFORE:
-        time.sleep(min(30, (left - FLAT_BEFORE) * 60 + 1))
+    while is_open and left > WATCHDOG_BEFORE:
+        time.sleep(min(30, (left - WATCHDOG_BEFORE) * 60 + 1))
         is_open, now, close, *_ = clock()
         left = (close - now).total_seconds() / 60
-        if not is_open:
-            return
-    if not flatten(now.strftime('%Y-%m-%d')):
+    if not is_open:
+        bad = [s for s, x in book(today).items() if (x['open'] or x['working']) and s not in settled(today)]
+        if bad:
+            sys.exit(f'The market is closed and these day trades are still open: {bad}. They are sold first thing next morning, before any new trade.')
+        print('Market is closed and every day trade is closed.')
+        return
+    if not flatten(today):
         sys.exit('Some day trades are still open.')
     print('All day trades closed.')
 
@@ -395,9 +427,11 @@ def grade():
         if not day or day in state['days'] or (day == now.strftime('%Y-%m-%d') and is_open):
             continue
         b = book(day)
-        if any(x['open'] or x['working'] for x in b.values()):
+        if any((x['open'] or x['working']) and k not in settled(day) for k, x in b.items()):
             print(day, 'is not fully closed, so it is not graded yet:', [k for k, x in b.items() if x['open'] or x['working']])
             continue
+        b = {k: x for k, x in b.items() if not x['open']}
+        model = {c['ticker']: c['cost_to_buy_and_sell_pct'] / 100 for c in s['candidates']}
         picks = {t['ticker']: t for t in p.get('trades', []) if isinstance(t, dict) and t.get('ticker')} if p.get('date') == day else {}
         first = min((x['time'] for x in b.values() if x['time']), default=None) or utc(dt.datetime.fromisoformat(day + 'T10:30:00'), zone)
         end = utc(dt.datetime.fromisoformat(f"{day}T{s.get('close', '16:00')}:00") - dt.timedelta(minutes=FLAT_BEFORE), zone)
@@ -408,7 +442,8 @@ def grade():
             if x['bought']:
                 gain, dollars = x['got'] / x['paid'] - 1, x['got'] - x['paid']
                 made += dollars
-                state['trades'].append(dict(date=day, ticker=t, strategy=(picks.get(t) or {}).get('strategy', 'unknown'), gain=round(gain, 5), against_scan=round(gain - average, 5), dollars=round(dollars, 2)))
+                hard = gain - EXTRA_COST * model.get(t, 0.004)
+                state['trades'].append(dict(date=day, ticker=t, strategy=x['strategy'] or (picks.get(t) or {}).get('strategy', 'unknown'), gain=round(gain, 5), gain_after_extra_costs=round(hard, 5), against_scan=round(hard - average, 5), dollars=round(dollars, 2)))
         state['started'] = state['started'] or day
         state['days'][day] = dict(made=round(made, 2), trades=sum(1 for x in b.values() if x['bought']), scan_average=round(average, 5))
         if name:
@@ -416,8 +451,8 @@ def grade():
     plays = load('playbook.json', {'strategies': {}})
     for name, x in plays['strategies'].items():
         z = [t for t in state['trades'] if t['strategy'] == name]
-        gain, over = [t['gain'] for t in z], [t['against_scan'] for t in z]
-        x['record'] = dict(trades=len(z), average_gain=round(st.mean(gain), 5) if z else None, against_scan=round(st.mean(over), 5) if z else None, luck=round(st.stdev(gain) / len(z) ** 0.5, 5) if len(z) > 1 else None, wins=sum(v > 0 for v in gain))
+        gain, over = [t['gain_after_extra_costs'] for t in z], [t['against_scan'] for t in z]
+        x['record'] = dict(trades=len(z), average_paper_gain=round(st.mean(t['gain'] for t in z), 5) if z else None, average_gain=round(st.mean(gain), 5) if z else None, against_scan=round(st.mean(over), 5) if z else None, luck=round(st.stdev(gain) / len(z) ** 0.5, 5) if len(z) > 1 else None, wins=sum(v > 0 for v in gain))
         if len(z) >= ENOUGH:
             e = st.stdev(gain) / len(z) ** 0.5
             f = st.stdev(over) / len(z) ** 0.5
@@ -439,7 +474,7 @@ Fake money only. Started {state['started'] or 'not yet'} with ${CASH:,.0f}. Ever
 
 ## Strategies
 
-"Against scan" compares with buying every stock the scan found that day, after costs. A strategy needs {ENOUGH} trades before it can be called proven.
+"Average gain" takes off an extra cost, half of our cost estimate, because paper trading fills orders more easily than real trading. The dollars above do not. "Against scan" compares with buying every stock the scan found that day, after costs. A strategy needs {ENOUGH} trades before it can be called proven.
 
 | Strategy | Status | Trades | Average gain | Against scan |
 |---|---|---|---|---|
