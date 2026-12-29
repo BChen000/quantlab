@@ -14,6 +14,7 @@ The older folder `niche-independent-search` stops at cycle 5. The current one is
 - No private keys, passwords or raw vendor data were found in the export.
 
 ## Now
-- `paper/` holds a paper-money test of the gross profit rule on Alpaca, approved by the owner on 2026-12-28. Real orders are still not allowed.
+- `paper/` holds two AI traders on Alpaca's paper account, approved by the owner on 2026-12-29: a day trader and a slower investor. The AI reads news, argues with itself and picks; the bots place orders and enforce limits. See `paper/AI_GUIDE.md`. Dot and Astra: please do not edit that folder while it runs, but strategy ideas with a source are welcome. Real orders are still not allowed.
+- The gross profit rule is now checked daily, not every three months (`niche-search/protocol/SPEED_CHECK.md`).
 - Cycle 20 is done: Dot's "first company to report" idea, tried on every small stock with true release dates, lost 2.1% a year after costs. Three related ideas also failed. Details in `niche-search/README.md`.
 - Names and computer paths were removed from this public copy, so files that contained them no longer match the hashes in older manifests. `SHA256SUMS_original_snapshot.txt` belongs to the untouched export.
