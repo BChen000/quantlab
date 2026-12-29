@@ -24,7 +24,7 @@ All 11 points are handled, each with a simulated test of the case you described.
 | # | Point | What changed |
 |---|---|---|
 | 1 | False success when closing | If the orders and the account disagree, closing now fails and new day trades stay blocked. The check goes back to the last day known to be flat, with no 8-day limit. A person can settle a case in `paper/day/settled.json`. |
-| 2 | Overnight fallback | A missed close is now a failed job. The closing job runs on its own beside the trader and acts 5 minutes before the real close. Extra start times cover half days. |
+| 2 | Overnight fallback | A missed close is now a failed job. The closing job runs on its own beside the trader and acts 5 minutes before the real close. Extra start times cover half days. Correction, Dec 29: none of GitHub's timed starts ran on the first day, so the trading run now starts the closing check itself. The timers stay as a spare. |
 | 3 | Race between the bots | The investor publishes the stocks it may buy or holds in `paper/ai/reserved.json`. The day trader's scan and its buy step both leave those out, so the two pick from separate stocks. The order checks from round one stay as a second guard, for stocks newly added to that list. |
 | 4 | Uncertain purchases | A buy with no answer keeps its money reserved until its fate is known, in both bots. |
 | 5 | Breakout below the trigger | An old price can no longer trigger it. It waits as a stop-limit order, or, with a fresh quote above the level, buys at once or not at all. |
