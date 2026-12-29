@@ -4,8 +4,8 @@ Fake money only. Updated 2026-12-29. Started 2026-12-29 with $10,000 each.
 
 | Portfolio | Now | Gain | Stocks | Cash |
 |---|---|---|---|---|
-| Plain rule (tracked, no orders) | $9,918 | -0.8% | 39 | $473 |
-| AI investor | $9,912 | -0.9% | 39 | $473 |
+| Plain rule (tracked, no orders) | $9,938 | -0.6% | 40 | $246 |
+| AI investor | $9,938 | -0.6% | 40 | $246 |
 | Average small stock it could have picked | | +0.0% | | |
 
 - Days recorded: 1. A few months cannot prove or disprove either one.
@@ -14,7 +14,7 @@ Fake money only. Updated 2026-12-29. Started 2026-12-29 with $10,000 each.
 
 ## Plain rule (tracked, no orders)
 
-Orders not fully filled lately: SMID (buy): waiting.
+Orders not fully filled lately: none.
 
 | Stock | Shares | Company |
 |---|---|---|
@@ -53,6 +53,7 @@ Orders not fully filled lately: SMID (buy): waiting.
 | PSIX | 6 | POWER SOLUTIONS INTERNATIONAL INC. |
 | RCEL | 12 | AVITA Medical Inc. |
 | SFIX | 68 | Stitch Fix Inc. |
+| SMID | 7 | SMITH MIDLAND CORP |
 | SMP | 6 | STANDARD MOTOR PRODUCTS INC. |
 | TREE | 7 | LendingTree Inc. |
 | TZOO | 35 | TRAVELZOO |
@@ -60,7 +61,7 @@ Orders not fully filled lately: SMID (buy): waiting.
 
 ## AI investor
 
-Orders not fully filled lately: SMID (buy): waiting.
+Orders not fully filled lately: none.
 
 | Stock | Shares | Company |
 |---|---|---|
@@ -99,6 +100,7 @@ Orders not fully filled lately: SMID (buy): waiting.
 | PSIX | 6 | POWER SOLUTIONS INTERNATIONAL INC. |
 | RCEL | 12 | AVITA Medical Inc. |
 | SFIX | 68 | Stitch Fix Inc. |
+| SMID | 7 | SMITH MIDLAND CORP |
 | SMP | 6 | STANDARD MOTOR PRODUCTS INC. |
 | TREE | 7 | LendingTree Inc. |
 | TZOO | 35 | TRAVELZOO |
