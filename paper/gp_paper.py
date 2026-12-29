@@ -381,6 +381,29 @@ def settle(states, positions, waiting, history, days, today):
                 print(f'{s} stopped trading and left the account. Its last value is set aside and cannot be spent.')
 
 
+def mirror(x, real, now_, today):
+    todo = [c for c, o in x['orders'].items() if not o['done']]
+    for c in sorted(todo, key=lambda c: (c[3:13], x['orders'][c]['side'] == 'buy')):
+        o, twin = x['orders'][c], real['orders'].get('AI' + c[2:])
+        s, sign = o['symbol'], 1 if o['side'] == 'buy' else -1
+        if twin and twin['done'] and not twin['sent'] and c[3:13] == today:
+            twin = None
+        if not twin and now_ is None and c[3:13] == today:
+            continue
+        if twin and not twin['done'] and not (twin['sent'] is False and c[3:13] < today):
+            continue
+        if twin and not twin['filled'] or not twin and (c[3:13] < today or s not in now_):
+            o.update(done=True, sent=True, note='the real order did not fill' if twin else 'no trade seen today')
+            continue
+        share = twin['filled'] / twin['asked'] if twin else 1
+        at = twin['price'] if twin else round(now_[s] * (1 + sign * TRACKED_COST), 4)
+        q = o['asked'] if share >= 1 else int(o['asked'] * share)
+        q = min(q, int(max(x['cash'], 0) // at) if sign > 0 else x['held'].get(s, 0))
+        o.update(done=True, sent=True, filled=float(q), price=at)
+        if q:
+            booked(x, o, float(q), q * at, c[3:13])
+
+
 def reserve_names(score, states, today, more=()):
     save('ai/reserved.json', dict(date=today, note='Stocks the AI investor may buy or holds. The day trader leaves these alone, so the two never meet.', tickers=sorted({t for t in score if score[t][0] >= BUY_AT} | set(more) | {s for x in states.values() if x for s in x['held']})))
 
@@ -460,6 +483,8 @@ def main():
             last = max(c[3:13] for c in x['orders']) if x['orders'] else ''
             if last and last < today and all(o['note'] == 'never sent' for c, o in x['orders'].items() if c[3:13] == last):
                 x['next'] = today
+    if states['rule'] and states['ai']:
+        mirror(states['rule'], states['ai'], None, today)
     companies = list(csv.DictReader(open(path('companies.csv'))))
     made = open(path('companies_date.txt')).read().strip()
     stop = os.path.exists(path('STOP'))
@@ -596,24 +621,10 @@ def main():
                 if ready[k] and k not in TRACKED:
                     collect(x, today, k, wait=int(os.environ.get('FILL_WAIT', '90')))
         for k in TRACKED:
-            x = states[k]
-            now_ = latest({x['orders'][c]['symbol'] for c in ready[k]}, days, today_only=True)
+            now_ = latest({states[k]['orders'][c]['symbol'] for c in ready[k]}, days, today_only=True)
             seen.update(now_)
-            same = {(o['symbol'], o['side']): o for c, o in states['ai']['orders'].items() if c[3:13] == today and o['sent']}
-            for c in sorted(ready[k], key=lambda c: x['orders'][c]['side'] == 'buy'):
-                o = x['orders'][c]
-                s, sign = o['symbol'], 1 if o['side'] == 'buy' else -1
-                twin = same.get((s, o['side']))
-                if not twin and s not in now_ or twin and not twin['filled']:
-                    o.update(done=True, sent=True, note='no trade seen today' if not twin else 'the real order did not fill')
-                    continue
-                share = twin['filled'] / twin['asked'] if twin else 1
-                at = twin['price'] if twin else round(now_[s] * (1 + sign * TRACKED_COST), 4)
-                q = o['asked'] if share >= 1 else int(o['asked'] * share)
-                q = min(q, int(max(x['cash'], 0) // at)) if sign > 0 else q
-                o.update(done=True, sent=True, filled=float(q), price=at)
-                if q:
-                    booked(x, o, float(q), q * at, today)
+            mirror(states[k], states['ai'], now_, today)
+            save(BOOKS[k][0], states[k])
     positions = {p['symbol']: p for p in must(req('GET', TRADE + '/positions'), 'positions')}
     value = {}
     for k, x in states.items():

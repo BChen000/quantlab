@@ -19,6 +19,11 @@ def main():
     old = [x for x in p if x['asset_class'] == 'us_equity' and x['symbol'] not in owned]
     print('Stock positions that are not from these bots:', len(old))
     if '--sell' not in sys.argv:
+        import day_trader as d
+        for s, x in d.book(today).items():
+            now = {q['symbol']: float(q['current_price']) for q in p}.get(s)
+            cost = x['paid'] / x['bought'] if x['bought'] else None
+            print('Day trade', s, 'shares open', x['open'], 'bought at', cost, 'price now', now, 'sold for', round(x['got'], 2), 'stop %', x['stop'], 'target %', x['target'], 'stop order live', x['guarded'], 'buy order waiting', x['buying'])
         return
     if not g.must(g.req('GET', g.TRADE + '/clock'), 'market clock')['is_open']:
         print('Market is closed, nothing sold.')
