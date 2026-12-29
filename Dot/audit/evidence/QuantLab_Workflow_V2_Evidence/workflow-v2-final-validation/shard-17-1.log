@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/test_sealed_audit.py::test_seal_blocks_missing_download_and_quarantined_asset PASSED [ 20%]
+tests/test_sealed_audit.py::test_risk_protocol_invalid_before_estimates_and_strict_bounds PASSED [ 40%]
+tests/test_sealed_audit.py::test_unverifiable_daily_bitstamp_is_reference_only PASSED [ 60%]
+tests/test_sealed_audit.py::test_sealed_market_replay_reads_cash_columns_only PASSED [ 80%]
+tests/test_sealed_audit.py::test_sealed_snapshot_roles_and_tamper_rejected_before_parquet_decode PASSED [100%]
+
+============================== 5 passed in 0.21s ===============================

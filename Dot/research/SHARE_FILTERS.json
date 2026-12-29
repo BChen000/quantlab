@@ -1,0 +1,77 @@
+{
+  "projections": [
+    {
+      "original_path": "btc-cycle2-cryptohftdata-kraken-20261109-15/aggregates.json",
+      "original_sha256": "c96a3fba670504196c6c2ef106e150da6089dfd892f2a0498d9d7368203d47a0",
+      "projection": "Dot/research/btc-cycle2-cryptohftdata-kraken-20261109-15/aggregates.aggregate-share.json"
+    },
+    {
+      "original_path": "btc-cycle2-liquidity-timing-20261227/results.json",
+      "original_sha256": "58b6e4b4d4232e477b20a00bc866b9603b067cf2a094f4461d43562a2f442a95",
+      "projection": "Dot/research/btc-cycle2-liquidity-timing-20261227/results.aggregate-share.json"
+    },
+    {
+      "original_path": "btc-cycle3-aggressor-absorption-20261227/results.json",
+      "original_sha256": "de1b91c1401d0bf8f2b33715fdfb101f0d2f87f78c317db54575a0be6264c76a",
+      "projection": "Dot/research/btc-cycle3-aggressor-absorption-20261227/results.aggregate-share.json"
+    },
+    {
+      "original_path": "btc-cycle4-funding-2025-20261227/results.json",
+      "original_sha256": "3f1970bf8b1cfdb153c904defc709979144ca5fe32cbdbd2c1cbc2d8cc56450c",
+      "projection": "Dot/research/btc-cycle4-funding-2025-20261227/results.aggregate-share.json"
+    },
+    {
+      "original_path": "btc-explore-obv-20261227/dedup_sensitivity_result.json",
+      "original_sha256": "6c206131e8e14cfa7b5a71374ad583dc8e1d1e88706ff6646618d98120857a79",
+      "projection": "Dot/research/btc-explore-obv-20261227/dedup_sensitivity_result.aggregate-share.json"
+    },
+    {
+      "original_path": "btc-explore-obv-20261227/ma_transfer_result.json",
+      "original_sha256": "7141fcbaea5e077351ab3e8f1fc58eb53f78f0429de2de8d99546f12d764850f",
+      "projection": "Dot/research/btc-explore-obv-20261227/ma_transfer_result.aggregate-share.json"
+    },
+    {
+      "original_path": "btc-explore-obv-20261227/quote_result.json",
+      "original_sha256": "2bb43da74793fd7e5a48738dcadc5db6776401a5b1d148cc3eed0c1b49b21b70",
+      "projection": "Dot/research/btc-explore-obv-20261227/quote_result.aggregate-share.json"
+    },
+    {
+      "original_path": "btc-explore-obv-20261227/result.json",
+      "original_sha256": "4313f627ed21d655e2e0a685aef66629d5fae3db5bc4da7a3d2a54e78613d3ae",
+      "projection": "Dot/research/btc-explore-obv-20261227/result.aggregate-share.json"
+    },
+    {
+      "original_path": "btc-explore-obv-20261227/top_rebuild_result.json",
+      "original_sha256": "e24156313ffbe7344ce2bbd3fa0e146d1e2185afcc2116f4410ed0f282236a00",
+      "projection": "Dot/research/btc-explore-obv-20261227/top_rebuild_result.aggregate-share.json"
+    },
+    {
+      "original_path": "btc-explore-obv-20261227/turnover_result.json",
+      "original_sha256": "7d3cf8f3e54ec21acc35531582d9eec1ca1a55c085c8c758cfa1c4a38df01c6a",
+      "projection": "Dot/research/btc-explore-obv-20261227/turnover_result.aggregate-share.json"
+    },
+    {
+      "original_path": "btc-explore-tardis-binanceus-btcusd-2026-20261227/aggregates.json",
+      "original_sha256": "457fb02d172e6bb3eafa401e3dbe083731ae3584c558fe9aa1e02e41330896b7",
+      "projection": "Dot/research/btc-explore-tardis-binanceus-btcusd-2026-20261227/aggregates.aggregate-share.json"
+    }
+  ],
+  "excluded_top_level_files": [
+    "btc-cycle2-bitstamp-2025-shen/bitstamp-updates.csv",
+    "btc-cycle2-cryptohftdata-kraken-20261109-15/independent.log",
+    "btc-cycle4-funding-2025-20261227/acquisition-v2.log",
+    "btc-cycle4-funding-2025-20261227/acquisition.log",
+    "btc-cycle5-block-arrival-20261227/0xb10c_peer-observer-alice.csv",
+    "btc-cycle5-block-arrival-20261227/0xb10c_peer-observer-bob.csv",
+    "btc-explore-aflow-20261227/initial-run.error",
+    "btc-explore-aflow-20261227/run.error",
+    "btc-explore-cycle2-execution-20261227/attrition.error",
+    "btc-explore-cycle2-execution-20261227/initial-tests.log",
+    "btc-explore-cycle2-execution-20261227/run.error",
+    "btc-explore-tardis-binanceus-btcusd-2026-20261227/independent.log",
+    "btc-explore-tardis-kraken-2020-2023-20261227/independent.log",
+    "btc-explore-tardis-kraken-20261227/independent.log"
+  ],
+  "raw_data_directories_excluded": true,
+  "protected_legacy_data_and_results_excluded": true
+}

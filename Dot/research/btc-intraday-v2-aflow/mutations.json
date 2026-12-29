@@ -1,0 +1,60 @@
+{
+  "future_receipt": {
+    "exit": 1,
+    "caught": true,
+    "failure_lines": [
+      "FAIL: test_future_receipt (__main__.TestAflow.test_future_receipt)"
+    ]
+  },
+  "nontrain_fit": {
+    "exit": 1,
+    "caught": true,
+    "failure_lines": [
+      "FAIL: test_split_and_train_guard (__main__.TestAflow.test_split_and_train_guard)"
+    ]
+  },
+  "wrong_quantile": {
+    "exit": 1,
+    "caught": true,
+    "failure_lines": [
+      "FAIL: test_all_attempt_denominator (__main__.TestAflow.test_all_attempt_denominator)",
+      "FAIL: test_positive_and_severe_block (__main__.TestAflow.test_positive_and_severe_block)",
+      "FAIL: test_train_only_suffix_and_quantiles (__main__.TestAflow.test_train_only_suffix_and_quantiles)"
+    ]
+  },
+  "future_label_leak": {
+    "exit": 1,
+    "caught": true,
+    "failure_lines": [
+      "FAIL: test_future_label_missing_never_changes_signal (__main__.TestAflow.test_future_label_missing_never_changes_signal)"
+    ]
+  },
+  "exit_fee_missing": {
+    "exit": 1,
+    "caught": true,
+    "failure_lines": [
+      "FAIL: test_cost_math_and_hurdle (__main__.TestAflow.test_cost_math_and_hurdle)"
+    ]
+  },
+  "selected_denominator": {
+    "exit": 1,
+    "caught": true,
+    "failure_lines": [
+      "FAIL: test_all_attempt_denominator (__main__.TestAflow.test_all_attempt_denominator)"
+    ]
+  },
+  "severe_ignored": {
+    "exit": 1,
+    "caught": true,
+    "failure_lines": [
+      "FAIL: test_positive_and_severe_block (__main__.TestAflow.test_positive_and_severe_block)"
+    ]
+  },
+  "missing_gate": {
+    "exit": 1,
+    "caught": true,
+    "failure_lines": [
+      "FAIL: test_missing_features_denominator (__main__.TestAflow.test_missing_features_denominator)"
+    ]
+  }
+}

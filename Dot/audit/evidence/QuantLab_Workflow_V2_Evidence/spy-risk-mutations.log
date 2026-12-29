@@ -1,0 +1,174 @@
+allow strict tie exit 1
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_signal_strict_tie_and_split_only_common_basis ______________
+
+    def test_signal_strict_tie_and_split_only_common_basis():
+        tape = monthly_tape(13)
+        closes = np.full(len(tape.date), 100.)
+        ends = tape.month_ends()
+        splits = np.ones(len(tape.date))
+        split_date = ends[10] + 1
+        splits[split_date] = 2.
+        closes[split_date:] = 50.
+        t = replace(tape, close=closes, split=splits)
+        got_ends, actual = timing_signals(t, recordings(t))
+        assert np.array_equal(ends, got_ends)
+>       assert np.isnan(actual[:11]).all() and actual[11] == 0.
+E       AssertionError: assert (np.True_ and np.float64(1.0) == 0.0)
+E        +  where np.True_ = <built-in method all of numpy.ndarray object at 0x102dcc6f0>()
+E        +    where <built-in method all of numpy.ndarray object at 0x102dcc6f0> = array([ True,  True,  True,  True,  True,  True,  True,  True,  True,\n        True,  True]).all
+E        +      where array([ True,  True,  True,  True,  True,  True,  True,  True,  True,\n        True,  True]) = <ufunc 'isnan'>(array([nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan]))
+E        +        where <ufunc 'isnan'> = np.isnan
+
+test_spy_risk_protocol_synthetic.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED test_spy_risk_protocol_synthetic.py::test_signal_strict_tie_and_split_only_common_basis
+1 failed in 0.10s
+
+ignore opening costs exit 1
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_self_financing_open_rebalance_and_terminal_liquidation __________
+
+    def test_self_financing_open_rebalance_and_terminal_liquidation():
+>       target, traded, fee = value_rebalance(100., 0., 1., COST)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_spy_risk_protocol_synthetic.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+investable = 100.0, current = 0.0, target_weight = 1.0, rate = 0.0005
+
+    def value_rebalance(investable: float, current: float, target_weight: float, rate: float = COST) -> tuple[float, float, float]:
+        if not all(np.isfinite(x) for x in (investable, current, target_weight, rate)):
+            raise Ungradable("Non-finite investable balance or allocation.")
+        tolerance = 1e-10 * max(1., investable)
+        if investable <= 0 or current < -tolerance or current > investable + tolerance or not 0 <= target_weight <= 1 or not 0 <= rate < 1:
+            raise Ungradable("Invalid long-only investable balance, allocation or cost.")
+        desired = target_weight * investable
+        if abs(desired - current) <= tolerance:
+            return current, 0.0, 0.0
+        if desired > current:
+            target = target_weight * (investable + rate * current) / (1 + rate * target_weight)
+        else:
+            target = target_weight * (investable - rate * current) / (1 - rate * target_weight)
+        traded = abs(target - current)
+        fee = 0.0
+        if abs(target - target_weight * (investable - fee)) > tolerance:
+>           raise Ungradable("Opening rebalance does not reconcile.")
+E           quantlab.spy_risk_protocol.Ungradable: Opening rebalance does not reconcile.
+
+quantlab/spy_risk_protocol.py:148: Ungradable
+=========================== short test summary info ============================
+FAILED test_spy_risk_protocol_synthetic.py::test_self_financing_open_rebalance_and_terminal_liquidation
+1 failed in 0.08s
+
+include next opening interval exit 1
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_60_completed_return_cutoff_matches_independent_shadow_slices _______
+
+    def test_60_completed_return_cutoff_matches_independent_shadow_slices():
+        tape = monthly_tape()
+        record = recordings(tape)
+        ends, signals = timing_signals(tape, record)
+        first = 72
+        weight, paired = causal_weights(tape, ends, signals, record, first, first+3)
+        # First decision uses warmup intervals 0:60; next decision uses 1:61.
+        independent = [min(1., np.std(paired[i:i+60,0], ddof=1) / np.std(paired[i:i+60,1], ddof=1)) for i in range(3)]
+>       assert weight == pytest.approx(independent)
+E       assert array([0.7921..., 0.7945238 ]) == approx([0.779...76 ± 8.0e-07])
+E         
+E         comparison failed. Mismatched elements: 3 / 3:
+E         Max absolute difference: 0.013114909159717136
+E         Max relative difference: 0.016555400319889974
+E         Index | Obtained           | Expected                    
+E         0     | 0.7921831490816102 | 0.7790682399218931 ± 7.8e-07
+E         1     | 0.7969655544934976 | 0.7921831490816104 ± 7.9e-07
+E         2     | 0.7945237973183461 | 0.7969655544934976 ± 8.0e-07
+
+test_spy_risk_protocol_synthetic.py:142: AssertionError
+=========================== short test summary info ============================
+FAILED test_spy_risk_protocol_synthetic.py::test_60_completed_return_cutoff_matches_independent_shadow_slices
+1 failed in 0.10s
+
+pay dividend twice exit 1
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_dividend_entitlement_split_receivable_payment_and_final_open _______
+
+    def test_dividend_entitlement_split_receivable_payment_and_final_open():
+        dates = ["2000-01-03", "2000-01-04", "2000-01-05", "2000-01-06", "2000-01-07"]
+        div = Dividend("one", np.datetime64(dates[1]), 1., np.datetime64("2000-01-02T12:00"), np.datetime64("2000-01-05T18:00"))
+        tape = synthetic_tape(dates, [100., 50., 50., 50., 50.], splits=[1, 2, 1, 1, 1], dividends=[div])
+        path = simulate(tape, 0, 4, {0: 1., 1: 1.}, initial=100., rate=0.)
+        assert path.shares.tolist() == pytest.approx([1., 2., 2., 2., 0.])
+        assert path.receivables.tolist() == pytest.approx([0., 2., 2., 0., 0.])
+>       assert path.cash.tolist() == pytest.approx([0., 0., 0., 2., 102.])
+E       assert [0.0, 0.0, 0.0, 4.0, 104.0] == approx([0.0 ±....0 ± 1.0e-04])
+E         
+E         comparison failed. Mismatched elements: 2 / 5:
+E         Max absolute difference: 2.0
+E         Max relative difference: 0.5
+E         Index | Obtained | Expected       
+E         3     | 4.0      | 2.0 ± 2.0e-06  
+E         4     | 104.0    | 102.0 ± 1.0e-04
+
+test_spy_risk_protocol_synthetic.py:89: AssertionError
+=========================== short test summary info ============================
+FAILED test_spy_risk_protocol_synthetic.py::test_dividend_entitlement_split_receivable_payment_and_final_open
+1 failed in 0.09s
+
+ignore late signals exit 1
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_invalid_or_late_inputs_ungradable_not_missing_metrics_exception _____
+
+    def test_invalid_or_late_inputs_ungradable_not_missing_metrics_exception():
+        tape = monthly_tape()
+        ends = tape.month_ends()
+        record = recordings(tape)
+        first = 72
+        late = record.copy()
+        late[first] = tape.auction_cutoff[ends[first]+1]
+        result = score_synthetic(tape, late, tape.date[ends[first]], bootstrap=False)
+        assert result["verdict"]["outcome"] == "Ungradable"
+>       assert "late" in result["verdict"]["reason"]
+E       AssertionError: assert 'late' in 'Required locked bootstrap was not fully executed.'
+
+test_spy_risk_protocol_synthetic.py:166: AssertionError
+=========================== short test summary info ============================
+FAILED test_spy_risk_protocol_synthetic.py::test_invalid_or_late_inputs_ungradable_not_missing_metrics_exception
+1 failed in 0.16s
+
+omit terminal bootstrap factor exit 1
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_paired_bootstrap_keeps_entry_and_exit_cost_once_and_seed_is_stable ____
+
+    def test_paired_bootstrap_keeps_entry_and_exit_cost_once_and_seed_is_stable():
+        dates = np.arange(np.datetime64("2000-01"), np.datetime64("2000-01")+np.timedelta64(121,"M")).astype("datetime64[D]")
+        tape = synthetic_tape(dates)
+        a = simulate(tape, 0, 120, {0: 0.}, initial=100., rate=COST)
+        b = simulate(tape, 0, 120, {0: 1.}, initial=100., rate=COST)
+        exact = performance(b)["drawdown"] - performance(a)["drawdown"]
+        annualized = performance(a)["cagr"] - performance(b)["cagr"]
+        for block in (6,12,24):
+            result = paired_bootstrap(a,b,np.arange(121),block=block,reps=20)
+            assert result == paired_bootstrap(a,b,np.arange(121),block=block,reps=20)
+>           assert result["benefit_lower"] == pytest.approx(exact)
+E           assert 0.0004997501249374148 == 0.00099950024...9406 ± 1.0e-09
+E             
+E             comparison failed
+E             Obtained: 0.0004997501249374148
+E             Expected: 0.0009995002498749406 ± 1.0e-09
+
+test_spy_risk_protocol_synthetic.py:194: AssertionError
+=========================== short test summary info ============================
+FAILED test_spy_risk_protocol_synthetic.py::test_paired_bootstrap_keeps_entry_and_exit_cost_once_and_seed_is_stable
+1 failed in 0.14s
+
+ALL_PLANTED_DEFECTS_CAUGHT True
+
+exit=0

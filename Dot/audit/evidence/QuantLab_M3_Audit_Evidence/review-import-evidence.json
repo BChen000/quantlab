@@ -1,0 +1,321 @@
+{
+  "review_archive_sha256": "84db56ca435496b1583b0f4ec084a147dde8b6bdbe135fc2d6e4d23ef055b39d",
+  "review_archive_bytes": 30049,
+  "verified_run_hashes": [
+    {
+      "run": "R-0039",
+      "result_sha256": "237f18944636a3bf99aa92a5deae2ac95ca8d38d9588de626445cf1858c7886d",
+      "verdict": "approve"
+    },
+    {
+      "run": "R-0040",
+      "result_sha256": "0796894c86f1d6c1ac43211b827ac1bae6d9a1f487b7431e96a7262e643e8bb1",
+      "verdict": "approve"
+    },
+    {
+      "run": "R-0043",
+      "result_sha256": "444042ac5ca2bf045843a7cb63f32e1ae353f2a7044efabefedb5a67579e2a17",
+      "verdict": "approve"
+    },
+    {
+      "run": "R-0044",
+      "result_sha256": "713a97085a15a5948c89300c81735b8aad8347739803f6d76461771b7302f585",
+      "verdict": "approve"
+    },
+    {
+      "run": "R-0045",
+      "result_sha256": "96bfa21d6bf245a1c7d71a91d14903c689418600da459eed222bf33af28ec54f",
+      "verdict": "approve"
+    },
+    {
+      "run": "R-0046",
+      "result_sha256": "6508fc9fe77e657a1f9c3a735c6cd4664a78e6e594a13a43eb52b2cfd0a695bf",
+      "verdict": "approve"
+    },
+    {
+      "run": "R-0047",
+      "result_sha256": "1445f52e228dc05792c46801afbce1feddc22ade5a1d803681f3037001502f49",
+      "verdict": "approve"
+    },
+    {
+      "run": "R-0048",
+      "result_sha256": "3f34f838d24daf9df6e7f58dd2be14d0fec9d58558ce7c2864b02c025a57adfd",
+      "verdict": "request_changes"
+    },
+    {
+      "run": "R-0049",
+      "result_sha256": "9d2f9678736bb9a7d236805b59d5a4505e443fad2a398b4e52f9cb9ed0d17a35",
+      "verdict": "approve"
+    },
+    {
+      "run": "R-0050",
+      "result_sha256": "8c9a2398bbcc8b7a0f58a9a98d1dd29eb17f5d3b7269119246633c4b81a277fe",
+      "verdict": "approve"
+    },
+    {
+      "run": "R-0051",
+      "result_sha256": "305406906b847ef0b51de0cda8d63d5266b122c33ebdd89f7d6be0b18bb4b059",
+      "verdict": "approve"
+    },
+    {
+      "run": "R-0052",
+      "result_sha256": "ad10f220b408914883ec4be4239333235e77ba51ea30fbbe7d7e74b881616a4c",
+      "verdict": "approve"
+    }
+  ],
+  "first_pass": [
+    {
+      "file": "reviews/R-0039-codex.json",
+      "accepted": true,
+      "run": "R-0039",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 1
+    },
+    {
+      "file": "reviews/R-0040-codex.json",
+      "accepted": true,
+      "run": "R-0040",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 1
+    },
+    {
+      "file": "reviews/R-0043-codex.json",
+      "accepted": true,
+      "run": "R-0043",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 1
+    },
+    {
+      "file": "reviews/R-0044-codex.json",
+      "accepted": true,
+      "run": "R-0044",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 1
+    },
+    {
+      "file": "reviews/R-0045-codex.json",
+      "accepted": true,
+      "run": "R-0045",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 1
+    },
+    {
+      "file": "reviews/R-0046-codex.json",
+      "accepted": true,
+      "run": "R-0046",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 1
+    },
+    {
+      "file": "reviews/R-0047-codex.json",
+      "accepted": true,
+      "run": "R-0047",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 2
+    },
+    {
+      "file": "reviews/R-0048-codex.json",
+      "accepted": true,
+      "run": "R-0048",
+      "verdict": "request_changes",
+      "changes": [],
+      "new": true,
+      "findings": 2
+    },
+    {
+      "file": "reviews/R-0049-codex.json",
+      "accepted": true,
+      "run": "R-0049",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 1
+    },
+    {
+      "file": "reviews/R-0050-codex.json",
+      "accepted": true,
+      "run": "R-0050",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 1
+    },
+    {
+      "file": "reviews/R-0051-codex.json",
+      "accepted": true,
+      "run": "R-0051",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 2
+    },
+    {
+      "file": "reviews/R-0052-codex.json",
+      "accepted": true,
+      "run": "R-0052",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 2
+    }
+  ],
+  "second_pass": [
+    {
+      "file": "reviews/R-0039-codex.json",
+      "accepted": true,
+      "run": "R-0039",
+      "verdict": "approve",
+      "changes": [],
+      "new": false,
+      "findings": 0
+    },
+    {
+      "file": "reviews/R-0040-codex.json",
+      "accepted": true,
+      "run": "R-0040",
+      "verdict": "approve",
+      "changes": [],
+      "new": false,
+      "findings": 0
+    },
+    {
+      "file": "reviews/R-0043-codex.json",
+      "accepted": true,
+      "run": "R-0043",
+      "verdict": "approve",
+      "changes": [],
+      "new": false,
+      "findings": 0
+    },
+    {
+      "file": "reviews/R-0044-codex.json",
+      "accepted": true,
+      "run": "R-0044",
+      "verdict": "approve",
+      "changes": [],
+      "new": false,
+      "findings": 0
+    },
+    {
+      "file": "reviews/R-0045-codex.json",
+      "accepted": true,
+      "run": "R-0045",
+      "verdict": "approve",
+      "changes": [],
+      "new": false,
+      "findings": 0
+    },
+    {
+      "file": "reviews/R-0046-codex.json",
+      "accepted": true,
+      "run": "R-0046",
+      "verdict": "approve",
+      "changes": [],
+      "new": false,
+      "findings": 0
+    },
+    {
+      "file": "reviews/R-0047-codex.json",
+      "accepted": true,
+      "run": "R-0047",
+      "verdict": "approve",
+      "changes": [],
+      "new": false,
+      "findings": 0
+    },
+    {
+      "file": "reviews/R-0048-codex.json",
+      "accepted": true,
+      "run": "R-0048",
+      "verdict": "request_changes",
+      "changes": [],
+      "new": false,
+      "findings": 0
+    },
+    {
+      "file": "reviews/R-0049-codex.json",
+      "accepted": true,
+      "run": "R-0049",
+      "verdict": "approve",
+      "changes": [],
+      "new": false,
+      "findings": 0
+    },
+    {
+      "file": "reviews/R-0050-codex.json",
+      "accepted": true,
+      "run": "R-0050",
+      "verdict": "approve",
+      "changes": [],
+      "new": false,
+      "findings": 0
+    },
+    {
+      "file": "reviews/R-0051-codex.json",
+      "accepted": true,
+      "run": "R-0051",
+      "verdict": "approve",
+      "changes": [],
+      "new": false,
+      "findings": 0
+    },
+    {
+      "file": "reviews/R-0052-codex.json",
+      "accepted": true,
+      "run": "R-0052",
+      "verdict": "approve",
+      "changes": [],
+      "new": false,
+      "findings": 0
+    }
+  ],
+  "counts_before": {
+    "hypotheses": 39,
+    "experiments": 27,
+    "runs": 52,
+    "datasets": 5,
+    "downloads": 5,
+    "test_plans": 3,
+    "test_plan_items": 117,
+    "window_openings": 29,
+    "reviews": 19,
+    "findings": 45,
+    "finding_responses": 45,
+    "audits": 3,
+    "events": 262,
+    "prospective_decisions": 0
+  },
+  "counts_after": {
+    "hypotheses": 39,
+    "experiments": 27,
+    "runs": 52,
+    "datasets": 5,
+    "downloads": 5,
+    "test_plans": 3,
+    "test_plan_items": 117,
+    "window_openings": 29,
+    "reviews": 31,
+    "findings": 61,
+    "finding_responses": 45,
+    "audits": 4,
+    "events": 275,
+    "prospective_decisions": 0
+  },
+  "prior_records_preserved": true,
+  "event_chain_valid": true,
+  "second_import_identical_database_rows": true
+}

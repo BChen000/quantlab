@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 17 items
+
+tests/test_reviews_dashboard_history.py::test_audit_zip_is_imported_and_kept PASSED [  5%]
+tests/test_reviews_dashboard_history.py::test_importing_the_same_review_twice_changes_nothing PASSED [ 11%]
+tests/test_reviews_dashboard_history.py::test_common_wording_differences_are_understood_and_reported PASSED [ 17%]
+tests/test_reviews_dashboard_history.py::test_unsafe_archives_are_refused[../evil.json] PASSED [ 23%]
+tests/test_reviews_dashboard_history.py::test_unsafe_archives_are_refused[/abs.json] PASSED [ 29%]
+tests/test_reviews_dashboard_history.py::test_unsafe_archives_are_refused[a/../../evil.json] PASSED [ 35%]
+tests/test_reviews_dashboard_history.py::test_findings_are_answered_without_losing_earlier_answers PASSED [ 41%]
+tests/test_reviews_dashboard_history.py::test_dot_files_in_other_shapes PASSED [ 47%]
+tests/test_reviews_dashboard_history.py::test_missing_ideas_count_against_the_rest PASSED [ 52%]
+tests/test_reviews_dashboard_history.py::test_half_written_files_are_left_alone PASSED [ 58%]
+tests/test_reviews_dashboard_history.py::test_only_one_writer_at_a_time PASSED [ 64%]
+tests/test_reviews_dashboard_history.py::test_dashboard_serves_only_this_computer_and_only_reports PASSED [ 70%]
+tests/test_reviews_dashboard_history.py::test_saved_dashboard_cannot_be_injected PASSED [ 76%]
+tests/test_reviews_dashboard_history.py::test_old_folder_history_can_be_taken_over PASSED [ 82%]
+tests/test_reviews_dashboard_history.py::test_a_different_lab_is_not_taken_over PASSED [ 88%]
+tests/test_reviews_dashboard_history.py::test_tampering_is_reported PASSED [ 94%]
+tests/test_reviews_dashboard_history.py::test_version_1_database_is_upgraded_in_place PASSED [100%]
+
+============================= 17 passed in 14.74s ==============================

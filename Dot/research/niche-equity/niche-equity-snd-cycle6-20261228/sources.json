@@ -1,0 +1,154 @@
+[
+  {
+    "quarter": "2020Q3",
+    "date": "2020-10-13",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2020/10/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2020/10/xls/duc-data.xlsx",
+    "sha256": "f726b39ddfaee3d10747f8f18cdf7dcde19ce5a4dbbc2538cd371b9f4f1ed552",
+    "html_sha256": "6600a7ddb16f6f2f0b3d5f7168fd3b7881482e49313780e5244924fb32e7865e"
+  },
+  {
+    "quarter": "2020Q4",
+    "date": "2021-01-19",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2021/01/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2021/01/xls/duc-data.xlsx",
+    "sha256": "8b07c3bceb860cc7376c7a0734bef61bfcc17f8a9d9d5c5b0452d50ca9e683d0",
+    "html_sha256": "be467cdb74de91bc01915a2b5c58bd2335f2a7d5d84092bd53c0bba60ee8e880"
+  },
+  {
+    "quarter": "2021Q1",
+    "date": "2021-04-12",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2021/04/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2021/04/xls/duc-data.xlsx",
+    "sha256": "0f445aa87228db254e1af7ef24f4d7ed1e278fcb6269c5c528c7598163ac679d",
+    "html_sha256": "d1f807906438a699968f2ece7f5c2916b565c2707a65f7ece1f75df56c155348"
+  },
+  {
+    "quarter": "2021Q2",
+    "date": "2021-07-12",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2021/07/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2021/07/xls/duc-data.xlsx",
+    "sha256": "ebd5163d7b16beb606319ea00f8879ce9dbd2663e058faddce9a17c7c1ffaa4d",
+    "html_sha256": "4af265c37324673585fc97c5b5e0a6030646694a0cd6cadab0ac8492ba13c017"
+  },
+  {
+    "quarter": "2021Q3",
+    "date": "2021-10-18",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2021/10/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2021/10/xls/duc-data.xlsx",
+    "sha256": "fe6c7f454f42438460d7230dd1b300ec94a5d749eaa0972407d7f9795e22dfb9",
+    "html_sha256": "921bab9b9f787b37d476d0f0494cb85cdc88ad3b6e4e07bf6d578f09c0826b8d"
+  },
+  {
+    "quarter": "2021Q4",
+    "date": "2022-01-18",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2022/01/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2022/01/xls/duc-data.xlsx",
+    "sha256": "4ae30db1def6a76646b243f0a17d01e649a56710916d40bebbbfccf4636012e0",
+    "html_sha256": "05634997909be2af9fa8bf56ab022f50e0bc3906696db5797bb1266db7924a3b"
+  },
+  {
+    "quarter": "2022Q1",
+    "date": "2022-04-18",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2022/04/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2022/04/xls/duc-data.xlsx",
+    "sha256": "c9716b9263447990cc4e116b478df25469a1aa2c9f4fa0f6bc9f2e78a1b3835a",
+    "html_sha256": "d1f355497b641b7eab3b0051506b58405f7281c1e187a045629b0928b13cd91a"
+  },
+  {
+    "quarter": "2022Q2",
+    "date": "2022-07-18",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2022/07/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2022/07/xls/duc-data.xlsx",
+    "sha256": "717e2f75506a479507f687a3e99c64bada0ca5946ee68f41b91b30f4c0bdf8da",
+    "html_sha256": "3c06adabbae78f78f629ff339e49c7ca38de242ca009194c53af2514ed1916ca"
+  },
+  {
+    "quarter": "2022Q3",
+    "date": "2022-10-17",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2022/10/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2022/10/xls/duc-data.xlsx",
+    "sha256": "da5415f8d3625ea52101be094c08bd0e3a423d23ac533da0cb66beb2d8f3b8f3",
+    "html_sha256": "3d0bfefce519795ad2e22baf5c27dee02c607879715864ddcce20593813d4ac3"
+  },
+  {
+    "quarter": "2018Q1",
+    "date": "2018-04-16",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2018/04/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2018/04/xls/duc-data.xlsx",
+    "sha256": "eff3b044365e0d8b575553caf8ebb970b2441fecea0b4a6aa3982f2938695239",
+    "html_sha256": "090add6a3bca20eff79fa059fe98ae58f0264b64069a61857cc6fc0a561dbd65"
+  },
+  {
+    "quarter": "2018Q2",
+    "date": "2018-07-16",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2018/07/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2018/07/xls/duc-data.xlsx",
+    "sha256": "9c8e7f1727d3d0b127f66e0f5e0f371647009c3dd3b2de2cfe67cd2ba9f08428",
+    "html_sha256": "0151ae4a7faebfcd03c3fe5112cf5fa8a5406f563fbf0ddf002237d2ab453bd7"
+  },
+  {
+    "quarter": "2018Q3",
+    "date": "2018-10-15",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2018/10/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2018/10/xls/duc-data.xlsx",
+    "sha256": "a17a1e302c70b95c7d8b9c3a8baadd527bfc875c8a3075f3f2156caa75d23361",
+    "html_sha256": "c898124679728f2d482acc89e478285a8a6e99ad83260bce41e3e6b4a0c61c2e"
+  },
+  {
+    "quarter": "2018Q4",
+    "date": "2019-01-22",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2019/01/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2019/01/xls/duc-data.xlsx",
+    "sha256": "845505df01dce1ce2c62f0aff7bfcb201defb25ebae32139a991df27f42fff76",
+    "html_sha256": "270c8ad102bfa3ef9a1838c0b73906d67d585096a688efb8565b0e323df73361"
+  },
+  {
+    "quarter": "2019Q1",
+    "date": "2019-04-15",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2019/04/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2019/04/xls/duc-data.xlsx",
+    "sha256": "768a9c36445cc3a9efc8dddd01a7206efebf040d4445b655fab811f83e3f50ea",
+    "html_sha256": "ba366f48ffdfbad1ea686bdd6636d252cf9f40a8719de5175ccdea726c27b0a1"
+  },
+  {
+    "quarter": "2019Q2",
+    "date": "2019-07-15",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2019/07/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2019/07/xls/duc-data.xlsx",
+    "sha256": "cb87d9fe2a90932f677f01f4d8868ea40450ec2d9f4de387ff6909ab24ba9200",
+    "html_sha256": "7cec66bf0e2c608608ec4d0e532b08b775975143756ca2d7a714285a560eae8e"
+  },
+  {
+    "quarter": "2019Q3",
+    "date": "2019-10-15",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2019/10/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2019/10/xls/duc-data.xlsx",
+    "sha256": "4962767266362107cd927271dcaf085c333502ebe4d6ad9fe8cdf31256018f7e",
+    "html_sha256": "b2d38c3de5c79eb4e985a454a6156ec3568945d718530407d4046745d72f0b49"
+  },
+  {
+    "quarter": "2019Q4",
+    "date": "2020-01-21",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2020/01/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2020/01/xls/duc-data.xlsx",
+    "sha256": "4b893d8763099dac0bc017dadcc81b6c312784e52cac10e8d663f5b2924f53e6",
+    "html_sha256": "59df56d2d77f26cd9080c8ea93f6566be3742f80e7eb067e5f2081dbf5909e1a"
+  },
+  {
+    "quarter": "2020Q1",
+    "date": "2020-04-13",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2020/04/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2020/04/xls/duc-data.xlsx",
+    "sha256": "5732ab1a8526aa0ddc07d8e764b432555f40adcfc6c9278e69bf0904b22d8be4",
+    "html_sha256": "b52379cec60c6e6bcdd09017b2b8504ac5e3e8b8f9c6898c821304cda9db8f26"
+  },
+  {
+    "quarter": "2020Q2",
+    "date": "2020-07-13",
+    "url": "https://www.eia.gov/petroleum/drilling/archive/2020/07/",
+    "xlsx": "https://www.eia.gov/petroleum/drilling/archive/2020/07/xls/duc-data.xlsx",
+    "sha256": "b17957d3cab7a1c0fb987260c1c5ff603ed3c550cd538f9d575d25eea112360b",
+    "html_sha256": "346809b12e14fafe7b1f8cec3b4650a9978a7c5d4bd88dd711bc8e2e43358c28"
+  }
+]

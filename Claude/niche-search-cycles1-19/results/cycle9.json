@@ -1,0 +1,224 @@
+{
+ "name": "Small-holder priority in buyback offers",
+ "counts": {
+  "no entry price": 3,
+  "paid by the company": 126,
+  "final price not found, sold at market": 4,
+  "price already at or above the top offer": 11,
+  "price set by a formula, not known at entry": 1,
+  "withdrawn, sold at market": 1,
+  "filed after 2022-09-30": 4
+ },
+ "n": 131,
+ "months": 35,
+ "gap": 0.0097,
+ "p_gross": 0.2499,
+ "cost": 0.0034,
+ "net": 0.0064,
+ "p_net": 0.3203,
+ "per_trade_net": 0.0063,
+ "median_net": 0.0042,
+ "win_rate": 0.511,
+ "net_without_best1": 0.0006,
+ "net_without_best2": -0.0012,
+ "net_without_best5": -0.0057,
+ "net_cost75": 0.0064,
+ "per_trade_gross": 0.0097,
+ "net_without_best2_trades": 0.0006,
+ "y2012_2017": {
+  "n": 77,
+  "months": 20,
+  "gap": 0.0071,
+  "p_gross": 0.3228,
+  "cost": 0.0036,
+  "net": 0.0035,
+  "p_net": 0.3968,
+  "per_trade_net": 0.0024,
+  "median_net": 0.0047,
+  "win_rate": 0.506,
+  "net_without_best1": -0.0013,
+  "net_without_best2": -0.0032,
+  "net_without_best5": -0.0066,
+  "net_cost75": 0.0035,
+  "per_trade_gross": 0.006
+ },
+ "y2018_2022": {
+  "n": 54,
+  "months": 15,
+  "gap": 0.0132,
+  "p_gross": 0.2634,
+  "cost": 0.0032,
+  "net": 0.0102,
+  "p_net": 0.3148,
+  "per_trade_net": 0.0118,
+  "median_net": 0.004,
+  "win_rate": 0.519,
+  "net_without_best1": 0.0034,
+  "net_without_best2": -0.0009,
+  "net_without_best5": -0.0043,
+  "net_cost75": 0.0102,
+  "per_trade_gross": 0.0149
+ },
+ "below_lowest_price": {
+  "n": 32,
+  "months": 10,
+  "gap": 0.0298,
+  "p_gross": 0.1729,
+  "cost": 0.0058,
+  "net": 0.0238,
+  "p_net": 0.2219,
+  "per_trade_net": 0.0235,
+  "median_net": 0.0061,
+  "win_rate": 0.531,
+  "net_without_best1": 0.0095,
+  "net_without_best2": 0.0095,
+  "net_without_best5": 0.0022,
+  "net_cost75": 0.0238,
+  "per_trade_gross": 0.0292
+ },
+ "not_below_lowest": {
+  "n": 99,
+  "months": 28,
+  "gap": 0.004,
+  "p_gross": 0.3773,
+  "cost": 0.0027,
+  "net": 0.0011,
+  "p_net": 0.4583,
+  "per_trade_net": 0.0007,
+  "median_net": 0.0037,
+  "win_rate": 0.505,
+  "net_without_best1": -0.0022,
+  "net_without_best2": -0.004,
+  "net_without_best5": -0.0083,
+  "net_cost75": 0.0011,
+  "per_trade_gross": 0.0034
+ },
+ "without_mar_apr_2020": {
+  "n": 129,
+  "months": 34,
+  "gap": 0.0125,
+  "p_gross": 0.1904,
+  "cost": 0.0034,
+  "net": 0.0092,
+  "p_net": 0.2539,
+  "per_trade_net": 0.0096,
+  "median_net": 0.0046,
+  "win_rate": 0.519,
+  "net_without_best1": 0.0039,
+  "net_without_best2": 0.0021,
+  "net_without_best5": -0.0024,
+  "net_cost75": 0.0092,
+  "per_trade_gross": 0.013
+ },
+ "paid_by_company": {
+  "n": 126,
+  "months": 34,
+  "gap": 0.0144,
+  "p_gross": 0.1584,
+  "cost": 0.0035,
+  "net": 0.0109,
+  "p_net": 0.2319,
+  "per_trade_net": 0.0104,
+  "median_net": 0.0061,
+  "win_rate": 0.532,
+  "net_without_best1": 0.0046,
+  "net_without_best2": 0.0028,
+  "net_without_best5": -0.0018,
+  "net_cost75": 0.0109,
+  "per_trade_gross": 0.0139
+ },
+ "simple": {
+  "mean_return_after_spread": 0.0207,
+  "median": 0.0229,
+  "wins": 0.786,
+  "worst": [
+   [
+    "MGM",
+    "2020-02-13",
+    -0.675,
+    "withdrawn, sold at market"
+   ],
+   [
+    "PRG",
+    "2021-11-04",
+    -0.099,
+    "final price not found, sold at market"
+   ],
+   [
+    "CORT",
+    "2021-11-08",
+    -0.097,
+    "paid by the company"
+   ],
+   [
+    "AMCX",
+    "2020-09-16",
+    -0.082,
+    "paid by the company"
+   ],
+   [
+    "GME",
+    "2019-06-11",
+    -0.055,
+    "paid by the company"
+   ],
+   [
+    "PLCM",
+    "2013-09-13",
+    -0.049,
+    "paid by the company"
+   ]
+  ],
+  "best": [
+   [
+    "XBIT",
+    "2020-01-14",
+    0.203,
+    "paid by the company"
+   ],
+   [
+    "HTH",
+    "2020-09-23",
+    0.183,
+    "paid by the company"
+   ],
+   [
+    "MCHX",
+    "2020-08-31",
+    0.175,
+    "paid by the company"
+   ],
+   [
+    "FIG",
+    "2016-02-05",
+    0.115,
+    "paid by the company"
+   ],
+   [
+    "RECN",
+    "2016-10-18",
+    0.114,
+    "paid by the company"
+   ],
+   [
+    "THST",
+    "2019-01-14",
+    0.111,
+    "paid by the company"
+   ]
+  ],
+  "avg_days": 24.3,
+  "per_year": 12.7,
+  "dollars_per_offer": 44.98,
+  "dollars_per_year": 573.0,
+  "dollars_per_year_with_39_fee": 76.0,
+  "avg_outlay": 3166.0,
+  "max_outlay": 25101.0
+ },
+ "simple_below_lowest": {
+  "n": 32,
+  "mean": 0.0487,
+  "wins": 0.938,
+  "dollars_per_year": 230.0
+ }
+}

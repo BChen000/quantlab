@@ -1,0 +1,226 @@
+{
+ "insider_all": {
+  "n": 2169,
+  "per_trade": 0.0191,
+  "placebo_p": 0.0035,
+  "quarters": [
+   45,
+   0.02,
+   3.86,
+   0.69
+  ]
+ },
+ "insider_clean": {
+  "n": 1024,
+  "per_trade": 0.0107,
+  "placebo_p": 0.1809,
+  "quarters": [
+   15,
+   0.0122,
+   1.84,
+   0.53
+  ]
+ },
+ "earnings_all": {
+  "n": 2419,
+  "per_trade": 0.0245,
+  "placebo_p": 0.0005,
+  "quarters": [
+   45,
+   0.0212,
+   2.58,
+   0.71
+  ]
+ },
+ "earnings_clean": {
+  "n": 1144,
+  "per_trade": 0.0404,
+  "placebo_p": 0.001,
+  "quarters": [
+   15,
+   0.0343,
+   2.57,
+   0.8
+  ]
+ },
+ "backlog_all": {
+  "n": 937,
+  "per_trade": 0.0171,
+  "placebo_p": 0.049,
+  "quarters": [
+   41,
+   0.0168,
+   1.17,
+   0.51
+  ]
+ },
+ "backlog_clean": {
+  "n": 438,
+  "per_trade": 0.0173,
+  "placebo_p": 0.1474,
+  "quarters": [
+   15,
+   0.0253,
+   0.98,
+   0.53
+  ]
+ },
+ "spin_all": {
+  "n": 67,
+  "per_trade": 0.0242,
+  "placebo_p": 0.1799,
+  "quarters": [
+   2,
+   0.068,
+   1.18,
+   1.0
+  ]
+ },
+ "spin_clean": {
+  "n": 22,
+  "per_trade": -0.0387,
+  "placebo_p": 0.7516,
+  "quarters": [
+   0,
+   NaN,
+   NaN,
+   NaN
+  ]
+ },
+ "early_all": {
+  "n": 4880,
+  "per_trade": -0.0015,
+  "placebo_p": 0.6432,
+  "quarters": [
+   45,
+   0.0023,
+   0.45,
+   0.44
+  ]
+ },
+ "early_clean": {
+  "n": 2479,
+  "per_trade": -0.0084,
+  "placebo_p": 0.8996,
+  "quarters": [
+   15,
+   -0.0039,
+   -0.38,
+   0.33
+  ]
+ },
+ "unchanged_all": {
+  "n": 10906,
+  "per_trade": 0.0069,
+  "placebo_p": 0.0025,
+  "quarters": [
+   45,
+   0.0054,
+   1.51,
+   0.69
+  ]
+ },
+ "unchanged_clean": {
+  "n": 4846,
+  "per_trade": 0.0052,
+  "placebo_p": 0.1039,
+  "quarters": [
+   15,
+   0.0032,
+   0.41,
+   0.53
+  ]
+ },
+ "shrink_all": {
+  "n": 3394,
+  "per_trade": 0.0046,
+  "placebo_p": 0.1274,
+  "quarters": [
+   45,
+   0.0064,
+   1.38,
+   0.62
+  ]
+ },
+ "shrink_clean": {
+  "n": 1300,
+  "per_trade": -0.0032,
+  "placebo_p": 0.6497,
+  "quarters": [
+   15,
+   -0.003,
+   -0.29,
+   0.53
+  ]
+ },
+ "13D_all": {
+  "n": 1630,
+  "per_trade": 0.0103,
+  "placebo_p": 0.072,
+  "quarters": [
+   45,
+   0.005,
+   0.59,
+   0.42
+  ]
+ },
+ "13D_clean": {
+  "n": 792,
+  "per_trade": 0.0139,
+  "placebo_p": 0.1224,
+  "quarters": [
+   15,
+   0.0172,
+   1.05,
+   0.6
+  ]
+ },
+ "earn_2011-2018_energy, mining, metals, shipping": {
+  "n": 113,
+  "mean": -0.0516,
+  "median": -0.0648,
+  "without_best1pct": -0.0558,
+  "q": [
+   10,
+   -0.0575,
+   -1.68,
+   0.3
+  ]
+ },
+ "earn_2011-2018_everything else": {
+  "n": 1162,
+  "mean": 0.0163,
+  "median": 0.0055,
+  "without_best1pct": 0.0049,
+  "q": [
+   30,
+   0.0172,
+   1.6,
+   0.63
+  ]
+ },
+ "earn_2019-2022_energy, mining, metals, shipping": {
+  "n": 146,
+  "mean": 0.1448,
+  "median": 0.0983,
+  "without_best1pct": 0.1339,
+  "q": [
+   10,
+   0.0965,
+   1.89,
+   0.6
+  ]
+ },
+ "earn_2019-2022_everything else": {
+  "n": 998,
+  "mean": 0.0252,
+  "median": -0.0278,
+  "without_best1pct": 0.0014,
+  "q": [
+   15,
+   0.0167,
+   1.15,
+   0.6
+  ]
+ }
+}

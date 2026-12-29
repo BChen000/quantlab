@@ -1,0 +1,262 @@
+{
+  "Binance.US": {
+    "summary": {
+      "both": {
+        "costs": {
+          "10+0": {
+            "delta": 0.0,
+            "immediate": 12.558069731544036,
+            "timing": 12.558069731544036
+          },
+          "10+2": {
+            "delta": 0.0,
+            "immediate": 14.55807024315668,
+            "timing": 14.55807024315668
+          },
+          "2.5+0": {
+            "delta": 0.0,
+            "immediate": 5.0580697315449905,
+            "timing": 5.0580697315449905
+          },
+          "2.5+2": {
+            "delta": 0.0,
+            "immediate": 7.058069859447038,
+            "timing": 7.058069859447038
+          },
+          "5+0": {
+            "delta": 0.0,
+            "immediate": 7.558069731544331,
+            "timing": 7.558069731544331
+          },
+          "5+2": {
+            "delta": 0.0,
+            "immediate": 9.558069987350592,
+            "timing": 9.558069987350592
+          }
+        },
+        "fallback": 2,
+        "gradable": 4,
+        "immediate_filled": 2,
+        "no_timing_fill_with_deadline_mark": 2,
+        "paired": 2,
+        "paired_delay_min": 0,
+        "scheduled": 16,
+        "timing_filled": 2
+      },
+      "buy": {
+        "costs": {
+          "10+0": {
+            "delta": 0.0,
+            "immediate": 12.56062780127498,
+            "timing": 12.56062780127498
+          },
+          "10+2": {
+            "delta": 0.0,
+            "immediate": 14.563139926833445,
+            "timing": 14.563139926833445
+          },
+          "2.5+0": {
+            "delta": 0.0,
+            "immediate": 5.058709248977727,
+            "timing": 5.058709248977727
+          },
+          "2.5+2": {
+            "delta": 0.0,
+            "immediate": 7.059720990827305,
+            "timing": 7.059720990827305
+          },
+          "5+0": {
+            "delta": 0.0,
+            "immediate": 7.559348766410827,
+            "timing": 7.559348766410827
+          },
+          "5+2": {
+            "delta": 0.0,
+            "immediate": 9.560860636162685,
+            "timing": 9.560860636162685
+          }
+        },
+        "fallback": 1,
+        "gradable": 2,
+        "immediate_filled": 1,
+        "no_timing_fill_with_deadline_mark": 1,
+        "paired": 1,
+        "paired_delay_min": 0,
+        "scheduled": 8,
+        "timing_filled": 1
+      },
+      "sell": {
+        "costs": {
+          "10+0": {
+            "delta": 0.0,
+            "immediate": 12.55551166181309,
+            "timing": 12.55551166181309
+          },
+          "10+2": {
+            "delta": 0.0,
+            "immediate": 14.553000559479914,
+            "timing": 14.553000559479914
+          },
+          "2.5+0": {
+            "delta": 0.0,
+            "immediate": 5.057430214112254,
+            "timing": 5.057430214112254
+          },
+          "2.5+2": {
+            "delta": 0.0,
+            "immediate": 7.056418728066771,
+            "timing": 7.056418728066771
+          },
+          "5+0": {
+            "delta": 0.0,
+            "immediate": 7.556790696677835,
+            "timing": 7.556790696677835
+          },
+          "5+2": {
+            "delta": 0.0,
+            "immediate": 9.5552793385385,
+            "timing": 9.5552793385385
+          }
+        },
+        "fallback": 1,
+        "gradable": 2,
+        "immediate_filled": 1,
+        "no_timing_fill_with_deadline_mark": 1,
+        "paired": 1,
+        "paired_delay_min": 0,
+        "scheduled": 8,
+        "timing_filled": 1
+      }
+    }
+  },
+  "Kraken": {
+    "summary": {
+      "both": {
+        "costs": {
+          "10+0": {
+            "delta": -2.9788568111681326,
+            "immediate": 10.008775901615184,
+            "timing": 7.029919090447052
+          },
+          "10+2": {
+            "delta": -2.974323929631214,
+            "immediate": 12.009176266712121,
+            "timing": 9.034852337080908
+          },
+          "38+0": {
+            "delta": -2.915388065382865,
+            "immediate": 38.008780988406244,
+            "timing": 35.09339292302338
+          },
+          "38+2": {
+            "delta": -2.9108568646996087,
+            "immediate": 40.01030135841682,
+            "timing": 37.09944449371721
+          },
+          "80+0": {
+            "delta": -2.820184946704687,
+            "immediate": 80.00878861859157,
+            "timing": 77.18860367188688
+          },
+          "80+2": {
+            "delta": -2.8156562673019256,
+            "immediate": 82.01198899597222,
+            "timing": 79.19633272867028
+          }
+        },
+        "fallback": 4,
+        "gradable": 20,
+        "immediate_filled": 15,
+        "no_timing_fill_with_deadline_mark": 1,
+        "paired": 15,
+        "paired_delay_min": 10.333333333333334,
+        "scheduled": 24,
+        "timing_filled": 18
+      },
+      "buy": {
+        "costs": {
+          "10+0": {
+            "delta": 16.40462572805853,
+            "immediate": 10.008834488736683,
+            "timing": 26.41346021679521
+          },
+          "10+2": {
+            "delta": 16.40790665320407,
+            "immediate": 12.010836255634475,
+            "timing": 28.418742908838542
+          },
+          "38+0": {
+            "delta": 16.450512793032267,
+            "immediate": 38.00885920059452,
+            "timing": 54.45937199362679
+          },
+          "38+2": {
+            "delta": 16.453802895590457,
+            "immediate": 40.01646097243479,
+            "timing": 56.47026386802525
+          },
+          "80+0": {
+            "delta": 16.519343390492512,
+            "immediate": 80.00889626837947,
+            "timing": 96.52823965887198
+          },
+          "80+2": {
+            "delta": 16.522647259170277,
+            "immediate": 82.02489804763327,
+            "timing": 98.54754530680354
+          }
+        },
+        "fallback": 2,
+        "gradable": 10,
+        "immediate_filled": 9,
+        "no_timing_fill_with_deadline_mark": 0,
+        "paired": 9,
+        "paired_delay_min": 12.222222222222221,
+        "scheduled": 12,
+        "timing_filled": 10
+      },
+      "sell": {
+        "costs": {
+          "10+0": {
+            "delta": -32.05408062000812,
+            "immediate": 10.008688020932935,
+            "timing": -22.04539259907519
+          },
+          "10+2": {
+            "delta": -32.04766980388413,
+            "immediate": 12.006686283328591,
+            "timing": -20.040983520555546
+          },
+          "38+0": {
+            "delta": -31.964239353005564,
+            "immediate": 38.00866367012383,
+            "timing": 6.044424317118264
+          },
+          "38+2": {
+            "delta": -31.957846505134704,
+            "immediate": 40.00106193738985,
+            "timing": 8.043215432255145
+          },
+          "80+0": {
+            "delta": -31.829477452500488,
+            "immediate": 80.0086271439097,
+            "timing": 48.17914969140922
+          },
+          "80+2": {
+            "delta": -31.823111557010233,
+            "immediate": 81.99262541848063,
+            "timing": 50.1695138614704
+          }
+        },
+        "fallback": 2,
+        "gradable": 10,
+        "immediate_filled": 6,
+        "no_timing_fill_with_deadline_mark": 1,
+        "paired": 6,
+        "paired_delay_min": 7.5,
+        "scheduled": 12,
+        "timing_filled": 8
+      }
+    }
+  }
+}

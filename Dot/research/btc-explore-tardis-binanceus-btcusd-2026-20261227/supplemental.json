@@ -1,0 +1,26 @@
+{
+  "band": {
+    "invalid_residual": 2,
+    "no_entry": 5,
+    "traded_complete": 1,
+    "traded_complete_mean_bps": -6.27107596345
+  },
+  "plain": {
+    "invalid_residual": 6,
+    "no_entry": 1,
+    "traded_complete": 1,
+    "traded_complete_mean_bps": -6.050335042275
+  },
+  "qh0": {
+    "invalid_residual": 169,
+    "no_entry": 526,
+    "traded_complete": 73,
+    "traded_complete_mean_bps": -0.3259830275949978
+  },
+  "qh300": {
+    "invalid_residual": 178,
+    "no_entry": 499,
+    "traded_complete": 91,
+    "traded_complete_mean_bps": -0.3055564802104396
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "verified": true,
+  "historical_count": 39,
+  "dot_count": 38,
+  "built_in_count": 1,
+  "metadata_crosswalk_sha256": "09298b009c6f58fc0da4292e7fed7603a9364258dfe88ffc882a4fcd0c63f9d7",
+  "registry_sha256": "9fb5a51d8a35536976c0e90b06e8d6f343aeca8bd0dbca6d2c07e108c147ff43",
+  "schema_sha256": "af447c7241005d1cbde6ab71b361e16762bfebd5cd37be465d9614520e5b7732",
+  "metadata_fields_verified": [
+    "hypothesis_id",
+    "external_id",
+    "family",
+    "markets",
+    "strategy_keys",
+    "source_ids",
+    "source_url_sha256",
+    "source_identity_sha256"
+  ],
+  "market_return_values_read": false
+}

@@ -1,0 +1,32 @@
+{"type": "collection", "ids": ["tests/test_data_layer.py::test_lean_prices_and_dividends", "tests/test_data_layer.py::test_lean_refuses_an_archive_with_other_files", "tests/test_data_layer.py::test_yahoo_format_dividends_and_unfinished_day", "tests/test_data_layer.py::test_yahoo_error_is_reported", "tests/test_data_layer.py::test_monthly_returns_and_fred_parsing", "tests/test_data_layer.py::test_quality_gate_finds_missing_days_and_bad_prices", "tests/test_data_layer.py::test_monthly_gate_finds_a_gap", "tests/test_data_layer.py::test_snapshots_are_cached_hashed_and_tamper_evident", "tests/test_data_layer.py::test_market_is_built_from_snapshots", "tests/test_data_layer.py::test_source_comparison_annualises_monthly_dates"]}
+{"type": "phase", "id": "tests/test_data_layer.py::test_lean_prices_and_dividends", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_lean_prices_and_dividends", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_lean_prices_and_dividends", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_lean_refuses_an_archive_with_other_files", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_lean_refuses_an_archive_with_other_files", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_lean_refuses_an_archive_with_other_files", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_yahoo_format_dividends_and_unfinished_day", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_yahoo_format_dividends_and_unfinished_day", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_yahoo_format_dividends_and_unfinished_day", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_yahoo_error_is_reported", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_yahoo_error_is_reported", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_yahoo_error_is_reported", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_monthly_returns_and_fred_parsing", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_monthly_returns_and_fred_parsing", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_monthly_returns_and_fred_parsing", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_quality_gate_finds_missing_days_and_bad_prices", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_quality_gate_finds_missing_days_and_bad_prices", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_quality_gate_finds_missing_days_and_bad_prices", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_monthly_gate_finds_a_gap", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_monthly_gate_finds_a_gap", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_monthly_gate_finds_a_gap", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_snapshots_are_cached_hashed_and_tamper_evident", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_snapshots_are_cached_hashed_and_tamper_evident", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_snapshots_are_cached_hashed_and_tamper_evident", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_market_is_built_from_snapshots", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_market_is_built_from_snapshots", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_market_is_built_from_snapshots", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_source_comparison_annualises_monthly_dates", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_source_comparison_annualises_monthly_dates", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_data_layer.py::test_source_comparison_annualises_monthly_dates", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "finish", "exit": 0}

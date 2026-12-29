@@ -1,0 +1,12 @@
+{
+ "dolthub_cells_dropped": 64344,
+ "tickers_with_wrong_company": 92,
+ "sec_price_typos": 1316,
+ "rev_sec": 22,
+ "rev_near": 651,
+ "fwd_sec": 35,
+ "unclear": 739,
+ "new_company_on_old_ticker": 592,
+ "cells_from_dolthub": 9337726,
+ "cells_from_sec_only": 1699762
+}

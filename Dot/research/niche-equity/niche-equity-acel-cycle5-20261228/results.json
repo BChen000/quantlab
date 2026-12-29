@@ -1,0 +1,29 @@
+{
+  "N8": {
+    "eligible": 0,
+    "attempted": 7,
+    "status": "blocked by as-of geographic disclosure and operator map"
+  },
+  "N8B": {
+    "attempted": 3,
+    "eligible": 1,
+    "excluded": {
+      "2021Q3": "September NTI timely value not verified",
+      "2022Q1": "March NTI timely value not verified"
+    },
+    "row": {
+      "quarter": "2021Q4",
+      "forecast_asof_public_date_end": "2022-01-27",
+      "target_first_release_date": "2022-03-09",
+      "state_current_m": "641.2336579411764705882352941",
+      "state_prior_approx_m": "258",
+      "issuer_prior_m": "69.310",
+      "forecast_m": "172.2631970228796169630642955",
+      "actual_m": "184.869",
+      "abs_error_m": "12.6058029771203830369357045",
+      "seasonal_error_m": "115.559",
+      "relative_error_reduction": "0.8909145719751781943688011795"
+    },
+    "inference": "none: N=1, reopening confound, retrospective descriptive; no returns"
+  }
+}

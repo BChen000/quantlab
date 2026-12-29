@@ -1,0 +1,136 @@
+{
+ "main 1963-07 to 2012-06": {
+  "top_minus_bottom": {
+   "months": 588,
+   "year": 0.0184,
+   "z": 1.2,
+   "p": 0.11536
+  },
+  "top_minus_average": {
+   "months": 588,
+   "year": 0.0006,
+   "z": 0.1,
+   "p": 0.45829
+  },
+  "bottom_minus_average": {
+   "months": 588,
+   "year": -0.0178,
+   "z": -1.36,
+   "p": 0.91347
+  },
+  "largest_stocks_gap": {
+   "months": 588,
+   "year": 0.0167,
+   "z": 0.81,
+   "p": 0.20944
+  }
+ },
+ "1963-1979": {
+  "top_minus_bottom": {
+   "months": 198,
+   "year": -0.0264,
+   "z": -1.52,
+   "p": 0.93519
+  },
+  "top_minus_average": {
+   "months": 198,
+   "year": -0.0095,
+   "z": -1.03,
+   "p": 0.84762
+  },
+  "bottom_minus_average": {
+   "months": 198,
+   "year": 0.017,
+   "z": 1.39,
+   "p": 0.08202
+  },
+  "largest_stocks_gap": {
+   "months": 198,
+   "year": -0.0114,
+   "z": -0.52,
+   "p": 0.69802
+  }
+ },
+ "1980-1999": {
+  "top_minus_bottom": {
+   "months": 240,
+   "year": 0.0355,
+   "z": 1.86,
+   "p": 0.03152
+  },
+  "top_minus_average": {
+   "months": 240,
+   "year": 0.0042,
+   "z": 0.55,
+   "p": 0.29056
+  },
+  "bottom_minus_average": {
+   "months": 240,
+   "year": -0.0314,
+   "z": -1.87,
+   "p": 0.9695
+  },
+  "largest_stocks_gap": {
+   "months": 240,
+   "year": -0.0213,
+   "z": -0.77,
+   "p": 0.77813
+  }
+ },
+ "2000-2012-06": {
+  "top_minus_bottom": {
+   "months": 150,
+   "year": 0.0503,
+   "z": 1.25,
+   "p": 0.10601
+  },
+  "top_minus_average": {
+   "months": 150,
+   "year": 0.0082,
+   "z": 0.55,
+   "p": 0.29223
+  },
+  "bottom_minus_average": {
+   "months": 150,
+   "year": -0.042,
+   "z": -1.17,
+   "p": 0.87959
+  },
+  "largest_stocks_gap": {
+   "months": 150,
+   "year": 0.1143,
+   "z": 2.11,
+   "p": 0.01753
+  }
+ },
+ "our years 2012-07 to 2022": {
+  "top_minus_bottom": {
+   "months": 126,
+   "year": 0.0209,
+   "z": 0.49,
+   "p": 0.31071
+  },
+  "top_minus_average": {
+   "months": 126,
+   "year": -0.0132,
+   "z": -0.85,
+   "p": 0.80206
+  },
+  "bottom_minus_average": {
+   "months": 126,
+   "year": -0.0341,
+   "z": -0.92,
+   "p": 0.81995
+  },
+  "largest_stocks_gap": {
+   "months": 126,
+   "year": 0.0501,
+   "z": 1.1,
+   "p": 0.13618
+  }
+ },
+ "years_top_beat_average": [
+  22,
+  48
+ ]
+}

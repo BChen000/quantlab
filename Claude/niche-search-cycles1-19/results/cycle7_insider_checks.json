@@ -1,0 +1,117 @@
+{
+ "top40_winners_confirmed_by_sec_price": 34,
+ "top40_not_confirmed": [
+  [
+   "ECOM",
+   "2020-03-18",
+   "no SEC price nearby"
+  ],
+  [
+   "BDSI",
+   "2021-11-16",
+   "no SEC price nearby"
+  ],
+  [
+   "CORE",
+   "2018-05-24",
+   "no SEC price nearby"
+  ],
+  [
+   "VIVO",
+   "2020-02-27",
+   "no SEC price nearby"
+  ],
+  [
+   "SCPL",
+   "2020-03-03",
+   "no SEC price nearby"
+  ],
+  [
+   "LIFE",
+   "2016-12-22",
+   "no SEC price nearby"
+  ]
+ ],
+ "march_april_2020": {
+  "n": 149,
+  "per_trade_net": 0.0164,
+  "rest_per_trade_net": 0.0027,
+  "rest": {
+   "n": 1498,
+   "months": 104,
+   "gap": -0.0009,
+   "p_gross": 0.5347,
+   "cost": 0.0036,
+   "net": -0.0045,
+   "p_net": 0.6857,
+   "per_trade_net": 0.0027,
+   "median_net": -0.0068,
+   "win_rate": 0.481,
+   "net_without_best1": -0.0085,
+   "net_without_best2": -0.016,
+   "net_without_best5": -0.033,
+   "net_cost75": -0.0051,
+   "open": 0.0162,
+   "open_n": 1199,
+   "d1": 0.0045,
+   "d1_n": 1494,
+   "d2": 0.0018,
+   "d2_n": 1493,
+   "d3": -0.0014,
+   "d3_n": 1489,
+   "d5": -0.0021,
+   "d5_n": 1488,
+   "d10": 0.0012,
+   "d10_n": 1483,
+   "per_trade_gross": 0.0064
+  }
+ },
+ "no_listed_ticker": {
+  "never seen trading": 90,
+  "traded but not a listed common stock in the SEC file": 876,
+  "ever in SEC volume file, not that day": 254,
+  "no usable ticker written": 109
+ },
+ "decomposition": {
+  "DoltHub stocks only, buy at close": {
+   "n": 1715,
+   "months": 110,
+   "gap": 0.0143,
+   "p_gross": 0.0455,
+   "cost": 0.0038,
+   "net": 0.0105,
+   "p_net": 0.1129,
+   "per_trade_net": 0.0088,
+   "median_net": -0.0096,
+   "win_rate": 0.478,
+   "net_without_best1": -0.008,
+   "net_without_best2": -0.0162,
+   "net_without_best5": -0.0352,
+   "net_cost75": 0.0099,
+   "open": 0.0187,
+   "open_n": 1707,
+   "d5": -0.0023,
+   "d5_n": 1713,
+   "per_trade_gross": 0.0126
+  },
+  "DoltHub stocks only, buy at open (closest to cycle 6)": {
+   "n": 1707,
+   "gap": 0.0204
+  },
+  "same events, comparison includes dead companies": {
+   "n": 1714,
+   "gap": 0.0181
+  },
+  "all events and all stocks": {
+   "n": 2039,
+   "gap": 0.0055
+  },
+  "open-market buys only": {
+   "n": 1647,
+   "gap": -0.0014
+  },
+  "after measured costs": {
+   "gap": -0.0051
+  }
+ }
+}

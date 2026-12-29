@@ -1,0 +1,17 @@
+{"type": "collection", "ids": ["tests/test_sealed_audit.py::test_seal_blocks_missing_download_and_quarantined_asset", "tests/test_sealed_audit.py::test_risk_protocol_invalid_before_estimates_and_strict_bounds", "tests/test_sealed_audit.py::test_unverifiable_daily_bitstamp_is_reference_only", "tests/test_sealed_audit.py::test_sealed_market_replay_reads_cash_columns_only", "tests/test_sealed_audit.py::test_sealed_snapshot_roles_and_tamper_rejected_before_parquet_decode"]}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_seal_blocks_missing_download_and_quarantined_asset", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_seal_blocks_missing_download_and_quarantined_asset", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_seal_blocks_missing_download_and_quarantined_asset", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_risk_protocol_invalid_before_estimates_and_strict_bounds", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_risk_protocol_invalid_before_estimates_and_strict_bounds", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_risk_protocol_invalid_before_estimates_and_strict_bounds", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_unverifiable_daily_bitstamp_is_reference_only", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_unverifiable_daily_bitstamp_is_reference_only", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_unverifiable_daily_bitstamp_is_reference_only", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_sealed_market_replay_reads_cash_columns_only", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_sealed_market_replay_reads_cash_columns_only", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_sealed_market_replay_reads_cash_columns_only", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_sealed_snapshot_roles_and_tamper_rejected_before_parquet_decode", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_sealed_snapshot_roles_and_tamper_rejected_before_parquet_decode", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_sealed_audit.py::test_sealed_snapshot_roles_and_tamper_rejected_before_parquet_decode", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "finish", "exit": 0}

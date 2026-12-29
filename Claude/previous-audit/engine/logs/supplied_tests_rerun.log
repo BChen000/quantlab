@@ -1,0 +1,190 @@
+$ python3 -B test_replay.py
+test_book_sequence_and_recovery (__main__.Tests.test_book_sequence_and_recovery) ... ok
+test_cash_insufficient_and_no_short (__main__.Tests.test_cash_insufficient_and_no_short) ... ok
+test_clocks_and_units (__main__.Tests.test_clocks_and_units) ... ok
+test_decision_band_and_level_cap (__main__.Tests.test_decision_band_and_level_cap) ... ok
+test_depth_disappears_and_shared_liquidity (__main__.Tests.test_depth_disappears_and_shared_liquidity) ... ok
+test_duplicate_and_conflict (__main__.Tests.test_duplicate_and_conflict) ... ok
+test_feature_causality (__main__.Tests.test_feature_causality) ... ok
+test_gap_resets_feature_coverage (__main__.Tests.test_gap_resets_feature_coverage) ... ok
+test_late_exchange_book_not_fresh_at_receipt (__main__.Tests.test_late_exchange_book_not_fresh_at_receipt) ... ok
+test_malformed_attempt_is_retained (__main__.Tests.test_malformed_attempt_is_retained) ... ok
+test_no_stale_terminal_mark (__main__.Tests.test_no_stale_terminal_mark) ... ok
+test_passive_cancel_response (__main__.Tests.test_passive_cancel_response) ... ok
+test_residual_terminal (__main__.Tests.test_residual_terminal) ... ok
+test_self_financing_exact_reference (__main__.Tests.test_self_financing_exact_reference) ... ok
+test_sides_and_zero (__main__.Tests.test_sides_and_zero) ... ok
+test_stale_and_latency (__main__.Tests.test_stale_and_latency) ... ok
+test_trade_without_book_delta_blocks_arrival (__main__.Tests.test_trade_without_book_delta_blocks_arrival) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.007s
+
+OK
+exit 0
+$ python3 -B synthetic_statistical_gate.py
+test_attempt_denominator_and_pair (__main__.Tests.test_attempt_denominator_and_pair) ... ok
+test_block_null_and_positive_control (__main__.Tests.test_block_null_and_positive_control) ... ok
+test_holm_stepdown (__main__.Tests.test_holm_stepdown) ... ok
+test_purge_embargo (__main__.Tests.test_purge_embargo) ... ok
+test_significant_prediction_not_profit (__main__.Tests.test_significant_prediction_not_profit) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.110s
+
+OK
+exit 0
+$ python3 -B test_audit_contracts.py
+test_bad_p_cannot_hide_behind_max (__main__.Contracts.test_bad_p_cannot_hide_behind_max) ... 
+  test_bad_p_cannot_hide_behind_max (__main__.Contracts.test_bad_p_cannot_hide_behind_max) (p=nan) ... FAIL
+  test_bad_p_cannot_hide_behind_max (__main__.Contracts.test_bad_p_cannot_hide_behind_max) (p=-0.5) ... FAIL
+test_exact_quote_atoms (__main__.Contracts.test_exact_quote_atoms) ... ok
+test_integer_units_only (__main__.Contracts.test_integer_units_only) ... 
+  test_integer_units_only (__main__.Contracts.test_integer_units_only) (value=1.0) ... FAIL
+  test_integer_units_only (__main__.Contracts.test_integer_units_only) (value=True) ... FAIL
+test_missing_qh_endpoint_cannot_pass (__main__.Contracts.test_missing_qh_endpoint_cannot_pass) ... FAIL
+test_signed_flow (__main__.Contracts.test_signed_flow) ... ok
+test_tie_event_before_arrival (__main__.Contracts.test_tie_event_before_arrival) ... 
+  test_tie_event_before_arrival (__main__.Contracts.test_tie_event_before_arrival) (advance_first=True) ... FAIL
+test_valid_endpoint_helper_controls (__main__.Contracts.test_valid_endpoint_helper_controls) ... ok
+
+======================================================================
+FAIL: test_bad_p_cannot_hide_behind_max (__main__.Contracts.test_bad_p_cannot_hide_behind_max) (p=nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/orig/test_audit_contracts.py", line 73, in test_bad_p_cannot_hide_behind_max
+    self.assertFalse(self.qh([strong,({'p':p,'lower':0.50},0.25)]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_p_cannot_hide_behind_max (__main__.Contracts.test_bad_p_cannot_hide_behind_max) (p=-0.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/orig/test_audit_contracts.py", line 73, in test_bad_p_cannot_hide_behind_max
+    self.assertFalse(self.qh([strong,({'p':p,'lower':0.50},0.25)]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_integer_units_only (__main__.Contracts.test_integer_units_only) (value=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/orig/test_audit_contracts.py", line 53, in test_integer_units_only
+    with self.assertRaises((ValueError,TypeError)):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'TypeError'>) not raised
+
+======================================================================
+FAIL: test_integer_units_only (__main__.Contracts.test_integer_units_only) (value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/orig/test_audit_contracts.py", line 53, in test_integer_units_only
+    with self.assertRaises((ValueError,TypeError)):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'TypeError'>) not raised
+
+======================================================================
+FAIL: test_missing_qh_endpoint_cannot_pass (__main__.Contracts.test_missing_qh_endpoint_cannot_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/orig/test_audit_contracts.py", line 67, in test_missing_qh_endpoint_cannot_pass
+    self.assertFalse(self.qh([({'p':.001,'lower':2.0},1.0)]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_tie_event_before_arrival (__main__.Contracts.test_tie_event_before_arrival) (advance_first=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/orig/test_audit_contracts.py", line 37, in test_tie_event_before_arrival
+    self.assertEqual(order.filled,0, 'old ask filled in a supposedly valid run')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 10 != 0 : old ask filled in a supposedly valid run
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+FAILED (failures=6)
+exit 1
+$ python3 -B test_passive.py
+test_arrival_depth_no_touch (__main__.Cases.test_arrival_depth_no_touch) ... ok
+test_cancel_pre_entry_and_cross_race (__main__.Cases.test_cancel_pre_entry_and_cross_race) ... ok
+test_cancel_race_before_effective_and_tie (__main__.Cases.test_cancel_race_before_effective_and_tie) ... ok
+test_duplicate_trade (__main__.Cases.test_duplicate_trade) ... ok
+test_exchange_clock_entry_tie (__main__.Cases.test_exchange_clock_entry_tie) ... ok
+test_gap_and_snapshot_reset_no_cross (__main__.Cases.test_gap_and_snapshot_reset_no_cross) ... ok
+test_partial_timeout_exact_account (__main__.Cases.test_partial_timeout_exact_account) ... ok
+test_post_only_arrival_changed_bid (__main__.Cases.test_post_only_arrival_changed_bid) ... ok
+test_price_removed_and_stale (__main__.Cases.test_price_removed_and_stale) ... ok
+test_priority_increases_and_wrong_prints (__main__.Cases.test_priority_increases_and_wrong_prints) ... ok
+test_reserve_and_terminal (__main__.Cases.test_reserve_and_terminal) ... ok
+test_single_parent_and_response_mask (__main__.Cases.test_single_parent_and_response_mask) ... ok
+test_snapshot_during_cross (__main__.Cases.test_snapshot_during_cross) ... ok
+test_taker_shared_overlay (__main__.Cases.test_taker_shared_overlay) ... ok
+test_terminal_rejects_corrupted_aggregate (__main__.Cases.test_terminal_rejects_corrupted_aggregate) ... ok
+test_timeout_band (__main__.Cases.test_timeout_band) ... ok
+test_timeout_guard_trade_only (__main__.Cases.test_timeout_guard_trade_only) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.007s
+
+OK
+exit 0
+$ python3 -B test_aflow.py
+test_all_attempt_denominator (__main__.TestAflow.test_all_attempt_denominator) ... ok
+test_cost_math_and_hurdle (__main__.TestAflow.test_cost_math_and_hurdle) ... ok
+test_duplicate_grid (__main__.TestAflow.test_duplicate_grid) ... ok
+test_future_label_missing_never_changes_signal (__main__.TestAflow.test_future_label_missing_never_changes_signal) ... ok
+test_future_receipt (__main__.TestAflow.test_future_receipt) ... ok
+test_missing_features_denominator (__main__.TestAflow.test_missing_features_denominator) ... ok
+test_no_retuning_stress (__main__.TestAflow.test_no_retuning_stress) ... ok
+test_null_and_subcost (__main__.TestAflow.test_null_and_subcost) ... ok
+test_positive_and_severe_block (__main__.TestAflow.test_positive_and_severe_block) ... ok
+test_ridge_independent_closed_form (__main__.TestAflow.test_ridge_independent_closed_form) ... ok
+test_split_and_train_guard (__main__.TestAflow.test_split_and_train_guard) ... ok
+test_train_only_suffix_and_quantiles (__main__.TestAflow.test_train_only_suffix_and_quantiles) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.254s
+
+OK
+exit 0
+$ python3 -B independent_reference.py
+PASS: independent Decimal-fee reference matches all 5 fills, partial counts, cash, inventory and fees.
+exit 0
+$ python3 -B independent_randomized_oracle.py
+Independent randomized exact decimal accounting: PASS 500 synthetic books; 1500 attempted orders
+exit 0
+$ python3 -B synthetic_replay_integration.py
+planted gross 0bp | all 8640 synthetic opportunities | net -164.0100bp per requested notional | reject sub-cost
+planted gross 0.58bp | all 8640 synthetic opportunities | net -163.4100bp per requested notional | reject sub-cost
+planted gross 25bp | all 8640 synthetic opportunities | net -139.2100bp per requested notional | reject sub-cost
+planted gross 200bp | all 8640 synthetic opportunities | net 34.3900bp per requested notional | positive control
+PASS 34,560 synthetic round-trips; independent Decimal cash check on all.
+exit 0
+$ python3 -B audit_probes.py
+TIE (event accepted, filled lots, integrity) event first / clock first (True, 0, True) (True, 10, True)
+AGE before / after deleting absent bid (unchanged old ask) stale 10 lots
+TRADE observed at full ask size then only bid changed, ask lots filled 10
+FEE unrounded USD -0.81992 replay USD -0.82 entry and exit fee atoms 400 400
+UNIT 1.0 accepted, cash type float
+ONE ENDPOINT only absolute net provided first family passes True adjusted p 0.002
+INVALID P invalid second p first family passes True adjusted p 0.002
+INVALID P invalid first p rejected ValueError
+CONTROL explicit missing comparison first family passes False adjusted p 1
+DENOMINATORS no rounding, bp per 1000 target / per all-in debit -164.0000000 -162.665880
+SIZE $1,000 buys at $100,020, integer .001 BTC lots before fees 9 vs 10 lots at decision mid of $100,000
+exit 0
+$ python3 -B search_placebo.py
+Synthetic only. NumPy 2.5.3 seed 26122027 histories per group 2000
+Single / best-of-96 5% reference cutoffs in paired bp: 5.5557 / 10.8799
+Fixed slot vs single cutoff: 95/2000 (4.75%)
+Selected slot vs single cutoff on selection days: 1887/2000 (94.35%)
+Selected slot vs best-of-96 cutoff on selection days: 96/2000 (4.80%)
+Frozen selection vs single cutoff on new independent days: 69/2000 (3.45%)
+Selected slot positive absolute net on selection days: 0/2000 (0.00%)
+Mean relative score, selection / new days (bp): 7.8299 / 0.0457
+Mean absolute net, selection / new days (bp): -20.0722 / -23.9984
+Positive control, fixed slot with +50bp gross shift clears relative cutoff and net >0: 2000/2000 (100.00%)
+exit 0

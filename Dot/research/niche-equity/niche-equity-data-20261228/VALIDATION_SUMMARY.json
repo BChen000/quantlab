@@ -1,0 +1,121 @@
+{
+  "hash_verified": 60,
+  "unique": 14638,
+  "date_range": [
+    "2018-01-02",
+    "2022-12-30"
+  ],
+  "invalid": 56,
+  "counts": {
+    "ACEL": [
+      28,
+      25,
+      251,
+      252,
+      251
+    ],
+    "SIGA": [
+      242,
+      252,
+      252,
+      252,
+      251
+    ],
+    "CALM": [
+      251,
+      252,
+      252,
+      252,
+      251
+    ],
+    "FLL": [
+      251,
+      252,
+      253,
+      252,
+      251
+    ],
+    "GPRE": [
+      251,
+      252,
+      253,
+      252,
+      251
+    ],
+    "KEX": [
+      251,
+      252,
+      253,
+      252,
+      251
+    ],
+    "MATX": [
+      251,
+      252,
+      252,
+      252,
+      251
+    ],
+    "DAR": [
+      251,
+      251,
+      253,
+      252,
+      251
+    ],
+    "MGPI": [
+      251,
+      250,
+      253,
+      251,
+      250
+    ],
+    "MCRI": [
+      251,
+      252,
+      253,
+      252,
+      251
+    ],
+    "SPH": [
+      251,
+      252,
+      253,
+      251,
+      251
+    ],
+    "HDSN": [
+      251,
+      252,
+      253,
+      252,
+      251
+    ]
+  },
+  "invalid_by_symbol": {
+    "ACEL": 19,
+    "DAR": 1,
+    "MATX": 3,
+    "SPH": 2,
+    "FLL": 23,
+    "CALM": 2,
+    "MGPI": 2,
+    "MCRI": 1,
+    "HDSN": 1,
+    "SIGA": 1,
+    "KEX": 1
+  },
+  "manifest": "1c6763299b6a98d9424a0763f05e0a8b74ca97681d1138ec73759972286f3b1c",
+  "source_head": "05qrg3dip9niomch5l4dm16u0p7qcdoo",
+  "monthly_requests": "60/60 successful; head unchanged before/after",
+  "acquisition_invalid_with_zero_allowed": 38,
+  "additional_zero_volume": 18,
+  "acel_pre_listing_quarantine": 28,
+  "acel_accepted_identity_first_date": "2019-11-25",
+  "calm_invalid_dates": [
+    "2018-12-27",
+    "2019-02-14"
+  ],
+  "price_reference_checks": "4 original filing references matched within $0.01: ACEL twice, SIGA, CALM. Conditional exploration only; not exchange-certified.",
+  "holdout": "No post-2022 price or corporate-action queries; source response exact date whitelist checked; no full database clone."
+}

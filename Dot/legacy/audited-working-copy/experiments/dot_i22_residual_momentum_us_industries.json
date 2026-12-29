@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "name": "DOT-I2.2: residual momentum in 12 US industries, 1954 to 2017",
+  "hypothesis": "H-0015",
+  "stage": "exploratory",
+  "strategy": {
+    "key": "residual_momentum",
+    "params": {
+      "score": "residual",
+      "direction": "momentum",
+      "window_months": 60,
+      "components": 3,
+      "formation_months": 12,
+      "skip_months": 1,
+      "picks": 3
+    }
+  },
+  "data": {
+    "market": "us_equities",
+    "asset": {
+      "provider": "industries_pinned",
+      "symbol": "US12"
+    },
+    "cash": {
+      "provider": "industries_pinned",
+      "symbol": "US12"
+    }
+  },
+  "window": {
+    "start": null,
+    "end": null
+  },
+  "execution": {
+    "fill": "same_close",
+    "half_spread_bps": 5,
+    "slippage_bps": 5
+  },
+  "inference": {
+    "primary_metric": "sharpe_difference_vs_first_rival",
+    "alpha": 0.05,
+    "reps": 10000,
+    "seed": 20261226,
+    "minimum_block_months": 6
+  },
+  "rivals": [
+    {
+      "name": "Plain momentum",
+      "key": "residual_momentum",
+      "params": {
+        "score": "plain"
+      }
+    },
+    {
+      "name": "Momentum divided by its own volatility",
+      "key": "residual_momentum",
+      "params": {
+        "score": "scaled"
+      }
+    },
+    {
+      "name": "Residual reversal",
+      "key": "residual_momentum",
+      "params": {
+        "score": "residual",
+        "direction": "reversal"
+      }
+    }
+  ],
+  "sensitivity": {
+    "rule_params": {
+      "components": [
+        1,
+        3,
+        5
+      ]
+    },
+    "cost_bps": [
+      0,
+      10,
+      25,
+      50
+    ],
+    "fills": [
+      "same_close",
+      "next_close"
+    ],
+    "blocks_months": [
+      1,
+      3,
+      6,
+      12,
+      24
+    ],
+    "split_dates": [
+      "1979-12-31",
+      "1999-12-31"
+    ]
+  },
+  "notes": [
+    "Reference only. The 12 industry portfolios of Kenneth French cannot be bought, and the trade uses the month-end price that gives the signal. The free files used here hold no sector funds.",
+    "At each month end, the last 60 monthly returns of the 12 industries are standardised and their first three principal components are removed. An industry's score is the sum of what is left over the 12 months before last month, divided by its standard deviation. The account holds the three highest scores in equal parts for one month.",
+    "The main test compares it with plain momentum, which picks three industries by their return over the same 11 months. The idea asks for equal risk. The Sharpe ratio does that, because it does not change when a position is made larger or smaller with borrowed or idle money.",
+    "Momentum divided by its own volatility shows how much of a difference comes from the scaling and not from removing the components. The reversal version tests the other direction, as the idea asks.",
+    "The idea names no market, number of components or periods. 60 months, three components, 12 months without the last one and three picks were fixed before any return was seen. The 12 months without the last one and the division by volatility follow Blitz, Huij and Martens (2011). The other numbers are our choices. One and five components are reported and counted as variations.",
+    "Costs are 0.10% of the traded value one way. That is a guess: trading a whole industry in the 1950s cost far more.",
+    "The file comes from the linearmodels project and ends in March 2017. Its market column agrees with French's own market series to 0.01% a month on average, and the 12 industries together reproduce it to about 0.1% a month.",
+    "Buy and hold means all 12 industries in equal parts, bought once."
+  ]
+}

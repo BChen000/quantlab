@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/test_regression_integrity.py::test_identical_760_observations PASSED [ 20%]
+tests/test_regression_integrity.py::test_affine_and_unresolved_variance[0.0] PASSED [ 40%]
+tests/test_regression_integrity.py::test_affine_and_unresolved_variance[1e-18] PASSED [ 60%]
+tests/test_regression_integrity.py::test_rank_failure_and_date_alignment PASSED [ 80%]
+tests/test_regression_integrity.py::test_noisy_fit_preserves_hac_estimates PASSED [100%]
+
+============================== 5 passed in 0.02s ===============================

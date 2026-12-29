@@ -1,0 +1,33 @@
+data,source,url,terms_or_status,date_basis
+Drug adverse event reports,openFDA drug event API,https://api.fda.gov/drug/event.json,CC0 per open.fda.gov/terms,first received date
+FAERS file posting dates,FDA quarterly data page,https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html,US government; 404 live and read from a stored copy,posted date 2019Q1 on
+Device adverse event reports,openFDA device event API,https://api.fda.gov/device/event.json,CC0 per open.fda.gov/terms,date received
+MAUDE update schedule,FDA,https://www.fda.gov/medical-devices/mandatory-reporting-requirements-manufacturers-importers-and-device-user-facilities/manufacturer-and-user-facility-device-experience-database-maude,US government,monthly through prior month end
+Mixed beverage gross receipts,Texas Comptroller,https://data.texas.gov/dataset/Mixed-Beverage-Gross-Receipts/naix-2893,public open data; licence field not checked,month of receipts; posting date unknown
+Daily snowfall,NWS climate reports via Iowa Environmental Mesonet,https://mesonet.agron.iastate.edu/json/cli.py,public service; terms not separately checked,daily
+Deaths in 122 cities,CDC,https://data.cdc.gov/resource/mr8w-325u,US government,weekly; published weekly at the time
+Weekly deaths 2014-2019,CDC NCHS,https://data.cdc.gov/resource/3yf8-kanr,US government works,final counts
+Weekly deaths 2020-2022,CDC NCHS,https://data.cdc.gov/resource/muzy-jte6,US government works,current version
+Trade case notices,Federal Register API,https://www.federalregister.gov/api/v1/documents.json,US government,publication date
+Company revenue,SEC XBRL company facts,https://data.sec.gov/api/xbrl/companyfacts/,US government,first filed value and filing date
+Earnings filing dates,SEC submissions,https://data.sec.gov/submissions/,US government,8-K Item 2.02 filing date
+Oil and gas monthly prices,EIA via GitHub datasets,https://github.com/datasets/oil-prices and https://github.com/datasets/natural-gas,public repositories,monthly average
+Stock prices,two public GitHub repositories (alm0421/alm0421 and Uwater1/csv),https://github.com,rights not certified; not redistributed here,daily through 2022-12-30
+Rival imports (not used),Census international trade API,https://api.census.gov/data/timeseries/intltrade/imports/hs,needs a registered key,blocked
+Insider trades,SEC Insider Transactions Data Sets,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,US government,filing date; 2006Q1 to 2022Q4
+Prices of delisted companies 2019-2022,DoltHub post-no-preference/stocks,https://www.dolthub.com/repositories/post-no-preference/stocks,CC BY-SA 4.0 per repository; upstream rights not certified,daily; dates to 2022-12-30
+Prices as traded 2011-2022,DoltHub post-no-preference/stocks full copy,https://www.dolthub.com/repositories/post-no-preference/stocks,CC BY-SA 4.0 per repository; upstream rights not certified,daily; queries capped at 2022-12-30
+Company financials,SEC Financial Statement Data Sets,https://www.sec.gov/dera/data/financial-statement-data-sets,US government,as filed with filing date; 2010Q1 to 2022Q4
+Filing index,SEC EDGAR full index,https://www.sec.gov/Archives/edgar/full-index/,US government,filing date; 2010Q1 to 2022Q4
+Daily volume and hidden orders for every listed stock,SEC MIDAS metrics by individual security,https://www.sec.gov/files/opa/data/market-structure/metrics-individual-security/,US government,daily; 2012Q1 to 2022Q4
+Closing prices including dead companies,SEC fails-to-deliver files,https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data,US government,settlement date; price is the previous close; 2011 to 2022
+Measured spreads by stock,SEC spreads by individual security 2013,https://www.sec.gov/files/tm/data/market-structure/spreads-and-depth-individual-security/spreads_by_individual_security_2013.zip,US government,daily 2013
+Company buyback offers and final prices,SEC EDGAR SC TO-I and SC TO-I/A filings,https://www.sec.gov/Archives/edgar/,US government,filing date; 2012-05 to 2022-12
+Federal contract dollars by recipient,USAspending API,https://api.usaspending.gov/,US government,contract date plus 100 days; 2011Q3 to 2022Q2
+Weekly Cushing crude stocks,US Energy Information Administration,https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=W_EPC0_SAX_YCUOK_MBBL&f=W,US government,week ending Friday; public the next Wednesday or Thursday; kept to 2022
+Cash takeover offers,SEC EDGAR SC TO-T filings,https://www.sec.gov/Archives/edgar/,US government,filing date; 2012-01 to 2022-06
+3-month Treasury bill rate,FRED DTB3,https://fred.stlouisfed.org/series/DTB3,Federal Reserve data,daily to 2022-12-30
+Producer prices by industry and product,BLS producer price index through FRED,https://fred.stlouisfed.org/,US government data,survey month; used from the end of the next month; 2001 to 2022
+SIC to NAICS table,US Census Bureau,https://www.census.gov/naics/concordances/1987_SIC_to_2002_NAICS.xls,US government,1987 SIC to 2002 NAICS
+Portfolios by size and operating profitability,Kenneth R. French data library,https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html,free for research; copyright Fama and French,monthly from 1963-07; cut at 2022-12
+Portfolios by size and gross profit by assets,global-q.org (Hou Xue Zhang),https://global-q.org/testingportfolios.html,free for research,monthly from 1967-01; cut at 2022-12

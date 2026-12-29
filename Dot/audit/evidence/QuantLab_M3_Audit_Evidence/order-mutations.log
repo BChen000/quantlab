@@ -1,0 +1,96 @@
+final quantity over whole minute interval exit 1 
+ F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_partial_fill_minute_start_weights_and_residual_inventory _________
+
+    def test_partial_fill_minute_start_weights_and_residual_inventory():
+        fills = [events([0, 1, 2, 4], [2, 3, -1, -4], [10] * 4)]
+        exposure, cash, held = minute_exposure(np.full(5, 10.0), 0, 100.0, 0.0, fills)
+>       assert exposure == pytest.approx(np.mean([0, .2, .5, .4, .4])) == pytest.approx(.3)
+E       assert 0.0 == 0.3 ± 3.0e-07
+E         
+E         comparison failed
+E         Obtained: 0.0
+E         Expected: 0.3 ± 3.0e-07
+
+tests/test_audit_minute_exposure.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_audit_minute_exposure.py::test_partial_fill_minute_start_weights_and_residual_inventory
+1 failed in 0.15s
+ 
+uncapped stale minute fill exit 1 
+ F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_inventory_gap_and_opening_weight_gross_return ______________
+
+    def test_inventory_gap_and_opening_weight_gross_return():
+        # 20% of opening NAV invested; asset appreciates 10% without fills.
+        exposure, cash, held = minute_exposure(np.array([10.0]), 0, 80, 2, [])
+        assert exposure == pytest.approx(.2)
+        assert (cash + held * 11) / (cash + held * 10) - 1 == pytest.approx(.02)
+        # A carried mark can value inventory but cannot itself be a fill.
+        tape = replace(tape_of([10, 10, 10, 10], [0, 0, 3, 0]), open_mark=np.full(4, 10.0))
+        rules = Liquidity(max_participation=None, latency_bars=0, fee_tiers=((0, 0),), **FREE)
+>       assert buy(tape, 0, 4, 50., 0., 0., rules, 0.).bars.tolist() == [2]
+E       assert [0] == [2]
+E         
+E         At index 0 diff: 0 != 2
+E         Use -v to get more diff
+
+tests/test_audit_minute_exposure.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_audit_minute_exposure.py::test_inventory_gap_and_opening_weight_gross_return
+1 failed in 0.15s
+ 
+mismatched comparator exit 1 
+ F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_comparator_rebuilds_own_costs_and_matches_realized_weight ________
+
+    def test_comparator_rebuilds_own_costs_and_matches_realized_weight():
+        data, minutes = world([flat_day(10.) for _ in range(40)])
+        plan = order_spec()
+        plan["execution"]["initial_capital"] = 1000
+        plan["liquidity"] = {**plan["liquidity"], "impact_coefficient": 0., "half_spread_bps": 0., "fee_tiers": [[0, 40]],
+                             "minimum_order": 0., "rebalance_band": 0., "max_participation": None, "latency_bars": 5}
+        desk = Desk(plan, data, minutes)
+        desk.start = 31
+        strategy = desk.hold(weight=.2).result
+        matched, info = exposure_matched(desk, strategy)
+        assert info["kind"].startswith("full-sample descriptive")
+>       assert info["matched_within_tolerance"] and abs(info["match_error"]) <= 1e-4
+E       assert (False)
+
+tests/test_audit_minute_exposure.py:85: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_audit_minute_exposure.py::test_comparator_rebuilds_own_costs_and_matches_realized_weight
+1 failed in 0.17s
+ 
+open positions counted as completed exit 1 
+ F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_shift_denominators_use_completed_positions_and_preserve_attempts _____
+
+    def test_shift_denominators_use_completed_positions_and_preserve_attempts():
+        values = SimpleNamespace(dates=np.arange(3))
+        run = SessionRun(values, trades=[
+            {"session_open": 100, "spent": 10., "received": 11., "fees": .1, "closed": True},
+            {"session_open": 200, "spent": 10., "received": 0., "fees": .1, "closed": False},
+        ], session_outcomes=[
+            {"session_open": 100, "eligible": True, "attempts": 2, "entered": 1, "completed": 1, "residual_quantity": 0., "reasons": ["unfilled"]},
+            {"session_open": 200, "eligible": True, "attempts": 1, "entered": 1, "completed": 0, "residual_quantity": 1., "reasons": ["residual_inventory"]},
+            {"session_open": 300, "eligible": True, "attempts": 1, "entered": 0, "completed": 0, "residual_quantity": 0., "reasons": ["unfilled"]},
+        ])
+        place = {100: 0, 200: 1, 300: 2}
+        outcome = _shift_outcome(run, place, np.array([1, 1, 1]), 0)
+        assert outcome["entry_attempts"] == 4
+        assert outcome["positions_entered"] == 2
+>       assert outcome["completed_trades"] == 1
+E       assert 2 == 1
+
+tests/test_audit_minute_exposure.py:106: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_audit_minute_exposure.py::test_shift_denominators_use_completed_positions_and_preserve_attempts
+1 failed in 0.19s
+ 
+ALL_PLANTED_DEFECTS_CAUGHT True

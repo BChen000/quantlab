@@ -1,0 +1,266 @@
+{
+ "gpa": {
+  "main 196701 to 201206": {
+   "small_top_minus_bottom": {
+    "months": 546,
+    "year": 0.0833,
+    "z": 4.4,
+    "p": 1e-05
+   },
+   "small_top_minus_average": {
+    "months": 546,
+    "year": 0.038,
+    "z": 4.86,
+    "p": 0.0
+   },
+   "small_bottom_minus_average": {
+    "months": 546,
+    "year": -0.0452,
+    "z": -3.22,
+    "p": 0.99935
+   },
+   "big_top_minus_bottom": {
+    "months": 546,
+    "year": 0.0319,
+    "z": 1.78,
+    "p": 0.03747
+   }
+  },
+  "to 1989": {
+   "small_top_minus_bottom": {
+    "months": 276,
+    "year": 0.0726,
+    "z": 3.21,
+    "p": 0.00065
+   },
+   "small_top_minus_average": {
+    "months": 276,
+    "year": 0.0339,
+    "z": 3.04,
+    "p": 0.00117
+   },
+   "small_bottom_minus_average": {
+    "months": 276,
+    "year": -0.0387,
+    "z": -2.87,
+    "p": 0.99795
+   },
+   "big_top_minus_bottom": {
+    "months": 276,
+    "year": 0.0226,
+    "z": 0.85,
+    "p": 0.19741
+   }
+  },
+  "1990s": {
+   "small_top_minus_bottom": {
+    "months": 120,
+    "year": 0.0916,
+    "z": 2.58,
+    "p": 0.00495
+   },
+   "small_top_minus_average": {
+    "months": 120,
+    "year": 0.0519,
+    "z": 2.92,
+    "p": 0.00173
+   },
+   "small_bottom_minus_average": {
+    "months": 120,
+    "year": -0.0397,
+    "z": -1.31,
+    "p": 0.90528
+   },
+   "big_top_minus_bottom": {
+    "months": 120,
+    "year": 0.0597,
+    "z": 1.64,
+    "p": 0.05066
+   }
+  },
+  "2000-201206": {
+   "small_top_minus_bottom": {
+    "months": 150,
+    "year": 0.0964,
+    "z": 2.19,
+    "p": 0.01408
+   },
+   "small_top_minus_average": {
+    "months": 150,
+    "year": 0.0346,
+    "z": 2.29,
+    "p": 0.01108
+   },
+   "small_bottom_minus_average": {
+    "months": 150,
+    "year": -0.0618,
+    "z": -1.9,
+    "p": 0.97107
+   },
+   "big_top_minus_bottom": {
+    "months": 150,
+    "year": 0.0269,
+    "z": 0.85,
+    "p": 0.19659
+   }
+  },
+  "our years 201207-202212": {
+   "small_top_minus_bottom": {
+    "months": 126,
+    "year": 0.106,
+    "z": 2.02,
+    "p": 0.02182
+   },
+   "small_top_minus_average": {
+    "months": 126,
+    "year": 0.0546,
+    "z": 2.22,
+    "p": 0.01312
+   },
+   "small_bottom_minus_average": {
+    "months": 126,
+    "year": -0.0514,
+    "z": -1.47,
+    "p": 0.92865
+   },
+   "big_top_minus_bottom": {
+    "months": 126,
+    "year": 0.0376,
+    "z": 0.79,
+    "p": 0.21451
+   }
+  }
+ },
+ "glaq_1": {
+  "main 197601 to 201206": {
+   "small_top_minus_bottom": {
+    "months": 438,
+    "year": 0.1422,
+    "z": 7.27,
+    "p": 0.0
+   },
+   "small_top_minus_average": {
+    "months": 438,
+    "year": 0.0636,
+    "z": 7.19,
+    "p": 0.0
+   },
+   "small_bottom_minus_average": {
+    "months": 438,
+    "year": -0.0786,
+    "z": -5.02,
+    "p": 1.0
+   },
+   "big_top_minus_bottom": {
+    "months": 438,
+    "year": 0.028,
+    "z": 1.66,
+    "p": 0.04847
+   }
+  },
+  "to 1989": {
+   "small_top_minus_bottom": {
+    "months": 168,
+    "year": 0.1327,
+    "z": 5.63,
+    "p": 0.0
+   },
+   "small_top_minus_average": {
+    "months": 168,
+    "year": 0.0603,
+    "z": 4.48,
+    "p": 0.0
+   },
+   "small_bottom_minus_average": {
+    "months": 168,
+    "year": -0.0724,
+    "z": -5.26,
+    "p": 1.0
+   },
+   "big_top_minus_bottom": {
+    "months": 168,
+    "year": -0.0064,
+    "z": -0.26,
+    "p": 0.60071
+   }
+  },
+  "1990s": {
+   "small_top_minus_bottom": {
+    "months": 120,
+    "year": 0.1238,
+    "z": 3.7,
+    "p": 0.00011
+   },
+   "small_top_minus_average": {
+    "months": 120,
+    "year": 0.0718,
+    "z": 4.0,
+    "p": 3e-05
+   },
+   "small_bottom_minus_average": {
+    "months": 120,
+    "year": -0.052,
+    "z": -1.66,
+    "p": 0.95116
+   },
+   "big_top_minus_bottom": {
+    "months": 120,
+    "year": 0.0704,
+    "z": 1.92,
+    "p": 0.02755
+   }
+  },
+  "2000-201206": {
+   "small_top_minus_bottom": {
+    "months": 150,
+    "year": 0.1674,
+    "z": 4.14,
+    "p": 2e-05
+   },
+   "small_top_minus_average": {
+    "months": 150,
+    "year": 0.0607,
+    "z": 3.89,
+    "p": 5e-05
+   },
+   "small_bottom_minus_average": {
+    "months": 150,
+    "year": -0.1067,
+    "z": -3.6,
+    "p": 0.99984
+   },
+   "big_top_minus_bottom": {
+    "months": 150,
+    "year": 0.0326,
+    "z": 1.26,
+    "p": 0.10393
+   }
+  },
+  "our years 201207-202212": {
+   "small_top_minus_bottom": {
+    "months": 126,
+    "year": 0.1111,
+    "z": 2.42,
+    "p": 0.00778
+   },
+   "small_top_minus_average": {
+    "months": 126,
+    "year": 0.0536,
+    "z": 2.97,
+    "p": 0.0015
+   },
+   "small_bottom_minus_average": {
+    "months": 126,
+    "year": -0.0576,
+    "z": -1.51,
+    "p": 0.93395
+   },
+   "big_top_minus_bottom": {
+    "months": 126,
+    "year": 0.0611,
+    "z": 1.32,
+    "p": 0.09279
+   }
+  }
+ }
+}

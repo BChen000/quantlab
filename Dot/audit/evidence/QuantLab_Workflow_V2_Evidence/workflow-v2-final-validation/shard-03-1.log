@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 30 items
+
+tests/test_codex_audit.py::test_f0001_simulations_replay_the_executed_strategy[total_return-next_open] PASSED [  3%]
+tests/test_codex_audit.py::test_f0001_simulations_replay_the_executed_strategy[total_return-next_close] PASSED [  6%]
+tests/test_codex_audit.py::test_f0001_simulations_replay_the_executed_strategy[total_return-same_close] PASSED [ 10%]
+tests/test_codex_audit.py::test_f0001_simulations_replay_the_executed_strategy[price-next_open] PASSED [ 13%]
+tests/test_codex_audit.py::test_f0001_simulations_replay_the_executed_strategy[price-next_close] PASSED [ 16%]
+tests/test_codex_audit.py::test_f0001_simulations_replay_the_executed_strategy[price-same_close] PASSED [ 20%]
+tests/test_codex_audit.py::test_f0001_simulated_signals_equal_the_real_decisions PASSED [ 23%]
+tests/test_codex_audit.py::test_f0001_simulations_are_left_out_when_they_would_not_match PASSED [ 26%]
+tests/test_codex_audit.py::test_f0002_trial_length_equals_the_test_input PASSED [ 30%]
+tests/test_codex_audit.py::test_f0003_alpha_reaches_the_interval_the_verdict_and_the_page PASSED [ 33%]
+tests/test_codex_audit.py::test_f0003_the_same_run_changes_verdict_only_through_alpha PASSED [ 36%]
+tests/test_codex_audit.py::test_f0003_too_few_repetitions_for_alpha_are_refused PASSED [ 40%]
+tests/test_codex_audit.py::test_f0004_one_sided_p_values_come_from_signed_draws PASSED [ 43%]
+tests/test_codex_audit.py::test_f0004_idea_p_value_is_never_smaller_than_either_tail_allows PASSED [ 46%]
+tests/test_codex_audit.py::test_f0005_plan_must_list_every_idea_and_explain_skips PASSED [ 50%]
+tests/test_codex_audit.py::test_f0005_overlapping_ideas_are_mapped PASSED [ 53%]
+tests/test_codex_audit.py::test_f0005_confirmatory_runs_need_the_plan PASSED [ 56%]
+tests/test_codex_audit.py::test_f0005_exploratory_and_confirmatory_results_stay_apart PASSED [ 60%]
+tests/test_codex_audit.py::test_f0006_replay_always_reports_the_code_version PASSED [ 63%]
+tests/test_codex_audit.py::test_f0006_old_results_replay_with_their_original_code[R-0001] SKIPPED [ 66%]
+tests/test_codex_audit.py::test_f0006_old_results_replay_with_their_original_code[R-0004] SKIPPED [ 70%]
+tests/test_codex_audit.py::test_f0006_old_results_replay_with_their_original_code[R-0005] SKIPPED [ 73%]
+tests/test_codex_audit.py::test_f0006_original_code_replay_notices_a_wrong_result SKIPPED [ 76%]
+tests/test_codex_audit.py::test_f0007_daily_and_monthly_figures_are_labelled PASSED [ 80%]
+tests/test_codex_audit.py::test_f0008_same_close_is_only_a_reference PASSED [ 83%]
+tests/test_codex_audit.py::test_f0014_opening_fee_counts_when_trading_at_the_first_close[fast] PASSED [ 86%]
+tests/test_codex_audit.py::test_f0014_opening_fee_counts_when_trading_at_the_first_close[account] PASSED [ 90%]
+tests/test_codex_audit.py::test_f0014_matches_the_figure_in_the_audit SKIPPED [ 93%]
+tests/test_codex_audit.py::test_the_real_audit_is_in_the_history_and_every_finding_is_answered SKIPPED [ 96%]
+tests/test_codex_audit.py::test_answers_file_is_applied_once PASSED      [100%]
+
+======================== 24 passed, 6 skipped in 13.40s ========================

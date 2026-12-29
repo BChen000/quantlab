@@ -1,0 +1,32 @@
+[
+  {
+    "name": "calm-2017.csv",
+    "url": "https://raw.githubusercontent.com/shikha-aggarwal/machine_learning/8604d4911b896fb90f4d8fba039551558b19f3b9/datasets/stock_data/Stocks/calm.us.txt",
+    "bytes": 153453,
+    "sha256": "8a42b0ea866f8bec0e0ddabe76eec0697cdb35d6966883103068083761a70f52"
+  },
+  {
+    "name": "sph-2017.csv",
+    "url": "https://raw.githubusercontent.com/shikha-aggarwal/machine_learning/8604d4911b896fb90f4d8fba039551558b19f3b9/datasets/stock_data/Stocks/sph.us.txt",
+    "bytes": 155104,
+    "sha256": "f2ca2d835f949c0bdbdf7a2272913c69f2a287638870cbd2904030fe21e6e930"
+  },
+  {
+    "name": "egg-2008-2017.json",
+    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/APU0000708111?startyear=2008&endyear=2017",
+    "bytes": 10465,
+    "sha256": "26ccb907d0fccc06c061285ebdcab60113a940419b42cfce9d09f5e25c268ec1"
+  },
+  {
+    "name": "egg-2013-2022.json",
+    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/APU0000708111?startyear=2013&endyear=2022",
+    "bytes": 10465,
+    "sha256": "2332cca4d7814d6095a4a52753c0a4743e91330d257a0a96fcf19cce556d2d61"
+  },
+  {
+    "name": "weather-2004-2022.csv",
+    "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/national/time-series/110/tavg/1/0/2004-2022.csv",
+    "bytes": 3029,
+    "sha256": "095002b86e065f17da43e81bbf09516562e51695cf316eec25a8bd7a206a6b63"
+  }
+]

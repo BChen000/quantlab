@@ -1,0 +1,17 @@
+{"type": "collection", "ids": ["tests/test_release_workflow.py::test_crash_recovers_only_incomplete_and_never_retries_failure", "tests/test_release_workflow.py::test_release_gate_requires_exact_inventory_and_known_skips", "tests/test_release_workflow.py::test_collection_and_journal_reject_duplicates_and_midstream_corruption", "tests/test_release_workflow.py::test_network_fence_rejects_external_socket_and_dns_and_allows_loopback", "tests/test_release_workflow.py::test_runner_excludes_committed_data_and_produces_reconciled_journals"]}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_crash_recovers_only_incomplete_and_never_retries_failure", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_crash_recovers_only_incomplete_and_never_retries_failure", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_crash_recovers_only_incomplete_and_never_retries_failure", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_release_gate_requires_exact_inventory_and_known_skips", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_release_gate_requires_exact_inventory_and_known_skips", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_release_gate_requires_exact_inventory_and_known_skips", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_collection_and_journal_reject_duplicates_and_midstream_corruption", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_collection_and_journal_reject_duplicates_and_midstream_corruption", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_collection_and_journal_reject_duplicates_and_midstream_corruption", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_network_fence_rejects_external_socket_and_dns_and_allows_loopback", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_network_fence_rejects_external_socket_and_dns_and_allows_loopback", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_network_fence_rejects_external_socket_and_dns_and_allows_loopback", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_runner_excludes_committed_data_and_produces_reconciled_journals", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_runner_excludes_committed_data_and_produces_reconciled_journals", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_workflow.py::test_runner_excludes_committed_data_and_produces_reconciled_journals", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "finish", "exit": 0}

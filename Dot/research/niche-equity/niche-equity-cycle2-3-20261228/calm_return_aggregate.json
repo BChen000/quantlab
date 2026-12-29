@@ -1,0 +1,231 @@
+{
+  "source_hashes": {
+    "2019-01.json": "5b8b97a8fcc7fd595c64a0f6f451835a0f36be32916daff6a9cde1ac2854a1ee",
+    "2019-02.json": "aaedd60fcefbe57216a0877d669563837e4dd457d6c8c1c4cef06bdeac5c56d0",
+    "2019-03.json": "13eb9f0e6e51925bb6c7ad12b8d421cfb5611d788f304e976b209a599860b754",
+    "2019-04.json": "f9a6ebf5b0a3ec4fd1a0784ca6ac977030130ce44b7723ed866a12c7f6f22bbf",
+    "2019-05.json": "bccbc3eb60e30f32396b3a27dbd0b265448e7713ebdec7ca3d1dfd588f9b98c5",
+    "2019-06.json": "57101696ed995d39deeeb9a95cd422dd36da978b2e56e86395df9d9d922517a6",
+    "2019-07.json": "0093619a4b7cb8fbbd8baec2518bdf20e8069625a75c02b5b962988089035945",
+    "2019-08.json": "9533251c20708e0e07b8e574c7a943af2d74c9846f23e734c023dcf472f3d34d",
+    "2019-09.json": "c5dfb82152f3c22366e73e4103a872f875ec5df4e00a30ea6074fa413998431f",
+    "2019-10.json": "cc1a11251fb5bd8f7cf715e96ed33d0eed9abe1aa86dd0947da6e6243b0e3fd3",
+    "2019-11.json": "c5798ee721184dd3a214d6f721d7f500d1b2837eb801dd5d1d5031f6385f03f7",
+    "2019-12.json": "7a4ccc5ef372bfa3eda158b52c3f7b799e74d5ba08be4355e7b4fc33ca9feb7a",
+    "2020-01.json": "b04a97a3c3ae1ca5d5d5c417b24bec62d7a8605491d2099e9194757e567f956f",
+    "2020-02.json": "a88e5b23b80c28c498b1afea25bd34339c5818588a142f3f90042963d42698df",
+    "2020-03.json": "9cd9106d294590310a7ebb1b1a66cbf221ed11a447ea40918790ee87889c48be",
+    "2020-04.json": "c4558ab494554e3e2a894bbe5d0f31208d09ff7ccb38bb1825cc7ad61bde5232",
+    "2020-05.json": "95f08c76bab10352fec770536461bad6085fca2c16d1184cbd425b41e6a6c47a",
+    "2020-06.json": "27c95b9066d6df1804b0d8a9b47fbc8a885a2999f9fd162b5468f3891883a8e6",
+    "2020-07.json": "cecb5123bc67b9ce27b66bc5eb5b9ca1c76560304151c686987a30bd26a7f2ac",
+    "2020-08.json": "60714f2d5d8ff31b1510bd63fd76c845ea20e8f1a62723436ce5df650e0ef72e",
+    "2020-09.json": "5646e4a4f7f78eb159b7c208147c474be3ec93b389d0b1643799de6367343f2f",
+    "2020-10.json": "c1c00c8c5429b2304ea37eab946c1ed21b187226f7e6e50d94df0b1859c81e8f",
+    "2020-11.json": "4b839db37b99825495afd288545feceef7937b999887086df61ec7874247e3f6",
+    "2020-12.json": "fef12a501911687c400932c357710dd3c6ac4857e7d67814439010706b01d81a",
+    "2021-01.json": "fcf086c6d1d43ac248a745c7a90b1b5a10f78ce608598b858ac7b6f7ff74f50c",
+    "2021-02.json": "9adbbf7a8f2a3fb516b9d37d8679b2f23b061297a51b53458e7c8bf391f8aadc",
+    "2021-03.json": "5039613c52843ebda73340de8283872997629391a43cc4af2c35abe8aee2b4c6",
+    "2021-04.json": "30d5ce35c8344b2e1ad7d2e15188557850d6266a4ed5b1c4c47e1ab5b0c8e6e8",
+    "2021-05.json": "2244949739599595a5b647169b2f9ab814cbc5c673efb54ad5b9343fc328514a",
+    "2021-06.json": "6c70eb1bacaf3760c6d963c05ce150afba50b7cd30bb6afd77a8a9f30c84bef4",
+    "2021-07.json": "fe0f822e853e6510ed39f61afbd3604d5df5fabdf708c3b5e9dc1eacd042149c",
+    "2021-08.json": "594d3cba71035f4a6ec9136ad9ca3c55a89c4d5f7f32e73360fce196e35d2213",
+    "2021-09.json": "cf7e511c61b08082c55e550a30bf591357bf5fec6e8468338ebed699ab966c0a",
+    "2021-10.json": "5d439bfa10d027ebd254145590e2d80aefef8b702c10f71f800d60be79240602",
+    "2021-11.json": "64b1a6732f3a3c4e449f1f7081f6508fa0f395f093cf2a95dc1f55913e7c0288",
+    "2021-12.json": "203c09349e1c4c1776039d96d8ca7b0c82914dc88cf541f5d6441b9839fc0480",
+    "2022-01.json": "700b1a13f826ca902d6a9a9f5d3752cbb2c9978245e925a029606ea73e607547",
+    "2022-02.json": "2af006a89d46cedc20541e1e08423c07e9a929d4bcde5ef03e86503c7fb3a2b8",
+    "2022-03.json": "201f77672b817cd61a0928541e5ffa61c1903a049bf9c8e86b7c2ce2c33195df",
+    "2022-04.json": "34bb7dcf73de10587624f0957ce46489e0f568ec99d2fcf04e9782251cc08015",
+    "2022-05.json": "e8e6484c8ca2f463dd28a4ca9d38d68ff1d1756ed8ece82255ba10b07d9659d3",
+    "2022-06.json": "b5b7110cbf9c5626fa57577c92470080cc197ab8538bff62e9a093ec246f5197",
+    "2022-07.json": "30f0181f51245416e94c558589f5587fdda4ce9b4aff32da120f41614b87aeed",
+    "2022-08.json": "ca0594da01b7d3192d60268212f18bc595390670e2fef47441aed8b968cd0e09",
+    "2022-09.json": "6b49ac56e93dd0ba37d9f92068049c6f8b817a3ad52f8bc4bcb956bb42f467ae",
+    "2022-10.json": "f6a447abf9130760b56a1c4ff7c4c71b94d8d3a9d970ae01db7f691e66744702",
+    "2022-11.json": "b5d476a63f3f1e321ea88071a4a5a33e90e7870daf7f0e4554454c2c38ea9321",
+    "2022-12.json": "e5690c22833c17002a43357bbda0891f5e4f08dd043616906211dd68ca20bed1",
+    "CALM_dividend.json": "05b8c3f318cea69a459fd968186016eda55a52b4571f68c788f613a8d84e1230",
+    "CALM_split.json": "c5ccf1ad0f95b553cc22ae8cd806e38568b6888f753565e512fe2e7e7404b8bb"
+  },
+  "stats": {
+    "dev": {
+      "opportunities": 8,
+      "eligible": 7,
+      "ungraded": 1,
+      "trades": 3,
+      "costs": {
+        "10": {
+          "strategy_mean_per_slot": -0.005981879936994647,
+          "matched_always_long_mean": 0.014529645506992931,
+          "excess_mean": -0.02051152544398758,
+          "strategy_compound": -0.04183913681842888,
+          "matched_compound": 0.07640438578441833,
+          "mean_trade_net": -0.013957719852987507,
+          "positive_trades": 1,
+          "max_abs_trade_share": 0.6123684335327891,
+          "raw_two_sided_sign_p": [
+            1.0,
+            1.0
+          ],
+          "local_holm_two_endpoint": [
+            1.0,
+            1.0
+          ],
+          "paired_excess_circular_block_2_ci_diagnostic": [
+            -0.07547760651127569,
+            0.03189784313563661
+          ],
+          "paired_excess_circular_block_4_ci_diagnostic": [
+            -0.050707227199097295,
+            0.009684176311122143
+          ]
+        },
+        "25": {
+          "strategy_mean_per_slot": -0.007247752938078824,
+          "matched_always_long_mean": 0.011490607529842734,
+          "excess_mean": -0.018738360467921558,
+          "strategy_compound": -0.05042392300239329,
+          "matched_compound": 0.054035516167632025,
+          "mean_trade_net": -0.016911423522183923,
+          "positive_trades": 1,
+          "max_abs_trade_share": 0.6305084594642227,
+          "raw_two_sided_sign_p": [
+            1.0,
+            1.0
+          ],
+          "local_holm_two_endpoint": [
+            1.0,
+            1.0
+          ],
+          "paired_excess_circular_block_2_ci_diagnostic": [
+            -0.07353978985789458,
+            0.03377323035691752
+          ],
+          "paired_excess_circular_block_4_ci_diagnostic": [
+            -0.04841567996662349,
+            0.010938959030780375
+          ]
+        },
+        "50": {
+          "strategy_mean_per_slot": -0.009349144105716075,
+          "matched_always_long_mean": 0.006445703690493898,
+          "excess_mean": -0.015794847796209974,
+          "strategy_compound": -0.06456147361881903,
+          "matched_compound": 0.0177818838377084,
+          "mean_trade_net": -0.021814669580004175,
+          "positive_trades": 1,
+          "max_abs_trade_share": 0.6573415886461684,
+          "raw_two_sided_sign_p": [
+            1.0,
+            1.0
+          ],
+          "local_holm_two_endpoint": [
+            1.0,
+            1.0
+          ],
+          "paired_excess_circular_block_2_ci_diagnostic": [
+            -0.07032294994075614,
+            0.036124346408008316
+          ],
+          "paired_excess_circular_block_4_ci_diagnostic": [
+            -0.04461163555583364,
+            0.01302193996341369
+          ]
+        }
+      },
+      "continuous_buyhold_25bp": null
+    },
+    "eval": {
+      "opportunities": 8,
+      "eligible": 8,
+      "ungraded": 0,
+      "trades": 6,
+      "costs": {
+        "10": {
+          "strategy_mean_per_slot": 0.06321606960826648,
+          "matched_always_long_mean": 0.06002653682198259,
+          "excess_mean": 0.0031895327862838815,
+          "strategy_compound": 0.6022027554353395,
+          "matched_compound": 0.5614810857385983,
+          "mean_trade_net": 0.08428809281102197,
+          "positive_trades": 5,
+          "max_abs_trade_share": 0.40877047192829324,
+          "raw_two_sided_sign_p": [
+            0.5,
+            0.21875
+          ],
+          "local_holm_two_endpoint": [
+            0.5,
+            0.4375
+          ],
+          "paired_excess_circular_block_2_ci_diagnostic": [
+            0.0,
+            0.007750365178150597
+          ],
+          "paired_excess_circular_block_4_ci_diagnostic": [
+            0.0,
+            0.006379065572567763
+          ]
+        },
+        "25": {
+          "strategy_mean_per_slot": 0.060780069309888496,
+          "matched_always_long_mean": 0.05685121226004814,
+          "excess_mean": 0.003928857049840354,
+          "strategy_compound": 0.5736210202684893,
+          "matched_compound": 0.5244515511561605,
+          "mean_trade_net": 0.08104009241318466,
+          "positive_trades": 5,
+          "max_abs_trade_share": 0.4125210887271518,
+          "raw_two_sided_sign_p": [
+            0.5,
+            0.21875
+          ],
+          "local_holm_two_endpoint": [
+            0.5,
+            0.4375
+          ],
+          "paired_excess_circular_block_2_ci_diagnostic": [
+            0.0,
+            0.008850466680616204
+          ],
+          "paired_excess_circular_block_4_ci_diagnostic": [
+            0.0,
+            0.007857714099680708
+          ]
+        },
+        "50": {
+          "strategy_mean_per_slot": 0.05673622801855126,
+          "matched_always_long_mean": 0.05158006816967271,
+          "excess_mean": 0.005156159848878545,
+          "strategy_compound": 0.5271128224945001,
+          "matched_compound": 0.46467609644138896,
+          "mean_trade_net": 0.07564830402473502,
+          "positive_trades": 5,
+          "max_abs_trade_share": 0.41920991511097166,
+          "raw_two_sided_sign_p": [
+            0.5,
+            0.21875
+          ],
+          "local_holm_two_endpoint": [
+            0.5,
+            0.4375
+          ],
+          "paired_excess_circular_block_2_ci_diagnostic": [
+            0.0,
+            0.010676671662321132
+          ],
+          "paired_excess_circular_block_4_ci_diagnostic": [
+            0.0,
+            0.01031231969775709
+          ]
+        }
+      },
+      "continuous_buyhold_25bp": 0.5976107294656441
+    }
+  },
+  "limitations": "Retrospective fixed exploratory, publisher factual data assertion conditional but no consolidated/auction proof; dividends are accrued, no reinvestment; no holdout; sign/CI descriptive and unadjusted for entire historic search family; not proven alpha."
+}

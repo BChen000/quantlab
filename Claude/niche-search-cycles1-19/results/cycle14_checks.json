@@ -1,0 +1,99 @@
+{
+ "main": {
+  "best fifth": {
+   "gross": 0.03453277563655512,
+   "z": 3.6572885298247546,
+   "first_half": 0.030063814557862275,
+   "second_half": 0.03946636679565175,
+   "cost": 0.010081591130622283,
+   "added_back_by_removing_cap": 0.007610727007643748,
+   "gross_uncapped": 0.04214350264419887,
+   "z_uncapped": 4.360225158959051,
+   "held": 389.1968503937008,
+   "actual_growth_year": 0.1125040998531115,
+   "worst_fall": -0.48554865697265426
+  },
+  "worst fifth": {
+   "gross": -0.03378590007591564,
+   "z": -3.6827345190617793,
+   "first_half": -0.04250234807814716,
+   "second_half": -0.024163218194087056,
+   "cost": 0.010249003358792102,
+   "added_back_by_removing_cap": 0.00986898982762944,
+   "gross_uncapped": -0.023916910248286204,
+   "z_uncapped": -2.4487478403879406,
+   "held": 389.98425196850394,
+   "actual_growth_year": 0.03054901741837779,
+   "worst_fall": -0.4886554927138459
+  },
+  "best minus worst": {
+   "gross": 0.06831867571247079,
+   "z": 4.0944793300938285,
+   "first_half": 0.07256616263600944,
+   "second_half": 0.0636295849897388,
+   "years_positive": 9.0,
+   "years": 11
+  },
+  "all eligible stocks": {
+   "actual_growth_year": 0.07945410185572688,
+   "worst_fall": -0.4753592394891525
+  },
+  "holding_fewer": {
+   "20": {
+    "net_year": 0.00705139561743583,
+    "luck_one_year": 0.1158972327664993,
+    "share_of_years_behind": 0.4666666666666667
+   },
+   "50": {
+    "net_year": 0.016720832752602284,
+    "luck_one_year": 0.07993039261931657,
+    "share_of_years_behind": 0.3983333333333333
+   },
+   "100": {
+    "net_year": 0.01573952526515809,
+    "luck_one_year": 0.06283799697033016,
+    "share_of_years_behind": 0.38333333333333336
+   }
+  }
+ },
+ "_liquid": {
+  "best fifth": {
+   "gross": 0.00536819402031465,
+   "z": 0.7868188869457154,
+   "first_half": 0.0015695619310835966,
+   "second_half": 0.009561763255330837,
+   "cost": 0.0024437035806354505,
+   "added_back_by_removing_cap": 0.0004234705024198213,
+   "gross_uncapped": 0.0057916645227344705,
+   "z_uncapped": 0.8507719712569773,
+   "held": 256.11811023622045,
+   "actual_growth_year": 0.11769115551373721,
+   "worst_fall": -0.406806158427545
+  },
+  "worst fifth": {
+   "gross": -0.03288655086007965,
+   "z": -4.696625104941454,
+   "first_half": -0.031150486574688618,
+   "second_half": -0.034803110717999436,
+   "cost": 0.0026732676650824214,
+   "added_back_by_removing_cap": 0.00928176493261681,
+   "gross_uncapped": -0.02360478592746284,
+   "z_uncapped": -2.5515418745165035,
+   "held": 254.79527559055117,
+   "actual_growth_year": 0.06899657173205087,
+   "worst_fall": -0.4149690838636809
+  },
+  "best minus worst": {
+   "gross": 0.03825474488039429,
+   "z": 3.0905551285147976,
+   "first_half": 0.03272004850577221,
+   "second_half": 0.04436487397333026,
+   "years_positive": 8.0,
+   "years": 11
+  },
+  "all eligible stocks": {
+   "actual_growth_year": 0.1058026865781978,
+   "worst_fall": -0.40641445372676943
+  }
+ }
+}

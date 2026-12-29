@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1-design-only",
+  "status": "inactive; data admission interface specification, not a data-fetcher",
+  "instrument": {
+    "symbol": "SPY",
+    "listing_venue": "NYSE Arca; verify symbol, venue code and official auction conditions from source before use",
+    "currency": "USD",
+    "scope": "regular session only; extended-hours trades excluded"
+  },
+  "source_entitlement": {
+    "required": [
+      "provider agreement/version",
+      "free entitlement and historical range",
+      "local immutable retention and non-redistribution rights",
+      "provider/source identifier",
+      "verified as-of and revision semantics"
+    ],
+    "missing_policy": "block; no free provider assumed qualified"
+  },
+  "calendar": {
+    "required": [
+      "exchange timezone America/New_York",
+      "versioned complete expected-session schedule and early-close clocks",
+      "opening and closing auction/cutoff times",
+      "future chronology and unforeseen closure disposition frozen before activation"
+    ],
+    "missing_or_revised": "ungradable or blocked; no extension or substitute signal dates"
+  },
+  "auction_record_required": {
+    "identity": [
+      "instrument_id",
+      "symbol",
+      "listing_venue",
+      "exchange_trade_condition",
+      "event_type official_open/official_close",
+      "session_date",
+      "event_id",
+      "revision_id"
+    ],
+    "values": [
+      "as-traded price",
+      "currency"
+    ],
+    "clock": [
+      "event_timestamp_utc",
+      "source_published_timestamp_utc or conservative earliest-observed availability",
+      "ingested_timestamp_utc",
+      "immutable raw-object hash",
+      "source entitlement/version"
+    ],
+    "rules": "exactly one validated official listing-venue open and close for each expected regular session; reject stale, ambiguous, contradictory, missing or post-decision marks; do not select a generic OHLC close as an auction"
+  },
+  "corporate_action_required": {
+    "fields": [
+      "persistent corporate action identifier",
+      "type split/cash_dividend",
+      "symbol and venue",
+      "announcement and availability timestamp",
+      "ex-session date",
+      "share ratio or unadjusted cash amount per eligible share",
+      "actual payable timestamp or verified conservative cash-credit event",
+      "source revision identifier and digest"
+    ],
+    "rules": "never retrospectively use split-adjusted series, never count a dividend twice, never borrow against receivable; reject unexplained revisions or missing timing"
+  },
+  "decision_record": {
+    "fields": [
+      "signal_session",
+      "signal_close_received_at",
+      "recorded_at before next valid opening cutoff",
+      "source-hash set known by decision",
+      "twelve completed split-only closes hash",
+      "sixty completed paired shadow interval hash ending before decision",
+      "target weight",
+      "risk-matched target weight",
+      "code/protocol/calender hashes"
+    ],
+    "rules": "immutable before opening; hash chain append only; do not dump prices or returns to research chat"
+  },
+  "warmup": "only after formal approved lock, blind local process computes history necessary for the causal shadow windows; no analyst/agent early performance view; pre-registration quarantine never scored",
+  "evaluation": "future 120 complete opening-to-opening months per frozen protocol; only terminal score after completeness check and explicit approval; no live orders or broker routes",
+  "treasury": "secondary only, point-in-time latest three-month constant-maturity rate published at least 2 US business days earlier; record vintage, observed availability and stale age; missing sensitivity stays missing",
+  "preflight": "documentation first; if user expressly authorizes data-only access, validate only already-viewed development dates ending 2021-03-31, no current prices or quarantined returns; do not create or connect a live brokerage account",
+  "state": "schema proposal only. No adapter run on real market data, keys, enrollment, registration, scoring or orders."
+}

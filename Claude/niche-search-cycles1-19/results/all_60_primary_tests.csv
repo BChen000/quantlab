@@ -1,0 +1,61 @@
+number,cycle,test,n,gap_before_cost,gap_after_cost,p,note,holm_60
+1,1-6,I1 return,2051,,,0.0004997501249375,superseded by test 31 (prices were mostly survivors),0.03
+2,1-6,E business,45,,,0.00055,,0.0324
+3,1-6,D business,46,,,0.00645,,0.3676
+4,1-6,I2 return,1085,,,0.00706,,0.3954
+5,1-6,W1 return,2169,,,0.0075,,0.4125
+6,1-6,W2 return,2419,,,0.025,,1
+7,1-6,C business,46,,,0.0256974302569743,,1
+8,1-6,W5 return,4880,,,0.057,,1
+9,1-6,K business,98,,,0.05825,,1
+10,1-6,W7 return,3394,,,0.0805,,1
+11,1-6,B business,153,,,0.1117888211178882,,1
+12,1-6,B2 business,795,,,0.1234,,1
+13,1-6,A business,168,,,0.1277872212778722,,1
+14,1-6,W6 return,10906,,,0.2129,,1
+15,1-6,W4 return,67,,,0.2374,,1
+16,1-6,L return,139,,,0.2904709529047095,,1
+17,1-6,J return,155,,,0.2984701529847015,,1
+18,1-6,W8 return,1630,,,0.3983,,1
+19,1-6,G return,18,,,0.4090590940905909,,1
+20,1-6,D return,62,,,0.42988,,1
+21,1-6,H return,36,,,0.433956604339566,,1
+22,1-6,E return,78,,,0.4848515148485151,,1
+23,1-6,C return,54,,,0.5594440555944405,,1
+24,1-6,K return,156,,,0.57532,,1
+25,1-6,B return,178,,,0.6136386361363864,,1
+26,1-6,H business,34,,,0.6240375962403759,,1
+27,1-6,W3 return,937,,,0.7051,,1
+28,1-6,A return,176,,,0.7368263173682632,,1
+29,1-6,F return,711,,,0.7378262173782622,,1
+30,1-6,B2 return,984,,,0.7669233076692331,,1
+31,7,"Insider cluster buys, open market only, survivor-free",1647,-0.0014,-0.0052,0.7071,,1
+32,8,Double earnings surprise,2155,0.0174,0.0142,0.078,,1
+33,8,Backlog growth,1035,-0.0037,-0.0067,0.6982,,1
+34,8,Spin-offs,58,0.0049,0.0016,0.4333,under 100 trades,1
+35,8,Early filers,4683,0.0033,-0.0001,0.4888,,1
+36,8,Unchanged reports,10680,0.0011,-0.002,0.6342,,1
+37,8,Shrinking share count,3169,0.0021,-0.0006,0.5122,,1
+38,8,New 13D stakes,1671,0.0051,0.0011,0.4218,,1
+39,8,Cash earners,1268,0.0262,0.0234,0.016,,0.864
+40,8,First dividend,290,-0.0212,-0.0245,0.929,,1
+41,8,Company buyback offers,89,0.0565,0.0522,0.0315,under 100 trades,1
+42,8,Hidden buying,4602,0.0029,-0.0017,0.6392,,1
+43,8,Federal contract jump,85,0.0025,-0.0012,0.4963,under 100 trades,1
+44,9,Small-holder priority in buyback offers,131,0.0097,0.0064,0.3203,,1
+45,10,Oil-tank owners after the weekly Cushing number,603,,,0.0318,"weekly long-short, +14.8% a year after costs; owners held outright made +13.4%",1
+46,11,Cash takeover offers,169,,0.0005,0.50999,replication of a published result; yearly gain above Treasury bills -0.0%,1
+47,13,Combined score (all stocks ranked monthly),389,0.0345,0.0245,0.0049,n = stocks held; figures are per year,0.2842
+48,13,Net income change (all stocks ranked monthly),340,0.0186,0.0068,0.2368,n = stocks held; figures are per year,1
+49,13,Revenue growth (all stocks ranked monthly),249,0.0165,0.0071,0.2545,n = stocks held; figures are per year,1
+50,13,Deferred revenue growth (all stocks ranked monthly),84,0.0325,0.0249,0.0852,n = stocks held; figures are per year,1
+51,13,Shrinking share count (all stocks ranked monthly),317,0.0186,0.0117,0.2542,n = stocks held; figures are per year,1
+52,13,Operating cash flow (all stocks ranked monthly),221,0.0201,0.0153,0.1126,n = stocks held; figures are per year,1
+53,13,Cash flow above net income (all stocks ranked monthly),219,0.0243,0.0192,0.0602,n = stocks held; figures are per year,1
+54,13,Filed earlier (all stocks ranked monthly),350,0.0034,-0.0076,0.8456,n = stocks held; figures are per year,1
+55,13,Report changed little (all stocks ranked monthly),381,0.011,0.0033,0.6499,n = stocks held; figures are per year,1
+56,13,Insiders buying (all stocks ranked monthly),408,0.0025,-0.0093,0.919,n = stocks held; figures are per year,1
+57,13,New 13D stake (all stocks ranked monthly),450,-0.0152,-0.0259,1.0,n = stocks held; figures are per year,1
+58,13,Hidden orders rising (all stocks ranked monthly),340,0.008,-0.0025,0.6746,n = stocks held; figures are per year,1
+59,14,"Combined score, heavily traded stocks",256,0.0054,0.0029,0.2157,per year; p is before costs,1
+60,14,"Combined score, very thin stocks",13,0.0184,-0.0045,0.0762,not usable: too few stocks,1

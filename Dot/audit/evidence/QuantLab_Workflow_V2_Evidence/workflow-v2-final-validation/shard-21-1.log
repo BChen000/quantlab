@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 21 items
+
+tests/test_statistics.py::test_metrics_by_hand PASSED                    [  4%]
+tests/test_statistics.py::test_sharpe_is_measured_over_cash PASSED       [  9%]
+tests/test_statistics.py::test_newey_west_matches_white_errors_without_lags PASSED [ 14%]
+tests/test_statistics.py::test_deflated_sharpe_matches_the_published_example PASSED [ 19%]
+tests/test_statistics.py::test_expected_best_sharpe_matches_simulation PASSED [ 23%]
+tests/test_statistics.py::test_sharpe_gradient_matches_finite_differences PASSED [ 28%]
+tests/test_statistics.py::test_sharpe_test_error_matches_theory_for_independent_normals PASSED [ 33%]
+tests/test_statistics.py::test_sharpe_test_finds_a_planted_difference_and_ignores_identical_series PASSED [ 38%]
+tests/test_statistics.py::test_power_formula_round_trip PASSED           [ 42%]
+tests/test_statistics.py::test_stationary_blocks_have_the_requested_length PASSED [ 47%]
+tests/test_statistics.py::test_block_length_grows_with_dependence_and_matches_arch PASSED [ 52%]
+tests/test_statistics.py::test_block_bootstrap_sees_dependence_that_a_plain_one_misses PASSED [ 57%]
+tests/test_statistics.py::test_p_value_corrections_by_hand PASSED        [ 61%]
+tests/test_statistics.py::test_grid_test_with_one_variant_equals_the_one_sided_pair_test PASSED [ 66%]
+tests/test_statistics.py::test_adding_poor_variants_makes_a_winner_less_convincing PASSED [ 71%]
+tests/test_statistics.py::test_shift_test_rewards_a_real_trend_and_not_a_constant_position PASSED [ 76%]
+tests/test_statistics.py::test_no_trend_simulation_detects_planted_trends PASSED [ 80%]
+tests/test_statistics.py::test_walk_forward_choices_ignore_the_future PASSED [ 85%]
+tests/test_statistics.py::test_false_alarm_rates_are_near_five_percent PASSED [ 90%]
+tests/test_statistics.py::test_summary_ratios_subtract_cash PASSED       [ 95%]
+tests/test_statistics.py::test_best_sharpe_test_finds_a_real_winner_and_ignores_leverage PASSED [100%]
+
+============================== 21 passed in 2.90s ==============================

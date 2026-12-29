@@ -1,0 +1,18 @@
+zero_queue CAUGHT
+subtract_cancels CAUGHT
+ignore_new_priority CAUGHT
+duplicate_print CAUGHT
+same_exchange_entry CAUGHT
+incorrect_aggressor CAUGHT
+wrong_trade_price CAUGHT
+cancel_on_request CAUGHT
+cross_before_ack CAUGHT
+no_cash_reserve CAUGHT
+skip_stale_resting CAUGHT
+ignore_snapshot CAUGHT
+post_arrival_reprice CAUGHT
+zero_maker_fee CAUGHT
+ignore_cross_snapshot CAUGHT
+ignore_terminal_notional CAUGHT
+no_active_response_mask CAUGHT
+17/17 mutants caught

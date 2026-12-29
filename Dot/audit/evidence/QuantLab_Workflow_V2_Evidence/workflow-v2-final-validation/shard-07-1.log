@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 32 items
+
+tests/test_engines.py::test_hand_worked_trade_with_costs PASSED          [  3%]
+tests/test_engines.py::test_hand_worked_exit PASSED                      [  6%]
+tests/test_engines.py::test_signal_day_price_is_never_traded_with_next_open PASSED [  9%]
+tests/test_engines.py::test_two_engines_agree[1-1-next_open] PASSED      [ 12%]
+tests/test_engines.py::test_two_engines_agree[1-1-next_close] PASSED     [ 15%]
+tests/test_engines.py::test_two_engines_agree[1-1-same_close] PASSED     [ 18%]
+tests/test_engines.py::test_two_engines_agree[1-3-next_open] PASSED      [ 21%]
+tests/test_engines.py::test_two_engines_agree[1-3-next_close] PASSED     [ 25%]
+tests/test_engines.py::test_two_engines_agree[1-3-same_close] PASSED     [ 28%]
+tests/test_engines.py::test_two_engines_agree[2-1-next_open] PASSED      [ 31%]
+tests/test_engines.py::test_two_engines_agree[2-1-next_close] PASSED     [ 34%]
+tests/test_engines.py::test_two_engines_agree[2-1-same_close] PASSED     [ 37%]
+tests/test_engines.py::test_two_engines_agree[2-3-next_open] PASSED      [ 40%]
+tests/test_engines.py::test_two_engines_agree[2-3-next_close] PASSED     [ 43%]
+tests/test_engines.py::test_two_engines_agree[2-3-same_close] PASSED     [ 46%]
+tests/test_engines.py::test_two_engines_agree[3-1-next_open] PASSED      [ 50%]
+tests/test_engines.py::test_two_engines_agree[3-1-next_close] PASSED     [ 53%]
+tests/test_engines.py::test_two_engines_agree[3-1-same_close] PASSED     [ 56%]
+tests/test_engines.py::test_two_engines_agree[3-3-next_open] PASSED      [ 59%]
+tests/test_engines.py::test_two_engines_agree[3-3-next_close] PASSED     [ 62%]
+tests/test_engines.py::test_two_engines_agree[3-3-same_close] PASSED     [ 65%]
+tests/test_engines.py::test_buy_and_hold_equals_total_return PASSED      [ 68%]
+tests/test_engines.py::test_all_cash_equals_bills PASSED                 [ 71%]
+tests/test_engines.py::test_split_and_dividend_do_not_create_money PASSED [ 75%]
+tests/test_engines.py::test_costs_only_reduce_wealth PASSED              [ 78%]
+tests/test_engines.py::test_whole_share_account_never_borrows PASSED     [ 81%]
+tests/test_engines.py::test_volume_limit_spreads_an_order_over_days PASSED [ 84%]
+tests/test_engines.py::test_shorts_and_leverage_are_refused PASSED       [ 87%]
+tests/test_engines.py::test_audit_passes_honest_rule PASSED              [ 90%]
+tests/test_engines.py::test_audit_catches_cheats PASSED                  [ 93%]
+tests/test_engines.py::test_moving_average_by_hand PASSED                [ 96%]
+tests/test_engines.py::test_flat_market_ties_go_to_cash PASSED           [100%]
+
+============================= 32 passed in 10.49s ==============================

@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/working-copy
+configfile: pyproject.toml
+plugins: anyio-4.12.1
+collecting ... collected 5 items
+
+tests/test_reporting_audit_20261226.py::test_stale_mark_age_counts_unknown_leading_and_trailing PASSED [ 20%]
+tests/test_reporting_audit_20261226.py::test_cash_rate_carry_age_is_visible_in_export PASSED [ 40%]
+tests/test_reporting_audit_20261226.py::test_reproduction_evidence_and_loss_are_independent PASSED [ 60%]
+tests/test_reporting_audit_20261226.py::test_reporting_state_matches_frozen_export_until_review_or_family_changes PASSED [ 80%]
+tests/test_reporting_audit_20261226.py::test_adjusted_p_is_only_attributed_to_selected_run PASSED [100%]
+
+============================== 5 passed in 1.78s ===============================

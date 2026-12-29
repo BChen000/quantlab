@@ -1,0 +1,99 @@
+[
+  {
+    "url": "www.zacks.com/stock/quote/CALM/earnings-estimates",
+    "cdx_url": "https://web.archive.org/cdx/search/cdx?url=www.zacks.com%2Fstock%2Fquote%2FCALM%2Fearnings-estimates&from=2019&to=2022&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode&collapse=timestamp%3A6",
+    "records": []
+  },
+  {
+    "url": "www.zacks.com/stock/quote/CALM/earnings-announcements",
+    "cdx_url": "https://web.archive.org/cdx/search/cdx?url=www.zacks.com%2Fstock%2Fquote%2FCALM%2Fearnings-announcements&from=2019&to=2022&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode&collapse=timestamp%3A6",
+    "records": []
+  },
+  {
+    "url": "finance.yahoo.com/quote/CALM/analysis",
+    "cdx_url": "https://web.archive.org/cdx/search/cdx?url=finance.yahoo.com%2Fquote%2FCALM%2Fanalysis&from=2019&to=2022&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode&collapse=timestamp%3A6",
+    "records": []
+  },
+  {
+    "url": "www.marketbeat.com/stocks/NASDAQ/CALM/earnings/",
+    "cdx_url": "https://web.archive.org/cdx/search/cdx?url=www.marketbeat.com%2Fstocks%2FNASDAQ%2FCALM%2Fearnings%2F&from=2019&to=2022&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode&collapse=timestamp%3A6",
+    "records": [
+      [
+        "timestamp",
+        "original",
+        "statuscode"
+      ],
+      [
+        "20190220072346",
+        "https://www.marketbeat.com/stocks/NASDAQ/CALM/earnings/",
+        "200"
+      ],
+      [
+        "20191215051556",
+        "https://www.marketbeat.com/stocks/NASDAQ/CALM/earnings/",
+        "200"
+      ],
+      [
+        "20200524071247",
+        "https://www.marketbeat.com/stocks/NASDAQ/CALM/earnings/",
+        "200"
+      ],
+      [
+        "20210719152024",
+        "https://www.marketbeat.com/stocks/NASDAQ/CALM/earnings/",
+        "200"
+      ],
+      [
+        "20211229170552",
+        "https://www.marketbeat.com/stocks/NASDAQ/CALM/earnings/",
+        "200"
+      ],
+      [
+        "20220401230450",
+        "https://www.marketbeat.com/stocks/NASDAQ/CALM/earnings/",
+        "200"
+      ],
+      [
+        "20220508105214",
+        "https://www.marketbeat.com/stocks/NASDAQ/CALM/earnings/",
+        "200"
+      ],
+      [
+        "20221229145223",
+        "https://www.marketbeat.com/stocks/NASDAQ/CALM/earnings/",
+        "200"
+      ]
+    ]
+  },
+  {
+    "url": "www.earningswhispers.com/stocks/calm",
+    "cdx_url": "https://web.archive.org/cdx/search/cdx?url=www.earningswhispers.com%2Fstocks%2Fcalm&from=2019&to=2022&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode&collapse=timestamp%3A6",
+    "records": [
+      [
+        "timestamp",
+        "original",
+        "statuscode"
+      ],
+      [
+        "20210618191443",
+        "https://www.earningswhispers.com/stocks/calm",
+        "200"
+      ],
+      [
+        "20211025135749",
+        "https://www.earningswhispers.com/stocks/calm",
+        "200"
+      ],
+      [
+        "20220523022344",
+        "https://www.earningswhispers.com/stocks/calm",
+        "200"
+      ]
+    ]
+  },
+  {
+    "url": "stockanalysis.com/stocks/calm/forecast/",
+    "cdx_url": "https://web.archive.org/cdx/search/cdx?url=stockanalysis.com%2Fstocks%2Fcalm%2Fforecast%2F&from=2019&to=2022&output=json&filter=statuscode%3A200&fl=timestamp%2Coriginal%2Cstatuscode&collapse=timestamp%3A6",
+    "records": []
+  }
+]

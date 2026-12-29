@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/working-copy
+configfile: pyproject.toml
+plugins: anyio-4.12.1
+collecting ... collected 10 items
+
+tests/test_release_guard.py::test_immutable_evidence_refuses_tampered_and_traversal PASSED [ 10%]
+tests/test_release_guard.py::test_study_lock_cannot_pass_with_draft_or_stale_commit PASSED [ 20%]
+tests/test_release_guard.py::test_test_result_self_attestation_cannot_hide_missing_or_stale_cases PASSED [ 30%]
+tests/test_release_guard.py::test_archive_guard_rejects_absent_quarantine_or_missing_preservation PASSED [ 40%]
+tests/test_release_guard.py::test_quarantine_reconciles_exact_dependencies_not_a_hardcoded_count PASSED [ 50%]
+tests/test_release_workflow.py::test_crash_recovers_only_incomplete_and_never_retries_failure PASSED [ 60%]
+tests/test_release_workflow.py::test_release_gate_requires_exact_inventory_and_known_skips PASSED [ 70%]
+tests/test_release_workflow.py::test_collection_and_journal_reject_duplicates_and_midstream_corruption PASSED [ 80%]
+tests/test_release_workflow.py::test_network_fence_rejects_external_socket_and_dns_and_allows_loopback PASSED [ 90%]
+tests/test_release_workflow.py::test_runner_excludes_committed_data_and_produces_reconciled_journals PASSED [100%]
+
+============================== 10 passed in 0.58s ==============================

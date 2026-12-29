@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "name": "DOT-I3.1: 12-month price average on SPY, 1999 to 2021",
+  "hypothesis": "H-0017",
+  "stage": "exploratory",
+  "strategy": {
+    "key": "ma_timing",
+    "params": {
+      "lookback_months": 12,
+      "signal_price": "price"
+    }
+  },
+  "data": {
+    "market": "us_equities",
+    "asset": {
+      "provider": "lean",
+      "symbol": "SPY"
+    },
+    "cash": {
+      "provider": "french_pinned",
+      "symbol": "US"
+    }
+  },
+  "window": {
+    "start": null,
+    "end": null
+  },
+  "execution": {
+    "fill": "next_open",
+    "half_spread_bps": 2,
+    "slippage_bps": 3,
+    "initial_capital": 100000
+  },
+  "inference": {
+    "primary_metric": "sharpe_difference_vs_buy_and_hold",
+    "alpha": 0.05,
+    "reps": 10000,
+    "seed": 20261225,
+    "minimum_block_months": 6
+  },
+  "sensitivity": {
+    "rule_params": {
+      "lookback_months": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "cost_bps": [
+      0,
+      5,
+      10,
+      25,
+      50
+    ],
+    "fills": [
+      "next_open",
+      "next_close",
+      "same_close"
+    ],
+    "cash_haircuts": [
+      0,
+      0.005,
+      0.01
+    ],
+    "blocks_months": [
+      1,
+      3,
+      6,
+      12,
+      24
+    ],
+    "split_dates": [
+      "2006-04-30",
+      "2009-12-31"
+    ]
+  },
+  "rivals": [
+    {
+      "name": "70% stocks, 30% bills, rebalanced monthly",
+      "key": "fixed_mix",
+      "params": {
+        "weights": [
+          0.7
+        ]
+      }
+    },
+    {
+      "name": "Same rule with dividends in the signal (H-0001)",
+      "key": "ma_timing",
+      "params": {
+        "lookback_months": 12,
+        "signal_price": "total_return"
+      }
+    }
+  ],
+  "notes": [
+    "This is almost the same test as H-0001 on the same prices. Dot's version leaves dividends out of the signal; H-0001 includes them. It is not a second, independent confirmation.",
+    "The 9 to 15 month range and the 70/30 comparison come from Dot's idea.",
+    "The rule, settings, dates, costs and comparisons were registered before any result of this idea was seen.",
+    "The free SPY file used here ends on 31 March 2021. Later prices were not looked at, so they can still serve as a fresh check.",
+    "Dividends count on the ex-dividend date. Cash earns the one-month Treasury bill return.",
+    "Taxes are ignored. Frequent trading makes gains short-term, so a taxable account would do worse than shown."
+  ],
+  "account_check": {
+    "commission_per_share": 0.0,
+    "whole_shares": true,
+    "reinvest_dividends": false,
+    "max_participation": 0.01
+  }
+}

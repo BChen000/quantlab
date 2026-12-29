@@ -1,0 +1,66 @@
+[
+  {
+    "argv": [
+      "/opt/anaconda3/bin/python3",
+      "-m",
+      "venv",
+      "--system-site-packages",
+      "/Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-install-smoke/venv"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-install-smoke/venv/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--no-deps",
+      "--no-build-isolation",
+      "/Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-install-smoke/source"
+    ],
+    "exit": 0,
+    "stdout": "Processing ./workflow-v2-install-smoke/source\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: quantlab\n  Building wheel for quantlab (pyproject.toml): started\n  Building wheel for quantlab (pyproject.toml): finished with status 'done'\n  Created wheel for quantlab: filename=quantlab-1.5.0-py3-none-any.whl size=186461 sha256=8393a578e709adce38e7089723f1eb5ebf33b4a5d22bbc01c802503c48da99f1\n  Stored in directory: /private/var/folders/z7/ss6l0cms1zddl7pcnrx94kyc0000gn/T/pip-ephem-wheel-cache-am9i_6i_/wheels/58/a3/bb/60cbb8ddcbf861068f076d65c7c85272359ef3121bf646e06f\nSuccessfully built quantlab\nInstalling collected packages: quantlab\nSuccessfully installed quantlab-1.5.0\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-install-smoke/venv/bin/quantlab",
+      "status"
+    ],
+    "exit": 0,
+    "stdout": "QuantLab 1.5.0 in /Users/owner/Desktop/QuantLab-audit-20261226/working-copy\n39 hypotheses, 27 experiments, 55 runs, 5 datasets, 34 reviews\nHistory intact: yes\nPython 3.14.6, Darwin arm64, code ffdcf94b313b\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-install-smoke/venv/bin/quantlab",
+      "verify"
+    ],
+    "exit": 0,
+    "stdout": "Sealed audit: metadata only; no market values or report performance fields loaded.\nEvent chain and registry: valid; 4/5 snapshot files present.\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-install-smoke/venv/bin/python",
+      "-c",
+      "from quantlab.spy_risk_protocol import value_rebalance; assert value_rebalance(100,0,1,.0005)[0] < 100"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "dashboard": "loopback",
+    "http_status": 200,
+    "bytes": 12358
+  },
+  {
+    "dashboard_shutdown": 0,
+    "stdout": "Stopped.\n"
+  }
+]

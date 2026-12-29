@@ -1,0 +1,113 @@
+{
+  "actual_annual_certifications": [],
+  "actual_calendar_source_hashes": [],
+  "actual_calendar_version_hash": null,
+  "actual_chain_head": null,
+  "actual_event_receipts": [],
+  "actual_market_data_fetched": false,
+  "actual_proof_hashes": {},
+  "actual_provider_entitlements": null,
+  "actual_registration_manifest_hash": null,
+  "actual_revision_records": [],
+  "actual_schedule": null,
+  "actual_tzdb_version": null,
+  "approval_scope": "objective official calendar revisions before affected frozen deadlines only; no economic, horizon, execution or data permission",
+  "auction_clock_source": "https://www.nyse.com/trade/auctions",
+  "first_decision": null,
+  "first_open": null,
+  "frozen_boundary_month_ids": [],
+  "frozen_first_scored_month_id": null,
+  "frozen_last_scored_month_id": null,
+  "frozen_scored_month_ids": [],
+  "objective_calendar_rule": {
+    "allocation_record_cutoff": "09:29",
+    "early_core_close": "13:00",
+    "initial_past_deadline_years": "authenticated full official dates by actual registration required",
+    "late_missing_conflict": "ungradable; retain immutable reason",
+    "no_extension": true,
+    "regular_core_close": "16:00",
+    "regular_core_open": "09:30",
+    "revision_receipt": "strictly before earliest original/current/new affected event/cutoff and before prior affected decision/mark processing",
+    "timezone": "America/New_York",
+    "unconfirmed_future_year_deadline": "December 1 prior calendar year, 00:00 ET, strictly before"
+  },
+  "official_calendar_documented_years": [
+    2027,
+    2028,
+    2029
+  ],
+  "official_calendar_reference": "https://ir.theice.com/press/news-details/2026/NYSE-Group-Announces-2027-2028-and-2029-Holiday-and-Early-Closings-Calendar/default.aspx",
+  "order_authorized": false,
+  "prior_protocol": {
+    "bytes": 9995,
+    "sha256": "3457db27183c24ce60b4f104a0aafaf9c482ee55b259c9746e7d92c21ee0c56d"
+  },
+  "prior_registration_v3_draft_manifest": {
+    "bytes": 4928,
+    "sha256": "71cf70d449fb468b73c56ba47178e4d86351c45cb0cab28f9adfa2ba536b4e50"
+  },
+  "production_integration_verified": false,
+  "prospective_activation": false,
+  "register_time": null,
+  "scouting_authorized": false,
+  "source_entitlement_verified": false,
+  "source_page": "https://chatgpt.com/space/page_b1af211d7d20819189defba707d61515",
+  "status": "approved calendar-policy successor, dated 2026-12-26; INACTIVE; NOT REGISTERED",
+  "study_lock_evidence": {},
+  "study_lock_valid": false,
+  "successor_protocol_sha256": "14860ed763b1cc8b4503b66b169b99d243946fbf57a8303f0cbf93b8fe897fc7",
+  "synthetic_only_artifacts": {
+    "SPY-RISK-01-v4-calendar-protocol-successor.md": {
+      "bytes": 10608,
+      "sha256": "14860ed763b1cc8b4503b66b169b99d243946fbf57a8303f0cbf93b8fe897fc7"
+    },
+    "calendar-mutations.log": {
+      "bytes": 762,
+      "sha256": "38eb6b0d3793a7c6c6ff8a43b2572905e6aa4b8ebc285f3af18fd73b099b7553"
+    },
+    "calendar-mutations.py": {
+      "bytes": 4663,
+      "sha256": "63df7fc425e4ba5a8c3248478e3aa186c4be7291abc9906ad33e62a55e7f53f8"
+    },
+    "calendar-tests.log": {
+      "bytes": 107,
+      "sha256": "6898eaacb032ccd61695c11f326d9449a2c1b67c8dcafcac5e041e4003b432df"
+    },
+    "calendar_checker.py": {
+      "bytes": 22839,
+      "sha256": "c58ee2da21c57203f0f24bf0315738824e07764f74c5b9eba09f4593b6270470"
+    },
+    "make_inactive_manifest.py": {
+      "bytes": 4137,
+      "sha256": "01c6ed02249bad4609f8066b82a4d0ccba95b9d65776603b6cd0468b16dce831"
+    },
+    "test_calendar_checker.py": {
+      "bytes": 11330,
+      "sha256": "59226b85eba208396dcb8cc7fc9e70db6a20ff0301c0a807275513a6563ef123"
+    }
+  },
+  "terminal_open": null,
+  "untouched_design": {
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 26122026,
+    "boundary_count": 121,
+    "cost_bps": 5,
+    "drawdown_benefit_min": 0.05,
+    "growth_difference_min": -0.015,
+    "historical_family_size": 39,
+    "horizon_months": 120,
+    "joint_lower_quantile": 0.025,
+    "primary_block_months": 12,
+    "prospective_family_size": 1,
+    "sensitivity_block_months": [
+      6,
+      24
+    ],
+    "signal_completed_closes": 12,
+    "volatility_comparator_completed_intervals": 60,
+    "volatility_ratio_interval": [
+      0.85,
+      1.15
+    ]
+  }
+}

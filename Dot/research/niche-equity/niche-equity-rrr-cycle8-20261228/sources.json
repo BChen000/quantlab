@@ -1,0 +1,230 @@
+[
+  {
+    "month": "2018-01",
+    "release_month": "Feb 2018",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrjan18.pdf",
+    "sha256": "1c4abd6f0c010b2a756102f4667d3e04f546a4ec5ca15904c5eda5b770492e63"
+  },
+  {
+    "month": "2018-02",
+    "release_month": "Mar 2018",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrfeb18.pdf",
+    "sha256": "5d10d9c2d0478e33c7e957bb459fd14ebf3007ea216388f542e2718a8cf2d822"
+  },
+  {
+    "month": "2018-04",
+    "release_month": "May 2018",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrapr18.pdf",
+    "sha256": "840459060599a8b6e215f0a755b3b2444a4760d03f5a75be7e770a89b8105c31"
+  },
+  {
+    "month": "2018-05",
+    "release_month": "Jun 2018",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrmay18.pdf",
+    "sha256": "67c53cd99e275db4f8bee4c786ef1be191ddfa2c67ef9e91dcf2a837f1a47395"
+  },
+  {
+    "month": "2018-07",
+    "release_month": "Aug 2018",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrjul18.pdf",
+    "sha256": "f3c425c44a15dcfccb9555e5234221d54b3351b120f163568b7894034fbb259a"
+  },
+  {
+    "month": "2018-08",
+    "release_month": "Sep 2018",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arraug18.pdf",
+    "sha256": "970480d4f180195dd3b01787b217c7d22491b64a28fabb3986ee553e6e844028"
+  },
+  {
+    "month": "2018-10",
+    "release_month": "Nov 2018",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arroct18.pdf",
+    "sha256": "67499140eacc51b38b0a1790f7a0fa144d69df3a6611e0ed6a26f4f1295339d2"
+  },
+  {
+    "month": "2018-11",
+    "release_month": "Dec 2018",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrnov18.pdf",
+    "sha256": "2c8ad1f652b87bb00bae7676fbd2a54b01755f6db4edbd65bf3f3069326a1927"
+  },
+  {
+    "month": "2019-01",
+    "release_month": "Feb 2019",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrjan19.pdf",
+    "sha256": "18eb8168a40386d5dba861a9ff2845b26b4ba70d94ea4bfbd1dbff7c56d1dd53"
+  },
+  {
+    "month": "2019-02",
+    "release_month": "Mar 2019",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrfeb19.pdf",
+    "sha256": "e9834e06a57847b76e1bf9983c95812ccf604ff662cf0d96b0973de05915fb90"
+  },
+  {
+    "month": "2019-04",
+    "release_month": "May 2019",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrapr19.pdf",
+    "sha256": "316ef7eb2b38989d42b102cf3309867c86a85e76ce6716ee3bc900944a148471"
+  },
+  {
+    "month": "2019-05",
+    "release_month": "Jun 2019",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrmay19.pdf",
+    "sha256": "43f461bfbb366748303f6b272b6fbabbe934cf36c835500dc04b41f7374b7b73"
+  },
+  {
+    "month": "2019-07",
+    "release_month": "Aug 2019",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrjul19.pdf",
+    "sha256": "e548873a382d9823d9e25865504f7ccdf7a3ec2287deb97586be8368740e4dc1"
+  },
+  {
+    "month": "2019-08",
+    "release_month": "Sep 2019",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arraug19.pdf",
+    "sha256": "cd6dadae3b37fd273ab9ea680aca94ff7b6baa3baa27b49f51246bf091980d11"
+  },
+  {
+    "month": "2019-10",
+    "release_month": "Nov 2019",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arroct19.pdf",
+    "sha256": "753b6e2cbc9b288a9653e3b6d16540a0b708f731b519621517ccbb43145a2a50"
+  },
+  {
+    "month": "2019-11",
+    "release_month": "Dec 2019",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrnov19.pdf",
+    "sha256": "250923a0cfd6b8ab98cc30d1e3ee446abaf8ff340714ff5b37d2c09f784a37f9"
+  },
+  {
+    "month": "2020-01",
+    "release_month": "Feb 2020",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrjan20.pdf",
+    "sha256": "23552eb67179efa386fb5288f4ad12009c30c41c235a2c0848b2a64a0013613e"
+  },
+  {
+    "month": "2020-02",
+    "release_month": "Mar 2020",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrfeb20.pdf",
+    "sha256": "35e0903a03d477ff83e191996860feff121ee76d6db86fab7ac3ab6f6f4cd51f"
+  },
+  {
+    "month": "2020-04",
+    "release_month": "May 2020",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrapr20.pdf",
+    "sha256": "6ceee9f120fd3a6ba50d2c845210d9a25975a0ee17ba0f25e6f34a28b94a8abf"
+  },
+  {
+    "month": "2020-05",
+    "release_month": "Jun 2020",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrmay20.pdf",
+    "sha256": "45695adef01eab166e3486e2af1f41004699ad13db0f13a9707e60467dd208c6"
+  },
+  {
+    "month": "2020-07",
+    "release_month": "Aug 2020",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrjul20.pdf",
+    "sha256": "1d1955e5cdc3808e3e5a0bef5e6dad654995e41dbe7075a98b3971fbb7becca7"
+  },
+  {
+    "month": "2020-08",
+    "release_month": "Sep 2020",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arraug20.pdf",
+    "sha256": "762420248fc1873eab2901b0189079380841b744d5579b4d5b2e819aa22a932f"
+  },
+  {
+    "month": "2020-10",
+    "release_month": "Nov 2020",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arroct20.pdf",
+    "sha256": "0237b6745b1936d5c024297b43b2205ee927209dacd9e1707f985b91e60dffec"
+  },
+  {
+    "month": "2020-11",
+    "release_month": "Dec 2020",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrnov20.pdf",
+    "sha256": "4b2ed4e514866b9134104728cde34aa2d7b410bb40179004b727f74ef198f730"
+  },
+  {
+    "month": "2021-01",
+    "release_month": "Feb 2021",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrjan21.pdf",
+    "sha256": "dd6c3e1bbc8175fcc191566aa05179d7fb53a438cb783b614c57eaa47ed40aba"
+  },
+  {
+    "month": "2021-02",
+    "release_month": "Mar 2021",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrfeb21.pdf",
+    "sha256": "5d7aac7353455132d54a84af4fc455987c0c983fac5113324779a9b46a50b8bc"
+  },
+  {
+    "month": "2021-04",
+    "release_month": "May 2021",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrapr21.pdf",
+    "sha256": "fbaa4fa3867e0173e665cdd391cabcd6f4d0dda4b781bf449a6fa040e262e96f"
+  },
+  {
+    "month": "2021-05",
+    "release_month": "Jun 2021",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrmay21.pdf",
+    "sha256": "979e87b2591bb6e761660f235d522e65bff75b16858fa62b8807c6e0950f07c3"
+  },
+  {
+    "month": "2021-07",
+    "release_month": "Aug 2021",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrjul21.pdf",
+    "sha256": "68142a176a799292401c243ca0aafbcd304ae0a820cbf74fc9420ff0d5a01cb6"
+  },
+  {
+    "month": "2021-08",
+    "release_month": "Sep 2021",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arraug21.pdf",
+    "sha256": "06cd0effe747973ed8d28ceb3495d04c58d33a25dcc81e1f077e9cef9ba46063"
+  },
+  {
+    "month": "2021-10",
+    "release_month": "Nov 2021",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arroct21.pdf",
+    "sha256": "73ece3bb33bd7856ab98f23ec30a35f9967fcd83fd4c92da4128e2d85669133d"
+  },
+  {
+    "month": "2021-11",
+    "release_month": "Dec 2021",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/arrnov21.pdf",
+    "sha256": "17fdc50bbfc3eee4c930e589c034852613af790cc2ceaadad0e6e9475a744961"
+  },
+  {
+    "month": "2022-01",
+    "release_month": "Feb 2022",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/2022Jan-abrrevenue.pdf",
+    "sha256": "12cee8ece11025dd63f109bebd97cbee26dd13a6097e530b8ef16a4fe34833a2"
+  },
+  {
+    "month": "2022-02",
+    "release_month": "Mar 2022",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/2022Feb-abrrevenue.pdf",
+    "sha256": "39a9bbe39c0a9f6726165528f36a9454e544f359b3a11b24c20805760d31066e"
+  },
+  {
+    "month": "2022-04",
+    "release_month": "May 2022",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/2022Apr-abrrevenue.pdf",
+    "sha256": "fecb02ec92e9d0d7f51361b6dc7c7fdd1b4fed00fd15489b6522a5f985dd319d"
+  },
+  {
+    "month": "2022-05",
+    "release_month": "Jun 2022",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/2022May-abrrevenue.pdf",
+    "sha256": "dfc8bd8cefbdfbc653f5dbf1ed579b6111db72f85574ac5051c812faffc4ceed"
+  },
+  {
+    "month": "2022-07",
+    "release_month": "Aug 2022",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/2022Jul-abrrevenue.pdf",
+    "sha256": "7fb1ec105bb0525bf988e43a34aaeb5a43212b7cf274f44f7db7e45a5b5d9293"
+  },
+  {
+    "month": "2022-08",
+    "release_month": "Sep 2022",
+    "url": "https://www.gaming.nv.gov/uploadedFiles/gamingnvgov/content/about/abb-revenue/2022Aug-abrrevenue.pdf",
+    "sha256": "2b6c519b8e086aab1f60dcb180be853ddeba2bd8bbba510c3ceca942c5d306a8"
+  }
+]

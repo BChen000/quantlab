@@ -1,0 +1,618 @@
+{
+  "months": {
+    "2018-12": {
+      "date": "2018-12-20",
+      "embedded": "2018-12-20",
+      "value": 579.5,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2019-01": {
+      "date": "2019-01-31",
+      "embedded": "2019-01-31",
+      "value": 610.92,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2019-02": {
+      "date": "2019-02-28",
+      "embedded": "2019-02-28",
+      "value": 614.33,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2019-03": {
+      "date": "2019-03-28",
+      "embedded": "2019-03-28",
+      "value": 615.33,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2019-04": {
+      "date": "2019-04-25",
+      "embedded": "2019-04-25",
+      "value": 616.47,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2019-05": {
+      "date": "2019-05-23",
+      "embedded": "2019-05-23",
+      "value": 616.47,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2019-06": {
+      "date": "2019-06-20",
+      "embedded": "2019-06-20",
+      "value": 616.47,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2019-07": {
+      "date": "2019-07-18",
+      "embedded": "2019-07-18",
+      "value": 604.13,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2019-08": {
+      "date": "2019-08-29",
+      "embedded": "2019-08-29",
+      "value": 475.0,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2019-09": {
+      "date": "2019-09-26",
+      "embedded": "2019-09-26",
+      "value": 481.0,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2019-10": {
+      "date": "2019-10-24",
+      "embedded": "2019-10-24",
+      "value": 485.7,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2019-11": {
+      "date": "2019-11-21",
+      "embedded": "2019-11-21",
+      "value": 487.2,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2019-12": {
+      "date": "2019-12-19",
+      "embedded": "2019-12-19",
+      "value": 494.55,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2020-01": {
+      "date": "2020-01-30",
+      "embedded": "2020-01-30",
+      "value": 496.25,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2020-02": {
+      "date": "2020-02-27",
+      "embedded": "2020-02-27",
+      "value": 498.33,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2020-03": {
+      "date": "2020-03-26",
+      "embedded": "2020-03-26",
+      "value": 502.83,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2020-04": {
+      "date": "2020-04-23",
+      "embedded": "2020-04-23",
+      "value": 504.5,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2020-05": {
+      "date": "2020-05-21",
+      "embedded": "2020-05-21",
+      "value": 504.5,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2020-06": {
+      "date": "2020-06-18",
+      "embedded": "2020-06-18",
+      "value": 499.42,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2020-07": {
+      "date": "2020-07-30",
+      "embedded": "2020-07-30",
+      "value": 487.38,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2020-08": {
+      "date": "2020-08-27",
+      "embedded": "2020-08-27",
+      "value": 462.38,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2020-09": {
+      "date": "2020-09-24",
+      "embedded": "2020-09-24",
+      "value": 431.96,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2020-10": {
+      "date": "2020-10-22",
+      "embedded": "2020-10-22",
+      "value": 431.56,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2020-11": {
+      "date": "2020-11-19",
+      "embedded": "2020-11-19",
+      "value": 447.78,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2020-12": {
+      "date": "2020-12-31",
+      "embedded": "2020-12-31",
+      "value": 493.58,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2021-01": {
+      "date": "2021-01-14",
+      "embedded": "2021-01-14",
+      "value": 500.67,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2021-02": {
+      "date": "2021-02-11",
+      "embedded": "2021-02-11",
+      "value": 522.5,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2021-03": {
+      "date": "2021-03-25",
+      "embedded": "2021-03-25",
+      "value": 648.13,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2021-04": {
+      "date": "2021-04-22",
+      "embedded": "2021-04-22",
+      "value": 700.5,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2021-05": {
+      "date": "2021-05-20",
+      "embedded": "2021-05-20",
+      "value": 710.0,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2021-06": {
+      "date": "2021-06-17",
+      "embedded": "2021-06-17",
+      "value": 710.0,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2021-07": {
+      "date": "2021-07-29",
+      "embedded": "2021-07-29",
+      "value": 746.43,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2021-08": {
+      "date": "2021-08-27",
+      "embedded": "2021-08-26",
+      "value": 750.63,
+      "strict": false,
+      "sensitivity": true
+    },
+    "2021-09": {
+      "date": "2021-09-23",
+      "embedded": "2021-09-23",
+      "value": 788.31,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2021-10": {
+      "date": "2021-10-21",
+      "embedded": "2021-10-21",
+      "value": 1135.0,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2021-11": {
+      "date": "2021-11-18",
+      "embedded": "2021-11-18",
+      "value": 1343.75,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2021-12": {
+      "date": "2021-12-30",
+      "embedded": "2021-12-30",
+      "value": 1494.44,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2022-01": {
+      "date": "2022-01-27",
+      "embedded": "2022-01-27",
+      "value": 1497.22,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2022-02": {
+      "date": "2022-02-24",
+      "embedded": "2022-02-24",
+      "value": 1503.5,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2022-03": {
+      "date": "2022-03-24",
+      "embedded": "2022-03-24",
+      "value": 1515.75,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2022-04": {
+      "date": "2022-04-22",
+      "embedded": "2022-04-21",
+      "value": 1584.54,
+      "strict": false,
+      "sensitivity": true
+    },
+    "2022-05": {
+      "date": "2022-05-19",
+      "embedded": "2022-05-19",
+      "value": 1631.14,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2022-06": {
+      "date": "2022-06-16",
+      "embedded": "2022-06-16",
+      "value": 1607.8,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2022-07": {
+      "date": "2022-07-28",
+      "embedded": "2022-07-28",
+      "value": 1392.67,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2022-08": {
+      "date": "2022-08-25",
+      "embedded": "2022-08-25",
+      "value": 1152.86,
+      "strict": true,
+      "sensitivity": true
+    },
+    "2022-09": {
+      "date": "2022-09-22",
+      "embedded": "2022-09-22",
+      "value": 1318.33,
+      "strict": true,
+      "sensitivity": true
+    }
+  },
+  "strict": {
+    "rows": [
+      {
+        "quarter": "2020Q1",
+        "feature_date": "2020-03-26",
+        "issuer_date": "2020-05-06",
+        "lead_days": 41,
+        "base": 367.0,
+        "latest": 324.0,
+        "pred": 252.61,
+        "actual": 264.0,
+        "delta": -114.38999999999999
+      },
+      {
+        "quarter": "2020Q2",
+        "feature_date": "2020-06-18",
+        "issuer_date": "2020-08-03",
+        "lead_days": 46,
+        "base": 456.0,
+        "latest": 264.0,
+        "pred": 342.33666666666664,
+        "actual": 332.0,
+        "delta": -113.66333333333336
+      },
+      {
+        "quarter": "2020Q3",
+        "feature_date": "2020-09-24",
+        "issuer_date": "2020-11-02",
+        "lead_days": 39,
+        "base": 337.0,
+        "latest": 332.0,
+        "pred": 277.53000000000003,
+        "actual": 242.0,
+        "delta": -59.46999999999997
+      },
+      {
+        "quarter": "2020Q4",
+        "feature_date": "2020-12-31",
+        "issuer_date": "2021-02-22",
+        "lead_days": 53,
+        "base": 324.0,
+        "latest": 242.0,
+        "pred": 292.49,
+        "actual": 267.0,
+        "delta": -31.50999999999999
+      },
+      {
+        "quarter": "2021Q1",
+        "feature_date": "2021-03-25",
+        "issuer_date": "2021-05-03",
+        "lead_days": 39,
+        "base": 264.0,
+        "latest": 267.0,
+        "pred": 321.96333333333337,
+        "actual": 300.0,
+        "delta": 57.96333333333337
+      },
+      {
+        "quarter": "2021Q2",
+        "feature_date": "2021-06-17",
+        "issuer_date": "2021-08-02",
+        "lead_days": 46,
+        "base": 332.0,
+        "latest": 300.0,
+        "pred": 536.0266666666666,
+        "actual": 403.0,
+        "delta": 204.0266666666667
+      },
+      {
+        "quarter": "2021Q4",
+        "feature_date": "2021-12-30",
+        "issuer_date": "2022-02-22",
+        "lead_days": 54,
+        "base": 267.0,
+        "latest": 507.0,
+        "pred": 1133.7566666666667,
+        "actual": 745.0,
+        "delta": 866.7566666666668
+      },
+      {
+        "quarter": "2022Q1",
+        "feature_date": "2022-03-24",
+        "issuer_date": "2022-05-02",
+        "lead_days": 39,
+        "base": 300.0,
+        "latest": 745.0,
+        "pred": 1248.3899999999999,
+        "actual": 1055.0,
+        "delta": 948.39
+      }
+    ],
+    "excluded": [
+      {
+        "quarter": "2021Q3",
+        "missing": [
+          "2021-08"
+        ]
+      },
+      {
+        "quarter": "2022Q2",
+        "missing": [
+          "2022-04"
+        ]
+      },
+      {
+        "quarter": "2022Q3",
+        "missing": [
+          "2021-08"
+        ]
+      }
+    ],
+    "all": {
+      "n": 8,
+      "mae_seasonal": 214.875,
+      "mae_latest": 115.875,
+      "mae_model": 102.48541666666665,
+      "wins_seasonal": 7,
+      "wins_latest": 5,
+      "direction": 8
+    },
+    "dev": {
+      "n": 7,
+      "mae_seasonal": 137.71428571428572,
+      "mae_latest": 88.14285714285714,
+      "mae_model": 89.49904761904762,
+      "wins_seasonal": 6,
+      "wins_latest": 4,
+      "direction": 7
+    },
+    "eval": {
+      "n": 1,
+      "mae_seasonal": 755.0,
+      "mae_latest": 310.0,
+      "mae_model": 193.38999999999987,
+      "wins_seasonal": 1,
+      "wins_latest": 1,
+      "direction": 1
+    }
+  },
+  "sensitivity": {
+    "rows": [
+      {
+        "quarter": "2020Q1",
+        "feature_date": "2020-03-26",
+        "issuer_date": "2020-05-06",
+        "lead_days": 41,
+        "base": 367.0,
+        "latest": 324.0,
+        "pred": 252.61,
+        "actual": 264.0,
+        "delta": -114.38999999999999
+      },
+      {
+        "quarter": "2020Q2",
+        "feature_date": "2020-06-18",
+        "issuer_date": "2020-08-03",
+        "lead_days": 46,
+        "base": 456.0,
+        "latest": 264.0,
+        "pred": 342.33666666666664,
+        "actual": 332.0,
+        "delta": -113.66333333333336
+      },
+      {
+        "quarter": "2020Q3",
+        "feature_date": "2020-09-24",
+        "issuer_date": "2020-11-02",
+        "lead_days": 39,
+        "base": 337.0,
+        "latest": 332.0,
+        "pred": 277.53000000000003,
+        "actual": 242.0,
+        "delta": -59.46999999999997
+      },
+      {
+        "quarter": "2020Q4",
+        "feature_date": "2020-12-31",
+        "issuer_date": "2021-02-22",
+        "lead_days": 53,
+        "base": 324.0,
+        "latest": 242.0,
+        "pred": 292.49,
+        "actual": 267.0,
+        "delta": -31.50999999999999
+      },
+      {
+        "quarter": "2021Q1",
+        "feature_date": "2021-03-25",
+        "issuer_date": "2021-05-03",
+        "lead_days": 39,
+        "base": 264.0,
+        "latest": 267.0,
+        "pred": 321.96333333333337,
+        "actual": 300.0,
+        "delta": 57.96333333333337
+      },
+      {
+        "quarter": "2021Q2",
+        "feature_date": "2021-06-17",
+        "issuer_date": "2021-08-02",
+        "lead_days": 46,
+        "base": 332.0,
+        "latest": 300.0,
+        "pred": 536.0266666666666,
+        "actual": 403.0,
+        "delta": 204.0266666666667
+      },
+      {
+        "quarter": "2021Q3",
+        "feature_date": "2021-09-23",
+        "issuer_date": "2021-11-01",
+        "lead_days": 39,
+        "base": 242.0,
+        "latest": 403.0,
+        "pred": 543.2166666666667,
+        "actual": 507.0,
+        "delta": 301.21666666666664
+      },
+      {
+        "quarter": "2021Q4",
+        "feature_date": "2021-12-30",
+        "issuer_date": "2022-02-22",
+        "lead_days": 54,
+        "base": 267.0,
+        "latest": 507.0,
+        "pred": 1133.7566666666667,
+        "actual": 745.0,
+        "delta": 866.7566666666668
+      },
+      {
+        "quarter": "2022Q1",
+        "feature_date": "2022-03-24",
+        "issuer_date": "2022-05-02",
+        "lead_days": 39,
+        "base": 300.0,
+        "latest": 745.0,
+        "pred": 1248.3899999999999,
+        "actual": 1055.0,
+        "delta": 948.39
+      },
+      {
+        "quarter": "2022Q2",
+        "feature_date": "2022-06-16",
+        "issuer_date": "2022-08-01",
+        "lead_days": 46,
+        "base": 403.0,
+        "latest": 1055.0,
+        "pred": 1303.9933333333333,
+        "actual": 1182.0,
+        "delta": 900.9933333333332
+      },
+      {
+        "quarter": "2022Q3",
+        "feature_date": "2022-09-22",
+        "issuer_date": "2022-10-31",
+        "lead_days": 39,
+        "base": 507.0,
+        "latest": 1182.0,
+        "pred": 1033.1633333333334,
+        "actual": 837.0,
+        "delta": 526.1633333333334
+      }
+    ],
+    "excluded": [],
+    "all": {
+      "n": 11,
+      "mae_seasonal": 281.1818181818182,
+      "mae_latest": 136.63636363636363,
+      "mae_model": 106.75060606060606,
+      "wins_seasonal": 10,
+      "wins_latest": 8,
+      "direction": 11
+    },
+    "dev": {
+      "n": 8,
+      "mae_seasonal": 153.625,
+      "mae_latest": 90.125,
+      "mae_model": 82.83875,
+      "wins_seasonal": 7,
+      "wins_latest": 5,
+      "direction": 8
+    },
+    "eval": {
+      "n": 3,
+      "mae_seasonal": 621.3333333333334,
+      "mae_latest": 260.6666666666667,
+      "mae_model": 170.51555555555555,
+      "wins_seasonal": 3,
+      "wins_latest": 3,
+      "direction": 3
+    }
+  }
+}

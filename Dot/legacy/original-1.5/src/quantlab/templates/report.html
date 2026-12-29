@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantLab report</title>
+<style>
+:root{color-scheme:light;--page:#f6f6f4;--surface:#ffffff;--ink:#191919;--muted:#5f5f5f;--line:#e4e4e1;--axis:#b9b9b4;--s1:#257de0;--s2:#f47230;--s3:#00b894;--wash:#eef4fc}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--page:#111111;--surface:#191919;--ink:#efefef;--muted:#a6a6a6;--line:#2e2e2e;--axis:#565656;--s1:#338ced;--s2:#e76624;--s3:#00a888;--wash:#17273a}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#111111;--surface:#191919;--ink:#efefef;--muted:#a6a6a6;--line:#2e2e2e;--axis:#565656;--s1:#338ced;--s2:#e76624;--s3:#00a888;--wash:#17273a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:19px;margin:44px 0 4px}
+p{margin:0 0 12px;max-width:70ch}
+.sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.verdict{background:var(--wash);border-radius:10px;padding:16px 18px;margin:0 0 20px}
+.verdict strong{display:block;font-size:18px;margin-bottom:2px}
+.verdict p{margin:0}
+.reference{border:1px solid var(--axis);border-radius:10px;padding:12px 18px;margin:0 0 14px}
+.reference strong{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:170px}
+th{font-weight:600;color:var(--muted);white-space:normal}
+th:last-child{white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.key{font-weight:650}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-bottom:6px}
+.legend i{display:inline-block;width:16px;height:2px;vertical-align:middle;margin-right:7px}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}
+svg text{fill:var(--muted);font-size:12px;font-family:inherit}
+@media (max-width:640px){.plot{overflow-x:auto}.plot svg{width:660px}}
+svg text.strong{fill:var(--ink);font-weight:600}
+.tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.14);display:none;z-index:5;font-variant-numeric:tabular-nums}
+.tip div{white-space:nowrap}
+.tip b{margin-right:6px}
+.tip i{display:inline-block;width:12px;height:2px;vertical-align:middle;margin-right:7px}
+details{margin:10px 0}
+summary{cursor:pointer;color:var(--muted);font-size:14px}
+ul{padding-left:20px;margin:6px 0 0;max-width:72ch}
+li{margin-bottom:6px}
+code{font:13px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="tip" id="tip" role="status"></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const R=D.report,V=R.result,S=D.series;
+const app=document.getElementById('app'),tip=document.getElementById('tip');
+const NS='http://www.w3.org/2000/svg';
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;return n}
+function add(parent,...kids){for(const k of kids)parent.appendChild(k);return parent}
+function sv(tag,at,text){const n=document.createElementNS(NS,tag);for(const k in at)n.setAttribute(k,at[k]);if(text!==undefined)n.textContent=text;return n}
+const pct=(x,d=1)=>x===null||x===undefined?'–':(x*100).toFixed(d).replace('-','−')+'%';
+const pts=(x,d=1)=>(x>0?'+':'')+(x*100).toFixed(d).replace('-','−')+' pts';
+const num=(x,d=2)=>{if(x===null||x===undefined)return '–';const t=x.toFixed(d);return (Number(t)===0?t.replace('-',''):t).replace('-','−')};
+const sp=(x,d=2)=>(Number((x*100).toFixed(d))>0?'+':'')+pct(x,d);
+const sgn=(x,d=2)=>(Number(x.toFixed(d))>0?'+':'')+num(x,d);
+const pv=x=>x<0.001?'<0.001':x.toFixed(3);
+const NAMES={strategy:'Strategy',buy_and_hold:'Buy and hold',exposure_matched:'Same average exposure',volatility_matched:'Same volatility'};
+const COLORS={strategy:'--s1',buy_and_hold:'--s2',exposure_matched:'--s3'};
+function table(head,rows){const t=el('table'),h=el('tr');head.forEach(x=>h.appendChild(el('th',x)));t.appendChild(add(el('thead'),h));const b=el('tbody');rows.forEach(r=>{const tr=el('tr');r.forEach((c,i)=>tr.appendChild(el('td',c,r.bold&&i>=0?'key':'')));b.appendChild(tr)});t.appendChild(b);const w=el('div',null,'scroll');w.appendChild(t);return w}
+function card(...kids){return add(el('div',null,'card'),...kids)}
+function legend(keys){const l=el('div',null,'legend');keys.forEach(k=>{const s=el('span'),i=el('i');i.style.background=`var(${COLORS[k]})`;s.appendChild(i);s.appendChild(document.createTextNode(NAMES[k]));l.appendChild(s)});return l}
+function showTip(x,y,title,rows){tip.replaceChildren(el('div',title));rows.forEach(([v,n,c])=>{const d=el('div');if(c){const i=el('i');i.style.background=`var(${c})`;d.appendChild(i)}d.appendChild(el('b',v));d.appendChild(document.createTextNode(n));tip.appendChild(d)});tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-r.width-8,x+14))+'px';tip.style.top=Math.max(8,y-r.height-12)+'px'}
+const hideTip=()=>tip.style.display='none';
+function lineChart(keys,get,ticks,scale,fmt,label){
+  const W=900,H=320,L=58,Rm=16,T=12,B=28,n=S.dates.length;
+  const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':label,tabindex:0});
+  const lo=scale(ticks[0]),hi=scale(ticks[ticks.length-1]);
+  const X=i=>L+(W-L-Rm)*i/(n-1),Y=v=>T+(H-T-B)*(1-(scale(v)-lo)/(hi-lo));
+  ticks.forEach(t=>{s.appendChild(sv('line',{x1:L,x2:W-Rm,y1:Y(t),y2:Y(t),stroke:css('--line')?'var(--line)':'#ddd'}));s.appendChild(sv('text',{x:L-8,y:Y(t)+4,'text-anchor':'end'},fmt(t)))});
+  const y0=+S.dates[0].slice(0,4),y1=+S.dates[n-1].slice(0,4),span=y1-y0,step=span>60?10:span>25?5:span>12?3:2;
+  let seen=-1;S.dates.forEach((d,i)=>{const y=+d.slice(0,4);if(y!==seen&&i>0&&y%step===0){s.appendChild(sv('text',{x:X(i),y:H-8,'text-anchor':'middle'},y))}seen=y});
+  [...keys].reverse().forEach(k=>{const v=get(k);let p='';const jump=Math.max(1,Math.floor(n/1600));for(let i=0;i<n;i+=jump){let j=i;if(jump>1){for(let q=i;q<Math.min(n,i+jump);q++)if(v[q]<v[j])j=q}p+=(p?'L':'M')+X(j).toFixed(1)+' '+Y(v[j]).toFixed(1)}p+='L'+X(n-1).toFixed(1)+' '+Y(v[n-1]).toFixed(1);s.appendChild(sv('path',{d:p,fill:'none',stroke:`var(${COLORS[k]})`,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}))});
+  const cross=sv('line',{y1:T,y2:H-B,stroke:'var(--axis)',visibility:'hidden'});s.appendChild(cross);
+  let at=n-1;
+  function point(i,x,y){at=Math.max(0,Math.min(n-1,i));cross.setAttribute('x1',X(at));cross.setAttribute('x2',X(at));cross.setAttribute('visibility','visible');showTip(x,y,S.dates[at],keys.map(k=>[fmt(get(k)[at],true),NAMES[k],COLORS[k]]))}
+  s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();point(Math.round(((e.clientX-r.left)/r.width*W-L)/(W-L-Rm)*(n-1)),e.clientX,e.clientY)});
+  s.addEventListener('pointerleave',()=>{cross.setAttribute('visibility','hidden');hideTip()});
+  s.addEventListener('blur',()=>{cross.setAttribute('visibility','hidden');hideTip()});
+  s.addEventListener('keydown',e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(!m)return;e.preventDefault();const r=s.getBoundingClientRect(),i=at+m*Math.max(1,Math.round(n/200));point(i,r.left+X(Math.max(0,Math.min(n-1,i)))/W*r.width,r.top+60)});
+  return add(el('div',null,'plot'),s)}
+function barChart(rows,key,main,label,unit){
+  const W=900,H=260,L=58,Rm=16,T=26,B=42,vals=rows.map(r=>r.sharpe_difference),hiV=Math.max(.05,...vals),loV=Math.min(-.05,...vals),stepV=(hiV-loV)>.6?.2:(hiV-loV)>.25?.1:.05;
+  const top=Math.ceil(hiV/stepV)*stepV,bot=Math.floor(loV/stepV)*stepV;
+  const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':label}),Y=v=>T+(H-T-B)*(1-(v-bot)/(top-bot)),bw=(W-L-Rm)/rows.length;
+  for(let t=bot;t<=top+1e-9;t+=stepV){const z=Math.abs(t)<1e-9;s.appendChild(sv('line',{x1:L,x2:W-Rm,y1:Y(t),y2:Y(t),stroke:z?'var(--axis)':'var(--line)'}));s.appendChild(sv('text',{x:L-8,y:Y(t)+4,'text-anchor':'end'},z?'0':sgn(t)))}
+  rows.forEach((r,i)=>{const v=r.sharpe_difference,w=Math.min(24,bw-2),x=L+bw*(i+.5)-w/2,a=Y(0),b=Y(v),h=Math.abs(b-a),q=Math.min(4,h),me=r[key]===main;
+    const d=v>=0?`M${x} ${a}V${b+q}Q${x} ${b} ${x+q} ${b}H${x+w-q}Q${x+w} ${b} ${x+w} ${b+q}V${a}Z`:`M${x} ${a}V${b-q}Q${x} ${b} ${x+q} ${b}H${x+w-q}Q${x+w} ${b} ${x+w} ${b-q}V${a}Z`;
+    const g=sv('g',{tabindex:0,'aria-label':`${r[key]} ${unit}: ${sgn(v)}`});
+    g.appendChild(sv('rect',{x:L+bw*i,y:T,width:bw,height:H-T-B,fill:'transparent'}));
+    const bar=sv('path',{d,fill:'var(--s1)',opacity:me?1:.45});g.appendChild(bar);
+    if(me)g.appendChild(sv('text',{x:x+w/2,y:v>=0?b-7:b+15,'text-anchor':'middle',class:'strong'},sgn(v)));
+    s.appendChild(sv('text',{x:x+w/2,y:H-B+18,'text-anchor':'middle',class:me?'strong':''},r[key]));
+    const on=(x,y)=>{bar.setAttribute('opacity',me?.85:.7);showTip(x,y,`${r[key]} ${unit}`,[[sgn(v),'Sharpe vs buy and hold'],[pct(r.cagr),'return a year'],[pct(r.max_drawdown),'worst fall']])},off=()=>{bar.setAttribute('opacity',me?1:.45);hideTip()};
+    g.addEventListener('pointermove',e=>on(e.clientX,e.clientY));g.addEventListener('pointerleave',off);
+    g.addEventListener('focus',()=>{const c=g.getBoundingClientRect();on(c.left,c.top+30)});g.addEventListener('blur',off);s.appendChild(g)});
+  s.appendChild(sv('text',{x:L+(W-L-Rm)/2,y:H-5,'text-anchor':'middle'},unit));
+  return add(el('div',null,'plot'),s)}
+function logTicks(lo,hi){const out=[];for(let e=-3;e<8;e++)for(const m of [1,2,5]){const v=m*10**e;out.push(v)}const a=out.filter(v=>v<=lo).pop(),b=out.find(v=>v>=hi);let t=out.filter(v=>v>=a&&v<=b);if(t.length>8)t=t.filter(v=>Math.abs(Math.log10(v)-Math.round(Math.log10(v)))<1e-9||v===a||v===b).filter((v,i,q)=>i===0||i===q.length-1||(v/q[0]>2.5&&q[q.length-1]/v>2.5));return t}
+const M=V.metrics,I=V.inference,P=I.primary_test,E=R.experiment,LV=Math.round(100*(P.level||.95))+'%',MONTHLY=R.data.asset.meta.calendar==='monthly',BASIS=MONTHLY?'monthly returns':'daily returns';
+add(app,el('h1',E.name),el('div',`${R.run_id} · ${E.id} · ${R.hypothesis.id} · ${V.window.first_decision} to ${V.window.last} · evidence grade ${E.evidence_grade} (${E.grade_reason})`,'sub'));
+const RIVAL=I.primary_benchmark||'buy and hold',ORDERS=V.engine==='orders',money=x=>'$'+(x>=1e6?+(x/1e6).toPrecision(3)+' million':Math.round(x).toLocaleString('en-US')),bp=x=>x===null||x===undefined?'–':num(x,1);
+const EVENTS=I.primary_unit==='return',INDEX=!!V.funding,MS=I.monthly_sharpe;
+const late=MONTHLY&&V.sensitivity.fill&&V.sensitivity.fill.rows.find(r=>r.fill==='next_close');
+if(E.track==='reference')app.appendChild(add(el('div',null,'reference'),el('strong','Reference history, not a tradable result'),document.createTextNode(`Nobody could have earned these returns as shown: ${E.track_reason}. It never counts as proof that a strategy works.${late?` Waiting one month to trade gives ${pct(late.cagr,2)} a year and a worst fall of ${pct(late.max_drawdown)}.`:''}`)));
+const vb=el('div',null,'verdict');add(vb,el('strong',{supported:E.evidence_grade==='A'||E.evidence_grade==='B'?'Supported':EVENTS?'A pattern in old data, not proven':'Better than buy and hold, but on old data',contradicted:'Contradicted',inconclusive:'Inconclusive'}[V.verdict.code].replace('buy and hold',RIVAL==='buy and hold'?RIVAL:'its comparison')),el('p',`${V.verdict.text} ${EVENTS?`Difference ${sp(P.difference)}, ${LV} interval ${sp(P.low)} to ${sp(P.high)}`:`Sharpe difference on monthly returns ${sgn(P.difference)}, ${LV} interval ${sgn(P.low)} to ${sgn(P.high)}`}, two-sided p ${P.p_value<0.001?'< 0.001':'= '+pv(P.p_value)}.${V.verdict.code==='supported'?' This p-value does not yet allow for the other ideas that were tested. The dashboard does.':''}${M.strategy.cagr<0?` ${EVENTS?'Trading it':'It'} lost ${pct(-M.strategy.cagr,1)} a year.`:''}`));app.appendChild(vb);
+app.appendChild(el('h2','Results after costs'));
+const order=['strategy','buy_and_hold','exposure_matched','volatility_matched'];
+const line=(label,f,bold)=>{const r=[label,...order.map(k=>f(M[k]))];r.bold=bold;return r};
+app.appendChild(card(table(['',...order.map(k=>NAMES[k]+(k==='exposure_matched'||k==='volatility_matched'?` (${pct(V.benchmark_weights[k],0)} invested)`:''))],[
+ line('Return a year',m=>pct(m.cagr,2)),line('Volatility a year',m=>pct(m.volatility)),line(`Sharpe ratio, ${BASIS}`,m=>num(m.sharpe)),...(MS&&!MONTHLY?[[`Sharpe ratio, monthly returns${EVENTS?'':' (used by the main test)'}`,...order.map(k=>num(MS[k]))]]:[]),line(`Sortino ratio, ${BASIS}`,m=>num(m.sortino)),line('Worst fall from a peak',m=>pct(m.max_drawdown)),line('Longest time below a peak',m=>(m.longest_underwater_days/365.25).toFixed(1)+' yrs'),line('Average exposure',m=>pct(m.average_exposure,0)),line('One-way turnover a year',m=>pct(m.turnover_one_way_per_year,0)),line('Cost a year',m=>pct(m.cost_drag_per_year,3)),(()=>{const m=M.strategy;return ['Alpha vs buy and hold (t-stat)',`${pct(m.alpha_per_year,2)} (${num(m.alpha_t_stat,1)})`,'–','–','–']})()])));
+if(INDEX){const f=V.funding;app.appendChild(el('p',`This account starts every day with the same ${money(E.spec.execution.initial_capital)}, so the yearly return, the growth line and the worst fall below are an index of its daily returns, not the money of one account. In dollars the trades made ${f.net_result_dollars<0?'a loss':'a gain'} of ${money(Math.abs(f.net_result_dollars))} in total. Keeping the account at its size took up to ${money(f.most_money_added_dollars)} of new money.`))}
+const lines=['strategy','buy_and_hold','exposure_matched'];
+app.appendChild(el('h2',INDEX?'Index of daily returns, starting at $1':'Growth of $1'));
+const flat=lines.flatMap(k=>[Math.min(...S[k]),Math.max(...S[k])]);
+app.appendChild(card(legend(lines),lineChart(lines,k=>S[k],logTicks(Math.min(...flat),Math.max(...flat)),Math.log,(v,f)=>'$'+(v>=1000?Math.round(v).toLocaleString('en-US'):f?v.toFixed(2):String(+v.toPrecision(2))),'Growth of one dollar, log scale')));
+app.appendChild(el('h2',INDEX?'Fall of the index from its last peak':'Fall from the last peak'));
+const dd={};['strategy','buy_and_hold'].forEach(k=>{let p=0;dd[k]=S[k].map(v=>{p=Math.max(p,v);return v/p-1})});
+const deep=Math.min(...dd.strategy,...dd.buy_and_hold),stepD=deep<-.6?.2:.1,dt=[];for(let t=Math.floor(deep/stepD)*stepD;t<=1e-9;t+=stepD)dt.push(Math.abs(t)<1e-9?0:t);
+app.appendChild(card(legend(['strategy','buy_and_hold']),lineChart(['strategy','buy_and_hold'],k=>dd[k],dt,x=>x,(v,f)=>pct(v,f?1:0),'Drawdown over time')));
+if(R.prospective){const q=R.prospective;app.appendChild(el('h2','Kept to the plan?'));app.appendChild(el('p',`${q.recorded_on_time} of ${q.planned_decisions} decisions were recorded before the trade, ${q.recorded_late} late, ${q.never_recorded} never. ${q.rule_unchanged?'The rule did not change after registration.':'The rule changed after registration.'}`))}
+if(I.event_study){const G=I.event_study,ev=r=>r.difference===null||r.difference===undefined?['–','–','–']:[`${sp(r.difference)} (${sp(r.low)} to ${sp(r.high)})`,pv(r.p_value)],av=x=>x===null||x===undefined?'–':sp(x);
+app.appendChild(el('h2',`The ${G.horizon_days} days after each event`));app.appendChild(el('p',`Moves are measured in the direction of the crossing, ${G.price}. An event is known when its day ends. There are ${P.first_events} crossings and ${P.second_events} failed approaches.`));
+app.appendChild(card(table(['','After a crossing','After a failed approach','Difference','p-value'],[...G.directions.map(r=>[`${r.direction[0].toUpperCase()+r.direction.slice(1)}`,`${av(r.first_average)} (${r.first_events??'–'})`,`${av(r.second_average)} (${r.second_events??'–'})`,...ev(r).slice(0,2)]),...G.other_horizons.map(r=>[`${r.horizon_days} day${r.horizon_days===1?'':'s'} instead`,av(r.first_average),av(r.second_average),...ev(r).slice(0,2)]),...G.other_blocks.map(r=>[`Blocks of ${r.block_days} days in the test`,av(r.first_average),av(r.second_average),...ev(r).slice(0,2)])])));
+app.appendChild(card(table(['By period','After a crossing','After a failed approach','Difference'],G.periods.map(r=>[`${r.first} to ${r.last}`,`${av(r.first_average)} (${r.first_events})`,`${av(r.second_average)} (${r.second_events})`,av(r.difference)]))));
+const K=G.likeness,mv=K.move_before_the_event,vo=K.volatility_of_30_days;app.appendChild(el('p',`The two kinds of event are not alike: before a crossing the price had already moved ${sp(mv.crossing_average,1)} in that direction over ${G.horizon_days} days, before a failed approach ${sp(mv.failed_average,1)}. Daily volatility was ${pct(vo.crossing_average)} and ${pct(vo.failed_average)}. Allowing for both, the difference is ${sp(G.adjusted_for_likeness.difference)} (t = ${num(G.adjusted_for_likeness.t_stat,1)}).`))}
+app.appendChild(el('h2','Is the difference real?'));
+const tests=[EVENTS?['Main test: does price go further after a crossing than after a failed approach? (two-sided)',`${sp(P.difference)} (${sp(P.low)} to ${sp(P.high)})`,pv(P.p_value)]:[`Main test: is the Sharpe ratio different from ${RIVAL}? (two-sided)`,`${sgn(P.difference)} (${sgn(P.low)} to ${sgn(P.high)})`,pv(P.p_value)]];if(I.signal_shift_test)tests.push(['Does the timing beat the same signals moved to other dates? (one-sided)',`${num(I.signal_shift_test.observed_sharpe)} vs ${num(I.signal_shift_test.average_sharpe_of_shifted_signals)} average`,pv(I.signal_shift_test.p_value)]);
+(I.no_trend_simulations||[]).forEach(t=>tests.push([t.method==='shuffle'?'Does it beat shuffled markets? (one-sided; passes too easily on long histories)':'Does it beat fake markets with the same volatility and no trends? (one-sided)',`${sgn(t.observed_sharpe_difference)} vs ${sgn(t.average_without_trends)} average`,pv(t.p_value)]));
+if(I.time_matched_control){const t=I.time_matched_control;tests.push([`Do its trades beat the same clock times on other days? (one-sided, before costs, ${t.trades} trades)`,`${bp(t.average_move_bps)} vs ${bp(t.average_move_on_other_days_bps)} hundredths of a percent a trade`,pv(t.p_value)])}
+if(I.clock_control){const t=I.clock_control;tests.push([`Do its trades beat the same rule bought at the same clock times on other days, after all costs? (one-sided, ${t.trades.toLocaleString('en-US')} trades)`,`${bp(t.average_net_return_bps)} vs ${bp(t.average_on_other_days_bps)} hundredths of a percent a trade`,pv(t.p_value)])}
+if(I.clock_price_diagnostic){const t=I.clock_price_diagnostic;tests.push([`Diagnostic only: price change between the first and last minute of each trade, against the same clock times on other days (no costs or sizes, and the exit time was set by what happened after the entry)`,`${bp(t.average_move_bps)} vs ${bp(t.average_move_on_other_days_bps)} hundredths of a percent a trade`,pv(t.p_value)])}
+if(I.placebo)tests.push([`Does it beat ${I.placebo.versions} placebo versions: ${I.placebo.name}? (one-sided)`,`${num(I.placebo.observed_sharpe)} vs ${num(I.placebo.average_sharpe)} average`,pv(I.placebo.p_value)]);
+if(I.timing_tests_omitted&&!ORDERS)tests.push(['Timing simulations',I.timing_tests_omitted,'–']);
+Object.keys(V.sensitivity).filter(k=>k!=='lookback_months'&&k!=='common_start'&&V.sensitivity[k].best_of_grid_test).forEach(k=>{const g=V.sensitivity[k].best_of_grid_test;tests.push([`Is the best of ${g.variants} versions of "${k.replaceAll('_',' ')}" better than buy and hold, after allowing for the search? (one-sided)`,`t = ${num(g.best_t_stat)}`,pv(g.p_value)])});
+const lb=V.sensitivity.lookback_months;if(lb&&lb.best_of_grid_test)tests.push([`Is the best of ${lb.best_of_grid_test.variants} average lengths better than buy and hold, after allowing for the search? (one-sided)`,`t = ${num(lb.best_of_grid_test.best_t_stat)}`,pv(lb.best_of_grid_test.p_value)]);
+app.appendChild(el('p',`A small p-value (below ${P.alpha||.05}) means luck alone would rarely do this. The verdict uses the main test only. ${MONTHLY||EVENTS?'':'It uses monthly returns, so its Sharpe gap differs from the daily figures above.'}`));app.appendChild(card(table(['Question',EVENTS?'Result':'Result (Sharpe)','p-value'],tests)));
+app.appendChild(el('p',EVENTS?`With ${num(I.power.years_available,0)} years of data, this test can only detect a difference of about ${pct(I.power.smallest_detectable_difference,1)} or more.`:`With ${num(I.power.years_available,0)} years of data, this test can only detect a Sharpe difference of about ${num(I.power.smallest_detectable_difference)} or more. Detecting a difference of 0.20 would take about ${Math.round(I.power['years_needed_for_0.20_difference'])} years.`));
+if(I.rivals){app.appendChild(el('h2','Against other rules'));app.appendChild(el('p',`Each row is another rule run over the same dates with the same costs${ORDERS?' and the same limits on order size':''}. The gap is this strategy minus that rule, on monthly returns.${I.rivals.filter(r=>r.decisions_compared).map(r=>` It decides differently from "${r.name}" on ${r.decisions_that_differ} of ${r.decisions_compared} dates.`).join('')}`));app.appendChild(card(table(['Other rule','Return a year',MONTHLY?'Sharpe':'Sharpe, daily',...(MS&&!MONTHLY?['Sharpe, monthly']:[]),'Worst fall',MONTHLY?'Sharpe gap':'Sharpe gap, monthly','p-value'],I.rivals.map(r=>[r.name,pct(r.cagr,2),num(r.sharpe),...(MS&&!MONTHLY?[num(r.monthly_sharpe)]:[]),pct(r.max_drawdown),r.p_value===null?`${sgn(r.sharpe_difference)} (only ${r.months_that_differ} months differ, too few to test)`:r.months_that_differ===0?'The same in every month':`${sgn(r.sharpe_difference)} (${sgn(r.low)} to ${sgn(r.high)})`,r.p_value===null||r.months_that_differ===0?'–':pv(r.p_value)]))))}
+if(I.rivals)app.appendChild(el('h2','Against the standard yardsticks'));
+const bs=I.bootstrap,bt=[];['buy_and_hold','exposure_matched','volatility_matched'].forEach(k=>{const e=bs[k].estimates;const f=(x,g)=>`${g(x.observed)} (${g(x.low)} to ${g(x.high)})`;bt.push([`vs ${NAMES[k].toLowerCase()}`,f(e.cagr_difference,x=>pts(x)),f(e.sharpe_difference,x=>sgn(x)),f(e.max_drawdown_difference,x=>pts(x,0))])});
+app.appendChild(card(table([`Strategy (${LV} intervals, monthly returns)`,'Return a year','Sharpe','Worst fall'],bt)));
+if(lb){app.appendChild(el('h2','Does it depend on the number of months?'));app.appendChild(el('p',`Sharpe ratio minus buy and hold for each moving-average length, all from ${V.sensitivity.common_start||'the same start date'}. The registered rule is highlighted.`));app.appendChild(card(barChart(lb.rows,'lookback_months',E.spec.strategy.params.lookback_months,'Sharpe difference by lookback','months in the average')))}
+const off=V.sensitivity.offset_days;if(off){app.appendChild(el('h2','Does it depend on the trading day?'));app.appendChild(el('p','The same rule checked on a different day of the month. 0 is the month end.'));app.appendChild(card(barChart(off.rows,'offset_days',0,'Sharpe difference by trading day','trading days after the month end')))}
+const other=[];const push=(t,key,f)=>{if(V.sensitivity[t])V.sensitivity[t].rows.forEach(r=>other.push([f(r[key]),pct(r.cagr,2),num(r.sharpe),pct(r.max_drawdown),sgn(r.sharpe_difference)]))};
+push('cost_bps','cost_bps',v=>`Cost ${num(v/100,2)}% a trade`);push('fill','fill',v=>({next_open:'Trade at the next open',next_close:MONTHLY?'Trade one month later':'Trade at the next close',same_close:'Trade at the signal close (optimistic)'})[v]);push('cash_haircut','cash_haircut',v=>v?`Cash earns ${pct(v)} less than T-bills (can be below zero)`:'Cash earns the T-bill rate');push('signal_price','signal_price',v=>v==='price'?'Signal without dividends':'Signal with dividends');
+const LQ={impact_coefficient:v=>v===0?'No market impact':`Market impact × ${num(v/.9,1)} of the published estimate`,max_participation:v=>v===null?'No limit on order size':`Take at most ${pct(v,0)} of each minute's volume`,latency_bars:v=>v===0?'Orders start at once':`Orders start ${v} ${R.data.minutes?'minute':'day'}${v===1?'':'s'} after the signal`,half_spread_bps:v=>`Half spread ${num(v/100,2)}%`,fee_multiplier:v=>v===0?'No fees':`Fees × ${v}`,idle_cash:v=>v==='none'?'Idle cash earns nothing':'Idle cash earns the T-bill rate',initial_capital:v=>`Start with ${money(v)}`,max_wait_bars:v=>`Cancel after ${v} minutes`,fixed_cost_model:v=>`Old model: any size at one price, ${num(v/100,2)}% a trade`};
+if(ORDERS){const L=E.spec.liquidity,now={impact_coefficient:L.impact_coefficient,max_participation:L.max_participation,latency_bars:L.latency_bars,half_spread_bps:L.half_spread_bps,fee_multiplier:1,idle_cash:L.idle_cash,initial_capital:E.spec.execution.initial_capital,max_wait_bars:L.max_wait_bars};
+other.push(['As registered',pct(M.strategy.cagr,2),num(M.strategy.sharpe),pct(M.strategy.max_drawdown),sgn(M.strategy.sharpe-M.buy_and_hold.sharpe)]);
+Object.keys(LQ).forEach(k=>{if(V.sensitivity[k])V.sensitivity[k].rows.filter(r=>k==='fixed_cost_model'||r[k]!==now[k]).forEach(r=>other.push([LQ[k](r[k]),pct(r.cagr,2),num(r.sharpe),pct(r.max_drawdown),sgn(r.sharpe_difference)]))})}
+const SHOWN=[...Object.keys(LQ),'cost_bps','fill','cash_haircut','signal_price','lookback_months','offset_days','common_start'];Object.keys(V.sensitivity).filter(k=>!SHOWN.includes(k)).forEach(k=>push(k,k,v=>`${(k[0].toUpperCase()+k.slice(1)).replaceAll('_',' ')}: ${String(v).replaceAll('_',' ')}${E.spec.strategy.params[k]===v?' (registered)':''}`));
+if(other.length){app.appendChild(el('h2','Other assumptions changed one at a time'));app.appendChild(card(table(['Change','Return a year','Sharpe','Worst fall','Sharpe vs buy and hold'],other)))}
+if(ORDERS){const X=V.execution,x=X.strategy,c=x.cost_bps_of_traded_value;app.appendChild(el('h2','How the orders were filled'));
+const rowsX=x.kind==='daily orders'?[['Changes of position',String(x.changes_of_position)],['Filled the same day',pct(x.changes_filled_the_same_day,0)],['Order days, counting continued orders',String(x.orders)],['Median time to the last fill',x.median_minutes_to_last_fill===null?'–':R.data.minutes?`${Math.round(x.median_minutes_to_last_fill)} minutes`:'at the open'],['Largest order, as a share of a normal day',pct(x.largest_order_as_share_of_average_day,2)]]:[['Days (sessions) tested',x.sessions.toLocaleString('en-US')],['Trades',x.trades.toLocaleString('en-US')],['Sessions without a signal',x.no_signal.toLocaleString('en-US')],['Sessions removed by the filter',x.filtered.toLocaleString('en-US')],['Trades filled in full',pct(x.trades_fully_filled,0)],['Median time held',x.median_minutes_held===null?'–':`${Math.round(x.median_minutes_held)} minutes`],['Ended at the target',String(x.exits.target)],['Ended at the stop',String(x.exits.stop)],['Ended with the session',String(x.exits['session end'])],...(x.buying_cancelled_by?[['Orders cancelled because the stop was reached before anything was bought',String(x.cancelled_before_a_fill)],['Purchases cut short by the stop',String(x.buying_cancelled_by.stop)],['Purchases cut short by the target',String(x.buying_cancelled_by.target)],['Stops that needed more than one minute',pct(x.stops_not_finished_in_their_minute,0)],['Average extra minutes to finish a stop',num(x.average_minutes_to_finish_a_stop,1)],['Average price move of a trade before spread, impact and fees',pct(x.average_price_move_bps/1e4,3)],['Average result of a trade after all costs',pct(x.average_net_return_bps/1e4,3)]]:[])];
+if(x.volume_use&&x.volume_use.bars_used)rowsX.push(['Largest share of one minute’s limit used by all orders together',pct(x.volume_use.largest_share_of_limit,0)],['Minutes shared by several orders',x.volume_use.bars_with_several_fills.toLocaleString('en-US')]);
+app.appendChild(card(table(['',''],rowsX)));
+app.appendChild(card(table(['Cost of each trade, one way','Strategy','Buy and hold'],[['Fees','fees'],['Spread','spread'],['Market impact','impact'],['Price drift while waiting','delay']].filter(r=>r[1] in c).map(([n,k])=>[n,c[k]===null?'–':pct(c[k]/1e4,3),X.buy_and_hold.cost_bps_of_traded_value[k]===null?'–':pct(X.buy_and_hold.cost_bps_of_traded_value[k]/1e4,3)]))));}
+if(V.capacity){const q=V.capacity;app.appendChild(el('h2','How much money can it hold?'));app.appendChild(el('p',`Each row keeps the account at one size all the time. `+(q.largest_workable_size===null?`There is no size to recommend: ${q.limit}.`:`Of the sizes tried, the largest workable one is ${money(q.largest_workable_size)}: it gives up at most 1 point of return a year against ${money(q.reference_size)}, and at least half of its orders fill. Above that, ${q.limit}.`)+` This holds only under this test's assumptions about spread, market impact and fees. It is not a measured capacity.`+' At sizes far above the market, the account mostly fails to buy, so its return drifts toward cash or toward luck.'));app.appendChild(card(table(['Account size','Return a year','Sharpe','Impact, one way',V.execution.strategy.kind==='daily orders'?'Filled the same day':'Typical share filled'],q.rows.map(r=>[money(r.capital),pct(r.cagr,2),num(r.sharpe),r.costs.impact===null?'–':pct(r.costs.impact/1e4,2),pct(r.filled,0)]))))}
+if(V.trade_dependence&&V.trade_dependence.trades>1){const t=V.trade_dependence;app.appendChild(el('h2','Does it hang on a few trades?'));app.appendChild(el('p',`${t.trades.toLocaleString('en-US')} trades, ${pct(t.winners,0)} made money. Average ${pct(t.average_return,2)}, median ${pct(t.median_return,2)}. Removing only the best trades always looks bad, so the worst are shown too. This shows how concentrated the result is. All other fills stay as they were, though an account of another size would have traded differently.`));app.appendChild(card(table(['Left out','Return a year','Sharpe','$1 becomes'],[['Nothing',pct(t.all_trades.cagr,2),num(t.all_trades.sharpe),'$'+num(t.all_trades.final_value_of_1)],...t.rows.map(r=>[`${r.removed==='best'?'Best':'Worst'} ${r.count===1?'trade':r.count+' trades'}`,pct(r.cagr,2),num(r.sharpe),'$'+num(r.final_value_of_1)])])))}
+if(V.regimes){app.appendChild(el('h2','When did it earn its return?'));app.appendChild(el('p','Every day is sorted by what was known the evening before. Growth is in log points a year, so the rows of each group add up to the total.'));app.appendChild(card(table(['Market state','Share of time','Strategy','Buy and hold','Difference','Average exposure'],V.regimes.map(r=>[`${r.kind[0].toUpperCase()+r.kind.slice(1)}: ${r.regime}`,pct(r.share_of_time,0),pct(r.strategy_log_growth_per_year),pct(r.buy_and_hold_log_growth_per_year),pts(r.difference),pct(r.average_exposure,0)]))))}
+app.appendChild(el('h2','By period'));
+app.appendChild(card(table(['Period','Strategy a year','Buy and hold a year','Strategy Sharpe','Buy and hold Sharpe'],V.subperiods.map(p=>[`${p.first} to ${p.last}`,pct(p.strategy_cagr),pct(p.buy_and_hold_cagr),num(p.strategy_sharpe),num(p.buy_and_hold_sharpe)]))));
+const yr=el('details');yr.appendChild(el('summary','Every calendar year'));yr.appendChild(card(table(['Year','Strategy','Buy and hold','Same average exposure'],V.calendar_years.map(y=>[String(y.year),pct(y.strategy),pct(y.buy_and_hold),pct(y.exposure_matched)]))));app.appendChild(yr);
+if(V.walk_forward){const w=V.walk_forward;app.appendChild(el('h2','Walk-forward: picking the length as you go'));app.appendChild(el('p',`From ${w.first_unseen_date}, the length was chosen again and again using only the past.`));app.appendChild(card(table(['','Return a year','Sharpe','Worst fall'],[['Tuned as it went',pct(w.tuned.cagr),num(w.tuned.sharpe),pct(w.tuned.max_drawdown)],['Fixed rule',pct(w.fixed_rule.cagr),num(w.fixed_rule.sharpe),pct(w.fixed_rule.max_drawdown)],['Buy and hold',pct(w.buy_and_hold.cagr),num(w.buy_and_hold.sharpe),'–']])))}
+app.appendChild(el('h2','Assumptions and limits'));const ul=el('ul');E.spec.notes.forEach(t=>ul.appendChild(el('li',t)));const cf=((R.data.cash_notes||{}).months_carried_forward||[]).filter(m=>m<=V.window.last.slice(0,7));if(cf.length)ul.appendChild(el('li',`The Treasury bill rate for ${cf.length===1?cf[0]:cf[0]+' to '+cf[cf.length-1]} was not published yet. The rate of ${R.data.cash_notes.bill_last_month} is used instead.`));if(V.size_check&&V.size_check.largest_order_as_share_of_average_day!==undefined)ul.appendChild(el('li',`Size check: the largest order is ${pct(V.size_check.largest_order_as_share_of_average_day,V.size_check.verified?4:0)} of a normal day's volume. Fills here ignore order size, which is ${V.size_check.verified?'fair at that size':'not fair at that size'}.`));app.appendChild(ul);
+const rep=el('details');rep.appendChild(el('summary','How to reproduce this run'));const rc=el('div',null,'card');[['Command',`quantlab reproduce ${R.run_id}`],['Result hash',R.result_sha256],['Specification hash',E.spec_sha256],['Price data',`${R.data.asset.provider} ${R.data.asset.symbol}, ${R.data.asset.first_date} to ${R.data.asset.last_date}, ${R.data.asset.sha256}`],['Cash data',`${R.data.cash.provider} ${R.data.cash.symbol}, ${R.data.cash.sha256}`],['Code hash',R.environment.code_sha256],['Look-ahead audit',V.checks.lookahead.passed?`passed at ${V.checks.lookahead.truncation_points_checked} dates`:'failed'],['Two engines agree',`largest gap ${(R.diagnostics?R.diagnostics.engine_gap:V.checks.engines_agree.largest_relative_gap).toExponential(1)}`]].forEach(([a,b])=>{const p=el('p');p.appendChild(el('strong',a+': '));p.appendChild(el('code',b));rc.appendChild(p)});rep.appendChild(rc);app.appendChild(rep);
+document.title=E.name+' · QuantLab';
+</script>
+</body>
+</html>

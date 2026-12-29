@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "5ce51e736e89fd56d8fd4a4a89fb7a300e92a810",
+    "node_id": "C_kwDONyu66toAKDVjZTUxZTczNmU4OWZkNTZkOGZkNGE0YTg5ZmI3YTMwMGU5MmE4MTA",
+    "commit": {
+      "author": {
+        "name": "github-actions[bot]",
+        "email": "github-actions[bot]@users.noreply.github.com",
+        "date": "2026-12-27T02:56:21Z"
+      },
+      "committer": {
+        "name": "github-actions[bot]",
+        "email": "github-actions[bot]@users.noreply.github.com",
+        "date": "2026-12-27T02:56:21Z"
+      },
+      "message": ":package: Daily update: 2026-12-27",
+      "tree": {
+        "sha": "5e9fe4021f648e78853f171f0d714dc15fe59842",
+        "url": "https://api.github.com/repos/ff137/bitstamp-btcusd-minute-data/git/trees/5e9fe4021f648e78853f171f0d714dc15fe59842"
+      },
+      "url": "https://api.github.com/repos/ff137/bitstamp-btcusd-minute-data/git/commits/5ce51e736e89fd56d8fd4a4a89fb7a300e92a810",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/ff137/bitstamp-btcusd-minute-data/commits/5ce51e736e89fd56d8fd4a4a89fb7a300e92a810",
+    "html_url": "https://github.com/ff137/bitstamp-btcusd-minute-data/commit/5ce51e736e89fd56d8fd4a4a89fb7a300e92a810",
+    "comments_url": "https://api.github.com/repos/ff137/bitstamp-btcusd-minute-data/commits/5ce51e736e89fd56d8fd4a4a89fb7a300e92a810/comments",
+    "author": {
+      "login": "github-actions[bot]",
+      "id": 41898282,
+      "node_id": "MDM6Qm90NDE4OTgyODI=",
+      "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+      "html_url": "https://github.com/apps/github-actions",
+      "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "github-actions[bot]",
+      "id": 41898282,
+      "node_id": "MDM6Qm90NDE4OTgyODI=",
+      "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/github-actions%5Bbot%5D",
+      "html_url": "https://github.com/apps/github-actions",
+      "followers_url": "https://api.github.com/users/github-actions%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/github-actions%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/github-actions%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/github-actions%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/github-actions%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/github-actions%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/github-actions%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/github-actions%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/github-actions%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "3764a0ef2b0d33f8412ffc27669e3dccf85e02dd",
+        "url": "https://api.github.com/repos/ff137/bitstamp-btcusd-minute-data/commits/3764a0ef2b0d33f8412ffc27669e3dccf85e02dd",
+        "html_url": "https://github.com/ff137/bitstamp-btcusd-minute-data/commit/3764a0ef2b0d33f8412ffc27669e3dccf85e02dd"
+      }
+    ]
+  }
+]

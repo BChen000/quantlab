@@ -1,0 +1,52 @@
+--- original/aflow.py
++++ proposed/aflow.py
+@@ -5,6 +5,7 @@
+ DAY=86400
+ N_PER=288
+ EMBARGO=660
++TRIM=.01    # features limited to the training 1st/99th percentile
+ SEED=26122027
+ SCENARIOS={"favorable":(10.,0.),"base":(80.,2.),"severe":(120.,5.)}
+ FIELDS=("r","D","logV","I","OFI","spread","RV","sin","cos")
+@@ -91,10 +92,13 @@
+     qR: float
+     B: Ridge
+     BA: Ridge
++    lo: np.ndarray
++    hi: np.ndarray
+     def flag(self,x):
+         residual=x[:,0]-self.contemp.predict(x[:,CONT])
+         return ((x[:,1]<=self.qD)&(x[:,2]>=self.qV)&(residual>=self.qR)).astype(float)
+     def prediction(self,x):
++        x=np.clip(x,self.lo,self.hi)
+         a=self.flag(x)
+         return self.B.predict(x),self.BA.predict(np.column_stack((x,a))),a
+ 
+@@ -102,12 +106,13 @@
+     if np.any(mask & (inp.t>=90*DAY)):raise ValueError("not training-only")
+     mask=mask&label_valid(inp)&(inp.label_receipt<90*DAY)
+     x=inp.x[mask]; y=inp.y[mask]
++    lo,hi=np.quantile(x,[TRIM,1-TRIM],axis=0); x=np.clip(x,lo,hi)
+     c=fit_ridge(x[:,CONT],x[:,0]); res=x[:,0]-c.predict(x[:,CONT])
+     qd=float(np.quantile(x[:,1],.2,method="linear"))
+     qv=float(np.quantile(x[:,2],.8,method="linear"))
+     qr=float(np.quantile(res,.9,method="linear"))
+     a=((x[:,1]<=qd)&(x[:,2]>=qv)&(res>=qr)).astype(float)
+-    return Model(c,qd,qv,qr,fit_ridge(x,y),fit_ridge(np.column_stack((x,a)),y))
++    return Model(c,qd,qv,qr,fit_ridge(x,y),fit_ridge(np.column_stack((x,a)),y),lo,hi)
+ 
+ def hurdle(spread, fee=80., concession=2.):
+     c=(spread/2+concession)/10000
+@@ -150,8 +155,10 @@
+ 
+ def joint_gate(res, draws=10000):
+     stats=aggregate(res); n=stats["scheduled"]
+-    if n!=90*N_PER or stats["missing_eligible_labels"] or stats["coverage"]<.99 or stats["trades_BA"]<30 or stats["mse_reduction"] is None:
+-        return {"status":"ungradable","reason":"coverage/trades/undefined"}
++    if n!=90*N_PER or stats["missing_eligible_labels"] or stats["coverage"]<.99 or stats["mse_reduction"] is None:
++        return {"status":"ungradable","reason":"data coverage/undefined"}
++    if stats["trades_BA"]<30:   # good data, rule never clears its own costs: that IS an answer
++        return {"status":"rejected_no_trades","reason":"fewer than 30 trades on complete data","trades":stats["trades_BA"]}
+     b,a=res["costs"]["base"]
+     day=lambda x:np.asarray(x).reshape(90,N_PER).sum(1)
+     bins=np.column_stack((day(res["errb"]),day(res["erra"]),day(a),day(a-b)))

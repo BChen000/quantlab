@@ -1,0 +1,13 @@
+Filter active, no opens, sockets, process creation or exec permitted.
+3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+TIE (event accepted, filled lots, integrity) event first / clock first (True, 0, True) (True, 10, True)
+AGE before / after deleting absent bid (unchanged old ask) stale 10 lots
+TRADE observed at full ask size then only bid changed, ask lots filled 10
+FEE unrounded USD -0.81992 replay USD -0.82 entry and exit fee atoms 400 400
+UNIT 1.0 accepted, cash type float
+ONE ENDPOINT only absolute net provided first family passes True adjusted p 0.002
+INVALID P invalid second p first family passes True adjusted p 0.002
+INVALID P invalid first p rejected ValueError
+CONTROL explicit missing comparison first family passes False adjusted p 1
+DENOMINATORS no rounding, bp per 1000 target / per all-in debit -164.0000000 -162.665880
+SIZE $1,000 buys at $100,020, integer .001 BTC lots before fees 9 vs 10 lots at decision mid of $100,000

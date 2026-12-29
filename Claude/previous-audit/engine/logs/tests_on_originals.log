@@ -1,0 +1,144 @@
+FFssssF.FsF..FFFFFFFF
+======================================================================
+FAIL: test_no_trades_on_good_data_is_a_rejection (__main__.AflowFixes.test_no_trades_on_good_data_is_a_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 128, in test_no_trades_on_good_data_is_a_rejection
+    def test_no_trades_on_good_data_is_a_rejection(self):self.assertEqual(aflow.run(11,0)["gate"]["status"],"rejected_no_trades")
+                                                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ungradable' != 'rejected_no_trades'
+- ungradable
++ rejected_no_trades
+
+
+======================================================================
+FAIL: test_one_outlier_cannot_wreck_the_baseline (__main__.AflowFixes.test_one_outlier_cannot_wreck_the_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 127, in test_one_outlier_cannot_wreck_the_baseline
+    a=aflow.assess(i,m,*s["test"])["errb"].mean();b=aflow.assess(replace(i,x=x),m,*s["test"])["errb"].mean();self.assertLess(b/a,1.02)
+                                                                                                             ~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: np.float64(3.0182753856811875) not less than 1.02
+
+======================================================================
+FAIL: test_bid_does_not_vanish_with_the_others (__main__.PassiveFixes.test_bid_does_not_vanish_with_the_others)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 118, in test_bid_does_not_vanish_with_the_others
+    p,o=self.rest();p.receive(ev(2,2*NS-1,2*NS,((9998,0),(9990,1000)),()));self.assertEqual(o.status,"resting")
+                                                                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'cancelled' != 'resting'
+- cancelled
++ resting
+
+
+======================================================================
+FAIL: test_trade_through_fills_us (__main__.PassiveFixes.test_trade_through_fills_us)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 116, in test_trade_through_fills_us
+    p,o=self.rest();p.receive(ev(2,2*NS-1,2*NS,kind="trade",native_side="buy",trade_lots=50,trade_price_ticks=9997));self.assertEqual((o.filled,o.notional),(10,99980))
+                                                                                                                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 0) != (10, 99980)
+
+First differing element 0:
+0
+10
+
+- (0, 0)
++ (10, 99980)
+
+======================================================================
+FAIL: test_against_independent_matcher (__main__.ReplayFixes.test_against_independent_matcher)
+300 random delayed feeds: fills, prices and cash must equal the separate reference.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 101, in test_against_independent_matcher
+    self.assertEqual(bad,0,f"{bad} of 300 feeds matched differently")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 210 != 0 : 210 of 300 feeds matched differently
+
+======================================================================
+FAIL: test_integer_units (__main__.ReplayFixes.test_integer_units) (v=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 85, in test_integer_units
+    with self.subTest(v=v),self.assertRaises((ValueError,TypeError)):Replay(10**8,instrument=Instrument(tick_lot_atoms=v))
+                           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'TypeError'>) not raised
+
+======================================================================
+FAIL: test_integer_units (__main__.ReplayFixes.test_integer_units) (v=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 85, in test_integer_units
+    with self.subTest(v=v),self.assertRaises((ValueError,TypeError)):Replay(10**8,instrument=Instrument(tick_lot_atoms=v))
+                           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'TypeError'>) not raised
+
+======================================================================
+FAIL: test_late_event_is_flagged_without_settlement (__main__.ReplayFixes.test_late_event_is_flagged_without_settlement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 65, in test_late_event_is_flagged_without_settlement
+    self.assertFalse(e.terminal()["integrity_ok"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_no_stacked_inventory (__main__.ReplayFixes.test_no_stacked_inventory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 82, in test_no_stacked_inventory
+    e.receive(ev(2,2*NS+5,2*NS+10,((9998,0),(9980,1000)),()));e.advance(3*NS);self.assertEqual((n.filled,e.held),(0,10))
+                                                                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (10, 20) != (0, 10)
+
+First differing element 0:
+10
+0
+
+- (10, 20)
++ (0, 10)
+
+======================================================================
+FAIL: test_tie_both_call_orders (__main__.ReplayFixes.test_tie_both_call_orders) (advance_first=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 72, in test_tie_both_call_orders
+    self.assertTrue(o.filled==0 or not e.terminal()["integrity_ok"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_two_messages_in_one_packet (__main__.ReplayFixes.test_two_messages_in_one_packet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 74, in test_two_messages_in_one_packet
+    e=world();self.assertTrue(e.receive(ev(2,NS+5,NS+10,(),((10000,900),))));self.assertTrue(e.receive(ev(3,NS+5,NS+10,(),((10000,800),))));self.assertTrue(e.terminal()["integrity_ok"])
+                                                                             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_unchanged_quote_with_live_feed (__main__.ReplayFixes.test_unchanged_quote_with_live_feed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 77, in test_unchanged_quote_with_live_feed
+    self.assertEqual(o.filled,10)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 10
+
+======================================================================
+FAIL: test_vanished_ask_known_late (__main__.ReplayFixes.test_vanished_ask_known_late)
+Ask leaves the venue 100 ms before we arrive; we hear 20 ms after. Must not fill at the old price.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/QuantLab-audit-20261227/engine/test_fixes.py", line 62, in test_vanished_ask_known_late
+    self.assertTrue(o.filled==0 or not e.terminal()["integrity_ok"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.973s
+
+FAILED (failures=13, skipped=5)

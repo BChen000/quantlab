@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+tests/test_event_freshness_audit.py::test_event_endpoint_freshness_counts_union_and_never_imputes_missing_coverage PASSED [100%]
+
+============================== 1 passed in 0.01s ===============================

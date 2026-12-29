@@ -1,0 +1,55 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/mutation-regression
+configfile: pyproject.toml
+plugins: anyio-4.12.1
+collecting ... collected 5 items
+
+tests/test_regression_integrity.py::test_identical_760_observations FAILED [ 20%]
+tests/test_regression_integrity.py::test_affine_and_unresolved_variance[0.0] FAILED [ 40%]
+tests/test_regression_integrity.py::test_affine_and_unresolved_variance[1e-18] FAILED [ 60%]
+tests/test_regression_integrity.py::test_rank_failure_and_date_alignment PASSED [ 80%]
+tests/test_regression_integrity.py::test_noisy_fit_preserves_hac_estimates PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_identical_760_observations ________________________
+
+    def test_identical_760_observations():
+        x = np.random.default_rng(50).normal(.0002, .005, 760)
+        same = path(x)
+        got = summarize(same, 252, same)
+>       assert got["alpha_t_stat"] is None and got["alpha_p_value"] is None
+E       assert (2.733120599295518 is None)
+
+tests/test_regression_integrity.py:22: AssertionError
+___________________ test_affine_and_unresolved_variance[0.0] ___________________
+
+affine_noise = 0.0
+
+    @pytest.mark.parametrize("affine_noise", [0., 1e-18])
+    def test_affine_and_unresolved_variance(affine_noise):
+        x = np.linspace(-.04, .04, 760)
+        y = .005 + 2*x + affine_noise*np.random.default_rng(2).normal(size=len(x))
+        got = guarded_regression(y, np.c_[np.ones(len(x)), x], 35, 0)
+>       assert got["t_stat"] is None and got["p_value"] is None
+E       assert (461387800763810.56 is None)
+
+tests/test_regression_integrity.py:34: AssertionError
+__________________ test_affine_and_unresolved_variance[1e-18] __________________
+
+affine_noise = 1e-18
+
+    @pytest.mark.parametrize("affine_noise", [0., 1e-18])
+    def test_affine_and_unresolved_variance(affine_noise):
+        x = np.linspace(-.04, .04, 760)
+        y = .005 + 2*x + affine_noise*np.random.default_rng(2).normal(size=len(x))
+        got = guarded_regression(y, np.c_[np.ones(len(x)), x], 35, 0)
+>       assert got["t_stat"] is None and got["p_value"] is None
+E       assert (461405742786367.0 is None)
+
+tests/test_regression_integrity.py:34: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_regression_integrity.py::test_identical_760_observations - ...
+FAILED tests/test_regression_integrity.py::test_affine_and_unresolved_variance[0.0]
+FAILED tests/test_regression_integrity.py::test_affine_and_unresolved_variance[1e-18]
+========================= 3 failed, 2 passed in 0.05s ==========================

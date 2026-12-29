@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "name": "DOT-I2.3: Hurst switch between trend and reversal, Bitcoin 2014 to 2026",
+  "hypothesis": "H-0016",
+  "stage": "exploratory",
+  "strategy": {
+    "key": "persistence_switch",
+    "params": {
+      "filter": "hurst",
+      "window_days": 256,
+      "horizon_months": 1
+    }
+  },
+  "data": {
+    "market": "crypto",
+    "asset": {
+      "provider": "bitstamp_pinned",
+      "symbol": "BTCUSD"
+    },
+    "cash": {
+      "provider": "french_pinned",
+      "symbol": "US"
+    },
+    "minutes": {
+      "provider": "bitstamp_minutes_pinned",
+      "symbol": "BTCUSD"
+    }
+  },
+  "window": {
+    "start": "2014-01-01",
+    "end": "2026-11-30"
+  },
+  "execution": {
+    "fill": "next_open",
+    "half_spread_bps": 40,
+    "slippage_bps": 5,
+    "initial_capital": 100000
+  },
+  "liquidity": {
+    "fee_tiers": [
+      [
+        0,
+        40
+      ],
+      [
+        10000,
+        30
+      ],
+      [
+        100000,
+        20
+      ]
+    ],
+    "half_spread_bps": 5,
+    "impact_coefficient": 0.9,
+    "max_participation": 0.1,
+    "latency_bars": 5,
+    "max_wait_bars": 1435,
+    "flow_bars": 60,
+    "trailing_days": 30,
+    "fill_price": "average",
+    "idle_cash": "none",
+    "capital_mode": "compounding"
+  },
+  "inference": {
+    "primary_metric": "sharpe_difference_vs_first_rival",
+    "alpha": 0.05,
+    "reps": 10000,
+    "seed": 20261226,
+    "minimum_block_months": 6
+  },
+  "rivals": [
+    {
+      "name": "Same switch with autocorrelation",
+      "key": "persistence_switch",
+      "params": {
+        "filter": "autocorrelation",
+        "window_days": 256,
+        "horizon_months": 1
+      }
+    },
+    {
+      "name": "Always follow the last month",
+      "key": "persistence_switch",
+      "params": {
+        "filter": "always_momentum",
+        "window_days": 256,
+        "horizon_months": 1
+      }
+    },
+    {
+      "name": "Always bet against the last month",
+      "key": "persistence_switch",
+      "params": {
+        "filter": "always_reversal",
+        "window_days": 256,
+        "horizon_months": 1
+      }
+    }
+  ],
+  "capacity": [
+    10000,
+    100000,
+    1000000,
+    10000000
+  ],
+  "sensitivity": {
+    "rule_params": {
+      "window_days": [
+        128,
+        256,
+        512
+      ]
+    },
+    "liquidity": {
+      "impact_coefficient": [
+        0,
+        0.9,
+        1.8
+      ],
+      "half_spread_bps": [
+        1,
+        5,
+        20
+      ],
+      "fee_multiplier": [
+        0,
+        0.5,
+        1
+      ],
+      "idle_cash": [
+        "none",
+        "bills"
+      ]
+    },
+    "blocks_months": [
+      1,
+      3,
+      6,
+      12,
+      24
+    ],
+    "split_dates": [
+      "2017-12-31",
+      "2022-12-31"
+    ]
+  },
+  "notes": [
+    "At each month end the Hurst exponent of the last 256 daily returns is estimated. Above 0.5 the rule follows the last month: invested after a rising month, in cash after a falling one. Below 0.5 it does the opposite.",
+    "The main test compares it with the same switch driven by the first autocorrelation of the same 256 returns, corrected for its bias in short samples. That is the baseline the idea names.",
+    "The estimator is the rescaled range on blocks of 8, 16, 32, 64 and 128 days, minus its expected value for pure chance (Anis and Lloyd, 1976). On random numbers it averages 0.50 with a wide spread, so on a market without memory the switch is close to a coin toss.",
+    "The idea asks for equal exposure. Both switches hold everything or nothing, their average exposure is shown, and the Sharpe ratio does not change with the size of a position.",
+    "The idea names no market, window or horizon. 256 days and one month were fixed before any return was seen. Windows of 128 and 512 days are reported and counted as variations. Neighbouring estimates share most of their data, which the block bootstrap on monthly returns allows for.",
+    "Orders start at 00:05 UTC, five minutes after the signal, and work until 23:55. What is left is cancelled and placed again the next day until the position is reached or the next month-end decision replaces it.",
+    "Fees follow the account's own volume of the last 30 days on Bitstamp's current list: 0.40%, 0.30% from $10,000 and 0.20% from $100,000. Lower tiers exist for much larger volumes but could not be verified, so 0.20% is the floor. Fees in earlier years were different.",
+    "Market impact uses the published square-root law with the coefficient 0.9 measured on Bitcoin (Donier and Bonart, arXiv 1412.4503). Volatility and volume come from the 30 days before the order. The assumed half spread is 0.05%; no free history of Bitcoin spreads was found.",
+    "An order takes at most 10% of the smaller of two volumes: the average of the last 60 finished minutes, and what really traded in the minute itself. Minutes without a trade fill nothing. The history of other people's trades does not react to the orders, which no historical test can fix.",
+    "SPY and Bitcoin are two separate tests of one idea and both count in the correction for luck."
+  ]
+}

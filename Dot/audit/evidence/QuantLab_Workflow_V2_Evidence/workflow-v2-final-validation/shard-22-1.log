@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 15 items
+
+tests/test_tracks_and_prospective.py::test_tracks PASSED                 [  6%]
+tests/test_tracks_and_prospective.py::test_reference_runs_never_reach_the_correction_or_a_claim PASSED [ 13%]
+tests/test_tracks_and_prospective.py::test_confirmatory_specs_cannot_search PASSED [ 20%]
+tests/test_tracks_and_prospective.py::test_calendar_helpers PASSED       [ 26%]
+tests/test_tracks_and_prospective.py::test_forward_spec_starts_at_the_next_month_end_and_drops_searches PASSED [ 33%]
+tests/test_tracks_and_prospective.py::test_forward_test_from_registration_to_grade_a PASSED [ 40%]
+tests/test_tracks_and_prospective.py::test_decisions_are_never_rewritten_and_need_no_repeat_download PASSED [ 46%]
+tests/test_tracks_and_prospective.py::test_late_decisions_lower_the_grade PASSED [ 53%]
+tests/test_tracks_and_prospective.py::test_changed_history_is_noticed PASSED [ 60%]
+tests/test_tracks_and_prospective.py::test_changing_the_rule_after_registration_is_noticed PASSED [ 66%]
+tests/test_tracks_and_prospective.py::test_weak_plans_are_refused[changes0-needs an end date] PASSED [ 73%]
+tests/test_tracks_and_prospective.py::test_weak_plans_are_refused[changes1-at least 36 months] PASSED [ 80%]
+tests/test_tracks_and_prospective.py::test_weak_plans_are_refused[changes2-This one has 35] PASSED [ 86%]
+tests/test_tracks_and_prospective.py::test_weak_plans_are_refused[changes3-must be registered as confirmatory] PASSED [ 93%]
+tests/test_tracks_and_prospective.py::test_a_fixed_data_source_cannot_be_used_for_the_future PASSED [100%]
+
+============================== 15 passed in 7.75s ==============================

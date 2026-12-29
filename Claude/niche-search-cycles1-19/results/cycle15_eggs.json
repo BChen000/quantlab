@@ -1,0 +1,23 @@
+{
+ "months": 234.0,
+ "long_share": 0.4915,
+ "gross": 0.1558,
+ "net": 0.1399,
+ "noise": 0.0911,
+ "z": 1.5363,
+ "p_nw": 0.0622,
+ "p_shift": 0.0427,
+ "net_2003_2011": 0.1958,
+ "net_2012_2022": 0.0967,
+ "calm_vs_basket_always_long": 0.232,
+ "when_eggs_up": 0.3945,
+ "when_eggs_down": 0.0748,
+ "smallest_edge_80pct": 0.2264,
+ "flips_per_year": 5.2896,
+ "p": 0.0622,
+ "one_month_early_before_it_is_public": {
+  "year": 0.0415,
+  "z": 0.4509
+ },
+ "corr_push_with_same_month_return": 0.095
+}

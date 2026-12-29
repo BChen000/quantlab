@@ -1,0 +1,2281 @@
+From 2f91411c0d324d3e4a3546567361ecfbbb2333cc Mon Sep 17 00:00:00 2001
+From: QuantLab Engineering Audit <quantlab-audit@local.invalid>
+Date: Sat, 26 Dec 2026 03:29:03 -0500
+Subject: [PATCH 1/2] Seal audit copy and correct 1.5 statistical and execution
+ diagnostics
+
+---
+ .quantlab-audit-sealed                 |   1 +
+ docs/NUMERICAL_DIFFERENCES.md          |  11 ++
+ src/quantlab/audit_safety.py           |  15 +++
+ src/quantlab/cli.py                    |  12 ++-
+ src/quantlab/dashboard.py              |  19 +++-
+ src/quantlab/data/cash.py              |   6 ++
+ src/quantlab/data/minutes.py           |  15 +++
+ src/quantlab/data/providers.py         |  10 ++
+ src/quantlab/data/store.py             |   9 +-
+ src/quantlab/engine/orders.py          |  73 +++++++++++--
+ src/quantlab/engine/orders_check.py    |   4 +-
+ src/quantlab/engine/session.py         |  64 ++++++++++--
+ src/quantlab/engine/session_check.py   |   4 +-
+ src/quantlab/engine/types.py           |   5 +
+ src/quantlab/experiment.py             |  50 ++++++++-
+ src/quantlab/order_analysis.py         | 135 ++++++++++++++++++++----
+ src/quantlab/report.py                 | 139 +++++++++++++++++++++++--
+ src/quantlab/reporting.py              | 108 +++++++++++++++++++
+ src/quantlab/risk_study.py             |  20 ++++
+ src/quantlab/stats/events.py           |  11 +-
+ src/quantlab/stats/metrics.py          |  71 +++++++++++--
+ src/quantlab/stats/regimes.py          |   2 +-
+ src/quantlab/sync.py                   |   3 +-
+ src/quantlab/templates/dashboard.html  |  13 ++-
+ src/quantlab/templates/report.html     |  35 +++++--
+ tests/test_audit_minute_exposure.py    | 114 ++++++++++++++++++++
+ tests/test_regression_integrity.py     |  65 ++++++++++++
+ tests/test_reporting_audit_20261226.py | 111 ++++++++++++++++++++
+ tests/test_sealed_audit.py             |  37 +++++++
+ 29 files changed, 1081 insertions(+), 81 deletions(-)
+ create mode 100644 .quantlab-audit-sealed
+ create mode 100644 src/quantlab/audit_safety.py
+ create mode 100644 src/quantlab/reporting.py
+ create mode 100644 src/quantlab/risk_study.py
+ create mode 100644 tests/test_audit_minute_exposure.py
+ create mode 100644 tests/test_regression_integrity.py
+ create mode 100644 tests/test_reporting_audit_20261226.py
+ create mode 100644 tests/test_sealed_audit.py
+
+diff --git a/.quantlab-audit-sealed b/.quantlab-audit-sealed
+new file mode 100644
+index 0000000..93d0b96
+--- /dev/null
++++ b/.quantlab-audit-sealed
+@@ -0,0 +1 @@
++Research audit only. No provider downloads or prospective activation. SPY and related US equity market return snapshots extending beyond 2021-03-31 are quarantined.
+diff --git a/docs/NUMERICAL_DIFFERENCES.md b/docs/NUMERICAL_DIFFERENCES.md
+index 0a849af..fc2b344 100644
+--- a/docs/NUMERICAL_DIFFERENCES.md
++++ b/docs/NUMERICAL_DIFFERENCES.md
+@@ -502,3 +502,14 @@ The current code does not run it, because its fill rules were replaced. Correcte
+ Original code (commit `e54a568`): the stored result matches **bit for bit**.
+ 
+ The current code does not run it, because its fill rules were replaced. Corrected experiment: E-0023.
++
++
++## December 26, 2026 — isolated engineering audit candidate
++
++The original 1.5 archive, its reports, and Git objects remain unchanged. Corrected computations receive new run IDs. The review import appends records only. No new research, fresh market data, holdout access, prospective activation, or trading occurred.
++
++- Secondary HAC regression now detects rank failures, nonunique/misaligned return intervals, invalid standard errors and residual RMS below 64 machine epsilons times its fitted/outcome scale. Degenerate inference is null with reason. Valid pre-existing HAC estimates retain their algorithm; two-sided normal p is a secondary diagnostic, not a new registered test or search-family member.
++- Intraday minute-opening exposure replays actual fills and cash/marks and is distinct from end-of-day holdings. Full-sample constant-weight exposure matching is descriptive, not a causal trading signal. Rebuild the comparator separately with its own fees; report requested versus realized exposure. For shifted trades report raw eligible/attempted/entered/missed/flat-to-flat and still-open counts and paired denominators; paired shift means are supporting diagnostics, not a rescue of a registered primary test.
++- Report reproducibility, adjusted evidence, and performance net of modeled costs separately. The adjusted result refers to the selected hypothesis-stage run, not to every individual run. Reference/proxy and exploratory runs cannot support execution. The old Bitstamp daily aggregate has no transaction-minute freshness metadata; new daily Bitstamp tests without minute coverage are reference-only. Zero-volume carried minute marks are not transaction prices.
++- The sealed audit copy disables provider fetching and automatic missing-data restoration, blocks prospective activation and US equity asset snapshots extending past March 2021, and performs metadata-only history verification. The SPY risk verdict helper is tested on synthetic values but is not a registered/active study.
++- Missing minute snapshot: BTCUSD SHA-256 e9247ca4f9f7ac6d4ecc2273b9e37065335bceb5f8e1666e287461b75a94eb7d; 24 runs depend on it and must remain quarantined from new replay. The original archive's committed fill logs may be recovered as opaque Git blobs in an evidence copy. A missing dataset is never silently replaced.
+diff --git a/src/quantlab/audit_safety.py b/src/quantlab/audit_safety.py
+new file mode 100644
+index 0000000..f52e77f
+--- /dev/null
++++ b/src/quantlab/audit_safety.py
+@@ -0,0 +1,15 @@
++from __future__ import annotations
++
++from typing import Any
++
++from .paths import Paths
++from .instruments import market_of
++
++
++def sealed(paths: Paths) -> bool:
++    return (paths.root / ".quantlab-audit-sealed").is_file()
++
++
++def check_asset_window(paths: Paths, dataset: dict[str, Any]) -> None:
++    if sealed(paths) and market_of(dataset["symbol"]) == "us_equities" and dataset["last_date"] > "2021-03-31":
++        raise RuntimeError("Sealed audit: US equity price/return snapshot overlaps quarantined dates after March 2021.")
+diff --git a/src/quantlab/cli.py b/src/quantlab/cli.py
+index 34a86bb..4f0cd2b 100644
+--- a/src/quantlab/cli.py
++++ b/src/quantlab/cli.py
+@@ -97,6 +97,15 @@ def command_status(con, paths, args) -> int:
+ 
+ 
+ def command_verify(con, paths, args) -> int:
++    from .audit_safety import sealed
++    if sealed(paths):
++        problems = integrity_problems(con)
++        counts = [((paths.snapshots / f"{r['sha256']}.parquet").exists()) for r in con.execute("SELECT sha256 FROM datasets")]
++        print("Sealed audit: metadata only; no market values or report performance fields loaded.")
++        print(f"Event chain and registry: {'valid' if not problems else 'INVALID'}; {sum(counts)}/{len(counts)} snapshot files present.")
++        for problem in problems:
++            print(f"PROBLEM: {problem}")
++        return 1 if problems else 0
+     problems = integrity_problems(con)
+     for row in con.execute("SELECT id, result_sha256 FROM runs WHERE status = 'completed'").fetchall():
+         target = paths.reports / row["id"] / "report.json"
+@@ -422,7 +431,8 @@ def command_dashboard(paths, args) -> int:
+         print(f"Saved {args.save}")
+         return 0
+     connect(paths.db).close()
+-    server, stop = serve(paths, args.port, network=not args.offline)
++    from .audit_safety import sealed
++    server, stop = serve(paths, args.port, network=not args.offline and not sealed(paths))
+     address = f"http://127.0.0.1:{server.server_address[1]}/"
+     print(f"Dashboard: {address}\nIt imports new files from inbox and reviews every few seconds.\nPress Control-C to stop.", flush=True)
+     if not args.no_browser:
+diff --git a/src/quantlab/dashboard.py b/src/quantlab/dashboard.py
+index 1db53b0..06d6b23 100644
+--- a/src/quantlab/dashboard.py
++++ b/src/quantlab/dashboard.py
+@@ -19,6 +19,8 @@ from .paths import Paths
+ from .planning import latest_plan
+ from .prospective import progress
+ from .reviews import list_findings, runs_waiting_for_review
++from .reporting import evidence_summary, net_performance
++from .report import freshness_lines
+ from .sync import Busy, single_writer, sync
+ 
+ REPORT_PATH = re.compile(r"^/reports/(R-\d{4,})/(report\.html|report\.json|report\.md|series\.csv|decisions\.csv|orders\.csv)$")
+@@ -32,7 +34,7 @@ SECURITY = {
+     "Referrer-Policy": "no-referrer",
+     "Cache-Control": "no-store",
+ }
+-SHOWN = ("cagr", "sharpe", "max_drawdown", "average_exposure")
++SHOWN = ("cagr", "sharpe", "max_drawdown", "average_exposure", "cost_drag_per_year")
+ 
+ 
+ def _metrics(con: sqlite3.Connection, run_id: str) -> dict[str, dict[str, float]]:
+@@ -110,11 +112,24 @@ def build_state(
+         reviews.setdefault(row["run_id"], []).append(dict(row))
+     results = []
+     for run in latest_runs(con):
++        metrics = _metrics(con, run["id"])
++        current = evidence_summary(con, run, accounting, as_of=now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
++        current["net_performance"] = net_performance(metrics, run["track"])
++        report_path = paths.reports / run["id"] / "report.json"
++        try:
++            frozen = json.loads(report_path.read_text(encoding="utf-8"))
++            inference = frozen["result"]["inference"]
++            current["statistics"]["primary_periods"] = inference["primary_test"].get("periods_used")
++            current["statistics"]["benchmark"] = inference.get("primary_benchmark", current["statistics"]["benchmark"])
++            current["freshness"] = freshness_lines(frozen)
++        except (OSError, ValueError, KeyError):
++            pass
+         results.append(
+             {
+                 **{k: run[k] for k in ("id", "experiment_id", "hypothesis_id", "name", "stage", "track", "track_reason", "evidence_grade", "grade_reason", "verdict", "p_value", "finished_at")},
+                 "conclusion": conclusion(run["track"], run["stage"], run["evidence_grade"], run["verdict"], survivors.get(run["id"], False), run["cagr"], run["about_events"]),
+-                "metrics": _metrics(con, run["id"]),
++                "metrics": metrics,
++                "reporting": current,
+                 "reviews": reviews.get(run["id"], []),
+                 "report": f"reports/{run['id']}/report.html",
+             }
+diff --git a/src/quantlab/data/cash.py b/src/quantlab/data/cash.py
+index 8f0717e..b61a38b 100644
+--- a/src/quantlab/data/cash.py
++++ b/src/quantlab/data/cash.py
+@@ -37,6 +37,12 @@ def growth_from_monthly_bill(
+     note = {
+         "bill_last_month": known[-1],
+         "months_carried_forward": sorted(carried),
++        "carried_month_details": [
++            {"month": month, "source_month": known[-1], "age_months": int(
++                np.datetime64(month, "M").astype(int) - np.datetime64(known[-1], "M").astype(int)
++            )}
++            for month in sorted(carried)
++        ],
+     }
+     return growth, note
+ 
+diff --git a/src/quantlab/data/minutes.py b/src/quantlab/data/minutes.py
+index 3daafa7..a6688f7 100644
+--- a/src/quantlab/data/minutes.py
++++ b/src/quantlab/data/minutes.py
+@@ -7,6 +7,21 @@ import pandas as pd
+ 
+ SATOSHI = 100_000_000
+ 
++def carried_mark_summary(volume: np.ndarray) -> dict[str, int | str | None]:
++    count = len(volume)
++    live = np.flatnonzero(volume > 0)
++    empty = int(count - len(live))
++    # Leading empty bars have no observable preceding trade in this snapshot.
++    unknown = int(live[0]) if len(live) else count
++    maximum = int(np.diff(np.append(live, count)).max() - 1) if len(live) else None
++    return {
++        "carried_minutes": empty,
++        "max_known_age_minutes": maximum,
++        "leading_age_unknown_minutes": unknown,
++        "age_basis": "minutes after the latest positive-volume source bar",
++    }
++
++
+ 
+ @dataclass(frozen=True)
+ class MinuteData:
+diff --git a/src/quantlab/data/providers.py b/src/quantlab/data/providers.py
+index 73b3bb7..041a1d2 100644
+--- a/src/quantlab/data/providers.py
++++ b/src/quantlab/data/providers.py
+@@ -14,6 +14,7 @@ import pandas as pd
+ import requests
+ 
+ from ..canon import canonical_json, sha256_bytes
++from .minutes import carried_mark_summary
+ 
+ LEAN_COMMIT = "b07eecfc0dfcb1cf375acface16fa080288327cb"
+ LEAN_ROOT = f"https://raw.githubusercontent.com/QuantConnect/Lean/{LEAN_COMMIT}/Data/equity/usa"
+@@ -257,6 +258,8 @@ def _days_from_minutes(minutes: pd.DataFrame) -> pd.DataFrame:
+             "volume": minutes["volume"].to_numpy(dtype=float),
+             "rows": 1,
+             "quiet": (minutes["volume"].to_numpy(dtype=float) == 0).astype(int),
++            "open_carried": ((second == BITSTAMP_DELAY) & (minutes["volume"].to_numpy(dtype=float) == 0)).astype(int),
++            "close_carried": ((second == 86340) & (minutes["volume"].to_numpy(dtype=float) == 0)).astype(int),
+             "open": np.where(second == BITSTAMP_DELAY, minutes["open"].to_numpy(dtype=float), np.nan),
+             "close": np.where(second == 86340, minutes["close"].to_numpy(dtype=float), np.nan),
+         }
+@@ -272,6 +275,8 @@ def _merge_days(parts: pd.DataFrame) -> pd.DataFrame:
+             "volume": "sum",
+             "rows": "sum",
+             "quiet": "sum",
++            "open_carried": "sum",
++            "close_carried": "sum",
+             "open": "max",
+             "close": "max",
+         }
+@@ -313,6 +318,10 @@ def parse_bitstamp(files: tuple[bytes, ...]) -> tuple[pd.DataFrame, dict[str, An
+         "open_is": "price at 00:05 UTC, five minutes after the signal",
+         "days_without_a_trade_since_april_2013": [str(d.date()) for d in closed["date"]],
+         "days_mostly_without_trades_since_april_2013": int((recent["quiet"] >= 720).sum()),
++        "stale_00_05_open_dates": [str(d.date()) for d in days.loc[days["open_carried"] > 0, "date"]],
++        "stale_daily_close_dates": [str(d.date()) for d in days.loc[days["close_carried"] > 0, "date"]],
++        "daily_price_freshness": "zero-volume source minutes are carried marks; minute-level age not recoverable from the daily snapshot",
++
+     }
+     return _bars(days), note
+ 
+@@ -360,6 +369,7 @@ def parse_bitstamp_minutes(files: tuple[bytes, ...]) -> tuple[pd.DataFrame, dict
+         "volume_unit": "bitcoin",
+         "empty_minutes": "no trade; the source repeats the last price and sets the volume to 0",
+         "share_of_empty_minutes": round(float((frame["volume"] == 0).mean()), 6) if len(frame) else None,
++        "carried_mark_age": carried_mark_summary(frame["volume"].to_numpy(dtype=float)),
+     }
+     return frame, note
+ 
+diff --git a/src/quantlab/data/store.py b/src/quantlab/data/store.py
+index c5fca92..b4424d1 100644
+--- a/src/quantlab/data/store.py
++++ b/src/quantlab/data/store.py
+@@ -12,6 +12,7 @@ import pandas as pd
+ from ..canon import canonical_json, sha256_bytes, utc_now
+ from ..db import log_event
+ from ..paths import Paths
++from ..audit_safety import sealed
+ from .cash import growth_from_monthly_bill, haircut
+ from .market import MarketData
+ from .minutes import MinuteData
+@@ -112,6 +113,8 @@ def fetch(
+         ).fetchone()
+         if row and (paths.snapshots / f"{row['sha256']}.parquet").exists():
+             return row["sha256"]
++    if sealed(paths):
++        raise DataError("Sealed audit: external data fetch is disabled; supply the exact frozen snapshot locally.")
+     return save(con, paths, provider, symbol, PROVIDERS[provider](symbol))
+ 
+ 
+@@ -132,6 +135,8 @@ def load_minutes(paths: Paths, digest: str) -> MinuteData:
+ def restore(con: sqlite3.Connection, paths: Paths, digest: str) -> None:
+     if (paths.snapshots / f"{digest}.parquet").exists():
+         return
++    if sealed(paths):
++        raise DataError(f"Sealed audit: snapshot {digest[:12]} is missing; automatic download is disabled.")
+     sources = con.execute(
+         "SELECT DISTINCT provider, symbol FROM downloads WHERE dataset_sha256 = ? ORDER BY id", (digest,)
+     ).fetchall()
+@@ -176,9 +181,7 @@ def build_market(
+ ) -> tuple[MarketData, dict[str, Any]]:
+     asset_row = dataset_row(con, asset_sha)
+     asset = load(paths, asset_sha)
+-    bills = load(paths, cash_sha)
+     dates = asset["date"].to_numpy().astype("datetime64[D]")
+-    bill_months = bills["date"].to_numpy().astype("datetime64[M]")
+     if asset_row["kind"] in ("monthly_returns", "monthly_panel"):
+         single = asset_row["kind"] == "monthly_returns"
+         names = ["market"] if single else [n for n in asset.columns if n not in ("date", "bill")]
+@@ -199,6 +202,8 @@ def build_market(
+             calendar="monthly",
+         )
+         return market, {"months_carried_forward": []}
++    bills = load(paths, cash_sha)
++    bill_months = bills["date"].to_numpy().astype("datetime64[M]")
+     growth, note = growth_from_monthly_bill(dates, bill_months, bills["bill"].to_numpy())
+     market = MarketData(
+         dates=dates,
+diff --git a/src/quantlab/engine/orders.py b/src/quantlab/engine/orders.py
+index dc2e931..1dfcbf5 100644
+--- a/src/quantlab/engine/orders.py
++++ b/src/quantlab/engine/orders.py
+@@ -59,6 +59,7 @@ class Tape:
+     daily_volume: np.ndarray
+     volatility: np.ndarray
+     average_volume: np.ndarray
++    open_mark: np.ndarray | None = None
+ 
+     @property
+     def days(self) -> int:
+@@ -95,7 +96,7 @@ def minute_tape(data: MarketData, minutes: MinuteData, rules: Liquidity) -> Tape
+     daily[inside] = totals[starts[1:][inside]] - totals[starts[:-1][inside]]
+     volatility, average = _known(data, daily, rules.trailing_days)
+     price = minutes.average if rules.fill_price == "average" else minutes.open
+-    return Tape(starts, price, minutes.volume, minutes.recent_volume(rules.flow_bars), daily, volatility, average)
++    return Tape(starts, price, minutes.volume, minutes.recent_volume(rules.flow_bars), daily, volatility, average, minutes.open)
+ 
+ 
+ def daily_tape(data: MarketData, rules: Liquidity) -> Tape:
+@@ -127,12 +128,17 @@ EMPTY = Fill(np.empty(0, dtype=np.int64), np.empty(0), np.empty(0), np.empty(0))
+ def available(tape: Tape, first: int, last: int, rules: Liquidity) -> np.ndarray:
+     if last <= first:
+         return np.empty(0)
++    quoted = np.isfinite(tape.price[first:last]) & (tape.price[first:last] > 0)
++    if tape.open_mark is not None:
++        quoted &= tape.ceiling[first:last] > 0
+     if rules.max_participation is None:
+         out = np.zeros(last - first)
+-        out[0] = np.inf
++        first_live = np.flatnonzero(quoted)
++        if len(first_live):
++            out[first_live[0]] = np.inf
+         return out
+     counted = np.minimum(tape.recent[first:last], tape.ceiling[first:last])
+-    return rules.max_participation * np.nan_to_num(counted)
++    return np.where(quoted, rules.max_participation * np.nan_to_num(counted), 0.0)
+ 
+ 
+ class Allowance:
+@@ -147,13 +153,15 @@ class Allowance:
+         return np.maximum(available(self.tape, first, last, self.rules) - self.used[first:last], 0.0)
+ 
+     def at(self, bar: int) -> float:
++        if not np.isfinite(self.tape.price[bar]) or self.tape.price[bar] <= 0:
++            return 0.0
+         if self.rules.max_participation is None:
+-            return np.inf
++            return np.inf if self.tape.open_mark is None or self.tape.ceiling[bar] > 0 else 0.0
+         counted = min(self.tape.recent[bar], self.tape.ceiling[bar])
+         return max(self.rules.max_participation * counted - self.used[bar], 0.0) if counted > 0 else 0.0
+ 
+     def take(self, fill: "Fill") -> None:
+-        self.used[fill.bars] += fill.quantity
++        np.add.at(self.used, fill.bars, fill.quantity)
+ 
+ 
+ def impact_scale(rules: Liquidity, volatility: float, average_volume: float) -> float:
+@@ -242,8 +250,12 @@ def buy(
+         return EMPTY
+     half = rules.half_spread_bps / 1e4
+     if rules.max_participation is None:
+-        price = float(tape.price[first]) if lead is None else lead
+-        room[0] = budget / (price * (1 + half) * (1 + fee))
++        live = np.flatnonzero(room > 0)
++        if not len(live):
++            return EMPTY
++        offset = int(live[0])
++        price = float(tape.price[first + offset]) if lead is None or offset else lead
++        room[offset] = budget / (price * (1 + half) * (1 + fee))
+     hit = np.flatnonzero(room > 0)
+     if len(hit) == 0:
+         return EMPTY
+@@ -266,6 +278,40 @@ def buy(
+     return Fill(first + hit, room, base * (1 + half + give), give)
+ 
+ 
++def minute_exposure(
++    marks: np.ndarray,
++    first: int,
++    cash: float,
++    held: float,
++    fills: list[tuple[np.ndarray, np.ndarray, np.ndarray]],
++) -> tuple[float, float, float]:
++    if not len(marks):
++        raise ValueError("Exposure needs at least one opening mark.")
++    if not fills:
++        weights = held * marks / (cash + held * marks) if held else np.zeros(1)
++        return float(weights.mean()), cash, held
++    bars = np.concatenate([f[0] for f in fills]) - first
++    quantities = np.concatenate([f[1] for f in fills])
++    cash_changes = np.concatenate([f[2] for f in fills])
++    if ((bars < 0) | (bars >= len(marks))).any():
++        raise ValueError("Fill lies outside the exposure interval.")
++    order = np.argsort(bars, kind="stable")
++    running = held + np.cumsum(quantities[order])
++    tolerance = 1e-10 * max(abs(held), float(np.abs(quantities).sum()), 1.0)
++    if running.min(initial=0.0) < -tolerance:
++        raise ValueError("Fill replay sold more inventory than held.")
++    changes = np.bincount(bars, weights=quantities, minlength=len(marks))
++    spend = np.bincount(bars, weights=cash_changes, minlength=len(marks))
++    positions = held + np.cumsum(np.r_[0.0, changes[:-1]])
++    positions = np.maximum(positions, 0.0)
++    purses = cash + np.cumsum(np.r_[0.0, spend[:-1]])
++    invested = positions * marks
++    nav = purses + invested
++    if (nav <= 0).any() or not np.isfinite(nav).all():
++        raise ValueError("Nonpositive or invalid opening NAV in fill replay.")
++    return float((invested / nav).mean()), cash + float(spend.sum()), max(held + float(changes.sum()), 0.0)
++
++
+ @dataclass
+ class OrderRun:
+     result: BacktestResult
+@@ -308,6 +354,7 @@ def run_orders(
+     cash, held = float(capital), 0.0
+     equity = np.empty(rows - start)
+     weights = np.zeros(rows - start)
++    exposed = np.zeros(rows - start) if tape.open_mark is not None else None
+     traded = np.zeros(rows - start)
+     costs = np.zeros(rows - start)
+     notional = np.zeros(rows)
+@@ -329,6 +376,8 @@ def run_orders(
+         wealth = cash + held * reference
+         weight = held * reference / wealth
+         gap = goal - weight
++        opening_cash, opening_held = cash, held
++        day_fills = []
+         direction, budget, quantity = 0, 0.0, 0.0
+         carry = open_order and np.sign(gap) == side and gap != 0
+         if goal == 0:
+@@ -360,6 +409,8 @@ def run_orders(
+             base = tape.price[fill.bars]
+             amount = fill.total
+             paid = fee * money
++            if len(fill.bars):
++                day_fills.append((fill.bars, direction * fill.quantity, -(direction + fee) * fill.quantity * fill.price))
+             if direction > 0:
+                 if held == 0 and amount > 0 and trip is None:
+                     trip = Trip(day, wealth * (chain / capital if constant else 1.0))
+@@ -413,6 +464,13 @@ def run_orders(
+                 )
+         value = cash + held * close[day]
+         weights[slot] = held * close[day] / value
++        if exposed is not None:
++            first, last = int(tape.first_bar[day]), int(tape.first_bar[day + 1])
++            exposed[slot], replay_cash, replay_held = minute_exposure(
++                tape.open_mark[first:last], first, opening_cash, opening_held, day_fills
++            )
++            if not np.isclose(replay_cash, cash, rtol=1e-10, atol=1e-7) or not np.isclose(replay_held, held, rtol=1e-10, atol=1e-8):
++                raise RuntimeError("Minute exposure fill replay did not reconcile.")
+         if constant:
+             chain *= value / capital
+             equity[slot] = chain
+@@ -439,6 +497,7 @@ def run_orders(
+         costs=costs,
+         trips=tuple(run.trips),
+         idle_growth=np.concatenate(([1.0], idle[start + 1 :])),
++        exposure_weights=exposed[:, None] if exposed is not None else None,
+     )
+     return run
+ 
+diff --git a/src/quantlab/engine/orders_check.py b/src/quantlab/engine/orders_check.py
+index 79e2dee..f56d128 100644
+--- a/src/quantlab/engine/orders_check.py
++++ b/src/quantlab/engine/orders_check.py
+@@ -90,8 +90,10 @@ def run_orders_slowly(
+             left_purse, left_load = purse, load
+             for bar in range(opening + rules.latency_bars, min(opening + rules.max_wait_bars, closing)):
+                 price = float(tape.price[bar])
++                if not math.isfinite(price) or price <= 0:
++                    continue
+                 if rules.max_participation is None:
+-                    limit = math.inf
++                    limit = math.inf if tape.open_mark is None or tape.ceiling[bar] > 0 else 0.0
+                 else:
+                     seen = float(tape.recent[bar])
+                     seen = 0.0 if math.isnan(seen) else seen
+diff --git a/src/quantlab/engine/session.py b/src/quantlab/engine/session.py
+index 0f617c4..c456917 100644
+--- a/src/quantlab/engine/session.py
++++ b/src/quantlab/engine/session.py
+@@ -21,6 +21,7 @@ from .orders import (
+     _concession,
+     closed_trip,
+     impact_scale,
++    minute_exposure,
+     sell,
+ )
+ from .types import BacktestResult
+@@ -86,6 +87,7 @@ class SessionRun:
+     volume_use: dict[str, float] = field(default_factory=dict)
+     counts: dict[str, int] = field(default_factory=dict)
+     half_spread: float = 0.0
++    session_outcomes: list[dict[str, Any]] = field(default_factory=list)
+ 
+ 
+ class Book:
+@@ -107,6 +109,9 @@ class Book:
+         self.costs = np.zeros(data.rows - start)
+         self.notional = np.zeros(data.rows)
+         self.exposed = np.zeros(data.rows - start)
++        self.marked = np.zeros(data.rows - start)
++        self.opening_cash, self.opening_held = self.cash, self.held
++        self.day_fills: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
+         self.totals = dict.fromkeys(("fees", "spread", "impact", "notional"), 0.0)
+ 
+     def day_of(self, bar: int) -> int:
+@@ -116,6 +121,16 @@ class Book:
+         while self.day < day:
+             value = self.cash + self.held * self.close[self.day]
+             slot = self.day - self.start
++            low, high = int(self.tape.first_bar[self.day]), int(self.tape.first_bar[self.day + 1])
++            if self.tape.open_mark is None:
++                raise ValueError("Session exposure requires minute opening marks.")
++            exposure, cash, held = minute_exposure(
++                self.tape.open_mark[low:high], low, self.opening_cash, self.opening_held, self.day_fills
++            )
++            if not np.isclose(cash, self.cash, rtol=1e-10, atol=1e-7) or not np.isclose(held, self.held, rtol=1e-10, atol=1e-8):
++                raise RuntimeError("Session minute exposure fill replay did not reconcile.")
++            self.exposed[slot] = exposure
++            self.marked[slot] = self.held * self.close[self.day] / value
+             self.chain *= value / self.last
+             self.equity[slot] = self.chain if self.constant else value
+             if self.constant and self.held == 0:
+@@ -125,15 +140,12 @@ class Book:
+             self.day += 1
+             if self.day < self.rows:
+                 self.cash *= self.idle[self.day]
++            self.opening_cash, self.opening_held = self.cash, self.held
++            self.day_fills = []
+ 
+     def level(self) -> float:
+         return self.chain * self.cash / self.last if self.constant else self.cash
+ 
+-    def expose(self, first: int, last: int, weight: float) -> None:
+-        for day in range(self.day_of(first), self.day_of(last) + 1):
+-            low, high = int(self.tape.first_bar[day]), int(self.tape.first_bar[day + 1])
+-            self.exposed[day - self.start] += weight * (min(last + 1, high) - max(first, low)) / (high - low)
+-
+     def fee(self, day: int, rules: Liquidity) -> float:
+         return rules.fee(float(self.notional[max(day - 30, 0) : day].sum()))
+ 
+@@ -152,6 +164,7 @@ class Book:
+             amount = float(fill.quantity[part].sum())
+             base = fill.price[part] / (1 + side * (half + fill.concession[part]))
+             charge = fee * money
++            self.day_fills.append((fill.bars[part], side * fill.quantity[part], -(side + fee) * fill.quantity[part] * fill.price[part]))
+             wealth = self.cash + self.held * self.close[day - 1]
+             if side > 0:
+                 self.cash -= money + charge
+@@ -316,7 +329,9 @@ def run_sessions(
+     trades: list[dict[str, Any]] = []
+     records: list[tuple[int, str, Fill]] = []
+     trips: list[dict[str, Any]] = []
+-    counts = dict.fromkeys(("sessions", "filtered", "no_range", "busy", "no_signal", "too_late", "unfilled", "cancelled_before_a_fill"), 0)
++    counts = dict.fromkeys(("sessions", "filtered", "no_range", "busy", "no_signal", "too_late", "unfilled", "cancelled_before_a_fill",
++                            "eligible_sessions", "entry_attempts", "entered_positions", "completed_trades", "open_positions"), 0)
++    outcomes: list[dict[str, Any]] = []
+     allowance = Allowance(tape, rules)
+     free = 0
+     for number in range(len(table.day)):
+@@ -324,17 +339,26 @@ def run_sessions(
+         if end > final:
+             break
+         counts["sessions"] += 1
++        outcome = {"session": str(data.dates[table.day[number]]), "session_open": begin,
++                   "eligible": False, "attempts": 0, "entered": 0, "completed": 0,
++                   "residual_quantity": 0.0, "reasons": []}
++        outcomes.append(outcome)
+         if free > begin:
+             counts["busy"] += 1
++            outcome["reasons"].append("busy")
+             continue
+         window = slice(begin, begin + length)
+         top, bottom = float(minutes.high[window].max()), float(minutes.low[window].min())
+         if not (top > bottom and minutes.volume[window].sum() > 0):
+             counts["no_range"] += 1
++            outcome["reasons"].append("no_range")
+             continue
+         if not allowed[number]:
+             counts["filtered"] += 1
++            outcome["reasons"].append("filtered")
+             continue
++        counts["eligible_sessions"] += 1
++        outcome["eligible"] = True
+         look = begin + length
+         entries = attempts = 0
+         while entries < params["max_entries"] and look < cutoff:
+@@ -349,7 +373,14 @@ def run_sessions(
+                 spot = _first((minutes.close[span] > top) & (minutes.open[span] <= top) & live)
+             if spot is None:
+                 counts["no_signal"] += attempts == 1
++                if attempts == 1:
++                    outcome["reasons"].append("no_signal")
+                 break
++            if not 0 <= spot < cutoff - look:
++                outcome["reasons"].append("offset_outside_eligible_window")
++                break
++            counts["entry_attempts"] += 1
++            outcome["attempts"] += 1
+             signal = look + spot
+             if resting:
+                 known = top + TICK
+@@ -359,10 +390,12 @@ def run_sessions(
+                 known = float(minutes.close[signal])
+             if first >= cutoff:
+                 counts["too_late"] += 1
++                outcome["reasons"].append("too_late")
+                 break
+             early = _first_low(minutes, signal + 1, first, bottom)
+             if early is not None or known <= bottom:
+                 counts["cancelled_before_a_fill"] += 1
++                outcome["reasons"].append("cancelled_before_a_fill")
+                 look = signal + 1 if early is None else early + 1
+                 continue
+             day = book.day_of(first)
+@@ -373,6 +406,7 @@ def run_sessions(
+             last = min(first + int(params["entry_wait"]), cutoff)
+             if budget < rules.minimum_order:
+                 counts["unfilled"] += 1
++                outcome["reasons"].append("unfilled")
+                 look = last
+                 continue
+             opened = _open_position(
+@@ -380,10 +414,14 @@ def run_sessions(
+             )
+             bought = opened.bought
+             if len(bought.bars) == 0:
+-                counts["unfilled" if opened.void is None else "cancelled_before_a_fill"] += 1
++                reason = "unfilled" if opened.void is None else "cancelled_before_a_fill"
++                counts[reason] += 1
++                outcome["reasons"].append(reason)
+                 look = opened.after
+                 continue
+             entries += 1
++            counts["entered_positions"] += 1
++            outcome["entered"] += 1
+             leave = end - EXIT_LEAD if forced else final
+             quantity = bought.total
+             average = float((bought.quantity * bought.price).sum() / quantity)
+@@ -419,10 +457,15 @@ def run_sessions(
+             closed = left <= 1e-12 * quantity
+             if closed:
+                 book.held = 0.0
++                counts["completed_trades"] += 1
++                outcome["completed"] += 1
++            else:
++                counts["open_positions"] += 1
++                outcome["residual_quantity"] = max(float(left), 0.0)
++                outcome["reasons"].append("residual_inventory")
+             exits = np.concatenate((done.bars, rest.bars))
+             finish = int(exits.max()) if len(exits) else final - 1
+             free = finish + 1 if closed else final
+-            book.expose(int(bought.bars[0]), finish, quantity * average / before)
+             gained = float((done.quantity * done.price).sum() + (rest.quantity * rest.price).sum())
+             spent = float((bought.quantity * bought.price).sum())
+             name = len(trades)
+@@ -465,10 +508,11 @@ def run_sessions(
+         dates=data.dates[start:],
+         equity=book.equity,
+         cash_growth=np.concatenate(([1.0], data.cash_growth[start + 1 :])),
+-        weights=book.exposed[:, None],
++        weights=book.marked[:, None],
++        exposure_weights=book.exposed[:, None],
+         traded=book.traded,
+         costs=book.costs,
+         trips=tuple(ledger),
+         idle_growth=np.concatenate(([1.0], data.idle[start + 1 :])),
+     )
+-    return SessionRun(result, trades, records, book.totals, counts=counts, half_spread=half)
++    return SessionRun(result, trades, records, book.totals, counts=counts, half_spread=half, session_outcomes=outcomes)
+diff --git a/src/quantlab/engine/session_check.py b/src/quantlab/engine/session_check.py
+index c3343c1..d554aa4 100644
+--- a/src/quantlab/engine/session_check.py
++++ b/src/quantlab/engine/session_check.py
+@@ -78,8 +78,10 @@ def run_sessions_slowly(
+     occupied = 0
+ 
+     def cap(bar: int) -> float:
++        if not math.isfinite(float(tape.price[bar])) or tape.price[bar] <= 0:
++            return 0.0
+         if rules.max_participation is None:
+-            return math.inf
++            return math.inf if minutes.volume[bar] > 0 else 0.0
+         seen = float(tape.recent[bar])
+         return rules.max_participation * min(0.0 if math.isnan(seen) else seen, float(minutes.volume[bar]))
+ 
+diff --git a/src/quantlab/engine/types.py b/src/quantlab/engine/types.py
+index 4809333..4e844db 100644
+--- a/src/quantlab/engine/types.py
++++ b/src/quantlab/engine/types.py
+@@ -55,6 +55,11 @@ class BacktestResult:
+     costs: np.ndarray
+     trips: tuple[dict[str, Any], ...] | None = None
+     idle_growth: np.ndarray | None = None
++    exposure_weights: np.ndarray | None = None
++
++    @property
++    def exposure(self) -> np.ndarray:
++        return self.weights if self.exposure_weights is None else self.exposure_weights
+ 
+     @property
+     def returns(self) -> np.ndarray:
+diff --git a/src/quantlab/experiment.py b/src/quantlab/experiment.py
+index c36ce29..cfa71ff 100644
+--- a/src/quantlab/experiment.py
++++ b/src/quantlab/experiment.py
+@@ -35,6 +35,9 @@ from .prospective import (
+ )
+ from .replay import changed_files, git, replay_original
+ from .report import write_reports
++from .reporting import evidence_summary, net_performance
++from .data.minutes import carried_mark_summary
++from .audit_safety import sealed, check_asset_window
+ from .strategies.registry import get_strategy
+ 
+ 
+@@ -164,6 +167,14 @@ def _execution_problem(spec: dict[str, Any], decides: str) -> str | None:
+     return None
+ 
+ 
++def execution_track(spec: dict[str, Any], meta: dict[str, Any] | None) -> tuple[str, str]:
++    track, reason = classify(spec, meta)
++    if (track == "executable" and spec["data"]["asset"]["provider"].startswith("bitstamp")
++            and "minutes" not in spec["data"]):
++        return "reference", "daily aggregation does not certify freshness of the transaction-time minute"
++    return track, reason
++
++
+ def register(
+     con: sqlite3.Connection, paths: Paths, spec: dict[str, Any], today: str | None = None
+ ) -> dict[str, Any]:
+@@ -208,6 +219,8 @@ def register(
+         if problem:
+             raise ExperimentError(problem)
+     prospective = start is not None and start > today
++    if sealed(paths) and prospective:
++        raise ExperimentError("The prospective study remains inactive in this sealed audit copy.")
+     data_last = None
+     meta = None
+     if prospective:
+@@ -233,8 +246,10 @@ def register(
+         asset_sha = frozen["asset_sha256"]
+         data_last = dataset_row(con, asset_sha)["last_date"]
+     series = spec["data"]["asset"]
+-    meta = dataset_row(con, asset_sha, series["provider"], series["symbol"])["meta"]
+-    track, track_reason = classify(spec, meta)
++    asset_record = dataset_row(con, asset_sha, series["provider"], series["symbol"])
++    check_asset_window(paths, asset_record)
++    meta = asset_record["meta"]
++    track, track_reason = execution_track(spec, meta)
+     if confirmatory and track == "reference":
+         raise ExperimentError(f"A reference experiment cannot confirm anything: {track_reason}.")
+     grade, reason = grade_evidence(con, spec, hypothesis, today, data_last)
+@@ -325,6 +340,7 @@ def compute(
+     con: sqlite3.Connection, paths: Paths, experiment_id: str, spec: dict[str, Any]
+ ) -> tuple[Analysis, dict[str, Any], dict[str, Any]]:
+     digests = _resolved(con, experiment_id, spec)
++    check_asset_window(paths, dataset_row(con, digests['asset_sha256']))
+     for digest in digests.values():
+         restore(con, paths, digest)
+     market, note = build_market(con, paths, digests["asset_sha256"], digests["cash_sha256"])
+@@ -337,6 +353,9 @@ def compute(
+         record = dataset_row(con, digests[f"{role}_sha256"], series["provider"], series["symbol"])
+         manifest[role] = {k: v for k, v in record.items() if k != "fetched_at"}
+     manifest["cash_notes"] = note
++    if minutes is not None:
++        manifest["minutes"]["meta"]["carried_mark_age"] = carried_mark_summary(minutes.volume)
++        manifest["minutes"]["meta"]["carried_mark_age_scope"] = "complete frozen snapshot"
+     return result, manifest, round_significant(to_plain(result.payload))
+ 
+ 
+@@ -371,6 +390,8 @@ def run(
+     con: sqlite3.Connection, paths: Paths, experiment_id: str, now: datetime | None = None
+ ) -> str:
+     row, spec = _experiment(con, experiment_id)
++    if sealed(paths) and is_prospective(spec):
++        raise ExperimentError("The prospective study remains inactive in this sealed audit copy.")
+     if old_fill_rules(spec):
+         raise ExperimentError(f"{experiment_id} was registered with fill rules that are no longer used. {OLD_FILL_RULES}")
+     now = now or datetime.now(timezone.utc)
+@@ -379,6 +400,10 @@ def run(
+     digests = _resolved(con, experiment_id, spec)
+     asset = spec["data"]["asset"]
+     record = dataset_row(con, digests["asset_sha256"], asset["provider"], asset["symbol"])
++    check_asset_window(paths, record)
++    if sealed(paths):
++        for digest in digests.values():
++            restore(con, paths, digest)
+     hypothesis = dict(
+         con.execute("SELECT * FROM hypotheses WHERE id = ?", (row["hypothesis_id"],)).fetchone()
+     )
+@@ -410,7 +435,7 @@ def run(
+         plan = check_against_plan(con, paths, experiment_id, spec) if is_prospective(spec) else None
+         result, manifest, comparable = compute(con, paths, experiment_id, spec)
+         digest = sha256_json(comparable)
+-        track, track_reason = after_size_check(*classify(spec, record["meta"]), comparable["size_check"])
++        track, track_reason = after_size_check(*execution_track(spec, record["meta"]), comparable["size_check"])
+         grade, grade_reason = _final_grade(con, row, spec, hypothesis, record["last_date"], plan)
+         for portfolio, values in comparable["metrics"].items():
+             for metric, value in values.items():
+@@ -491,12 +516,21 @@ def run(
+             "result_sha256": digest,
+             "result": comparable,
+         }
+-        write_reports(paths, report, result)
+         con.execute(
+             "UPDATE runs SET finished_at = ?, status = 'completed', verdict = ?, result_sha256 = ? "
+             "WHERE id = ?",
+             (finished, verdict, digest, run_id),
+         )
++        report["reporting"] = evidence_summary(
++            con, {"id": run_id, "hypothesis_id": hypothesis["id"], "experiment_id": experiment_id,
++                  "stage": row["stage"], "track": track, "track_reason": track_reason,
++                  "evidence_grade": grade, "verdict": verdict}, primary=primary, as_of=finished,
++        )
++        report["reporting"]["statistics"]["benchmark"] = comparable["inference"].get(
++            "primary_benchmark", report["reporting"]["statistics"]["benchmark"]
++        )
++        report["reporting"]["net_performance"] = net_performance(comparable["metrics"], track)
++        write_reports(paths, report, result)
+         if track == "executable":
+             con.execute(
+                 "UPDATE hypotheses SET status = 'tested', status_reason = ? WHERE id = ?",
+@@ -677,6 +711,14 @@ def reproduce(
+     row = con.execute("SELECT * FROM runs WHERE id = ?", (run_id,)).fetchone()
+     if row is None or row["status"] != "completed":
+         raise ExperimentError(f"There is no completed run {run_id}.")
++    if sealed(paths):
++        _, guarded = _experiment(con, row["experiment_id"])
++        if is_prospective(guarded):
++            raise ExperimentError("The prospective study remains inactive in this sealed audit copy.")
++        required = _resolved(con, row["experiment_id"], guarded)
++        check_asset_window(paths, dataset_row(con, required["asset_sha256"]))
++        for digest in required.values():
++            restore(con, paths, digest)
+     report = json.loads((paths.reports / run_id / "report.json").read_text(encoding="utf-8"))
+     if sha256_json(report["result"]) != row["result_sha256"]:
+         raise ExperimentError("The saved report no longer matches the hash in the database.")
+diff --git a/src/quantlab/order_analysis.py b/src/quantlab/order_analysis.py
+index ce0ecdb..5ed6f21 100644
+--- a/src/quantlab/order_analysis.py
++++ b/src/quantlab/order_analysis.py
+@@ -241,7 +241,7 @@ def _bps(run: OrderRun | SessionRun) -> dict[str, float | None]:
+     return {k: (v / moved * 1e4 if moved else None) for k, v in run.totals.items() if k != "notional"}
+ 
+ 
+-def _move_before_costs(run: SessionRun, half: float) -> float:
++def _move_before_costs(run: SessionRun, half: float) -> float | None:
+     sums: dict[int, list[float]] = {}
+     for number, kind, fill in run.fills:
+         if not len(fill.bars):
+@@ -252,12 +252,14 @@ def _move_before_costs(run: SessionRun, half: float) -> float:
+         entry = sums.setdefault(number, [0.0, 0.0, 0.0, 0.0])
+         entry[0 if side > 0 else 2] += float((base * fill.quantity).sum())
+         entry[1 if side > 0 else 3] += fill.total
+-    return float(np.mean([np.log((v[2] / v[3]) / (v[0] / v[1])) for v in sums.values() if v[3] > 0]) * 1e4)
++    moves = [np.log((v[2] / v[3]) / (v[0] / v[1])) for n, v in sums.items() if run.trades[n]["closed"] and v[3] > 0]
++    return float(np.mean(moves) * 1e4) if moves else None
+ 
+ 
+ def execution_summary(run: OrderRun | SessionRun) -> dict[str, Any]:
+     if isinstance(run, SessionRun):
+         trades = run.trades
++        completed = [t for t in trades if t["closed"]]
+         filled = [t["filled_share"] for t in trades]
+         ways = [t["how"] for t in trades]
+         stops = [t for t in trades if t["how"] == "stop"]
+@@ -274,7 +276,7 @@ def execution_summary(run: OrderRun | SessionRun) -> dict[str, Any]:
+             "stops_not_finished_in_their_minute": float((waits > 0).mean()) if stops else None,
+             "average_minutes_to_finish_a_stop": float(waits.mean()) if stops else None,
+             "buying_cancelled_by": {name: sum(t["entry_cancelled_by"] == name for t in trades) for name in ("stop", "target")},
+-            "average_net_return_bps": float(np.mean([_trade_net(t) for t in trades]) * 1e4) if trades else None,
++            "average_net_return_bps": float(np.mean([_trade_net(t) for t in completed]) * 1e4) if completed else None,
+             "average_price_move_bps": _move_before_costs(run, half) if trades else None,
+             "volume_use": run.volume_use,
+             "cost_bps_of_traded_value": _bps(run),
+@@ -356,6 +358,46 @@ def capacity_limit(rows: list[dict[str, Any]]) -> dict[str, Any]:
+     return {"largest_workable_size": largest, "limit": limit}
+ 
+ 
++def average_exposure(result: BacktestResult) -> float:
++    return float(result.exposure[1:].sum(axis=1).mean())
++
++
++def exposure_matched(desk: Desk, strategy: BacktestResult, tolerance: float = 1e-4) -> tuple[BacktestResult, dict[str, Any]]:
++    target = average_exposure(strategy)
++    if not 0.0 <= target <= 1.0 + 1e-10:
++        raise ValueError("Exposure outside long-only bounds.")
++    target = min(target, 1.0)
++    low, high = 0.0, 1.0
++    best: tuple[float, float, BacktestResult] | None = None
++    weight = target
++    for _ in range(18):
++        run = desk.hold(weight=weight).result
++        if not np.array_equal(run.dates, strategy.dates):
++            raise ValueError("Exposure comparison windows differ.")
++        error = average_exposure(run) - target
++        if best is None or abs(error) < abs(best[0]):
++            best = error, weight, run
++        if abs(error) <= tolerance:
++            break
++        if error > 0:
++            high = weight
++        else:
++            low = weight
++        weight = (low + high) / 2
++    error, weight, run = best
++    return run, {
++        "kind": "full-sample descriptive; not a prospective or tradable allocation",
++        "exposure_basis": "minute-opening inventory at opening NAV" if desk.minutes is not None else "daily closing inventory at closing NAV",
++        "target_weight": weight,
++        "strategy_average_exposure": target,
++        "comparator_average_exposure": average_exposure(run),
++        "match_error": error,
++        "absolute_tolerance": tolerance,
++        "matched_within_tolerance": abs(error) <= tolerance,
++        "costs_included": True,
++    }
++
++
+ def _shift_test(desk: Desk, targets: np.ndarray, periods: float, observed: float) -> dict[str, Any] | None:
+     start = desk.start
+     held = targets[start:-1, 0]
+@@ -411,6 +453,32 @@ def clock_price_diagnostic(run: SessionRun, desk: Desk) -> dict[str, Any] | None
+     }
+ 
+ 
++def _closed_returns(run: SessionRun, place: dict[int, int]) -> dict[int, float]:
++    return {place[t["session_open"]]: _trade_net(t) for t in run.trades if t["closed"]}
++
++
++def _shift_outcome(run: SessionRun, place: dict[int, int], scheduled: np.ndarray, move: int) -> dict[str, Any]:
++    outcomes = {place[row["session_open"]]: row for row in run.session_outcomes}
++    reasons: dict[str, list[int]] = {}
++    for n, row in outcomes.items():
++        for reason in set(row["reasons"]):
++            reasons.setdefault(reason, []).append(n)
++    return {
++        "shift": move,
++        "scheduled_sessions": np.flatnonzero(scheduled >= 0).tolist(),
++        "eligible_sessions": [n for n, row in outcomes.items() if row["eligible"]],
++        "attempted_sessions": [n for n, row in outcomes.items() if row["attempts"]],
++        "entry_attempts": sum(row["attempts"] for row in outcomes.values()),
++        "entered_sessions": [n for n, row in outcomes.items() if row["entered"]],
++        "positions_entered": sum(row["entered"] for row in outcomes.values()),
++        "missed_scheduled_sessions": [int(n) for n in np.flatnonzero(scheduled >= 0) if not outcomes.get(n, {}).get("entered", 0)],
++        "completed_sessions": [n for n, row in outcomes.items() if row["completed"]],
++        "completed_trades": sum(row["completed"] for row in outcomes.values()),
++        "residual_inventory": [{"session": n, "quantity": row["residual_quantity"]} for n, row in outcomes.items() if row["residual_quantity"] > 0],
++        "reasons": reasons,
++    }
++
++
+ def clock_control(run: SessionRun, desk: Desk, key: str, params: dict[str, Any], shifts: int) -> dict[str, Any]:
+     if params["max_entries"] != 1 or params["entry"] != "close_confirm" or params["filter"] != "none":
+         raise ValueError("The clock control covers one confirmed entry a session without a filter.")
+@@ -426,24 +494,49 @@ def clock_control(run: SessionRun, desk: Desk, key: str, params: dict[str, Any],
+     place = {int(begin): number for number, begin in enumerate(table.open)}
+     first.update({place[t["session_open"]]: t["signal"] - t["session_open"] for t in run.trades})
+     offsets = np.array([first.get(n, -1) for n in range(len(table.open))])
+-    values, counts = [], []
+-    for move in [0, *np.unique(np.linspace(1, len(offsets) - 1, shifts).round().astype(int)).tolist()]:
+-        other = run_sessions_at(desk, key, params, np.roll(offsets, move))
++    original = _closed_returns(run, place)
++    moves = np.unique(np.linspace(1, len(offsets) - 1, shifts).round().astype(int)).tolist() if len(offsets) > 1 else []
++    audit, values, paired_diffs, counts = [], [], [], []
++    for move in [0, *moves]:
++        scheduled = np.roll(offsets, move)
++        other = run_sessions_at(desk, key, params, scheduled)
+         if move == 0 and [(t["signal"], t["received"]) for t in other.trades] != [(t["signal"], t["received"]) for t in run.trades]:
+             raise RuntimeError("The clock control does not start from the trades of the run.")
+-        values.append(float(np.mean([_trade_net(t) for t in other.trades if t["closed"]])))
+-        counts.append(len(other.trades))
+-    better = int((np.array(values[1:]) >= values[0] - 1e-15).sum())
++        current = original if move == 0 else _closed_returns(other, place)
++        metadata = _shift_outcome(run if move == 0 else other, place, scheduled, move)
++        pairs = [(n, (n + move) % len(offsets)) for n in sorted(original) if (n + move) % len(offsets) in current]
++        differences = [original[left] - current[right] for left, right in pairs]
++        paired = float(np.mean(differences)) if pairs else None
++        raw = float(np.mean(list(current.values()))) if current else None
++        values.append(raw)
++        counts.append(len(current))
++        paired_diffs.append(paired)
++        metadata.update({
++            "raw_mean_net_return_bps": raw * 1e4 if raw is not None else None,
++            "paired_completed_trades": len(pairs),
++            "paired_original_sessions": [left for left, _ in pairs],
++            "paired_shift_sessions": [right for _, right in pairs],
++            "paired_difference_bps": paired * 1e4 if paired is not None else None,
++        })
++        audit.append(metadata)
++    valid = bool(moves) and all(value is not None for value in paired_diffs)
++    p = (1 + sum(value <= 1e-15 for value in paired_diffs[1:])) / len(paired_diffs) if valid else None
++    raw_shift_means = [value for value in values[1:] if value is not None]
+     return {
+-        "question": "net return of a trade against the same rule bought at the same clock times on other days, with that day's own stop and target",
+-        "average_net_return_bps": values[0] * 1e4,
+-        "average_on_other_days_bps": float(np.mean(values[1:]) * 1e4),
++        "question": "net return of a completed trade against the same rule bought at the same clock times on other days, with that day's own stop and target",
++        "average_net_return_bps": values[0] * 1e4 if values[0] is not None else None,
++        "average_on_other_days_bps": float(np.mean(raw_shift_means) * 1e4) if raw_shift_means else None,
+         "trades": counts[0],
+-        "average_trades_on_other_days": float(np.mean(counts[1:])),
++        "average_trades_on_other_days": float(np.mean(counts[1:])) if moves else None,
++        "average_paired_difference_bps": float(np.mean([x for x in paired_diffs[1:] if x is not None]) * 1e4) if any(x is not None for x in paired_diffs[1:]) else None,
++        "comparison": "paired closed positions by rotated source session; raw means are descriptive",
++        "p_value_reason": None if valid else "a registered shift has no completed pair (or no nonzero shifts); no shifts dropped",
+         "starts_from_the_run": True,
+-        "shifts": len(values) - 1,
++        "shifts": len(moves),
+         "tail": "greater",
+-        "p_value": (better + 1) / len(values),
++        "p_value": p,
++        "session_dates": [str(desk.data.dates[i]) for i in table.day],
++        "shift_outcomes": audit,
+     }
+ 
+ 
+@@ -531,14 +624,15 @@ def analyse_orders(spec: dict[str, Any], data: MarketData, minutes: MinuteData |
+     strategy = main.result
+     holding = desk.hold(keep=True)
+     hold = holding.result
+-    exposure = float(strategy.weights[1:].sum(axis=1).mean())
+-    even = desk.hold(weight=min(max(exposure, 1e-6), 1.0)).result
++    exposure = average_exposure(strategy)
++    even, match = exposure_matched(desk, strategy)
+     goal = float(strategy.returns.std(ddof=1))
+ 
+     def gap(weight: float) -> float:
+         return float(desk.hold(weight=weight).result.returns.std(ddof=1)) - goal
+ 
+-    calm = 1.0 if gap(0.999999) <= 0 else float(brentq(gap, 1e-4, 0.999999, xtol=1e-6))
++    lo, hi = gap(0.0), gap(1.0)
++    calm = 1.0 if hi <= 0 else 0.0 if lo >= 0 else float(brentq(gap, 0.0, 1.0, xtol=1e-6))
+     portfolios = dict(zip(PORTFOLIOS, (strategy, hold, even, desk.hold(weight=calm).result)))
+     metrics = {
+         name: summarize(run, periods, None if name == "buy_and_hold" else hold) for name, run in portfolios.items()
+@@ -663,7 +757,7 @@ def analyse_orders(spec: dict[str, Any], data: MarketData, minutes: MinuteData |
+             _, total, bills = _whole(run, complete)
+             base_excess = _whole(base, complete)[1] - bills
+             gains.append(total - bills)
+-            share = float(run.weights[1:].sum(axis=1).mean())
++            share = average_exposure(run)
+             if version not in [t["params"] for t in trials]:
+                 trials.append(trial(version, gains[-1] - share * base_excess, common, False, "comparison_window"))
+         table = {"rows": rows}
+@@ -699,7 +793,8 @@ def analyse_orders(spec: dict[str, Any], data: MarketData, minutes: MinuteData |
+         },
+         "verdict": event_verdict(primary, study["horizon_days"]) if against_events else verdict_for(primary, base_name),
+         "metrics": metrics,
+-        "benchmark_weights": {"buy_and_hold": 1.0, "exposure_matched": exposure, "volatility_matched": calm},
++        "benchmark_weights": {"buy_and_hold": 1.0, "exposure_matched": match["target_weight"], "volatility_matched": calm},
++        "benchmark_match": match,
+         "inference": results,
+         "sensitivity": tables,
+         "subperiods": _subperiods(portfolios, sensitivity.get("split_dates", []), periods),
+diff --git a/src/quantlab/report.py b/src/quantlab/report.py
+index 258620e..f9ba6fc 100644
+--- a/src/quantlab/report.py
++++ b/src/quantlab/report.py
+@@ -43,16 +43,124 @@ def sharpe_basis(report: dict[str, Any]) -> str:
+ def _main_test_line(inference: dict[str, Any]) -> str:
+     test = inference["primary_test"]
+     if inference.get("primary_unit") == "return":
+-        label, show = "Main test, average move after a crossing minus after a failed approach", lambda v: f"{v * 100:+.2f}%"
++        label, show = "Main test, average move after a crossing minus after a failed approach", lambda v: 'undefined' if v is None else f"{v * 100:+.2f}%"
+     else:
+         label = f"Main test, Sharpe difference vs {_escape(inference.get('primary_benchmark', 'buy and hold'))} on monthly returns"
+-        show = lambda v: f"{v:+.3f}"
++        show = lambda v: 'undefined' if v is None else f"{v:+.3f}"
+     return (
+         f"- {label}: {show(test['difference'])} ({test.get('level', 0.95):.0%} interval {show(test['low'])} to "
+-        f"{show(test['high'])}, two-sided p = {test['p_value']:.3f})."
++        f"{show(test['high'])}, two-sided p = {_p(test['p_value'])})."
+     )
+ 
+ 
++
++def _p(value: float | None) -> str:
++    return "undefined / not applicable" if value is None else f"{value:.4g}"
++
++
++def _status_lines(report: dict[str, Any]) -> list[str]:
++    state = report.get("reporting")
++    if not state:
++        return ["- Reproduction: no frozen review-status snapshot in this legacy report.",
++                "- Multiplicity-adjusted evidence: not recorded in this legacy report; see current dashboard."]
++    stat = state["statistics"]
++    mult = stat["multiplicity"]
++    net = state["net_performance"]
++    ci = stat["confidence_interval"]
++    interval = "undefined" if ci is None else f"{stat['confidence_level']:.0%} interval [{ci[0]:+.4g}, {ci[1]:+.4g}]"
++    return [
++        f"- Reproduction ({state['as_of']}): {_escape(state['reproduction']['status'])}. This is not proof of an edge.",
++        f"- Statistical evidence ({stat['stage']}, {stat['track']}): {_escape(stat['status'])}. "
++        f"Primary benchmark: {_escape(stat['benchmark'])}; raw two-sided p = {_p(stat['raw_two_sided_p'])}; {interval}; "
++        f"primary observations = {stat['primary_periods'] if stat['primary_periods'] is not None else 'unknown'}.",
++        f"- Search family: {mult['family_size']} ideas, selected run {mult['selected_run'] or 'none'}, "
++        f"within-idea adjusted p = {_p(mult['selection_adjusted_p'])}, BY = {_p(mult['by_adjusted_p'])}, "
++        f"Holm = {_p(mult['holm_adjusted_p'])}, alpha = {mult['family_alpha']:.4g}. "
++        "Adjustment refers to the selected hypothesis-stage run, not every experiment.",
++        f"- Net economic performance: {net['status']} ({net['basis']}); annual return {_percent(net['strategy_cagr'])}, "
++        f"annual cost {_percent(net['strategy_cost_per_year'], 3)}. Holding reference {_percent(net['buy_and_hold_cagr'])}.",
++        "- This is the immutable completion snapshot; current corrections and later independent reviews appear on the dashboard.",
++    ]
++
++
++def freshness_lines(report: dict[str, Any]) -> list[str]:
++    data = report.get("data", {})
++    stop = report.get("result", {}).get("window", {}).get("last", "9999-12")
++    begin = report.get("result", {}).get("window", {}).get("data_first", "0000-00")
++    cash = data.get("cash_notes", {})
++    carried = [m for m in cash.get("months_carried_forward", []) if begin[:7] <= m <= stop[:7]]
++    lines = []
++    if carried:
++        source = data.get("cash", {})
++        last = cash.get("bill_last_month", "unknown")
++        details = {m["month"]: m for m in cash.get("carried_month_details", [])}
++        def age(m):
++            if m in details:
++                return details[m]["age_months"]
++            if last == "unknown":
++                return "unknown"
++            a, b = map(int, m.split("-"))
++            x, y = map(int, last.split("-"))
++            return 12 * (a - x) + b - y
++        ages = ", ".join(f"{m} ({age(m)} months old)" for m in carried)
++        lines.append(f"Carried Treasury bill rates: {source.get('provider', 'unknown provider')} "
++                     f"{source.get('symbol', '')}; source month {last}; {ages}. Not observed monthly rates.")
++    asset = data.get("asset", {})
++    minutes = data.get("minutes")
++    if minutes:
++        meta = minutes.get("meta", {})
++        age = meta.get("carried_mark_age")
++        line = f"Minute-price source: {minutes.get('provider', 'unknown')} {minutes.get('symbol', '')}. "
++        line += "Zero-volume prices are carried marks, not transaction prices. "
++        if age:
++            max_age = age.get("max_known_age_minutes")
++            line += (f"Full snapshot: {age.get('carried_minutes')} carried minutes; "
++                     f"maximum known age {max_age if max_age is not None else 'unknown'} minutes; "
++                     f"{age.get('leading_age_unknown_minutes')} leading minutes have unknown age.")
++        else:
++            line += "Age unknown in this legacy metadata."
++        lines.append(line)
++    elif str(asset.get("provider", "")).startswith("bitstamp"):
++        meta = asset.get("meta", {})
++        opens = meta.get("stale_00_05_open_dates")
++        closes = meta.get("stale_daily_close_dates")
++        known = f"{len(opens)} carried 00:05 opens; {len(closes)} carried closes in the full snapshot." if opens is not None and closes is not None else "Opening-minute freshness unknown in this legacy snapshot."
++        lines.append(f"Daily-price source: {asset.get('provider')} {asset.get('symbol', '')}. {known} "
++                     "Daily aggregation cannot establish transaction price freshness or carried age without the source minutes; this is a timing/fill proxy, not proof of execution.")
++    return lines
++
++
++
++def diagnostic_lines(report: dict[str, Any]) -> list[str]:
++    result = report["result"]
++    lines = []
++    match = result.get("benchmark_match")
++    if match:
++        lines.append(
++            f"Exposure comparator: {match['kind']}; {match['exposure_basis']}. "
++            f"Strategy {_percent(match['strategy_average_exposure'], 4)}, comparator "
++            f"{_percent(match['comparator_average_exposure'], 4)}, error "
++            f"{_percent(match['match_error'], 4)}, tolerance {_percent(match['absolute_tolerance'], 4)}; "
++            f"within tolerance: {match['matched_within_tolerance']}; own costs included: {match['costs_included']}."
++        )
++    shift = result.get("inference", {}).get("clock_control")
++    if shift and "shift_outcomes" in shift:
++        reason = shift.get("p_value_reason")
++        lines.append(f"Clock shift comparison: {shift['comparison']}; raw mean values are descriptive; "
++                     f"paired mean gap {_p(shift.get('average_paired_difference_bps'))} bps, p = {_p(shift.get('p_value'))}."
++                     + (f" Reason: {reason}." if reason else ""))
++        for row in shift["shift_outcomes"]:
++            lines.append(
++                f"Shift {row['shift']}: {len(row['scheduled_sessions'])} scheduled, {len(row['eligible_sessions'])} eligible, "
++                f"{row['entry_attempts']} entry attempts, {row['positions_entered']} entered, "
++                f"{len(row['missed_scheduled_sessions'])} missed scheduled entries, {row['completed_trades']} completed, "
++                f"{row['paired_completed_trades']} completed pairs, {len(row['residual_inventory'])} residuals; "
++                f"paired gap {_p(row['paired_difference_bps'])} bps. Reasons: "
++                + (", ".join(f"{key} ({len(values)})" for key, values in sorted(row["reasons"].items())) or "none")
++                + ". Exact session dates and residual quantities are in report.json."
++            )
++    return lines
++
+ def markdown(report: dict[str, Any]) -> str:
+     result = report["result"]
+     basis = sharpe_basis(report)
+@@ -62,9 +170,11 @@ def markdown(report: dict[str, Any]) -> str:
+     lines = [
+         f"# {report['run_id']}: {_escape(experiment['name'])}",
+         "",
+-        f"**{result['verdict']['code'].capitalize()}.** {result['verdict']['text']}",
++        f"**Raw main-test verdict: {result['verdict']['code'].capitalize()}.** {result['verdict']['text']}",
+         "",
+         f"- Hypothesis {report['hypothesis']['id']}: {_escape(report['hypothesis']['claim'])}",
++        *_status_lines(report),
++        *(["- **Timing proxy, not a direct test of the original signal.**"] if "proxy" in experiment["name"].lower() else []),
+         *(
+             [f"- **Reference history, not a tradable result:** {experiment['track_reason']}."]
+             if experiment.get("track") == "reference"
+@@ -110,8 +220,23 @@ def markdown(report: dict[str, Any]) -> str:
+             f"| {r['sharpe_difference']:+.3f} {_rival_range(r)} |"
+             for r in rivals
+         ]
++    for name in PORTFOLIOS:
++        regression = metrics[name]
++        if "alpha_t_stat" in regression:
++            reason = regression.get("alpha_inference_reason")
++            lines += ["", f"- {LABELS[name]}: Secondary alpha regression (not the primary test): alpha {_percent(regression.get('alpha_per_year'))}; "
++                        f"t = {_p(regression.get('alpha_t_stat'))}, p = {_p(regression.get('alpha_p_value'))}."
++                        + (f" Reason: {_escape(reason)}." if reason else "")]
++    adjusted = result["inference"].get("event_study", {}).get("adjusted_for_likeness", {})
++    if adjusted:
++        lines += [f"- Secondary adjusted event regression: t = {_p(adjusted.get('t_stat'))}; "
++                    f"reason: {_escape(str(adjusted.get('reason') or 'none recorded'))}."]
+     lines += _execution_lines(result)
++    if diagnostic_lines(report):
++        lines += ["", "## Comparator and shift diagnostics", ""]
++        lines += [f"- {_escape(line)}" for line in diagnostic_lines(report)]
+     lines += ["", "## Assumptions and limits", ""]
++    lines += [f"- {_escape(line)}" for line in freshness_lines(report)]
+     lines += [f"- {_escape(note)}" for note in experiment["spec"]["notes"]]
+     lines += [
+         "",
+@@ -123,6 +248,7 @@ def markdown(report: dict[str, Any]) -> str:
+         "",
+         f"Result hash `{report['result_sha256']}`. Full numbers are in `report.json`, daily values in "
+         "`series.csv`, decisions in `decisions.csv`."
++        + " The series records strategy_weight (end mark) and strategy_exposure (minute-opening inventory average where available; otherwise the engine's existing weight convention)."
+         + (" Orders are in `orders.csv` and every fill in `fills.csv.gz`." if result.get("engine") == "orders" else ""),
+         "",
+     ]
+@@ -170,7 +296,7 @@ def _read_series(path: Path) -> dict[str, Any]:
+ 
+ 
+ def html(report: dict[str, Any], series: dict[str, Any]) -> str:
+-    data = json.dumps({"report": report, "series": series}, ensure_ascii=False, allow_nan=False)
++    data = json.dumps({"report": report, "series": series, "freshness": freshness_lines(report), "diagnostic_lines": diagnostic_lines(report)}, ensure_ascii=False, allow_nan=False)
+     safe = data.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+     template = resources.files("quantlab").joinpath("templates", "report.html").read_text("utf-8")
+     return template.replace("__DATA__", safe)
+@@ -188,7 +314,7 @@ def write_reports(paths: Paths, report: dict[str, Any], result: Analysis) -> Non
+     (folder / "report.json").write_text(pretty_json(report), encoding="utf-8")
+     with (folder / "series.csv").open("w", newline="", encoding="utf-8") as handle:
+         writer = csv.writer(handle)
+-        writer.writerow(["date", *(f"{n}_value" for n in PORTFOLIOS), "strategy_weight", "cash_growth"])
++        writer.writerow(["date", *(f"{n}_value" for n in PORTFOLIOS), "strategy_weight", "strategy_exposure", "cash_growth"])
+         strategy = result.portfolios["strategy"]
+         for row, day in enumerate(strategy.dates):
+             writer.writerow(
+@@ -196,6 +322,7 @@ def write_reports(paths: Paths, report: dict[str, Any], result: Analysis) -> Non
+                     str(day),
+                     *(f"{result.portfolios[n].equity[row]:.8f}" for n in PORTFOLIOS),
+                     f"{strategy.weights[row].sum():.10f}",
++                    f"{strategy.exposure[row].sum():.10f}",
+                     f"{strategy.cash_growth[row]:.12f}",
+                 ]
+             )
+diff --git a/src/quantlab/reporting.py b/src/quantlab/reporting.py
+new file mode 100644
+index 0000000..6dd0c3b
+--- /dev/null
++++ b/src/quantlab/reporting.py
+@@ -0,0 +1,108 @@
++from __future__ import annotations
++
++import json
++import math
++import sqlite3
++from typing import Any
++
++from .accounting import idea_report
++from .canon import utc_now
++
++
++def finite(value: Any) -> bool:
++    return isinstance(value, (float, int)) and not isinstance(value, bool) and math.isfinite(value)
++
++
++def evidence_summary(
++    con: sqlite3.Connection, run: dict[str, Any], accounting: dict[str, Any] | None = None,
++    primary: dict[str, Any] | None = None, as_of: str | None = None,
++) -> dict[str, Any]:
++    accounting = idea_report(con) if accounting is None else accounting
++    run_id = run["id"]
++    row = con.execute("SELECT * FROM run_tests WHERE run_id = ?", (run_id,)).fetchone()
++    spec = json.loads(con.execute("SELECT spec_json FROM experiments WHERE id = ?", (run["experiment_id"],)).fetchone()[0])
++    primary = primary or {}
++    raw_p = primary.get("p_value", row["p_two_sided"] if row else None)
++    estimate = primary.get("difference", row["estimate"] if row else None)
++    low = primary.get("low", row["low"] if row else None)
++    high = primary.get("high", row["high"] if row else None)
++    alpha = primary.get("alpha", row["alpha"] if row else None)
++    raw_valid = all(finite(v) for v in (raw_p, estimate, low, high, alpha)) and 0 <= raw_p <= 1 and 0 < alpha < 1 and low <= high
++    metric = spec["inference"]["primary_metric"]
++    benchmark = "buy and hold"
++    if metric == "event_return_difference":
++        benchmark = "failed approaches"
++    elif metric == "sharpe_difference_vs_first_rival":
++        benchmark = spec["rivals"][0]["name"]
++    selected = next((r for r in accounting["ideas"] if r["hypothesis"] == run["hypothesis_id"] and r["stage"] == run["stage"]), None)
++    multiplicity = {
++        "method": "BY (Benjamini–Yekutieli); Holm also shown",
++        "family_size": accounting["ideas_corrected_for"],
++        "family_alpha": accounting["alpha"],
++        "selected_run": selected["best_run"] if selected else None,
++        "selection_adjusted_p": None, "by_adjusted_p": None, "holm_adjusted_p": None,
++        "survives": None,
++    }
++    status = "primary test undefined" if not raw_valid else "not selected for hypothesis-stage correction"
++    if run["track"] == "reference":
++        status = "reference only; excluded from evidence"
++    elif raw_valid and selected and selected["best_run"] == run_id:
++        multiplicity.update(
++            selection_adjusted_p=selected["p_value"], by_adjusted_p=selected["by"],
++            holm_adjusted_p=selected["holm"], survives=selected["survives"]
++        )
++        if not selected["survives"]:
++            status = "does not survive multiplicity correction"
++        elif run["verdict"] != "supported":
++            status = "no supported positive effect"
++        elif run["stage"] != "confirmatory" or run["evidence_grade"] not in ("A", "B"):
++            status = "exploratory signal; fresh test needed"
++        else:
++            status = "statistical evidence on fresh data; not a trading approval"
++    reviews = [dict(r) for r in con.execute(
++        "SELECT reviewer, verdict, reproduced, created_at FROM reviews WHERE run_id = ? ORDER BY id", (run_id,)
++    )]
++    reports_match = [bool(r["reproduced"]) for r in reviews]
++    reproduction = (
++        "no independent reproduction recorded" if not reviews else
++        "mixed reproduction results" if any(reports_match) and not all(reports_match) else
++        "independent reproduction reported" if all(reports_match) else
++        "not independently reproduced"
++    )
++    trial = con.execute("SELECT periods FROM trials WHERE run_id = ? AND is_primary = 1", (run_id,)).fetchone()
++    begin = con.execute("SELECT first_date, last_date FROM window_openings WHERE experiment_id = ? ORDER BY id LIMIT 1", (run["experiment_id"],)).fetchone()
++    return {
++        "as_of": as_of or utc_now(),
++        "scope": "current hypothesis-stage selection; immutable run reports freeze this at completion",
++        "reproduction": {"status": reproduction, "reviews": reviews},
++        "statistics": {
++            "status": status,
++            "track": run["track"], "track_reason": run["track_reason"], "stage": run["stage"],
++            "timing_proxy": "proxy" in spec.get("name", "").lower(),
++            "grade": run["evidence_grade"], "metric": metric, "benchmark": benchmark,
++            "raw_verdict": run["verdict"],
++            "raw_two_sided_p": raw_p if raw_valid else None,
++            "estimate": estimate if finite(estimate) else None,
++            "confidence_interval": [low, high] if raw_valid else None,
++            "confidence_level": 1 - alpha if raw_valid else None,
++            "primary_periods": primary.get("periods_used"),
++            "performance_trial_periods": trial["periods"] if trial else None,
++            "window": dict(begin) if begin else None,
++            "multiplicity": multiplicity,
++        },
++    }
++
++
++def net_performance(metrics: dict[str, dict[str, Any]], track: str) -> dict[str, Any]:
++    strategy = metrics.get("strategy", {})
++    hold = metrics.get("buy_and_hold", {})
++    cagr = strategy.get("cagr")
++    return {
++        "status": ("unavailable" if not finite(cagr) else "loss" if cagr < 0 else "gain" if cagr > 0 else "flat"),
++        "basis": "reference simulation, not executable" if track == "reference" else "simulated after costs; no trading approval",
++        "strategy_cagr": cagr,
++        "buy_and_hold_cagr": hold.get("cagr"),
++        "strategy_cost_per_year": strategy.get("cost_drag_per_year"),
++        "buy_and_hold_cost_per_year": hold.get("cost_drag_per_year"),
++    }
++
+diff --git a/src/quantlab/risk_study.py b/src/quantlab/risk_study.py
+new file mode 100644
+index 0000000..af753d7
+--- /dev/null
++++ b/src/quantlab/risk_study.py
+@@ -0,0 +1,20 @@
++from __future__ import annotations
++
++from math import isfinite
++
++
++def risk_verdict(
++    drawdown_benefit: float | None, growth_gap: float | None,
++    lower_drawdown: float | None, lower_growth: float | None,
++    valid: bool, integrity_reason: str | None = None,
++) -> dict[str, str]:
++    if not valid:
++        return {"verdict": "ungradable", "reason": integrity_reason or "integrity or comparability failed"}
++    values = (drawdown_benefit, growth_gap, lower_drawdown, lower_growth)
++    if any(v is None or not isfinite(v) for v in values):
++        return {"verdict": "ungradable", "reason": integrity_reason or "missing or nonfinite estimates"}
++    if drawdown_benefit < .05 or growth_gap < -.015:
++        return {"verdict": "miss", "reason": "one or both point-estimate hurdles missed"}
++    if lower_drawdown <= .05 or lower_growth <= -.015:
++        return {"verdict": "inconclusive", "reason": "one or both joint lower bounds fail to clear the hurdle"}
++    return {"verdict": "supports the risk objective", "reason": "both joint lower bounds clear the frozen hurdles"}
+diff --git a/src/quantlab/stats/events.py b/src/quantlab/stats/events.py
+index 92d9fd2..7fd0c5a 100644
+--- a/src/quantlab/stats/events.py
++++ b/src/quantlab/stats/events.py
+@@ -4,7 +4,7 @@ from typing import Any
+ 
+ import numpy as np
+ 
+-from .metrics import newey_west
++from .metrics import guarded_regression
+ 
+ 
+ def _contrast(sums: np.ndarray, paired: bool) -> np.ndarray:
+@@ -89,9 +89,12 @@ def event_contrast(
+ 
+ def adjusted_difference(
+     outcome: np.ndarray, first: np.ndarray, second: np.ndarray, controls: np.ndarray, lags: int
+-) -> dict[str, float]:
++) -> dict[str, Any]:
+     active = first | second
+     centred = controls - controls[active].mean(axis=0)
+     regressors = np.column_stack((np.ones(len(outcome)), first, centred)) * active[:, None]
+-    beta, error = newey_west(np.where(active, outcome, 0.0), regressors, lags)
+-    return {"difference": float(beta[1]), "standard_error": float(error[1]), "t_stat": float(beta[1] / error[1])}
++    fit = guarded_regression(np.where(active, outcome, 0.0), regressors, lags, 1)
++    beta = fit["coefficients"]
++    return {"difference": None if beta is None else float(beta[1]),
++            "standard_error": fit["standard_error"], "t_stat": fit["t_stat"],
++            "p_value": fit["p_value"], "reason": fit["reason"]}
+diff --git a/src/quantlab/stats/metrics.py b/src/quantlab/stats/metrics.py
+index dad1bea..4b5f4e8 100644
+--- a/src/quantlab/stats/metrics.py
++++ b/src/quantlab/stats/metrics.py
+@@ -42,6 +42,68 @@ def newey_west(outcome: np.ndarray, regressors: np.ndarray, lags: int) -> tuple[
+     return beta, np.sqrt(np.diag(covariance))
+ 
+ 
++
++def guarded_regression(
++    outcome: np.ndarray, regressors: np.ndarray, lags: int, coefficient: int
++) -> dict[str, Any]:
++    y, x = np.asarray(outcome, dtype=float), np.asarray(regressors, dtype=float)
++    def unavailable(reason: str, beta: np.ndarray | None = None) -> dict[str, Any]:
++        return {"coefficients": None if beta is None else beta.tolist(),
++                "standard_error": None, "t_stat": None, "p_value": None, "reason": reason}
++    if y.ndim != 1 or x.ndim != 2 or len(y) != len(x) or len(y) <= x.shape[1]:
++        return unavailable("unaligned_or_insufficient_observations")
++    if not np.isfinite(x).all() or not np.isfinite(y).all():
++        return unavailable("nonfinite_observations")
++    if np.linalg.matrix_rank(x) < x.shape[1]:
++        return unavailable("rank_deficient_design")
++    stable_beta = np.linalg.lstsq(x, y, rcond=None)[0]
++    fitted = x @ stable_beta
++    residual_rms = np.linalg.norm(y - fitted) / np.sqrt(len(y))
++    scale = max(float(np.max(np.abs(y))), float(np.max(np.abs(fitted))))
++    if not np.isfinite(residual_rms) or not np.isfinite(scale):
++        return unavailable("numerically_unresolved_fit")
++    if residual_rms <= 64 * np.finfo(float).eps * scale:
++        return unavailable("zero_or_numerically_unresolved_residual_variance", stable_beta)
++    try:
++        beta, error = newey_west(y, x, min(lags, len(y) - 1))
++    except np.linalg.LinAlgError:
++        return unavailable("numerically_singular_design", stable_beta)
++    if not np.isfinite(beta).all():
++        return unavailable("numerically_unresolved_fit")
++    se = float(error[coefficient])
++    if not np.isfinite(se) or se <= 0:
++        return unavailable("invalid_standard_error", beta)
++    t = float(beta[coefficient] / se)
++    if not np.isfinite(t):
++        return unavailable("nonfinite_test_statistic", beta)
++    return {"coefficients": beta.tolist(), "standard_error": se, "t_stat": t,
++            "p_value": float(2 * stats.norm.sf(abs(t))), "reason": None}
++
++
++def benchmark_regression(result: BacktestResult, benchmark: BacktestResult, periods: float) -> dict[str, Any]:
++    dates, other = result.dates, benchmark.dates
++    # Each return describes a complete interval between consecutive dates. A date-only
++    # inner join would silently compare unlike intervals after a missing observation.
++    aligned = (
++        len(dates) == len(other) and len(dates) > 2
++        and not np.isnat(dates).any() and not np.isnat(other).any()
++        and np.all(dates[1:] > dates[:-1]) and np.all(other[1:] > other[:-1])
++        and np.array_equal(dates, other)
++    )
++    if not aligned:
++        return {"beta": None, "alpha_per_year": None, "alpha_t_stat": None,
++                "alpha_standard_error": None, "alpha_p_value": None,
++                "alpha_inference_reason": "unaligned_or_nonunique_return_intervals"}
++    excess = result.excess_returns
++    design = np.column_stack((np.ones(len(excess)), benchmark.excess_returns))
++    lags = int(np.ceil(1.3 * np.sqrt(len(excess))))
++    fit = guarded_regression(excess, design, lags, 0)
++    beta = fit["coefficients"]
++    return {"beta": None if beta is None else float(beta[1]),
++            "alpha_per_year": None if beta is None else float(beta[0] * periods),
++            "alpha_t_stat": fit["t_stat"], "alpha_standard_error": fit["standard_error"],
++            "alpha_p_value": fit["p_value"], "alpha_inference_reason": fit["reason"]}
++
+ def summarize(
+     result: BacktestResult, periods: float, benchmark: BacktestResult | None = None
+ ) -> dict[str, Any]:
+@@ -50,7 +112,7 @@ def summarize(
+     excess = result.excess_returns
+     path = drawdown_path(result.equity)
+     growth = result.equity[-1] / result.equity[0]
+-    invested = result.weights.sum(axis=1)
++    invested = result.exposure.sum(axis=1)
+     exposed = invested[1:]
+     held = exposed > 1e-9
+     trough = int(path.argmin())
+@@ -76,10 +138,5 @@ def summarize(
+         "expected_shortfall_5pct": float(np.sort(returns)[: max(1, int(0.05 * len(returns)))].mean()),
+     }
+     if benchmark is not None:
+-        design = np.column_stack((np.ones(len(excess)), benchmark.excess_returns))
+-        lags = int(np.ceil(1.3 * np.sqrt(len(excess))))
+-        beta, error = newey_west(excess, design, lags)
+-        out["beta"] = float(beta[1])
+-        out["alpha_per_year"] = float(beta[0] * periods)
+-        out["alpha_t_stat"] = float(beta[0] / error[0])
++        out.update(benchmark_regression(result, benchmark, periods))
+     return out
+diff --git a/src/quantlab/stats/regimes.py b/src/quantlab/stats/regimes.py
+index 9904d0a..4d247c6 100644
+--- a/src/quantlab/stats/regimes.py
++++ b/src/quantlab/stats/regimes.py
+@@ -45,7 +45,7 @@ def regime_table(
+     periods = data.periods_per_year
+     years = (strategy.dates[-1] - strategy.dates[0]).astype("timedelta64[D]").astype(int) / 365.25
+     mine, base = np.log1p(strategy.returns), np.log1p(hold.returns)
+-    weights = strategy.weights[1:].sum(axis=1)
++    weights = strategy.exposure[1:].sum(axis=1)
+     out = []
+     for name, labels in regime_labels(data).items():
+         inside = labels[start + 1 :]
+diff --git a/src/quantlab/sync.py b/src/quantlab/sync.py
+index d6a32f6..af13981 100644
+--- a/src/quantlab/sync.py
++++ b/src/quantlab/sync.py
+@@ -42,7 +42,8 @@ def sync(
+     reviews = ingest_reviews(con, paths, only_settled)
+     decisions: list[dict[str, Any]] = []
+     problem = None
+-    if network:
++    from .audit_safety import sealed
++    if network and not sealed(paths):
+         try:
+             decisions = record_decisions(con, paths, now)
+         except DataError as error:
+diff --git a/src/quantlab/templates/dashboard.html b/src/quantlab/templates/dashboard.html
+index 9501342..5824370 100644
+--- a/src/quantlab/templates/dashboard.html
++++ b/src/quantlab/templates/dashboard.html
+@@ -68,15 +68,18 @@ function table(head,rows){const t=el('table'),r=el('tr');head.forEach(h=>r.appen
+ function section(title,note){app.appendChild(el('h2',title));if(note)app.appendChild(el('p',note,'note'))}
+ function nothing(text){app.appendChild(add(el('div',null,'card'),el('p',text,'empty')))}
+ function link(text,href){const a=el('a',text);a.href=href;return a}
+-function resultRows(list){return list.map(r=>{const s=r.metrics.strategy||{},h=r.metrics.buy_and_hold||{},rev=r.reviews.length?r.reviews.map(v=>`${v.reviewer}: ${v.verdict.replace('_',' ')}`).join(', '):'None yet';
+- return [cell(link(r.name,r.report),'wide',`${r.id} · ${r.hypothesis_id}`),cell(r.conclusion,r.conclusion.startsWith('Confirmed')?'good':'',r.stage==='confirmatory'?'Confirmatory':'Exploratory'),cell(r.evidence_grade,'n'),cell(pct(s.cagr),'n',pct(h.cagr)),cell(num(s.sharpe),'n',num(h.sharpe)),cell(pct(s.max_drawdown,0),'n',pct(h.max_drawdown,0)),cell(r.p_value<.001?'<0.001':r.p_value.toFixed(3),'n'),cell(rev)]})}
+-const HEAD=[['Experiment'],['Conclusion'],['Grade','n'],['Return a year','n'],['Sharpe','n'],['Worst fall','n'],['p-value','n'],['Review']];
++const pnum=x=>x===null||x===undefined?'–':x<.001?'<0.001':x.toFixed(3);
++function resultRows(list){return list.map(r=>{const s=r.metrics.strategy||{},h=r.metrics.buy_and_hold||{},q=r.reporting||{},stat=q.statistics||{},m=stat.multiplicity||{},rep=q.reproduction||{},net=q.net_performance||{},ci=stat.confidence_interval;
++ const raw=stat.raw_two_sided_p,rev=(rep.reviews||[]).map(v=>v.reviewer+': '+v.verdict.replace('_',' ')+(v.reproduced?' (reproduced)':' (not reproduced)')).join(', ');
++ const sample=stat.primary_periods??'unknown';
++ return [cell(link(r.name,r.report),'wide',r.id+' · '+r.hypothesis_id+' · '+r.stage+(stat.timing_proxy?' · timing proxy':'')),cell(r.track,'wide',r.track_reason),cell(rep.status||'Not recorded','wide',rev),cell(stat.status||'Not recorded','wide','Raw '+pnum(raw)+'; BY '+pnum(m.by_adjusted_p)+'; Holm '+pnum(m.holm_adjusted_p)+'; '+(m.family_size??'?')+' ideas; selected '+(m.selected_run||'none')),cell(ci?num(ci[0],3)+' to '+num(ci[1],3):'–','wide',(stat.benchmark||'unknown')+'; observations: '+sample),cell(r.evidence_grade,'n'),cell(net.status||'unavailable','n','Costs '+pct(net.strategy_cost_per_year,3)),cell(pct(s.cagr),'n',pct(h.cagr)),cell(num(s.sharpe),'n',num(h.sharpe)),cell(pct(s.max_drawdown,0),'n',pct(h.max_drawdown,0)),cell((q.freshness||[]).join(' ')||'No carried marks identified in available metadata','wide')]})}
++const HEAD=[['Experiment'],['Track'],['Reproduction'],['Statistical evidence (current family)'],['Confidence interval (raw)'],['Grade','n'],['Net performance','n'],['Return a year','n'],['Sharpe','n'],['Worst fall','n'],['Data freshness']];
+ function draw(d){
+  app.replaceChildren();const c=d.accounting.counts,ex=d.results.filter(r=>r.track==='executable'),ref=d.results.filter(r=>r.track==='reference'),open=d.findings.filter(f=>f.decision==='open').length;
+- const st=el('div',null,'stats');[[c.received,'ideas received'],[d.accounting.tested_ideas,'ideas tested'],[ex.filter(r=>r.conclusion.startsWith('Confirmed')).length,'confirmed on fresh data'],[d.waiting_for_review.length+open,'reviews and findings waiting']].forEach(([n,t])=>st.appendChild(add(el('div'),el('b',String(n)),el('span',t))));app.appendChild(st);
++ const st=el('div',null,'stats');[[c.received,'ideas received'],[d.accounting.tested_ideas,'ideas tested'],[ex.filter(r=>r.reporting?.statistics?.status==='statistical evidence on fresh data; not a trading approval').length,'statistical evidence on fresh data'],[d.waiting_for_review.length+open,'reviews and findings waiting']].forEach(([n,t])=>st.appendChild(add(el('div'),el('b',String(n)),el('span',t))));app.appendChild(st);
+  section('Needs you');
+  if(!d.attention.length)nothing('Nothing right now.');else{const u=el('ul',null,'todo');d.attention.forEach(a=>{const li=add(el('li'),el('span',a.text));if(a.command)li.appendChild(el('code',a.command));u.appendChild(li)});app.appendChild(add(el('div',null,'card'),u))}
+- section('Tradable strategies',`Small gray numbers are buy and hold. Sharpe here uses daily returns. The p-value belongs to each experiment’s own main test, on monthly returns or on price moves after an event, before correction for ${plural(d.accounting.ideas_corrected_for,'idea')}. That correction only looks for rules that do better. A small p-value next to a loss means it did worse. Opening-range accounts are refilled every day, so their return is an index, not one account’s money.`);
++ section('Executable simulations (not approved strategies)',`Small gray numbers are buy and hold. Sharpe here uses daily returns. Raw p is two-sided; BY and Holm adjust selected hypothesis-stage results for ${plural(d.accounting.ideas_corrected_for,'idea')}. That correction only looks for rules that do better. A nonselected run has no run-level adjusted p. Reproduction, evidence and net performance are independent. This dashboard is current; exported reports freeze the state at completion. Opening-range accounts are refilled every day, so their return is an index, not one account’s money.`);
+  ex.length?app.appendChild(table(HEAD,resultRows(ex))):nothing('No finished experiments yet.');
+  d.overlaps.forEach(t=>app.appendChild(el('p',t,'note')));
+  if(ref.length){section('Reference only','Nobody could have traded these as shown: the price is an index, the fill used the price that gave the signal, or the orders were too large for the market. They never count as proof.');app.appendChild(table(HEAD,resultRows(ref)))}
+diff --git a/src/quantlab/templates/report.html b/src/quantlab/templates/report.html
+index af1ef98..6df0684 100644
+--- a/src/quantlab/templates/report.html
++++ b/src/quantlab/templates/report.html
+@@ -60,11 +60,11 @@ function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefine
+ function add(parent,...kids){for(const k of kids)parent.appendChild(k);return parent}
+ function sv(tag,at,text){const n=document.createElementNS(NS,tag);for(const k in at)n.setAttribute(k,at[k]);if(text!==undefined)n.textContent=text;return n}
+ const pct=(x,d=1)=>x===null||x===undefined?'–':(x*100).toFixed(d).replace('-','−')+'%';
+-const pts=(x,d=1)=>(x>0?'+':'')+(x*100).toFixed(d).replace('-','−')+' pts';
++const pts=(x,d=1)=>x===null||x===undefined?'–':(x>0?'+':'')+(x*100).toFixed(d).replace('-','−')+' pts';
+ const num=(x,d=2)=>{if(x===null||x===undefined)return '–';const t=x.toFixed(d);return (Number(t)===0?t.replace('-',''):t).replace('-','−')};
+-const sp=(x,d=2)=>(Number((x*100).toFixed(d))>0?'+':'')+pct(x,d);
+-const sgn=(x,d=2)=>(Number(x.toFixed(d))>0?'+':'')+num(x,d);
+-const pv=x=>x<0.001?'<0.001':x.toFixed(3);
++const sp=(x,d=2)=>x===null||x===undefined?'–':(Number((x*100).toFixed(d))>0?'+':'')+pct(x,d);
++const sgn=(x,d=2)=>x===null||x===undefined?'–':(Number(x.toFixed(d))>0?'+':'')+num(x,d);
++const pv=x=>x===null||x===undefined?'–':x<0.001?'<0.001':x.toFixed(3);
+ const NAMES={strategy:'Strategy',buy_and_hold:'Buy and hold',exposure_matched:'Same average exposure',volatility_matched:'Same volatility'};
+ const COLORS={strategy:'--s1',buy_and_hold:'--s2',exposure_matched:'--s3'};
+ function table(head,rows){const t=el('table'),h=el('tr');head.forEach(x=>h.appendChild(el('th',x)));t.appendChild(add(el('thead'),h));const b=el('tbody');rows.forEach(r=>{const tr=el('tr');r.forEach((c,i)=>tr.appendChild(el('td',c,r.bold&&i>=0?'key':'')));b.appendChild(tr)});t.appendChild(b);const w=el('div',null,'scroll');w.appendChild(t);return w}
+@@ -113,12 +113,28 @@ const RIVAL=I.primary_benchmark||'buy and hold',ORDERS=V.engine==='orders',money
+ const EVENTS=I.primary_unit==='return',INDEX=!!V.funding,MS=I.monthly_sharpe;
+ const late=MONTHLY&&V.sensitivity.fill&&V.sensitivity.fill.rows.find(r=>r.fill==='next_close');
+ if(E.track==='reference')app.appendChild(add(el('div',null,'reference'),el('strong','Reference history, not a tradable result'),document.createTextNode(`Nobody could have earned these returns as shown: ${E.track_reason}. It never counts as proof that a strategy works.${late?` Waiting one month to trade gives ${pct(late.cagr,2)} a year and a worst fall of ${pct(late.max_drawdown)}.`:''}`)));
+-const vb=el('div',null,'verdict');add(vb,el('strong',{supported:E.evidence_grade==='A'||E.evidence_grade==='B'?'Supported':EVENTS?'A pattern in old data, not proven':'Better than buy and hold, but on old data',contradicted:'Contradicted',inconclusive:'Inconclusive'}[V.verdict.code].replace('buy and hold',RIVAL==='buy and hold'?RIVAL:'its comparison')),el('p',`${V.verdict.text} ${EVENTS?`Difference ${sp(P.difference)}, ${LV} interval ${sp(P.low)} to ${sp(P.high)}`:`Sharpe difference on monthly returns ${sgn(P.difference)}, ${LV} interval ${sgn(P.low)} to ${sgn(P.high)}`}, two-sided p ${P.p_value<0.001?'< 0.001':'= '+pv(P.p_value)}.${V.verdict.code==='supported'?' This p-value does not yet allow for the other ideas that were tested. The dashboard does.':''}${M.strategy.cagr<0?` ${EVENTS?'Trading it':'It'} lost ${pct(-M.strategy.cagr,1)} a year.`:''}`));app.appendChild(vb);
++const vb=el('div',null,'verdict');
++add(vb,el('strong','Raw main-test verdict: '+V.verdict.code),el('p',V.verdict.text));
++app.appendChild(vb);
++const view=R.reporting;
++if(view){
++ const stat=view.statistics,m=stat.multiplicity,net=view.net_performance,ci=stat.confidence_interval,interval=ci?num(ci[0],4)+' to '+num(ci[1],4):'undefined';
++ app.appendChild(el('h2','Reproduction, evidence and performance (separate)'));
++ app.appendChild(card(table(['Measure','Completion snapshot'],[
++  ['Reproduction',view.reproduction.status+' (not proof of an edge)'],
++  ['Statistical evidence',stat.status+'; '+stat.stage+'; '+stat.track],
++  ['Raw test', (EVENTS?'Event-return difference':'Sharpe difference on monthly returns')+' vs '+stat.benchmark+'; p '+pv(stat.raw_two_sided_p)+'; '+(stat.confidence_level===null?'':pct(stat.confidence_level,0)+' interval ')+interval+'; observations '+(stat.primary_periods??'unknown')],
++  ['Multiplicity',m.family_size+' ideas; selected '+(m.selected_run||'none')+'; selection p '+pv(m.selection_adjusted_p)+'; BY '+pv(m.by_adjusted_p)+'; Holm '+pv(m.holm_adjusted_p)+'; alpha '+num(m.family_alpha,3)],
++  ['Net performance',net.status+'; '+pct(net.strategy_cagr,2)+' per year; costs '+pct(net.strategy_cost_per_year,3)+' per year; '+net.basis],
++ ])));
++ app.appendChild(el('p','Immutable completion snapshot from '+view.as_of+'. The current dashboard recomputes selection/corrections and shows later reviews. A reproduced or statistically significant result is not a trading approval.'));
++}else app.appendChild(el('p','Legacy report: independent reproduction and multiplicity-adjusted evidence are not frozen here. See the current dashboard.'));
++if(E.name.toLowerCase().includes('proxy'))app.appendChild(el('p','Timing proxy: not a direct test of the original signal.'));
+ app.appendChild(el('h2','Results after costs'));
+ const order=['strategy','buy_and_hold','exposure_matched','volatility_matched'];
+ const line=(label,f,bold)=>{const r=[label,...order.map(k=>f(M[k]))];r.bold=bold;return r};
+ app.appendChild(card(table(['',...order.map(k=>NAMES[k]+(k==='exposure_matched'||k==='volatility_matched'?` (${pct(V.benchmark_weights[k],0)} invested)`:''))],[
+- line('Return a year',m=>pct(m.cagr,2)),line('Volatility a year',m=>pct(m.volatility)),line(`Sharpe ratio, ${BASIS}`,m=>num(m.sharpe)),...(MS&&!MONTHLY?[[`Sharpe ratio, monthly returns${EVENTS?'':' (used by the main test)'}`,...order.map(k=>num(MS[k]))]]:[]),line(`Sortino ratio, ${BASIS}`,m=>num(m.sortino)),line('Worst fall from a peak',m=>pct(m.max_drawdown)),line('Longest time below a peak',m=>(m.longest_underwater_days/365.25).toFixed(1)+' yrs'),line('Average exposure',m=>pct(m.average_exposure,0)),line('One-way turnover a year',m=>pct(m.turnover_one_way_per_year,0)),line('Cost a year',m=>pct(m.cost_drag_per_year,3)),(()=>{const m=M.strategy;return ['Alpha vs buy and hold (t-stat)',`${pct(m.alpha_per_year,2)} (${num(m.alpha_t_stat,1)})`,'–','–','–']})()])));
++ line('Return a year',m=>pct(m.cagr,2)),line('Volatility a year',m=>pct(m.volatility)),line(`Sharpe ratio, ${BASIS}`,m=>num(m.sharpe)),...(MS&&!MONTHLY?[[`Sharpe ratio, monthly returns${EVENTS?'':' (used by the main test)'}`,...order.map(k=>num(MS[k]))]]:[]),line(`Sortino ratio, ${BASIS}`,m=>num(m.sortino)),line('Worst fall from a peak',m=>pct(m.max_drawdown)),line('Longest time below a peak',m=>(m.longest_underwater_days/365.25).toFixed(1)+' yrs'),line('Average exposure',m=>pct(m.average_exposure,0)),line('One-way turnover a year',m=>pct(m.turnover_one_way_per_year,0)),line('Cost a year',m=>pct(m.cost_drag_per_year,3)),line('Alpha vs buy and hold (t-stat)',m=>m.alpha_t_stat===undefined?'–':pct(m.alpha_per_year,2)+' ('+num(m.alpha_t_stat,1)+'; p '+pv(m.alpha_p_value)+')'+(m.alpha_inference_reason?' — '+m.alpha_inference_reason:''))])));
+ if(INDEX){const f=V.funding;app.appendChild(el('p',`This account starts every day with the same ${money(E.spec.execution.initial_capital)}, so the yearly return, the growth line and the worst fall below are an index of its daily returns, not the money of one account. In dollars the trades made ${f.net_result_dollars<0?'a loss':'a gain'} of ${money(Math.abs(f.net_result_dollars))} in total. Keeping the account at its size took up to ${money(f.most_money_added_dollars)} of new money.`))}
+ const lines=['strategy','buy_and_hold','exposure_matched'];
+ app.appendChild(el('h2',INDEX?'Index of daily returns, starting at $1':'Growth of $1'));
+@@ -133,12 +149,12 @@ if(I.event_study){const G=I.event_study,ev=r=>r.difference===null||r.difference=
+ app.appendChild(el('h2',`The ${G.horizon_days} days after each event`));app.appendChild(el('p',`Moves are measured in the direction of the crossing, ${G.price}. An event is known when its day ends. There are ${P.first_events} crossings and ${P.second_events} failed approaches.`));
+ app.appendChild(card(table(['','After a crossing','After a failed approach','Difference','p-value'],[...G.directions.map(r=>[`${r.direction[0].toUpperCase()+r.direction.slice(1)}`,`${av(r.first_average)} (${r.first_events??'–'})`,`${av(r.second_average)} (${r.second_events??'–'})`,...ev(r).slice(0,2)]),...G.other_horizons.map(r=>[`${r.horizon_days} day${r.horizon_days===1?'':'s'} instead`,av(r.first_average),av(r.second_average),...ev(r).slice(0,2)]),...G.other_blocks.map(r=>[`Blocks of ${r.block_days} days in the test`,av(r.first_average),av(r.second_average),...ev(r).slice(0,2)])])));
+ app.appendChild(card(table(['By period','After a crossing','After a failed approach','Difference'],G.periods.map(r=>[`${r.first} to ${r.last}`,`${av(r.first_average)} (${r.first_events})`,`${av(r.second_average)} (${r.second_events})`,av(r.difference)]))));
+-const K=G.likeness,mv=K.move_before_the_event,vo=K.volatility_of_30_days;app.appendChild(el('p',`The two kinds of event are not alike: before a crossing the price had already moved ${sp(mv.crossing_average,1)} in that direction over ${G.horizon_days} days, before a failed approach ${sp(mv.failed_average,1)}. Daily volatility was ${pct(vo.crossing_average)} and ${pct(vo.failed_average)}. Allowing for both, the difference is ${sp(G.adjusted_for_likeness.difference)} (t = ${num(G.adjusted_for_likeness.t_stat,1)}).`))}
++const K=G.likeness,mv=K.move_before_the_event,vo=K.volatility_of_30_days;app.appendChild(el('p',`The two kinds of event are not alike: before a crossing the price had already moved ${sp(mv.crossing_average,1)} in that direction over ${G.horizon_days} days, before a failed approach ${sp(mv.failed_average,1)}. Daily volatility was ${pct(vo.crossing_average)} and ${pct(vo.failed_average)}. Allowing for both, the difference is ${sp(G.adjusted_for_likeness.difference)} (t = ${num(G.adjusted_for_likeness.t_stat,1)}; p = ${pv(G.adjusted_for_likeness.p_value)}).${G.adjusted_for_likeness.reason?' Reason: '+G.adjusted_for_likeness.reason+'.':''}`))}
+ app.appendChild(el('h2','Is the difference real?'));
+ const tests=[EVENTS?['Main test: does price go further after a crossing than after a failed approach? (two-sided)',`${sp(P.difference)} (${sp(P.low)} to ${sp(P.high)})`,pv(P.p_value)]:[`Main test: is the Sharpe ratio different from ${RIVAL}? (two-sided)`,`${sgn(P.difference)} (${sgn(P.low)} to ${sgn(P.high)})`,pv(P.p_value)]];if(I.signal_shift_test)tests.push(['Does the timing beat the same signals moved to other dates? (one-sided)',`${num(I.signal_shift_test.observed_sharpe)} vs ${num(I.signal_shift_test.average_sharpe_of_shifted_signals)} average`,pv(I.signal_shift_test.p_value)]);
+ (I.no_trend_simulations||[]).forEach(t=>tests.push([t.method==='shuffle'?'Does it beat shuffled markets? (one-sided; passes too easily on long histories)':'Does it beat fake markets with the same volatility and no trends? (one-sided)',`${sgn(t.observed_sharpe_difference)} vs ${sgn(t.average_without_trends)} average`,pv(t.p_value)]));
+ if(I.time_matched_control){const t=I.time_matched_control;tests.push([`Do its trades beat the same clock times on other days? (one-sided, before costs, ${t.trades} trades)`,`${bp(t.average_move_bps)} vs ${bp(t.average_move_on_other_days_bps)} hundredths of a percent a trade`,pv(t.p_value)])}
+-if(I.clock_control){const t=I.clock_control;tests.push([`Do its trades beat the same rule bought at the same clock times on other days, after all costs? (one-sided, ${t.trades.toLocaleString('en-US')} trades)`,`${bp(t.average_net_return_bps)} vs ${bp(t.average_on_other_days_bps)} hundredths of a percent a trade`,pv(t.p_value)])}
++if(I.clock_control){const t=I.clock_control;tests.push(['Clock control after costs: '+(t.trades??'unknown')+' completed baseline trades; '+(t.p_value_reason||'compare paired sessions'),bp(t.average_net_return_bps)+' vs '+bp(t.average_on_other_days_bps)+' bps/trade; paired difference '+bp(t.average_paired_difference_bps),pv(t.p_value)])}
+ if(I.clock_price_diagnostic){const t=I.clock_price_diagnostic;tests.push([`Diagnostic only: price change between the first and last minute of each trade, against the same clock times on other days (no costs or sizes, and the exit time was set by what happened after the entry)`,`${bp(t.average_move_bps)} vs ${bp(t.average_move_on_other_days_bps)} hundredths of a percent a trade`,pv(t.p_value)])}
+ if(I.placebo)tests.push([`Does it beat ${I.placebo.versions} placebo versions: ${I.placebo.name}? (one-sided)`,`${num(I.placebo.observed_sharpe)} vs ${num(I.placebo.average_sharpe)} average`,pv(I.placebo.p_value)]);
+ if(I.timing_tests_omitted&&!ORDERS)tests.push(['Timing simulations',I.timing_tests_omitted,'–']);
+@@ -172,7 +188,8 @@ app.appendChild(el('h2','By period'));
+ app.appendChild(card(table(['Period','Strategy a year','Buy and hold a year','Strategy Sharpe','Buy and hold Sharpe'],V.subperiods.map(p=>[`${p.first} to ${p.last}`,pct(p.strategy_cagr),pct(p.buy_and_hold_cagr),num(p.strategy_sharpe),num(p.buy_and_hold_sharpe)]))));
+ const yr=el('details');yr.appendChild(el('summary','Every calendar year'));yr.appendChild(card(table(['Year','Strategy','Buy and hold','Same average exposure'],V.calendar_years.map(y=>[String(y.year),pct(y.strategy),pct(y.buy_and_hold),pct(y.exposure_matched)]))));app.appendChild(yr);
+ if(V.walk_forward){const w=V.walk_forward;app.appendChild(el('h2','Walk-forward: picking the length as you go'));app.appendChild(el('p',`From ${w.first_unseen_date}, the length was chosen again and again using only the past.`));app.appendChild(card(table(['','Return a year','Sharpe','Worst fall'],[['Tuned as it went',pct(w.tuned.cagr),num(w.tuned.sharpe),pct(w.tuned.max_drawdown)],['Fixed rule',pct(w.fixed_rule.cagr),num(w.fixed_rule.sharpe),pct(w.fixed_rule.max_drawdown)],['Buy and hold',pct(w.buy_and_hold.cagr),num(w.buy_and_hold.sharpe),'–']])))}
+-app.appendChild(el('h2','Assumptions and limits'));const ul=el('ul');E.spec.notes.forEach(t=>ul.appendChild(el('li',t)));const cf=((R.data.cash_notes||{}).months_carried_forward||[]).filter(m=>m<=V.window.last.slice(0,7));if(cf.length)ul.appendChild(el('li',`The Treasury bill rate for ${cf.length===1?cf[0]:cf[0]+' to '+cf[cf.length-1]} was not published yet. The rate of ${R.data.cash_notes.bill_last_month} is used instead.`));if(V.size_check&&V.size_check.largest_order_as_share_of_average_day!==undefined)ul.appendChild(el('li',`Size check: the largest order is ${pct(V.size_check.largest_order_as_share_of_average_day,V.size_check.verified?4:0)} of a normal day's volume. Fills here ignore order size, which is ${V.size_check.verified?'fair at that size':'not fair at that size'}.`));app.appendChild(ul);
++if((D.diagnostic_lines||[]).length){const det=el('details');det.appendChild(el('summary','Comparator and shift diagnostics'));(D.diagnostic_lines||[]).forEach(t=>det.appendChild(el('p',t)));app.appendChild(det)}
++app.appendChild(el('h2','Assumptions and limits'));const ul=el('ul');E.spec.notes.forEach(t=>ul.appendChild(el('li',t)));(D.freshness||[]).forEach(t=>ul.appendChild(el('li',t)));if(V.size_check&&V.size_check.largest_order_as_share_of_average_day!==undefined)ul.appendChild(el('li',`Size check: the largest order is ${pct(V.size_check.largest_order_as_share_of_average_day,V.size_check.verified?4:0)} of a normal day's volume. Fills here ignore order size, which is ${V.size_check.verified?'fair at that size':'not fair at that size'}.`));app.appendChild(ul);
+ const rep=el('details');rep.appendChild(el('summary','How to reproduce this run'));const rc=el('div',null,'card');[['Command',`quantlab reproduce ${R.run_id}`],['Result hash',R.result_sha256],['Specification hash',E.spec_sha256],['Price data',`${R.data.asset.provider} ${R.data.asset.symbol}, ${R.data.asset.first_date} to ${R.data.asset.last_date}, ${R.data.asset.sha256}`],['Cash data',`${R.data.cash.provider} ${R.data.cash.symbol}, ${R.data.cash.sha256}`],['Code hash',R.environment.code_sha256],['Look-ahead audit',V.checks.lookahead.passed?`passed at ${V.checks.lookahead.truncation_points_checked} dates`:'failed'],['Two engines agree',`largest gap ${(R.diagnostics?R.diagnostics.engine_gap:V.checks.engines_agree.largest_relative_gap).toExponential(1)}`]].forEach(([a,b])=>{const p=el('p');p.appendChild(el('strong',a+': '));p.appendChild(el('code',b));rc.appendChild(p)});rep.appendChild(rc);app.appendChild(rep);
+ document.title=E.name+' · QuantLab';
+ </script>
+diff --git a/tests/test_audit_minute_exposure.py b/tests/test_audit_minute_exposure.py
+new file mode 100644
+index 0000000..4a90962
+--- /dev/null
++++ b/tests/test_audit_minute_exposure.py
+@@ -0,0 +1,114 @@
++from dataclasses import replace
++from types import SimpleNamespace
++
++import numpy as np
++import pytest
++
++from quantlab.engine.orders import Fill, Liquidity, buy, minute_exposure, minute_tape, sell
++from quantlab.engine.session import Book, SessionRun
++from quantlab.order_analysis import Desk, _closed_returns, _shift_outcome, average_exposure, exposure_matched
++from test_order_engine import FREE, flat_day, order_spec, tape_of, world
++
++
++def events(bars, quantity, marks, fee=0):
++    bars, quantity, marks = np.array(bars), np.array(quantity), np.array(marks)
++    return bars, quantity, -quantity * marks - np.abs(quantity) * marks * fee
++
++
++def test_partial_fill_minute_start_weights_and_residual_inventory():
++    fills = [events([0, 1, 2, 4], [2, 3, -1, -4], [10] * 4)]
++    exposure, cash, held = minute_exposure(np.full(5, 10.0), 0, 100.0, 0.0, fills)
++    assert exposure == pytest.approx(np.mean([0, .2, .5, .4, .4])) == pytest.approx(.3)
++    assert cash == pytest.approx(100) and held == pytest.approx(0)
++    delayed = [events([0, 1, 2], [2, 3, -1], [10] * 3)]
++    mean, cash, held = minute_exposure(np.full(5, 10.0), 0, 100.0, 0.0, delayed)
++    assert mean == pytest.approx(.3) and held == pytest.approx(4) and cash == pytest.approx(60)
++    # Independent calculation from chronological events, including a same-minute
++    # buy and sell. Mark exposure before fills and retain the executed P&L.
++    prices = [10, 11, 9, 10, 12]
++    events_by_bar = {0: [(2, 10)], 1: [(3, 11), (-1, 11)], 3: [(-2, 10)]}
++    money, quantity, independent_weights = 100., 0., []
++    independent_events = []
++    for t, mark in enumerate(prices):
++        independent_weights.append(quantity * mark / (money + quantity * mark))
++        for amount, fill_price in events_by_bar.get(t, []):
++            quantity += amount
++            money -= amount * fill_price + abs(amount * fill_price) * .01
++            independent_events.append(events([t], [amount], [fill_price], .01))
++    mean, cash, held = minute_exposure(np.array(prices), 0, 100.0, 0.0, independent_events)
++    assert mean == pytest.approx(np.mean(independent_weights))
++    assert cash == pytest.approx(money) and held == pytest.approx(quantity)
++
++
++def test_inventory_gap_and_opening_weight_gross_return():
++    # 20% of opening NAV invested; asset appreciates 10% without fills.
++    exposure, cash, held = minute_exposure(np.array([10.0]), 0, 80, 2, [])
++    assert exposure == pytest.approx(.2)
++    assert (cash + held * 11) / (cash + held * 10) - 1 == pytest.approx(.02)
++    # A carried mark can value inventory but cannot itself be a fill.
++    tape = replace(tape_of([10, 10, 10, 10], [0, 0, 3, 0]), open_mark=np.full(4, 10.0))
++    rules = Liquidity(max_participation=None, latency_bars=0, fee_tiers=((0, 0),), **FREE)
++    assert buy(tape, 0, 4, 50., 0., 0., rules, 0.).bars.tolist() == [2]
++    assert sell(tape, 0, 4, 5., 0., 0., rules).bars.tolist() == [2]
++    assert len(buy(tape, 0, 2, 50., 0., 0., rules, 0.).bars) == 0
++    assert len(sell(tape, 0, 2, 5., 0., 0., rules).bars) == 0
++    missing = tape_of([np.nan, 0, 10], [100, 100, 100])
++    for capped in (rules, replace(rules, max_participation=.1)):
++        assert buy(missing, 0, 3, 50., 0., 0., capped, 0.).bars.tolist() == [2]
++        assert sell(missing, 0, 3, 5., 0., 0., capped).bars.tolist() == [2]
++
++
++def test_session_book_replays_actual_amounts_not_final_quantity():
++    data, minutes = world([flat_day(10.) for _ in range(35)])
++    rules = Liquidity(fee_tiers=((0, 0),), **FREE)
++    tape = minute_tape(data, minutes, rules)
++    book = Book(data, tape, 31, 100., False)
++    start = 32 * 1440
++    entry = Fill(np.array([start, start + 1]), np.array([2., 3.]), np.array([10., 10.]), np.zeros(2))
++    exit = Fill(np.array([start + 2, start + 4]), np.array([1., 4.]), np.array([10., 10.]), np.zeros(2))
++    book.book(1, entry, 0., 0.)
++    book.book(-1, exit, 0., 0.)
++    book.settle(33)
++    assert book.exposed[1] == pytest.approx(1.5 / 1440)
++    assert book.marked[1] == 0.
++    assert book.equity[1] == pytest.approx(100.)
++
++
++def test_comparator_rebuilds_own_costs_and_matches_realized_weight():
++    data, minutes = world([flat_day(10.) for _ in range(40)])
++    plan = order_spec()
++    plan["execution"]["initial_capital"] = 1000
++    plan["liquidity"] = {**plan["liquidity"], "impact_coefficient": 0., "half_spread_bps": 0., "fee_tiers": [[0, 40]],
++                         "minimum_order": 0., "rebalance_band": 0., "max_participation": None, "latency_bars": 5}
++    desk = Desk(plan, data, minutes)
++    desk.start = 31
++    strategy = desk.hold(weight=.2).result
++    matched, info = exposure_matched(desk, strategy)
++    assert info["kind"].startswith("full-sample descriptive")
++    assert info["matched_within_tolerance"] and abs(info["match_error"]) <= 1e-4
++    assert average_exposure(matched) == pytest.approx(average_exposure(strategy), abs=1e-4)
++    assert matched.costs.sum() > 0 and matched.traded.sum() > 0
++    assert np.array_equal(matched.dates, strategy.dates)
++    assert matched.equity[-1] < matched.equity[0]
++
++
++def test_shift_denominators_use_completed_positions_and_preserve_attempts():
++    values = SimpleNamespace(dates=np.arange(3))
++    run = SessionRun(values, trades=[
++        {"session_open": 100, "spent": 10., "received": 11., "fees": .1, "closed": True},
++        {"session_open": 200, "spent": 10., "received": 0., "fees": .1, "closed": False},
++    ], session_outcomes=[
++        {"session_open": 100, "eligible": True, "attempts": 2, "entered": 1, "completed": 1, "residual_quantity": 0., "reasons": ["unfilled"]},
++        {"session_open": 200, "eligible": True, "attempts": 1, "entered": 1, "completed": 0, "residual_quantity": 1., "reasons": ["residual_inventory"]},
++        {"session_open": 300, "eligible": True, "attempts": 1, "entered": 0, "completed": 0, "residual_quantity": 0., "reasons": ["unfilled"]},
++    ])
++    place = {100: 0, 200: 1, 300: 2}
++    outcome = _shift_outcome(run, place, np.array([1, 1, 1]), 0)
++    assert outcome["entry_attempts"] == 4
++    assert outcome["positions_entered"] == 2
++    assert outcome["completed_trades"] == 1
++    assert outcome["completed_sessions"] == [0]
++    assert outcome["missed_scheduled_sessions"] == [2]
++    assert outcome["residual_inventory"] == [{"session": 1, "quantity": 1.}]
++    assert outcome["reasons"]["unfilled"] == [0, 2]
++    assert _closed_returns(run, place) == {0: pytest.approx(.09)}
+diff --git a/tests/test_regression_integrity.py b/tests/test_regression_integrity.py
+new file mode 100644
+index 0000000..79c4538
+--- /dev/null
++++ b/tests/test_regression_integrity.py
+@@ -0,0 +1,65 @@
++from dataclasses import replace
++import json
++
++import numpy as np
++import pytest
++
++from quantlab.engine.types import BacktestResult
++from quantlab.stats.metrics import benchmark_regression, guarded_regression, newey_west, summarize
++
++
++def path(returns):
++    n = len(returns) + 1
++    return BacktestResult(np.arange(n).astype("timedelta64[D]") + np.datetime64("2000-01-01"),
++                          np.r_[1., np.cumprod(1 + returns)], np.ones(n),
++                          np.ones((n, 1)), np.zeros(n), np.zeros(n))
++
++
++def test_identical_760_observations():
++    x = np.random.default_rng(50).normal(.0002, .005, 760)
++    same = path(x)
++    got = summarize(same, 252, same)
++    assert got["alpha_t_stat"] is None and got["alpha_p_value"] is None
++    assert got["alpha_inference_reason"] == "zero_or_numerically_unresolved_residual_variance"
++    assert got["beta"] == pytest.approx(1)
++    assert got["alpha_per_year"] == pytest.approx(0, abs=1e-12)
++    json.dumps(got, allow_nan=False)
++
++
++@pytest.mark.parametrize("affine_noise", [0., 1e-18])
++def test_affine_and_unresolved_variance(affine_noise):
++    x = np.linspace(-.04, .04, 760)
++    y = .005 + 2*x + affine_noise*np.random.default_rng(2).normal(size=len(x))
++    got = guarded_regression(y, np.c_[np.ones(len(x)), x], 35, 0)
++    assert got["t_stat"] is None and got["p_value"] is None
++    assert got["coefficients"] == pytest.approx([.005, 2.])
++    assert got["reason"] == "zero_or_numerically_unresolved_residual_variance"
++
++
++def test_rank_failure_and_date_alignment():
++    x = np.ones(50)
++    got = guarded_regression(np.arange(50.), np.c_[x, x], 8, 0)
++    assert got["reason"] == "rank_deficient_design"
++    assert got["coefficients"] is None and got["t_stat"] is None
++    a = path(np.random.default_rng(42).normal(0, .01, 60))
++    for dates in (a.dates + np.timedelta64(1, "D"), np.r_[a.dates[:2], a.dates[1:-1]]):
++        b = replace(a, dates=dates)
++        got = benchmark_regression(a, b, 252)
++        assert got["alpha_inference_reason"] == "unaligned_or_nonunique_return_intervals"
++        assert got["alpha_t_stat"] is None and got["alpha_p_value"] is None
++
++
++def test_noisy_fit_preserves_hac_estimates():
++    rng = np.random.default_rng(37)
++    x = rng.normal(0, .01, 760)
++    a, b = path(.002 + .8*x + rng.normal(0, .003, 760)), path(x)
++    design = np.c_[np.ones(760), b.excess_returns]
++    lags = int(np.ceil(1.3 * np.sqrt(760)))
++    beta, error = newey_west(a.excess_returns, design, lags)
++    got = benchmark_regression(a, b, 252)
++    assert got["alpha_inference_reason"] is None
++    assert got["beta"] == pytest.approx(beta[1], abs=1e-14)
++    assert got["alpha_per_year"] == pytest.approx(beta[0]*252, abs=1e-14)
++    assert got["alpha_t_stat"] == pytest.approx(beta[0]/error[0], abs=1e-12)
++    assert 0 <= got["alpha_p_value"] <= 1
++    json.dumps(got, allow_nan=False)
+diff --git a/tests/test_reporting_audit_20261226.py b/tests/test_reporting_audit_20261226.py
+new file mode 100644
+index 0000000..7b09890
+--- /dev/null
++++ b/tests/test_reporting_audit_20261226.py
+@@ -0,0 +1,111 @@
++import csv
++import json
++import re
++
++import numpy as np
++import pytest
++
++from conftest import batch, idea, spec
++from quantlab.accounting import idea_report, latest_runs
++from quantlab.data.cash import growth_from_monthly_bill
++from quantlab.data.minutes import carried_mark_summary
++from quantlab.dashboard import build_state, page
++from quantlab.experiment import register, run
++from quantlab.intake import submit
++from quantlab.report import freshness_lines, markdown
++from quantlab.reporting import evidence_summary, net_performance
++from quantlab.reviews import import_review
++
++
++def test_stale_mark_age_counts_unknown_leading_and_trailing():
++    assert carried_mark_summary(np.array([0., 0., 1., 0., 0., 2., 0.])) == {
++        "carried_minutes": 5, "max_known_age_minutes": 2,
++        "leading_age_unknown_minutes": 2,
++        "age_basis": "minutes after the latest positive-volume source bar",
++    }
++    assert carried_mark_summary(np.zeros(3))["max_known_age_minutes"] is None
++    assert carried_mark_summary(np.ones(3))["max_known_age_minutes"] == 0
++
++
++def test_cash_rate_carry_age_is_visible_in_export():
++    days = np.array(["2020-01-30", "2020-02-29", "2020-03-31"], dtype="datetime64[D]")
++    _, note = growth_from_monthly_bill(days, np.array(["2020-01"], dtype="datetime64[M]"), np.array([.001]))
++    assert note["carried_month_details"] == [
++        {"month": "2020-02", "source_month": "2020-01", "age_months": 1},
++        {"month": "2020-03", "source_month": "2020-01", "age_months": 2},
++    ]
++    report = {"data": {"cash_notes": note, "cash": {"provider": "test", "symbol": "T-BILL"}},
++              "result": {"window": {"data_first": "2020-01-30", "last": "2020-03-31"}}}
++    assert "2020-03 (2 months old)" in freshness_lines(report)[0]
++    assert "test T-BILL" in freshness_lines(report)[0]
++
++
++def test_reproduction_evidence_and_loss_are_independent():
++    metrics = {"strategy": {"cagr": -.0076, "cost_drag_per_year": .01}, "buy_and_hold": {"cagr": .03}}
++    assert net_performance(metrics, "executable")["status"] == "loss"
++    assert "not executable" in net_performance(metrics, "reference")["basis"]
++
++
++def test_reporting_state_matches_frozen_export_until_review_or_family_changes(seeded_lab):
++    con, paths = seeded_lab["con"], seeded_lab["paths"]
++    # conftest mocks every source, and paths is a fresh synthetic directory.
++    run_id = run(con, paths, register(con, paths, spec(sensitivity={}), today="2015-06-01")["id"])
++    folder = paths.reports / run_id
++    report = json.loads((folder / "report.json").read_text())
++    frozen = report["reporting"]
++    state = build_state(con, paths)
++    current = state["results"][0]["reporting"]
++    assert frozen["statistics"] == current["statistics"]
++    assert frozen["net_performance"] == current["net_performance"]
++    assert "no independent reproduction" in frozen["reproduction"]["status"]
++    assert frozen["statistics"]["multiplicity"]["family_size"] == 1
++    md = (folder / "report.md").read_text()
++    assert "Raw main-test verdict" in md and "Reproduction (" in md and "Net economic performance:" in md
++    assert "BY =" in md and "Holm =" in md
++    report["result"]["metrics"]["exposure_matched"].update(
++        alpha_t_stat=None, alpha_p_value=None,
++        alpha_inference_reason="zero_or_numerically_unresolved_residual_variance"
++    )
++    assert "Same average exposure: Secondary alpha regression" in markdown(report)
++    assert "zero_or_numerically_unresolved_residual_variance" in markdown(report)
++    html = (folder / "report.html").read_text()
++    embedded = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', html, re.S).group(1))
++    assert embedded["report"]["reporting"] == frozen
++    assert "strategy_exposure" in next(csv.reader((folder / "series.csv").open()))
++    state_html = page(state)
++    snapshot = json.loads(re.search(r'<script type="application/json" id="state">(.*?)</script>', state_html, re.S).group(1))
++    assert snapshot["results"][0]["reporting"] == current
++    unchanged = (folder / "report.json").read_bytes()
++    review = {"schema_version": "1.0", "reviewer": "codex", "run_id": run_id,
++              "result_sha256": report["result_sha256"], "verdict": "request_changes",
++              "reproduced": True, "summary": "Synthetic reproduction, not an endorsement.",
++              "findings": []}
++    import_review(con, json.dumps(review).encode(), "synthetic.json")
++    changed = build_state(con, paths)["results"][0]["reporting"]
++    assert changed["reproduction"]["status"] == "independent reproduction reported"
++    assert changed["reproduction"]["reviews"][0]["verdict"] == "request_changes"
++    assert (folder / "report.json").read_bytes() == unchanged
++
++
++def test_adjusted_p_is_only_attributed_to_selected_run(seeded_lab):
++    con, paths = seeded_lab["con"], seeded_lab["paths"]
++    rid = run(con, paths, register(con, paths, spec(sensitivity={}), today="2015-06-01")["id"])
++    r = latest_runs(con)[0]
++    account = idea_report(con)
++    selected = account["ideas"][0]
++    selected.update(by=.402, holm=.402, p_value=.0103, survives=False)
++    account["ideas_corrected_for"] = 39
++    primary = {"p_value": .0103, "difference": .0263, "low": .001, "high": .056, "alpha": .05}
++    ev = evidence_summary(con, r, account, primary)["statistics"]
++    assert ev["raw_two_sided_p"] == .0103 and ev["multiplicity"]["holm_adjusted_p"] == .402
++    assert ev["status"] == "does not survive multiplicity correction"
++    assert ev["multiplicity"]["family_size"] == 39
++    selected["best_run"] = "R-other"
++    ev = evidence_summary(con, r, account, primary)["statistics"]
++    assert ev["multiplicity"]["holm_adjusted_p"] is None
++    assert ev["status"] == "not selected for hypothesis-stage correction"
++    ev = evidence_summary(con, r, account, {**primary, "p_value": None})["statistics"]
++    assert ev["status"] == "primary test undefined" and ev["multiplicity"]["by_adjusted_p"] is None
++    ev = evidence_summary(con, {**r, "track": "reference"}, account, primary)["statistics"]
++    assert ev["status"] == "reference only; excluded from evidence"
++
+diff --git a/tests/test_sealed_audit.py b/tests/test_sealed_audit.py
+new file mode 100644
+index 0000000..5679574
+--- /dev/null
++++ b/tests/test_sealed_audit.py
+@@ -0,0 +1,37 @@
++from datetime import date
++import pytest
++from quantlab.audit_safety import check_asset_window
++from quantlab.data.providers import DataError
++from quantlab.data.store import fetch, restore
++from quantlab.risk_study import risk_verdict
++from quantlab.experiment import execution_track
++
++
++def test_seal_blocks_missing_download_and_quarantined_asset(lab):
++    paths, con = lab["paths"], lab["con"]
++    (paths.root / ".quantlab-audit-sealed").touch()
++    with pytest.raises(DataError, match="external data fetch is disabled"):
++        fetch(con, paths, "lean", "SYN")
++    with pytest.raises(DataError, match="automatic download is disabled"):
++        restore(con, paths, "a"*64)
++    check_asset_window(paths, {"symbol":"SPY","last_date":"2021-03-31"})
++    with pytest.raises(RuntimeError, match="quarantined dates"):
++        check_asset_window(paths, {"symbol":"SPY","last_date":"2021-04-01"})
++    with pytest.raises(RuntimeError, match="quarantined dates"):
++        check_asset_window(paths, {"symbol":"US","last_date":"2026-10-31"})
++
++
++def test_risk_protocol_invalid_before_estimates_and_strict_bounds():
++    assert risk_verdict(None,None,None,None,False,"late decision") == {"verdict":"ungradable","reason":"late decision"}
++    assert risk_verdict(None,.01,.06,.01,True)["verdict"] == "ungradable"
++    assert risk_verdict(.049,-.01,.06,.01,True)["verdict"] == "miss"
++    assert risk_verdict(.06,-.01,.05,.001,True)["verdict"] == "inconclusive"
++    assert risk_verdict(.06,-.01,.050001,-.014999,True)["verdict"] == "supports the risk objective"
++
++
++def test_unverifiable_daily_bitstamp_is_reference_only():
++    spec = {"data":{"asset":{"provider":"bitstamp_pinned","symbol":"BTCUSD"}},"execution":{"fill":"next_open"}}
++    track, why = execution_track(spec, {})
++    assert track == "reference" and "freshness" in why
++    spec["data"]["minutes"]={"provider":"bitstamp_minutes_pinned","symbol":"BTCUSD"}
++    assert execution_track(spec,{})[0] == "executable"
+-- 
+2.50.1 (Apple Git-155)
+
+
+From b6cb0cf77bd5e56d7d7fa7ceb3ef6dac9f087c9b Mon Sep 17 00:00:00 2001
+From: QuantLab Engineering Audit <quantlab-audit@local.invalid>
+Date: Sat, 26 Dec 2026 03:32:49 -0500
+Subject: [PATCH 2/2] Label rival and event comparisons and pin cash-only
+ replay access
+
+---
+ .quantlab-audit-sealed                | 11 ++++++++++-
+ src/quantlab/data/store.py            | 15 ++++++++++++++-
+ src/quantlab/event_study.py           | 23 +++++++++++++++++++++--
+ src/quantlab/order_analysis.py        |  2 +-
+ src/quantlab/report.py                |  8 ++++++++
+ src/quantlab/reporting.py             |  4 ++++
+ src/quantlab/templates/dashboard.html |  2 +-
+ src/quantlab/templates/report.html    |  3 ++-
+ tests/test_event_freshness_audit.py   | 20 ++++++++++++++++++++
+ tests/test_sealed_audit.py            | 22 ++++++++++++++++++++++
+ 10 files changed, 103 insertions(+), 7 deletions(-)
+ create mode 100644 tests/test_event_freshness_audit.py
+
+diff --git a/.quantlab-audit-sealed b/.quantlab-audit-sealed
+index 93d0b96..494d5f4 100644
+--- a/.quantlab-audit-sealed
++++ b/.quantlab-audit-sealed
+@@ -1 +1,10 @@
+-Research audit only. No provider downloads or prospective activation. SPY and related US equity market return snapshots extending beyond 2021-03-31 are quarantined.
++{
++  "mode": "research audit only, no downloads, prospective study inactive",
++  "protected_us_equity_asset_start": "2021-04-01",
++  "snapshot_file_sha256": {
++    "106fa454a9d10e290656b341e6ff0385004c2217401d0deb167d13d71be220f3": "c10d3198f5d34879ce5f6dc434289b657f0067367497627039512e2cb5f39888",
++    "2fdd056806a5f9974d0355282789fba83326a7ad0d551321f8847eb0f7e46f77": "153afad0ee0e64462271ed08bc2656ccf99c918e6be72206932792e92ed451cd",
++    "e917a1c5ee5c7777ce3626cef544c2f3a523a1e6a6f82efb7773f95b2d982660": "43fd7020347e3e55599aac9453d2526003712f6a229f95eb73488bcae16f0f59",
++    "aa2e9bd407bff75694a2d4d53e712a21c6290a0fc690b3f012f8dc671005cfac": "2d232111640443e40f8f31af15e1d8da32ef7eade8f5f123a90991f82c9d36fb"
++  }
++}
+diff --git a/src/quantlab/data/store.py b/src/quantlab/data/store.py
+index b4424d1..6e9d48a 100644
+--- a/src/quantlab/data/store.py
++++ b/src/quantlab/data/store.py
+@@ -202,7 +202,20 @@ def build_market(
+             calendar="monthly",
+         )
+         return market, {"months_carried_forward": []}
+-    bills = load(paths, cash_sha)
++    if sealed(paths):
++        # Verify exact frozen file bytes, then read ONLY the cash columns. The US
++        # market-proxy return column extends into quarantine and must not be loaded.
++        target = paths.snapshots / f"{cash_sha}.parquet"
++        try:
++            pins = json.loads((paths.root / ".quantlab-audit-sealed").read_text())["snapshot_file_sha256"]
++        except (ValueError, KeyError):
++            raise DataError("Sealed audit: cash-file byte hash is not pinned.") from None
++        if pins.get(cash_sha) != sha256_bytes(target.read_bytes()):
++            raise DataError("Sealed audit: cash-file bytes do not match pinned audit manifest.")
++        bills = pd.read_parquet(target, columns=["date", "bill"])
++        bills = bills[bills["date"].to_numpy().astype("datetime64[M]") <= dates[-1].astype("datetime64[M]")]
++    else:
++        bills = load(paths, cash_sha)
+     bill_months = bills["date"].to_numpy().astype("datetime64[M]")
+     growth, note = growth_from_monthly_bill(dates, bill_months, bills["bill"].to_numpy())
+     market = MarketData(
+diff --git a/src/quantlab/event_study.py b/src/quantlab/event_study.py
+index faf11b1..6b6306a 100644
+--- a/src/quantlab/event_study.py
++++ b/src/quantlab/event_study.py
+@@ -5,6 +5,7 @@ from typing import Any
+ import numpy as np
+ 
+ from .data.market import MarketData
++from .data.minutes import MinuteData
+ from .engine.orders import trailing
+ from .stats.events import adjusted_difference, event_contrast
+ from .strategies.daily_rules import level_events
+@@ -19,8 +20,25 @@ def _forward(level: np.ndarray, days: int) -> np.ndarray:
+     return out
+ 
+ 
++def event_mark_freshness(
++    dates: np.ndarray, events: np.ndarray, horizon: int, minutes: MinuteData | None
++) -> dict[str, Any]:
++    if minutes is None:
++        return {"event_count": int(len(events)), "events_with_carried_endpoint": None,
++                "carried_start_marks": None, "carried_end_marks": None, "reason": "source minutes unavailable"}
++    first = np.array([minutes.bar_of_day(dates[i + 1]) + 5 for i in events], dtype=int)
++    final = np.array([minutes.bar_of_day(dates[i + 1 + horizon]) + 5 for i in events], dtype=int)
++    if np.any(first < 0) or np.any(final >= minutes.size):
++        return {"event_count": int(len(events)), "events_with_carried_endpoint": None,
++                "carried_start_marks": None, "carried_end_marks": None, "reason": "source minute coverage incomplete"}
++    a, b = minutes.volume[first] <= 0, minutes.volume[final] <= 0
++    return {"event_count": int(len(events)), "events_with_carried_endpoint": int((a | b).sum()),
++            "carried_start_marks": int(a.sum()), "carried_end_marks": int(b.sum()), "reason": None}
++
++
+ def event_study(
+-    spec: dict[str, Any], data: MarketData, params: dict[str, Any], start: int
++    spec: dict[str, Any], data: MarketData, params: dict[str, Any], start: int,
++    minutes: MinuteData | None = None,
+ ) -> dict[str, Any]:
+     plan, inference = spec["events"], spec["inference"]
+     reps, seed, alpha = inference["reps"], inference["seed"], inference["alpha"]
+@@ -94,7 +112,8 @@ def event_study(
+         "primary": primary,
+         "horizon_days": horizon,
+         "block_days": primary["block_periods"],
+-        "price": f"from the trade price five minutes after the event's day ends to the same time {horizon} days later",
++        "price": f"from the 00:05 UTC minute-open mark after the event's day ends to the same mark {horizon} days later; zero-volume marks are carried prices, not trades",
++        "price_freshness": event_mark_freshness(data.dates, np.flatnonzero(first | second) + start, horizon, minutes),
+         "directions": sides,
+         "against_zero": alone,
+         "other_horizons": [
+diff --git a/src/quantlab/order_analysis.py b/src/quantlab/order_analysis.py
+index 5ed6f21..3ad0669 100644
+--- a/src/quantlab/order_analysis.py
++++ b/src/quantlab/order_analysis.py
+@@ -667,7 +667,7 @@ def analyse_orders(spec: dict[str, Any], data: MarketData, minutes: MinuteData |
+     def compare(left: np.ndarray, right: np.ndarray, length: int, offset: int) -> dict[str, Any]:
+         return sharpe_difference_test(left, right, 12, length, reps, seed + offset, alpha)
+ 
+-    study = event_study(spec, data, params, start) if "events" in spec else None
++    study = event_study(spec, data, params, start, minutes) if "events" in spec else None
+     against_events = inference["primary_metric"] == "event_return_difference"
+     primary = study["primary"] if against_events else compare(excess["strategy"], yardstick, whole_block, 0)
+     if against_events:
+diff --git a/src/quantlab/report.py b/src/quantlab/report.py
+index f9ba6fc..a86ec04 100644
+--- a/src/quantlab/report.py
++++ b/src/quantlab/report.py
+@@ -72,6 +72,7 @@ def _status_lines(report: dict[str, Any]) -> list[str]:
+         f"- Reproduction ({state['as_of']}): {_escape(state['reproduction']['status'])}. This is not proof of an edge.",
+         f"- Statistical evidence ({stat['stage']}, {stat['track']}): {_escape(stat['status'])}. "
+         f"Primary benchmark: {_escape(stat['benchmark'])}; raw two-sided p = {_p(stat['raw_two_sided_p'])}; {interval}; "
++        f"{_escape(stat.get('comparison_basis', 'comparison basis not recorded'))}; "
+         f"primary observations = {stat['primary_periods'] if stat['primary_periods'] is not None else 'unknown'}.",
+         f"- Search family: {mult['family_size']} ideas, selected run {mult['selected_run'] or 'none'}, "
+         f"within-idea adjusted p = {_p(mult['selection_adjusted_p'])}, BY = {_p(mult['by_adjusted_p'])}, "
+@@ -227,6 +228,13 @@ def markdown(report: dict[str, Any]) -> str:
+             lines += ["", f"- {LABELS[name]}: Secondary alpha regression (not the primary test): alpha {_percent(regression.get('alpha_per_year'))}; "
+                         f"t = {_p(regression.get('alpha_t_stat'))}, p = {_p(regression.get('alpha_p_value'))}."
+                         + (f" Reason: {_escape(reason)}." if reason else "")]
++    event_info = result["inference"].get("event_study", {})
++    event_freshness = event_info.get("price_freshness")
++    if event_freshness:
++        n = event_freshness["events_with_carried_endpoint"]
++        total = event_freshness["event_count"]
++        lines += [f"- Event endpoint freshness: {n if n is not None else 'unknown'} of {total} events have a carried 00:05 mark. "
++                  + (event_freshness.get("reason") or "Carried marks are not transaction prices.")]
+     adjusted = result["inference"].get("event_study", {}).get("adjusted_for_likeness", {})
+     if adjusted:
+         lines += [f"- Secondary adjusted event regression: t = {_p(adjusted.get('t_stat'))}; "
+diff --git a/src/quantlab/reporting.py b/src/quantlab/reporting.py
+index 6dd0c3b..e0b1886 100644
+--- a/src/quantlab/reporting.py
++++ b/src/quantlab/reporting.py
+@@ -80,6 +80,10 @@ def evidence_summary(
+             "track": run["track"], "track_reason": run["track_reason"], "stage": run["stage"],
+             "timing_proxy": "proxy" in spec.get("name", "").lower(),
+             "grade": run["evidence_grade"], "metric": metric, "benchmark": benchmark,
++            "comparison_basis": ("event contrast, not net trading performance" if metric == "event_return_difference"
++                                 else "Sharpe risk-adjusted at observed exposures, not a common-risk or exposure-matched test"
++                                 if metric == "sharpe_difference_vs_first_rival"
++                                 else "Sharpe comparison at observed exposures"),
+             "raw_verdict": run["verdict"],
+             "raw_two_sided_p": raw_p if raw_valid else None,
+             "estimate": estimate if finite(estimate) else None,
+diff --git a/src/quantlab/templates/dashboard.html b/src/quantlab/templates/dashboard.html
+index 5824370..451bfb3 100644
+--- a/src/quantlab/templates/dashboard.html
++++ b/src/quantlab/templates/dashboard.html
+@@ -72,7 +72,7 @@ const pnum=x=>x===null||x===undefined?'–':x<.001?'<0.001':x.toFixed(3);
+ function resultRows(list){return list.map(r=>{const s=r.metrics.strategy||{},h=r.metrics.buy_and_hold||{},q=r.reporting||{},stat=q.statistics||{},m=stat.multiplicity||{},rep=q.reproduction||{},net=q.net_performance||{},ci=stat.confidence_interval;
+  const raw=stat.raw_two_sided_p,rev=(rep.reviews||[]).map(v=>v.reviewer+': '+v.verdict.replace('_',' ')+(v.reproduced?' (reproduced)':' (not reproduced)')).join(', ');
+  const sample=stat.primary_periods??'unknown';
+- return [cell(link(r.name,r.report),'wide',r.id+' · '+r.hypothesis_id+' · '+r.stage+(stat.timing_proxy?' · timing proxy':'')),cell(r.track,'wide',r.track_reason),cell(rep.status||'Not recorded','wide',rev),cell(stat.status||'Not recorded','wide','Raw '+pnum(raw)+'; BY '+pnum(m.by_adjusted_p)+'; Holm '+pnum(m.holm_adjusted_p)+'; '+(m.family_size??'?')+' ideas; selected '+(m.selected_run||'none')),cell(ci?num(ci[0],3)+' to '+num(ci[1],3):'–','wide',(stat.benchmark||'unknown')+'; observations: '+sample),cell(r.evidence_grade,'n'),cell(net.status||'unavailable','n','Costs '+pct(net.strategy_cost_per_year,3)),cell(pct(s.cagr),'n',pct(h.cagr)),cell(num(s.sharpe),'n',num(h.sharpe)),cell(pct(s.max_drawdown,0),'n',pct(h.max_drawdown,0)),cell((q.freshness||[]).join(' ')||'No carried marks identified in available metadata','wide')]})}
++ return [cell(link(r.name,r.report),'wide',r.id+' · '+r.hypothesis_id+' · '+r.stage+(stat.timing_proxy?' · timing proxy':'')),cell(r.track,'wide',r.track_reason),cell(rep.status||'Not recorded','wide',rev),cell(stat.status||'Not recorded','wide','Raw '+pnum(raw)+'; BY '+pnum(m.by_adjusted_p)+'; Holm '+pnum(m.holm_adjusted_p)+'; '+(m.family_size??'?')+' ideas; selected '+(m.selected_run||'none')),cell(ci?num(ci[0],3)+' to '+num(ci[1],3):'–','wide',(stat.benchmark||'unknown')+'; observations: '+sample+'; '+(stat.comparison_basis||'comparison basis not recorded')),cell(r.evidence_grade,'n'),cell(net.status||'unavailable','n','Costs '+pct(net.strategy_cost_per_year,3)),cell(pct(s.cagr),'n',pct(h.cagr)),cell(num(s.sharpe),'n',num(h.sharpe)),cell(pct(s.max_drawdown,0),'n',pct(h.max_drawdown,0)),cell((q.freshness||[]).join(' ')||'No carried marks identified in available metadata','wide')]})}
+ const HEAD=[['Experiment'],['Track'],['Reproduction'],['Statistical evidence (current family)'],['Confidence interval (raw)'],['Grade','n'],['Net performance','n'],['Return a year','n'],['Sharpe','n'],['Worst fall','n'],['Data freshness']];
+ function draw(d){
+  app.replaceChildren();const c=d.accounting.counts,ex=d.results.filter(r=>r.track==='executable'),ref=d.results.filter(r=>r.track==='reference'),open=d.findings.filter(f=>f.decision==='open').length;
+diff --git a/src/quantlab/templates/report.html b/src/quantlab/templates/report.html
+index 6df0684..fddf2ac 100644
+--- a/src/quantlab/templates/report.html
++++ b/src/quantlab/templates/report.html
+@@ -123,6 +123,7 @@ if(view){
+  app.appendChild(card(table(['Measure','Completion snapshot'],[
+   ['Reproduction',view.reproduction.status+' (not proof of an edge)'],
+   ['Statistical evidence',stat.status+'; '+stat.stage+'; '+stat.track],
++  ['Comparison basis',stat.comparison_basis||'not recorded'],
+   ['Raw test', (EVENTS?'Event-return difference':'Sharpe difference on monthly returns')+' vs '+stat.benchmark+'; p '+pv(stat.raw_two_sided_p)+'; '+(stat.confidence_level===null?'':pct(stat.confidence_level,0)+' interval ')+interval+'; observations '+(stat.primary_periods??'unknown')],
+   ['Multiplicity',m.family_size+' ideas; selected '+(m.selected_run||'none')+'; selection p '+pv(m.selection_adjusted_p)+'; BY '+pv(m.by_adjusted_p)+'; Holm '+pv(m.holm_adjusted_p)+'; alpha '+num(m.family_alpha,3)],
+   ['Net performance',net.status+'; '+pct(net.strategy_cagr,2)+' per year; costs '+pct(net.strategy_cost_per_year,3)+' per year; '+net.basis],
+@@ -145,7 +146,7 @@ const dd={};['strategy','buy_and_hold'].forEach(k=>{let p=0;dd[k]=S[k].map(v=>{p
+ const deep=Math.min(...dd.strategy,...dd.buy_and_hold),stepD=deep<-.6?.2:.1,dt=[];for(let t=Math.floor(deep/stepD)*stepD;t<=1e-9;t+=stepD)dt.push(Math.abs(t)<1e-9?0:t);
+ app.appendChild(card(legend(['strategy','buy_and_hold']),lineChart(['strategy','buy_and_hold'],k=>dd[k],dt,x=>x,(v,f)=>pct(v,f?1:0),'Drawdown over time')));
+ if(R.prospective){const q=R.prospective;app.appendChild(el('h2','Kept to the plan?'));app.appendChild(el('p',`${q.recorded_on_time} of ${q.planned_decisions} decisions were recorded before the trade, ${q.recorded_late} late, ${q.never_recorded} never. ${q.rule_unchanged?'The rule did not change after registration.':'The rule changed after registration.'}`))}
+-if(I.event_study){const G=I.event_study,ev=r=>r.difference===null||r.difference===undefined?['–','–','–']:[`${sp(r.difference)} (${sp(r.low)} to ${sp(r.high)})`,pv(r.p_value)],av=x=>x===null||x===undefined?'–':sp(x);
++if(I.event_study){const F=I.event_study.price_freshness;if(F)app.appendChild(el('p','Event endpoint freshness: '+(F.events_with_carried_endpoint??'unknown')+' of '+F.event_count+' events have a carried 00:05 mark. '+(F.reason||'Carried marks are not transaction prices.')));const G=I.event_study,ev=r=>r.difference===null||r.difference===undefined?['–','–','–']:[`${sp(r.difference)} (${sp(r.low)} to ${sp(r.high)})`,pv(r.p_value)],av=x=>x===null||x===undefined?'–':sp(x);
+ app.appendChild(el('h2',`The ${G.horizon_days} days after each event`));app.appendChild(el('p',`Moves are measured in the direction of the crossing, ${G.price}. An event is known when its day ends. There are ${P.first_events} crossings and ${P.second_events} failed approaches.`));
+ app.appendChild(card(table(['','After a crossing','After a failed approach','Difference','p-value'],[...G.directions.map(r=>[`${r.direction[0].toUpperCase()+r.direction.slice(1)}`,`${av(r.first_average)} (${r.first_events??'–'})`,`${av(r.second_average)} (${r.second_events??'–'})`,...ev(r).slice(0,2)]),...G.other_horizons.map(r=>[`${r.horizon_days} day${r.horizon_days===1?'':'s'} instead`,av(r.first_average),av(r.second_average),...ev(r).slice(0,2)]),...G.other_blocks.map(r=>[`Blocks of ${r.block_days} days in the test`,av(r.first_average),av(r.second_average),...ev(r).slice(0,2)])])));
+ app.appendChild(card(table(['By period','After a crossing','After a failed approach','Difference'],G.periods.map(r=>[`${r.first} to ${r.last}`,`${av(r.first_average)} (${r.first_events})`,`${av(r.second_average)} (${r.second_events})`,av(r.difference)]))));
+diff --git a/tests/test_event_freshness_audit.py b/tests/test_event_freshness_audit.py
+new file mode 100644
+index 0000000..5cb46ce
+--- /dev/null
++++ b/tests/test_event_freshness_audit.py
+@@ -0,0 +1,20 @@
++import numpy as np
++from quantlab.data.minutes import MinuteData
++from quantlab.event_study import event_mark_freshness
++
++
++def test_event_endpoint_freshness_counts_union_and_never_imputes_missing_coverage():
++    dates=np.arange("2000-01-01","2000-01-06",dtype="datetime64[D]")
++    size=len(dates)*1440
++    price=np.full(size,10.)
++    volume=np.ones(size)
++    volume[1445]=0
++    volume[3*1440+5]=0
++    first=int(dates[0].astype(int))*1440
++    minutes=MinuteData(first,price,price,price,price,volume)
++    events=np.array([0,1,2])
++    got=event_mark_freshness(dates,events,1,minutes)
++    assert got["event_count"]==3
++    assert got["events_with_carried_endpoint"]==3
++    assert got["carried_start_marks"]==2 and got["carried_end_marks"]==1
++    assert event_mark_freshness(dates,events,1,None)["events_with_carried_endpoint"] is None
+diff --git a/tests/test_sealed_audit.py b/tests/test_sealed_audit.py
+index 5679574..7d469bb 100644
+--- a/tests/test_sealed_audit.py
++++ b/tests/test_sealed_audit.py
+@@ -35,3 +35,25 @@ def test_unverifiable_daily_bitstamp_is_reference_only():
+     assert track == "reference" and "freshness" in why
+     spec["data"]["minutes"]={"provider":"bitstamp_minutes_pinned","symbol":"BTCUSD"}
+     assert execution_track(spec,{})[0] == "executable"
++
++
++def test_sealed_market_replay_reads_cash_columns_only(lab, monkeypatch):
++    import hashlib, json
++    import pandas as pd
++    from quantlab.data.store import build_market
++    con, paths = lab["con"], lab["paths"]
++    asset = fetch(con, paths, "lean", "SYN")
++    cash = fetch(con, paths, "french_pinned", "US")
++    target = paths.snapshots / f"{cash}.parquet"
++    pin = hashlib.sha256(target.read_bytes()).hexdigest()
++    (paths.root / ".quantlab-audit-sealed").write_text(json.dumps({"snapshot_file_sha256": {cash: pin}}))
++    original = pd.read_parquet
++    observed = []
++    def read(path, *args, **kwargs):
++        if path == target:
++            observed.append(kwargs.get("columns"))
++        return original(path, *args, **kwargs)
++    monkeypatch.setattr(pd, "read_parquet", read)
++    result, _ = build_market(con, paths, asset, cash)
++    assert result.rows > 0
++    assert observed == [["date", "bill"]]
+-- 
+2.50.1 (Apple Git-155)
+

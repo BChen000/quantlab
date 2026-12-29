@@ -1,0 +1,378 @@
+{
+  "BTC-minute-quarantine-correction.json": {
+    "sha256": "d98cc2de55cfbfce28869611322b8f6a34a51131c38de4e7539d663c6076f554",
+    "bytes": 886
+  },
+  "QuantLab-workflow-v2.patch": {
+    "sha256": "2738e3fcc13bd1f3d4b8e6fe90a4d568ca28c233cffe3beed88e5b5f3369afbd",
+    "bytes": 114490
+  },
+  "SPY-RISK-01-protocol-snapshot.md": {
+    "sha256": "3457db27183c24ce60b4f104a0aafaf9c482ee55b259c9746e7d92c21ee0c56d",
+    "bytes": 9995
+  },
+  "SPY-RISK-01-provider-admission-spec.json": {
+    "sha256": "fd5d76c14ed4ac2afd45fc03466bef746bbcc7ba7d4e31114f8acc23bb75ed6b",
+    "bytes": 4055
+  },
+  "SPY-RISK-01-provider-feasibility.md": {
+    "sha256": "5d59125864f550375f47cfd2e2f6c03d609df3893708670c3a8dc46d9e6df16c",
+    "bytes": 7558
+  },
+  "SPY-RISK-01-workflow-v2-inactive-manifest.json": {
+    "sha256": "d48bfd46ea384d4348e235ab69dc546cb1c24778752f9027b572eb2b74877c1e",
+    "bytes": 3444
+  },
+  "SPY-independent-synthetic-verification.exit": {
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  "SPY-independent-synthetic-verification.json": {
+    "sha256": "f939adfb9c767cfceb42c41a13fc95c6f4fca823350a4a6340b15a9e8027cc2e",
+    "bytes": 1888
+  },
+  "SPY-independent-synthetic-verification.log": {
+    "sha256": "54045ae34b1b136b3e1ee1d24593e729024fc38b8d8314852df0b29ea5e2ec8f",
+    "bytes": 95
+  },
+  "WORKFLOW_V2_CHECKPOINT.md": {
+    "sha256": "f0a3a14bf23d347894f2b4e63dd83719599d94ea67d2bd2bbb3bdf8bc1c3fb57",
+    "bytes": 7874
+  },
+  "independent-spy-synthetic-verifier.py": {
+    "sha256": "c6a2b5d781241edc34b3f7f1075805b2b3e3cc7e8bc450cfd886021596d7f4a2",
+    "bytes": 7890
+  },
+  "spy-risk-full-bootstrap-synthetic.log": {
+    "sha256": "bc607fefc9a097ed2b49a3acd9256fc594e4d4f32e2a58cbe0d55cefd689747d",
+    "bytes": 172
+  },
+  "spy-risk-mutations.log": {
+    "sha256": "a59a17484920c6c1b13a1e6cb1eace9934135aee57ea8e40dce403522776a05f",
+    "bytes": 9749
+  },
+  "spy-risk-synthetic-tests.log": {
+    "sha256": "131dd27b944ed0a87db1dc752ca0bc265f6fd74283226c2e4df9e1e07c43deaf",
+    "bytes": 106
+  },
+  "workflow-v2-R-0053-reproduce.exit": {
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  "workflow-v2-R-0053-reproduce.log": {
+    "sha256": "9ae272b7b584cf59c541dce34003390913fa206f1908cc88ba27ddb07c5f46a4",
+    "bytes": 277
+  },
+  "workflow-v2-R-0054-reproduce.exit": {
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  "workflow-v2-R-0054-reproduce.log": {
+    "sha256": "30fc7192dc58b6aa607be2b5757335d92b96d155baad629918a493d56ad3d2c0",
+    "bytes": 262
+  },
+  "workflow-v2-R-0055-reproduce.exit": {
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  "workflow-v2-R-0055-reproduce.log": {
+    "sha256": "29264cf1957c4d6beb79a17a157e8ea21fcb97899da0c0ca4cf2fc9224989b5b",
+    "bytes": 262
+  },
+  "workflow-v2-final-guard-tests.exit": {
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  "workflow-v2-final-guard-tests.log": {
+    "sha256": "420ba75a8949ce3e4ce587e898c126c44751167db2a3c8a016a5dd862e3c31d0",
+    "bytes": 1502
+  },
+  "workflow-v2-final-release-gate.exit": {
+    "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "bytes": 2
+  },
+  "workflow-v2-final-release-gate.json": {
+    "sha256": "7f571636af4fb7a6ac116275fdbce61aebaf526853404417af5723332cc6f7d8",
+    "bytes": 1433
+  },
+  "workflow-v2-final-release-gate.log": {
+    "sha256": "7f571636af4fb7a6ac116275fdbce61aebaf526853404417af5723332cc6f7d8",
+    "bytes": 1433
+  },
+  "workflow-v2-final-validation-console.exit": {
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  "workflow-v2-final-validation-console.log": {
+    "sha256": "2be4348ca87670bbccac38c05498832ad3a7b8a230c1b16ed1aacd8d9aa190e1",
+    "bytes": 1386
+  },
+  "workflow-v2-final-validation/collection.events.jsonl": {
+    "sha256": "2559a43a11ac74d2965c122092453eda0f9381ef76746836651f9cd2312641a9",
+    "bytes": 140565
+  },
+  "workflow-v2-final-validation/collection.log": {
+    "sha256": "eaa65090106fc808485cf2f653a65849efb2748319a8a84bd6efd07d2f37255c",
+    "bytes": 139023
+  },
+  "workflow-v2-final-validation/inventory.json": {
+    "sha256": "63f85d418d583d5cac20dc0871bed6bfc93926566e99a04b4565c3f64c645419",
+    "bytes": 141426
+  },
+  "workflow-v2-final-validation/result.json": {
+    "sha256": "cc66b6760d2362600ad61f52e3cf0fabd940e319cb8ae5e6dda2de03b46bf35e",
+    "bytes": 852625
+  },
+  "workflow-v2-final-validation/shard-01-1.events.jsonl": {
+    "sha256": "05f4fd29efb3d7a6805b6ab03f771d32b8e54b8034d1ed26f1555e7410005e89",
+    "bytes": 3506
+  },
+  "workflow-v2-final-validation/shard-01-1.log": {
+    "sha256": "68854cbba1abbbc43452b20ae89ceb2dd2578cc1328dd3f8424eebe3f4a9beb0",
+    "bytes": 996
+  },
+  "workflow-v2-final-validation/shard-02-1.events.jsonl": {
+    "sha256": "94388831d36d3ff7af83b8e4baa4a284051be13563cd3b247ce6873b56d93f67",
+    "bytes": 9438
+  },
+  "workflow-v2-final-validation/shard-02-1.log": {
+    "sha256": "1d125c115eba45e38fa7434a23360072b05d52db1229382b6d4d3f4818a05dcc",
+    "bytes": 1831
+  },
+  "workflow-v2-final-validation/shard-03-1.events.jsonl": {
+    "sha256": "4bfa0c0b3ebb21c86fde0cab66d5710bd972adea8bd866207e4d5ad499bc6f31",
+    "bytes": 19443
+  },
+  "workflow-v2-final-validation/shard-03-1.log": {
+    "sha256": "f44751fa60ab2a63607abb13ec8b4f227e7b4bd93b28d507816f039e4e1c5aef",
+    "bytes": 3438
+  },
+  "workflow-v2-final-validation/shard-04-1.events.jsonl": {
+    "sha256": "93d0f2ff917257e89499848e67fce751006c7112763ab829fcfad2f3c6718502",
+    "bytes": 1742
+  },
+  "workflow-v2-final-validation/shard-04-1.log": {
+    "sha256": "bb8cab3c8be006fcb1e8a367322a3c6d754d53f09f2fe7f2a40addde371fd9a9",
+    "bytes": 682
+  },
+  "workflow-v2-final-validation/shard-05-1.events.jsonl": {
+    "sha256": "f0b8fdf57255db02c3b54b5c40604b1cb05ff8214a9ffdfdea5dc3c5000f37c8",
+    "bytes": 5698
+  },
+  "workflow-v2-final-validation/shard-05-1.log": {
+    "sha256": "761f3f502dfcb44f4eb115a78c6f8f25f3fd919ec34d9455fed16a3a049670a8",
+    "bytes": 1281
+  },
+  "workflow-v2-final-validation/shard-06-1.events.jsonl": {
+    "sha256": "eb7f2ff38778939d7452c9c660af354e4711b1d5cd845dee5bc01a51fd8731bd",
+    "bytes": 56498
+  },
+  "workflow-v2-final-validation/shard-06-1.log": {
+    "sha256": "2a299d5c9d1e21f0df307fc47a1096643f16e509ed67d371c282bc1d5ebdb6bc",
+    "bytes": 9337
+  },
+  "workflow-v2-final-validation/shard-07-1.events.jsonl": {
+    "sha256": "69b60babb37f678a833f2d20480112069499045fac8ab7097d0bf2fb66d5612c",
+    "bytes": 17206
+  },
+  "workflow-v2-final-validation/shard-07-1.log": {
+    "sha256": "56df73fb5bee8875e5d45bdb3436cfff3f1605b22ce3ef657ac04db59f79afbb",
+    "bytes": 3009
+  },
+  "workflow-v2-final-validation/shard-08-1.events.jsonl": {
+    "sha256": "9164fa5fab3d9d00c4bf238a92200a798446d577a6e7b55b0af20a0d7aaeb84f",
+    "bytes": 818
+  },
+  "workflow-v2-final-validation/shard-08-1.log": {
+    "sha256": "902b14b661f85f4c294d549f25764fd0defa9f0c2ed536efc03a45961042592b",
+    "bytes": 563
+  },
+  "workflow-v2-final-validation/shard-09-1.events.jsonl": {
+    "sha256": "d39a068b2a5bf27c87120213cc4597d986ce1ff6770ef5f4ecb27e065d8a5c9a",
+    "bytes": 7454
+  },
+  "workflow-v2-final-validation/shard-09-1.log": {
+    "sha256": "b20c5f41501ab404ccfb7cbeb7d1c5885ac32274bdcefb0def02ea0cbe31ff23",
+    "bytes": 1531
+  },
+  "workflow-v2-final-validation/shard-10-1.events.jsonl": {
+    "sha256": "89554311dbacebe50ffa124b492a2e0b068d4c1d52fa5da9e59fde9e7b1c5399",
+    "bytes": 418274
+  },
+  "workflow-v2-final-validation/shard-10-1.log": {
+    "sha256": "7ba0f002e7c0c5725eb4d03f0169429abd0d55f212874fbc255462a1ec18bfce",
+    "bytes": 103492
+  },
+  "workflow-v2-final-validation/shard-11-1.events.jsonl": {
+    "sha256": "a4e3998f723280cf5d6962d8b67e909cd43e4a9f3128611a0be39f4b05c6a5ad",
+    "bytes": 48818
+  },
+  "workflow-v2-final-validation/shard-11-1.log": {
+    "sha256": "6fb397b9806504a05e3bcfdaf36f8b317191937f7200034c654c6858015afd94",
+    "bytes": 8078
+  },
+  "workflow-v2-final-validation/shard-12-1.events.jsonl": {
+    "sha256": "fe2103bbc6bbea2ce45baf2015196bec0dc9cc9575e1dabcafccfe266527dcf7",
+    "bytes": 3030
+  },
+  "workflow-v2-final-validation/shard-12-1.log": {
+    "sha256": "0a38d1559c4a378cfb2e3556a58cb67d53e4a452be71094db85c94ab4ecee1a6",
+    "bytes": 877
+  },
+  "workflow-v2-final-validation/shard-13-1.events.jsonl": {
+    "sha256": "2853e833fac7b7b7ba2296516b115a0f6b0ffb338b35240c133a100a981161b6",
+    "bytes": 3386
+  },
+  "workflow-v2-final-validation/shard-13-1.log": {
+    "sha256": "a99bb29e915e0889ff98a34d0031702c75293f4006a3fa04281709b953eab9a3",
+    "bytes": 966
+  },
+  "workflow-v2-final-validation/shard-14-1.events.jsonl": {
+    "sha256": "8c2d13411abf3cfd8b05b9b4a46a8039a87eedfc0e77082830cc754a1fd1c1c4",
+    "bytes": 3510
+  },
+  "workflow-v2-final-validation/shard-14-1.log": {
+    "sha256": "d22f921bed2b19e0b6645f39c79d4a65ad94e123e69c94add3652fcd30d2e29b",
+    "bytes": 997
+  },
+  "workflow-v2-final-validation/shard-15-1.events.jsonl": {
+    "sha256": "9e7515bcc260dec15d97317713657813063401206fc607bc8cbfaccd15d9129a",
+    "bytes": 3458
+  },
+  "workflow-v2-final-validation/shard-15-1.log": {
+    "sha256": "3afb9cb6315bc773a6d1937565356ee0b47e67e5f97e35d9ea91ead72a177b34",
+    "bytes": 984
+  },
+  "workflow-v2-final-validation/shard-16-1.events.jsonl": {
+    "sha256": "cff4600fb1d37e213ead93af3e8726a20fe66f7c82c84df65179988522e03fff",
+    "bytes": 10858
+  },
+  "workflow-v2-final-validation/shard-16-1.log": {
+    "sha256": "0c1516495bff622dae6c80a13b993c9be6527fd0aee459871e4fc857a65a3b22",
+    "bytes": 2115
+  },
+  "workflow-v2-final-validation/shard-17-1.events.jsonl": {
+    "sha256": "a7e70bef177d3a9336d63264c83d76334312f004fcb6cf9fdb91fa6d6a85e502",
+    "bytes": 3254
+  },
+  "workflow-v2-final-validation/shard-17-1.log": {
+    "sha256": "34a9bd750c13082c43e58c6530185dccbb91c9b655c4534e8583a11fc4a02f0b",
+    "bytes": 933
+  },
+  "workflow-v2-final-validation/shard-18-1.events.jsonl": {
+    "sha256": "363c8ad34022d82fa3f3b3304bdbfba2a01a491609af3c5fbfe458bdd9f595db",
+    "bytes": 26670
+  },
+  "workflow-v2-final-validation/shard-18-1.log": {
+    "sha256": "25bc152c7a69863e5fb257df6f6e70608c703ccf15034c8305fbb972c02a8ec8",
+    "bytes": 4508
+  },
+  "workflow-v2-final-validation/shard-19-1.events.jsonl": {
+    "sha256": "31715a1a940213b4c0296c5d5d8f366083e83d85e53bd1ca2149521554099038",
+    "bytes": 23090
+  },
+  "workflow-v2-final-validation/shard-19-1.log": {
+    "sha256": "c9b8795449add26598d631e76b1f014d96cec064e12acba1ab4a55a39b54cf75",
+    "bytes": 4098
+  },
+  "workflow-v2-final-validation/shard-20-1.events.jsonl": {
+    "sha256": "2bd725f493e56b9dd3d7c3130cd876e722b80955d4ce20c2b34688f869220b7e",
+    "bytes": 5818
+  },
+  "workflow-v2-final-validation/shard-20-1.log": {
+    "sha256": "c886833192a8b1ae21cb491c9fe4be32679ef46f2ebdafdcaf6ca8c4673c98ee",
+    "bytes": 1394
+  },
+  "workflow-v2-final-validation/shard-21-1.events.jsonl": {
+    "sha256": "3407b07d007b333501f2db7281fc19ee18236028e1758849da5f4deaa1c4b819",
+    "bytes": 12594
+  },
+  "workflow-v2-final-validation/shard-21-1.log": {
+    "sha256": "f2abe1cd36e529e5c58768de7a5024043828b83a38e93f71850b5bc86d8730d3",
+    "bytes": 2357
+  },
+  "workflow-v2-final-validation/shard-22-1.events.jsonl": {
+    "sha256": "56baa06531de40b8bd6a6528889a30508f5d338bc1268fc1967867f36614950f",
+    "bytes": 9670
+  },
+  "workflow-v2-final-validation/shard-22-1.log": {
+    "sha256": "2cfd3145c356fea448d6423a4be1dea031b9a6da8220ecd5af59449b76605466",
+    "bytes": 1960
+  },
+  "workflow-v2-final-validation/source-manifest.json": {
+    "sha256": "6d53c4bb979bdd80cf82d78413feda1bad158c272d977afaee1b7df85a1e0e13",
+    "bytes": 11974
+  },
+  "workflow-v2-focused-final.exit": {
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  "workflow-v2-focused-final.log": {
+    "sha256": "44c36b91ef9d73d59b1e74f0ad51b6ebde8cf8b29e4d2505d8282ba72ceb2732",
+    "bytes": 2848
+  },
+  "workflow-v2-historical-metadata.exit": {
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  "workflow-v2-historical-metadata.log": {
+    "sha256": "a792a52de6f31dc4c89b51e3cd9b622c3f422b7a9da75e50215b4026e1a43720",
+    "bytes": 516
+  },
+  "workflow-v2-live-seal-check.json": {
+    "sha256": "87591b5fa6df5f2f63f0ff1e878869c775a8d573f84a5b5c465ab713d1bb9853",
+    "bytes": 1354
+  },
+  "workflow-v2-mac-installed-smoke.exit": {
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  "workflow-v2-mac-installed-smoke.json": {
+    "sha256": "08299ffe25a1f2be6ad170257e24aba9b97aa3e49fe9ef2a6343219c0ca00475",
+    "bytes": 2640
+  },
+  "workflow-v2-mac-installed-smoke.log": {
+    "sha256": "084679f030bfb922c1dcb371451fe142c7f4baf971a9f42c8482ffb88fd512ea",
+    "bytes": 136
+  },
+  "workflow-v2-patch-verification.json": {
+    "sha256": "ddf8a8448324b5f6d7db495c1c90e1af8203222685310ad53ea5718253acc8b3",
+    "bytes": 569
+  },
+  "workflow-v2-release-mutations.exit": {
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  "workflow-v2-release-mutations.json": {
+    "sha256": "c7280b7e315b30d90efd2c1e147dacc37c054bd3cf13bd557a7007c8e0dfdf95",
+    "bytes": 14450
+  },
+  "workflow-v2-release-mutations.log": {
+    "sha256": "4fd84d1eedff5853e4a91de2249fef6bec9f94b3855cfb93b87f3209db125281",
+    "bytes": 329
+  },
+  "workflow-v2-stale-gate-check.exit": {
+    "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+    "bytes": 2
+  },
+  "workflow-v2-stale-gate-check.json": {
+    "sha256": "a73d4ecfef88b08195221c84b42ba183ea91c728eec068876f55b1f8416e06af",
+    "bytes": 1553
+  },
+  "workflow-v2-validation-console.exit": {
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "bytes": 2
+  },
+  "workflow-v2-validation-console.log": {
+    "sha256": "d3a52db437157829f9b69b405f03a235023a1d100346d932df0ffdfac9b37a18",
+    "bytes": 1386
+  },
+  "workflow-v2-validation/inventory.json": {
+    "sha256": "803d966264b0015d84bc3742242d4aed18ccdc75b83a14b347ef76715002f2d0",
+    "bytes": 141324
+  },
+  "workflow-v2-validation/result.json": {
+    "sha256": "bc77f09fd8b534031b716afe4b86255e238bfa95b1aff07c1dc2045d4770083a",
+    "bytes": 851574
+  }
+}

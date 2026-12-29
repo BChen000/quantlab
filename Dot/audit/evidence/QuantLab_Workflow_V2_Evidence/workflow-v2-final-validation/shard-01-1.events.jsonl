@@ -1,0 +1,17 @@
+{"type": "collection", "ids": ["tests/test_audit_minute_exposure.py::test_partial_fill_minute_start_weights_and_residual_inventory", "tests/test_audit_minute_exposure.py::test_inventory_gap_and_opening_weight_gross_return", "tests/test_audit_minute_exposure.py::test_session_book_replays_actual_amounts_not_final_quantity", "tests/test_audit_minute_exposure.py::test_comparator_rebuilds_own_costs_and_matches_realized_weight", "tests/test_audit_minute_exposure.py::test_shift_denominators_use_completed_positions_and_preserve_attempts"]}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_partial_fill_minute_start_weights_and_residual_inventory", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_partial_fill_minute_start_weights_and_residual_inventory", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_partial_fill_minute_start_weights_and_residual_inventory", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_inventory_gap_and_opening_weight_gross_return", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_inventory_gap_and_opening_weight_gross_return", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_inventory_gap_and_opening_weight_gross_return", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_session_book_replays_actual_amounts_not_final_quantity", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_session_book_replays_actual_amounts_not_final_quantity", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_session_book_replays_actual_amounts_not_final_quantity", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_comparator_rebuilds_own_costs_and_matches_realized_weight", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_comparator_rebuilds_own_costs_and_matches_realized_weight", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_comparator_rebuilds_own_costs_and_matches_realized_weight", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_shift_denominators_use_completed_positions_and_preserve_attempts", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_shift_denominators_use_completed_positions_and_preserve_attempts", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_audit_minute_exposure.py::test_shift_denominators_use_completed_positions_and_preserve_attempts", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "finish", "exit": 0}

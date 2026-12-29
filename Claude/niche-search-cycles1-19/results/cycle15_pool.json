@@ -1,0 +1,20 @@
+{
+ "industries": 297.0,
+ "companies": 880.378,
+ "held": 219.6614,
+ "gross": 0.0115,
+ "net": -0.0022,
+ "noise_nw": 0.0142,
+ "noise_fake": 0.013,
+ "fake_mean": 0.0001,
+ "p": 0.5702,
+ "net_2012_2017": 0.0019,
+ "net_2018_2022": -0.0067,
+ "bottom_fifth_gross": -0.0468,
+ "turnover": 0.3477,
+ "smallest_edge_80pct": 0.0353,
+ "one_month_faster_not_public": -0.0112,
+ "one_month_slower": 0.0042,
+ "top_minus_bottom": 0.0583,
+ "top_minus_bottom_z": 2.4695
+}

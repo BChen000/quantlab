@@ -1,0 +1,476 @@
+{
+  "monthly": [
+    {
+      "date": "2020-01-31",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/9k41zx26k/n583zb60k/NW_GR212.TXT",
+      "sha256": "d189d98bf9db87bd369aa722c1a1f13cdff362ce31ba0203e42de1c256054dbf",
+      "quarter": "2020Q1",
+      "spread_now": "0.97",
+      "spread_prior": "1.06",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "-0.0321428571428571428571428572"
+    },
+    {
+      "date": "2020-02-28",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/6m312617n/2801q093c/NW_GR212.TXT",
+      "sha256": "f46b4f4ffcb345109cad6631134618ff8ff7f47b2396544c0a2271e42ec5bb70",
+      "quarter": "2020Q1",
+      "spread_now": "0.92",
+      "spread_prior": "1.29",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "-0.1321428571428571428571428571"
+    },
+    {
+      "date": "2020-03-27",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/n009wm68r/pn89dr13r/NW_GR212.TXT",
+      "sha256": "77c33971714bb8335adc33151a576e532c51e1da552537cd5ac8a1c092a5ac6b",
+      "quarter": "2020Q1",
+      "spread_now": "0.67",
+      "spread_prior": "1.51",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "-0.3000000000000000000000000000"
+    },
+    {
+      "date": "2020-04-24",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/7s75dz160/2514p4808/NW_GR212.TXT",
+      "sha256": "ee7d3f0867d4684e344d6fce29b5905c512e5988ebb209e861e469d09f2cd662",
+      "quarter": "2020Q2",
+      "spread_now": "1.08",
+      "spread_prior": "1.29",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "-0.0750000000000000000000000000"
+    },
+    {
+      "date": "2020-05-29",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/0c484447p/xp68m306d/NW_GR212.TXT",
+      "sha256": "a998fab62dd38db3c6dd58d2e7380bd3187719b3b1a73be76e0949ed6f7d5082",
+      "quarter": "2020Q2",
+      "spread_now": "1.37",
+      "spread_prior": "1.14",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.0821428571428571428571428572"
+    },
+    {
+      "date": "2020-06-26",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/fb494x03w/f18826885/NW_GR212.TXT",
+      "sha256": "1d038b43aa25093c8ba150d1934524ce6fa3b98cc2477e31bf37567395cf1fdd",
+      "quarter": "2020Q2",
+      "spread_now": "1.38",
+      "spread_prior": "1.12",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.0928571428571428571428571429"
+    },
+    {
+      "date": "2020-07-31",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/3f462t35n/ng452599r/NW_GR212.TXT",
+      "sha256": "6da139073c8f0e06cad6a75bfc6aa5cdb9c227d9dbcf3aef3e934bcb5dac3ad2",
+      "quarter": "2020Q3",
+      "spread_now": "1.33",
+      "spread_prior": "1.11",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.0785714285714285714285714286"
+    },
+    {
+      "date": "2020-08-28",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/2n49tq85t/dn39xp89g/NW_GR212.TXT",
+      "sha256": "3621fa8c69af6811701d637f4167dc6695144580a4283c5c8474d6fb6b465e63",
+      "quarter": "2020Q3",
+      "spread_now": "1.53",
+      "spread_prior": "1.13",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.1428571428571428571428571428"
+    },
+    {
+      "date": "2020-09-25",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/fn107n12s/cj82kx82k/NW_GR212.TXT",
+      "sha256": "94f60686f09b215f77e7e4695073f1f833abfb6ffedd0d8b2d59fc8b1ccb14f7",
+      "quarter": "2020Q3",
+      "spread_now": "1.36",
+      "spread_prior": "1.31",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.0178571428571428571428571428"
+    },
+    {
+      "date": "2020-10-30",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/76537r57g/7h14bd61v/NW_GR212.TXT",
+      "sha256": "bf8e1d29523e2a2742d4364c38a5be9af3439686233922a57cb9a1f49f37ea92",
+      "quarter": "2020Q4",
+      "spread_now": "1.64",
+      "spread_prior": "1.40",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.0857142857142857142857142857"
+    },
+    {
+      "date": "2020-11-27",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/4f16ct34n/5x21v5648/NW_GR212.TXT",
+      "sha256": "f72ffb92a2baa6c046935b3581ba808e6317d702dd01159cd586be31053456e1",
+      "quarter": "2020Q4",
+      "spread_now": "1.12",
+      "spread_prior": "1.84",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "-0.2571428571428571428571428571"
+    },
+    {
+      "date": "2021-01-29",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/9593vn48d/3197zd81k/NW_GR212.TXT",
+      "sha256": "0a19f34e70157cd3364e4904faa1b11bf2ff795ad6b5c2a0cc9e6606df4014fd",
+      "quarter": "2021Q1",
+      "spread_now": "1.15",
+      "spread_prior": "0.97",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.0642857142857142857142857143"
+    },
+    {
+      "date": "2021-02-26",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/tm70np64r/2227nh99d/NW_GR212.TXT",
+      "sha256": "22cd5a52baa2fab893c058bf8fa6f809d3f8deca2fdff5515dbdf9bffc400650",
+      "quarter": "2021Q1",
+      "spread_now": "1.40",
+      "spread_prior": "0.92",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.1714285714285714285714285714"
+    },
+    {
+      "date": "2021-03-26",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/7w62g410d/ks65j676t/NW_GR212.TXT",
+      "sha256": "b818b38632d99d869760837bc929b3758574444950bdff626d186c43848afc4e",
+      "quarter": "2021Q1",
+      "spread_now": "1.31",
+      "spread_prior": "0.67",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.2285714285714285714285714286"
+    },
+    {
+      "date": "2021-04-30",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/f1882f75j/m326mx00j/NW_GR212.TXT",
+      "sha256": "a6db89811bb657b9bd362121b1f5c94a61bdada923273657917e9de1d8f14691",
+      "quarter": "2021Q2",
+      "spread_now": "1.77",
+      "spread_prior": "1.39",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.1357142857142857142857142857"
+    },
+    {
+      "date": "2021-05-28",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/k356b160h/cv43ps489/NW_GR212.TXT",
+      "sha256": "a00ba14124567c5483ef1ed090544472573ef31630aa416044ea28a94b7c0c92",
+      "quarter": "2021Q2",
+      "spread_now": "1.67",
+      "spread_prior": "1.37",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.1071428571428571428571428571"
+    },
+    {
+      "date": "2021-06-25",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/jm215k952/cn69n088z/NW_GR212.TXT",
+      "sha256": "69c0ceedcca11216dd8d4a7d7bed142c60a6fa196ded5fac37c6f61cb4ef0d40",
+      "quarter": "2021Q2",
+      "spread_now": "1.13",
+      "spread_prior": "1.38",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "-0.0892857142857142857142857143"
+    },
+    {
+      "date": "2021-07-30",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/6t054f06k/mk61sf694/NW_GR212.TXT",
+      "sha256": "def5e9fbd521d325dce4dbd0e729d37f2de50d1fff9ea5f86b101ce331c12e1e",
+      "quarter": "2021Q3",
+      "spread_now": "1.03",
+      "spread_prior": "1.33",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "-0.1071428571428571428571428571"
+    },
+    {
+      "date": "2021-08-27",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/jh344r362/tm70nt70q/NW_GR212.TXT",
+      "sha256": "526bb46577e05553a7174bef264be47cb58ba7910a96092ac32d2f6f24387a12",
+      "quarter": "2021Q3",
+      "spread_now": "1.77",
+      "spread_prior": "1.53",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.0857142857142857142857142857"
+    },
+    {
+      "date": "2021-09-24",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/697000376/7p88dg464/NW_GR212.TXT",
+      "sha256": "bb03422a3bf30a1dc4bcd13a311a051f82f34d6e516151772913f6c2e7a37f39",
+      "quarter": "2021Q3",
+      "spread_now": "2.84",
+      "spread_prior": "1.36",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.5285714285714285714285714283"
+    },
+    {
+      "date": "2021-10-29",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/gm80jw48v/8k71ph723/NW_GR212.TXT",
+      "sha256": "359d1fc51b945c2412c0ed34bd5491f6dc85d5df043f1df3c20b8c501160c879",
+      "quarter": "2021Q4",
+      "spread_now": "3.61",
+      "spread_prior": "1.64",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.7035714285714285714285714283"
+    },
+    {
+      "date": "2021-11-26",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/mc87qq560/ws85bg93m/NW_GR212.TXT",
+      "sha256": "8ed5e5694eb7f6531254f0418fd3100253962afb7b0a690064a2e4314ad42d30",
+      "quarter": "2021Q4",
+      "spread_now": "5.25",
+      "spread_prior": "1.12",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "1.475"
+    },
+    {
+      "date": "2021-12-30",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/rb68zd76t/mg74rn865/NW_GR212.TXT",
+      "sha256": "1c1a26cc7c52f88c14d854bc5870cd9e5c78a484f7b8d0fbaa9706bc81d7539d",
+      "quarter": "2021Q4",
+      "spread_now": "2.45",
+      "spread_prior": "0.84",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.575"
+    },
+    {
+      "date": "2022-01-28",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/7p88dk10c/j3861994q/NW_GR212.TXT",
+      "sha256": "f3e67bb5380c6b1dc7476eb4d35e54982e4d182bc2835c54fecd0a324b90d145",
+      "quarter": "2022Q1",
+      "spread_now": "1.11",
+      "spread_prior": "1.15",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "-0.0142857142857142857142857143"
+    },
+    {
+      "date": "2022-02-25",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/9880wt977/5425md55h/NW_GR212.TXT",
+      "sha256": "adada07f061d601890ef58c4da844dbde189d9761783cefdcebdc7f27f16ff51",
+      "quarter": "2022Q1",
+      "spread_now": "1.56",
+      "spread_prior": "1.40",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.0571428571428571428571428571"
+    },
+    {
+      "date": "2022-03-25",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/gb19g9390/mg74rq80x/NW_GR212.TXT",
+      "sha256": "295cd98b7a4506cc7d83dbe5abebf5ffad3ac90a74339a412004d30645871a9b",
+      "quarter": "2022Q1",
+      "spread_now": "1.78",
+      "spread_prior": "1.31",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.1678571428571428571428571428"
+    },
+    {
+      "date": "2022-04-29",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/rf560c79f/1j92hd13g/NW_GR212.TXT",
+      "sha256": "706ce3dfeb38dc20b55898807a92299f900ab1d76d0dcdbc1795bb8d93cb7fac",
+      "quarter": "2022Q2",
+      "spread_now": "2.27",
+      "spread_prior": "1.77",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.1785714285714285714285714286"
+    },
+    {
+      "date": "2022-05-27",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/gm80k212p/qr46s5196/NW_GR212.TXT",
+      "sha256": "f082b0949cd1a9c6d24a1ae4356dd1dabef1dd021bfb0608a9e529505cfcc265",
+      "quarter": "2022Q2",
+      "spread_now": "1.81",
+      "spread_prior": "1.67",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.0500000000000000000000000000"
+    },
+    {
+      "date": "2022-06-24",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/zp38xj427/sq87d065x/NW_GR212.TXT",
+      "sha256": "68d3bacdd1004f5ededecb57baf2b50d60453b0743598f558ebc8974f6ead1f6",
+      "quarter": "2022Q2",
+      "spread_now": "1.41",
+      "spread_prior": "1.13",
+      "yield_now": "2.80",
+      "yield_prior": "2.80",
+      "delta": "0.1000000000000000000000000000"
+    }
+  ],
+  "missing": [
+    {
+      "date": "2020-12-31",
+      "source": "https://esmis.nal.usda.gov/sites/default/release-files/z890rt26b/zp38x454j/bn99b017q/NW_GR212.TXT",
+      "reason": "missing same-week prior-year spread",
+      "sha256": "cf9dc4fce70e43c74b9a9438bfe9bf8fbe1ce401f4532790932f2bf359d51749"
+    }
+  ],
+  "quarters": [
+    {
+      "quarter": "2020Q1",
+      "announcement": "2020-05-04",
+      "source": "https://investor.gpreinc.com/news/news-details/2020/Green-Plains-Reports-First-Quarter-2020-Financial-Results/default.aspx",
+      "current": "-0.01",
+      "prior": "-0.08",
+      "actual_change": 0.07,
+      "predicted_change": -0.15476190476190477,
+      "model_error": 0.22476190476190477,
+      "baseline_error": 0.07,
+      "direction_correct": false,
+      "lead_days": 38
+    },
+    {
+      "quarter": "2020Q2",
+      "announcement": "2020-08-03",
+      "source": "https://investor.gpreinc.com/news/news-details/2020/Green-Plains-Reports-Second-Quarter-2020-Financial-Results/default.aspx",
+      "current": "0.09",
+      "prior": "-0.09",
+      "actual_change": 0.18,
+      "predicted_change": 0.03333333333333333,
+      "model_error": 0.14666666666666667,
+      "baseline_error": 0.18,
+      "direction_correct": true,
+      "lead_days": 38
+    },
+    {
+      "quarter": "2020Q3",
+      "announcement": "2020-11-04",
+      "source": "https://investor.gpreinc.com/news/news-details/2020/Green-Plains-Reports-Third-Quarter-2020-Financial-Results/default.aspx",
+      "current": "0.08",
+      "prior": "-0.06",
+      "actual_change": 0.14,
+      "predicted_change": 0.07976190476190476,
+      "model_error": 0.060238095238095236,
+      "baseline_error": 0.14,
+      "direction_correct": true,
+      "lead_days": 40
+    },
+    {
+      "quarter": "2021Q1",
+      "announcement": "2021-05-03",
+      "source": "https://investor.gpreinc.com/news/news-details/2021/Green-Plains-Reports-First-Quarter-2021-Financial-Results/default.aspx",
+      "current": "0.11",
+      "prior": "-0.01",
+      "actual_change": 0.12,
+      "predicted_change": 0.15476190476190477,
+      "model_error": 0.034761904761904765,
+      "baseline_error": 0.12,
+      "direction_correct": true,
+      "lead_days": 38
+    },
+    {
+      "quarter": "2021Q2",
+      "announcement": "2021-08-02",
+      "source": "https://www.globenewswire.com/news-release/2021/08/02/2272730/12158/en/green-plains-reports-second-quarter-2021-financial-results.html",
+      "current": "0.37",
+      "prior": "0.09",
+      "actual_change": 0.28,
+      "predicted_change": 0.05119047619047619,
+      "model_error": 0.2288095238095238,
+      "baseline_error": 0.28,
+      "direction_correct": true,
+      "lead_days": 38
+    },
+    {
+      "quarter": "2021Q3",
+      "announcement": "2021-11-04",
+      "source": "https://investor.gpreinc.com/news/news-details/2021/Green-Plains-Reports-Third-Quarter-2021-Financial-Results/default.aspx",
+      "current": "0.01",
+      "prior": "0.08",
+      "actual_change": -0.07,
+      "predicted_change": 0.16904761904761906,
+      "model_error": 0.23904761904761904,
+      "baseline_error": 0.07,
+      "direction_correct": false,
+      "lead_days": 41
+    },
+    {
+      "quarter": "2021Q4",
+      "announcement": "2022-02-11",
+      "source": "https://investor.gpreinc.com/news/news-details/2022/Green-Plains-Reports-Fourth-Quarter-and-Full-Year-2021-Financial-Results/default.aspx",
+      "current": "0.20",
+      "prior": "0.06",
+      "actual_change": 0.14,
+      "predicted_change": 0.9178571428571428,
+      "model_error": 0.7778571428571428,
+      "baseline_error": 0.14,
+      "direction_correct": true,
+      "lead_days": 43
+    },
+    {
+      "quarter": "2022Q1",
+      "announcement": "2022-05-02",
+      "source": "https://investor.gpreinc.com/news/news-details/2022/Green-Plains-Reports-First-Quarter-2022-Financial-Results/default.aspx",
+      "current": "-0.07",
+      "prior": "0.11",
+      "actual_change": -0.18,
+      "predicted_change": 0.07023809523809524,
+      "model_error": 0.25023809523809526,
+      "baseline_error": 0.18,
+      "direction_correct": false,
+      "lead_days": 38
+    },
+    {
+      "quarter": "2022Q2",
+      "announcement": "2022-08-02",
+      "source": "https://investor.gpreinc.com/news/news-details/2022/Green-Plains-Reports-Second-Quarter-2022-Financial-Results/default.aspx",
+      "current": "0.28",
+      "prior": "0.37",
+      "actual_change": -0.09,
+      "predicted_change": 0.10952380952380952,
+      "model_error": 0.19952380952380952,
+      "baseline_error": 0.09,
+      "direction_correct": false,
+      "lead_days": 39
+    }
+  ],
+  "metrics": {
+    "development": {
+      "n": 7,
+      "mae_model": 0.24459183673469387,
+      "mae_seasonal": 0.14285714285714288,
+      "direction_hits": 5,
+      "model_wins": 4,
+      "one_sided_sign_p_iid_diagnostic": 0.5
+    },
+    "exploratory_eval": {
+      "n": 2,
+      "mae_model": 0.2248809523809524,
+      "mae_seasonal": 0.135,
+      "direction_hits": 0,
+      "model_wins": 0,
+      "one_sided_sign_p_iid_diagnostic": 1.0
+    },
+    "all_descriptive": {
+      "n": 9,
+      "mae_model": 0.2402116402116402,
+      "mae_seasonal": 0.1411111111111111,
+      "direction_hits": 5,
+      "model_wins": 4,
+      "one_sided_sign_p_iid_diagnostic": 0.74609375
+    }
+  }
+}

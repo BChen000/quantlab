@@ -1,0 +1,51 @@
+{
+ "cost 0.0% per side": {
+  "yearly": 0.2089,
+  "basket_yearly": 0.0822,
+  "monthly_gap": 0.0103,
+  "t": 4.34,
+  "worst_drop": -0.482,
+  "basket_worst_drop": -0.535,
+  "months_ahead": 0.593,
+  "avg_positions": 30.2
+ },
+ "cost 0.5% per side": {
+  "yearly": 0.1592,
+  "basket_yearly": 0.0822,
+  "monthly_gap": 0.0067,
+  "t": 2.87,
+  "worst_drop": -0.487,
+  "basket_worst_drop": -0.535,
+  "months_ahead": 0.538,
+  "avg_positions": 30.2
+ },
+ "cost 1.0% per side": {
+  "yearly": 0.1115,
+  "basket_yearly": 0.0822,
+  "monthly_gap": 0.0032,
+  "t": 1.38,
+  "worst_drop": -0.513,
+  "basket_worst_drop": -0.535,
+  "months_ahead": 0.518,
+  "avg_positions": 30.2
+ },
+ "gap_by_year_at_0.5%": {
+  "2006": 0.015,
+  "2007": -0.167,
+  "2008": 0.279,
+  "2009": 0.252,
+  "2010": 0.17,
+  "2011": 0.087,
+  "2012": 0.115,
+  "2013": -0.051,
+  "2014": 0.124,
+  "2015": 0.111,
+  "2016": 0.124,
+  "2017": 0.212,
+  "2018": -0.022,
+  "2019": -0.032,
+  "2020": -0.001,
+  "2021": 0.249,
+  "2022": -0.076
+ }
+}

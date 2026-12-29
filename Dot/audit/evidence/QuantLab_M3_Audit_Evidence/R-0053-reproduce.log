@@ -1,0 +1,3 @@
+R-0053 reproduced bit for bit with the current code.
+Code: changed since it ran at commit 2f91411: data/store.py, event_study.py, order_analysis.py, report.py, reporting.py, templates/dashboard.html and 1 more.
+Original code: replayed from Git, and the stored result matches bit for bit.

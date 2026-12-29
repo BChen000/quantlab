@@ -1,0 +1,11 @@
+{"type": "collection", "ids": ["tests/test_command_line.py::test_whole_workflow_from_the_command_line", "tests/test_command_line.py::test_errors_are_one_line_not_a_traceback", "tests/test_command_line.py::test_altered_report_is_noticed"]}
+{"type": "phase", "id": "tests/test_command_line.py::test_whole_workflow_from_the_command_line", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_command_line.py::test_whole_workflow_from_the_command_line", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_command_line.py::test_whole_workflow_from_the_command_line", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_command_line.py::test_errors_are_one_line_not_a_traceback", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_command_line.py::test_errors_are_one_line_not_a_traceback", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_command_line.py::test_errors_are_one_line_not_a_traceback", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_command_line.py::test_altered_report_is_noticed", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_command_line.py::test_altered_report_is_noticed", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_command_line.py::test_altered_report_is_noticed", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "finish", "exit": 0}

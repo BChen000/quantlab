@@ -1,0 +1,138 @@
+{
+  "missing": [],
+  "scope": "STAGE 1 exploratory real trades, trade-print proxy not execution proof, sparse first-of-month days",
+  "summary": {
+    "cvd_10": {
+      "all_available_days": 12,
+      "entries": 31,
+      "gradable_days": 11,
+      "gross_proxy_usd": 29.96533635756262,
+      "missed": 15,
+      "net_usd": -44.47061605320778,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 62029.95934329029
+    },
+    "cvd_38": {
+      "all_available_days": 12,
+      "entries": 31,
+      "gradable_days": 11,
+      "gross_proxy_usd": 29.96533635756262,
+      "missed": 15,
+      "net_usd": -218.154502214049,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 62029.95934329029
+    },
+    "cvd_80": {
+      "all_available_days": 12,
+      "entries": 31,
+      "gradable_days": 11,
+      "gross_proxy_usd": 29.96533635756262,
+      "missed": 15,
+      "net_usd": -478.6803314560384,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 62029.95934329029
+    },
+    "long_10": {
+      "all_available_days": 12,
+      "entries": 10,
+      "gradable_days": 10,
+      "gross_proxy_usd": 30.435753833877165,
+      "missed": 0,
+      "net_usd": 6.39923701636144,
+      "opportunities": 1200,
+      "requested_days": 12,
+      "turnover_usd": 20030.42966668311
+    },
+    "long_38": {
+      "all_available_days": 12,
+      "entries": 10,
+      "gradable_days": 10,
+      "gross_proxy_usd": 30.435753833877165,
+      "missed": 0,
+      "net_usd": -49.68596605025232,
+      "opportunities": 1200,
+      "requested_days": 12,
+      "turnover_usd": 20030.42966668311
+    },
+    "long_80": {
+      "all_available_days": 12,
+      "entries": 10,
+      "gradable_days": 10,
+      "gross_proxy_usd": 30.435753833877165,
+      "missed": 0,
+      "net_usd": -133.81377065036213,
+      "opportunities": 1200,
+      "requested_days": 12,
+      "turnover_usd": 20030.42966668311
+    },
+    "obv_10": {
+      "all_available_days": 12,
+      "entries": 33,
+      "gradable_days": 11,
+      "gross_proxy_usd": 51.66469413237272,
+      "missed": 12,
+      "net_usd": -27.597293167869793,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 66051.65436119355
+    },
+    "obv_38": {
+      "all_available_days": 12,
+      "entries": 33,
+      "gradable_days": 11,
+      "gross_proxy_usd": 51.66469413237272,
+      "missed": 12,
+      "net_usd": -212.54192537882773,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 66051.65436119355
+    },
+    "obv_80": {
+      "all_available_days": 12,
+      "entries": 33,
+      "gradable_days": 11,
+      "gross_proxy_usd": 51.66469413237272,
+      "missed": 12,
+      "net_usd": -489.95887369601405,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 66051.65436119355
+    },
+    "price_ma_10": {
+      "all_available_days": 12,
+      "entries": 32,
+      "gradable_days": 11,
+      "gross_proxy_usd": 80.1221042969349,
+      "missed": 21,
+      "net_usd": 3.225973795968457,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 64080.10607987607
+    },
+    "price_ma_38": {
+      "all_available_days": 12,
+      "entries": 32,
+      "gradable_days": 11,
+      "gross_proxy_usd": 80.1221042969349,
+      "missed": 21,
+      "net_usd": -176.19832322729053,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 64080.10607987607
+    },
+    "price_ma_80": {
+      "all_available_days": 12,
+      "entries": 32,
+      "gradable_days": 11,
+      "gross_proxy_usd": 80.1221042969349,
+      "missed": 21,
+      "net_usd": -445.334768762943,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 64080.10607987607
+    }
+  }
+}

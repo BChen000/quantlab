@@ -1,0 +1,143 @@
+--- original/replay.py
++++ proposed/replay.py
+@@ -34,7 +34,7 @@
+     def validate(self):
+         if (self.venue,self.market,self.base,self.quote,self.kind,self.scale)!=("coinbase","BTC-USD","BTC","USD","spot","synthetic-v1"):
+             raise ValueError("only frozen synthetic Coinbase BTC/USD spot instrument")
+-        if self.tick_lot_atoms!=1 or not integer(self.fee_ppm) or self.fee_ppm>=1_000_000 or not integer(self.min_notional_atoms,True):
++        if type(self.tick_lot_atoms) is not int or self.tick_lot_atoms!=1 or not integer(self.fee_ppm) or self.fee_ppm>=1_000_000 or not integer(self.min_notional_atoms,True):
+             raise ValueError("wrong unit scale or fee")
+ 
+ @dataclass(frozen=True)
+@@ -85,10 +85,16 @@
+ class Replay:
+     def __init__(self, cash_atoms, *, instrument=Instrument(), latency_ns=NS, response_ns=NS,
+                  cancel_latency_ns=NS, stale_ns=5*NS, max_uncertainty_ns=100_000,
+-                 max_order_lots=1000, max_level_ppm=1_000_000, decision_band_bps=500):
++                 max_order_lots=1000, max_level_ppm=1_000_000, decision_band_bps=500,
++                 settle_ns=0, single_position=False):
+         instrument.validate()
+         if not all(integer(x,True) for x in (cash_atoms,latency_ns,response_ns,cancel_latency_ns,stale_ns,max_order_lots)) or not integer(max_uncertainty_ns) or not integer(max_level_ppm,True) or max_level_ppm>1_000_000 or not integer(decision_band_bps) or decision_band_bps>=10_000:
+             raise ValueError("invalid clock, policy or account")
++        if not integer(settle_ns) or type(single_position) is not bool:raise ValueError("invalid settlement policy")
++        # settle_ns: longest feed delay. An order arriving at the venue at T is matched only
++        # once every venue event up to T can have been received. Results stay hidden until then.
++        self.settle=settle_ns; self.single_position=single_position; response_ns=max(response_ns,settle_ns)
++        self.matched_until=-1; self.late_matches=0; self.fault_times=[]; self.last_response=-1; self.live=[]
+         self.instrument=instrument; self.initial=cash_atoms; self.cash=cash_atoms; self.held=0
+         self.latency=latency_ns; self.response=response_ns; self.cancel_latency=cancel_latency_ns
+         self.stale=stale_ns; self.uncertainty=max_uncertainty_ns; self.max_order=max_order_lots; self.level_ppm=max_level_ppm; self.band=decision_band_bps
+@@ -101,12 +107,12 @@
+         payload={"kind":kind,"time_ns":self.now,**fields,"previous":self.audit[-1]["hash"] if self.audit else "0"*64}
+         self.audit.append({**payload,"hash":digest(payload)})
+     def _finish(self,o,status,reason=None):
+-        o.status=status;o.reason=reason;o.response_ns=self.now+self.response
++        o.status=status;o.reason=reason;o.response_ns=self.now+self.response;self.last_response=max(self.last_response,o.response_ns)
+         self._log("order_result",oid=o.oid,status=status,reason=reason,filled=o.filled,unfilled=o.requested-o.filled,response_ns=o.response_ns)
+     def _fault(self,reason):
+         self.valid=False
+         self.coverage_start=None;self.flow=[];self.needs_book_update=True
+-        self.integrity_faults+=1
++        self.integrity_faults+=1;self.fault_times.append(self.now)
+         self._log("feed_fault",reason=reason)
+         for o in self.orders:
+             if o.status=="pending":self._finish(o,"rejected",reason)
+@@ -148,10 +154,12 @@
+     def receive(self,e):
+         if self.closed:raise ValueError("terminal")
+         if not isinstance(e,Event):return self._fault("unknown event")
+-        if not integer(e.receipt_ns) or not integer(e.mono_ns) or e.receipt_ns<self.now or e.receipt_ns<=self.last_receipt or e.mono_ns<=self.last_mono:
++        if not integer(e.receipt_ns) or not integer(e.mono_ns) or e.receipt_ns<self.now or e.receipt_ns<self.last_receipt or e.mono_ns<self.last_mono:
+             return self._fault("nonmonotonic receipt")
+         # A simultaneous arrival gets this already received book, never a future event.
+         self._advance(e.receipt_ns, inclusive=False)
++        # Orders that reached the venue strictly before this event match the older book.
++        if self.settle and integer(e.exchange_ns) and integer(e.uncertainty_ns):self._match(e.exchange_ns-e.uncertainty_ns-1)
+         self.now=e.receipt_ns;self.last_receipt=e.receipt_ns;self.last_mono=e.mono_ns
+         try:
+             if (e.venue,e.market,e.scale)!=(self.instrument.venue,self.instrument.market,self.instrument.scale):
+@@ -172,8 +180,14 @@
+                 if self.seq is not None and e.seq<=self.seq:raise ValueError("stale snapshot")
+             elif self.seq is None or e.prev!=self.seq or e.seq!=self.seq+1 or not self.valid:
+                 raise ValueError("sequence gap or invalid book")
+-            if e.kind not in ("snapshot","delta","trade"):raise ValueError("unsupported event")
+-            if e.kind in ("snapshot","delta"):
++            if e.kind not in ("snapshot","delta","trade","heartbeat"):raise ValueError("unsupported event")
++            if e.kind!="heartbeat" and e.exchange_ns-e.uncertainty_ns<=self.matched_until:
++                self.late_matches+=1;raise ValueError("venue event predates an already matched order")
++            if e.kind=="heartbeat":
++                # Feed is alive and in sequence: an unchanged best quote is still the best quote.
++                if e.bids or e.asks or e.native_side is not None or e.trade_lots or e.trade_price_ticks:raise ValueError("mixed event")
++                self.last_book=e.exchange_ns-e.uncertainty_ns
++            elif e.kind in ("snapshot","delta"):
+                 if e.native_side is not None or e.trade_lots or e.trade_price_ticks:raise ValueError("mixed event")
+                 self._book_update(e)
+             else:
+@@ -194,7 +208,7 @@
+             raise ValueError("invalid/stale decision state")
+         if self.coverage_start is None or self.now-window_ns<self.coverage_start:
+             raise ValueError("feature window predates verified snapshot coverage")
+-        if any(o.response_ns is not None and o.response_ns>self.now for o in self.orders):
++        if self.last_response>self.now or any(o.arrival_ns<=self.now for o in self.live):
+             raise ValueError("response not yet observable")
+         flows=[(s,q) for t,s,q in self.flow if self.now-window_ns<=t<self.now]
+         signed=sum(s for s,q in flows);total=sum(q for s,q in flows)
+@@ -208,7 +222,9 @@
+         if self._fresh() and side in ("buy","sell"):
+             o.decision_price_ticks=min(self.native["sell"]) if side=="buy" else max(self.native["buy"])
+             o.band_bps=self.band
+-        self.orders.append(o)
++        busy=self.single_position and (bool(self.live) or (side=="buy" and self.held>0))
++        prior_response=self.last_response
++        self.orders.append(o);self.live.append(o)
+         self._log("decision",oid=o.oid,side=o.side,lots=safe_qty,arrival_ns=o.arrival_ns,decision_price_ticks=o.decision_price_ticks,band_bps=o.band_bps,level_cap_ppm=self.level_ppm)
+         if side not in ("buy","sell") or not integer(qty,True) or qty>self.max_order:
+             self._finish(o,"rejected","invalid side/size")
+@@ -216,8 +232,10 @@
+             self._finish(o,"rejected","passive/limit unsupported; no touch fill")
+         elif not self._fresh():
+             self._finish(o,"rejected","invalid/stale decision book")
+-        elif any(x.response_ns is not None and x.response_ns>self.now for x in self.orders if x is not o):
++        elif busy:self._finish(o,"rejected","position or order still open")
++        elif prior_response>self.now:
+             self._finish(o,"rejected","prior execution response not observable")
++        if o.status!="pending":self.live.remove(o)
+         return o
+     def cancel(self,o):
+         if self.closed or o not in self.orders or o.status!="pending":return False
+@@ -258,9 +276,13 @@
+         self._finish(o,"filled" if o.filled==o.requested else "partial" if o.filled else "unfilled")
+     def _advance(self,t,inclusive=True):
+         if not integer(t) or t<self.now:raise ValueError("nonmonotonic simulation time")
++        self._match(t-self.settle,inclusive)
++        self.now=t
++    def _match(self,t,inclusive=True):
++        clock=self.now
+         while True:
+-            due=[]
+-            for o in self.orders:
++            due=[];self.live=[o for o in self.live if o.status=="pending"]
++            for o in self.live:
+                 if o.status!="pending":continue
+                 c=o.cancel_ns
+                 # Same-time cancellation wins (conservative assumption, explicitly frozen).
+@@ -270,8 +292,8 @@
+             if due_at>t or (due_at==t and not inclusive):break
+             self.now=due_at
+             if o.cancel_ns is not None and o.cancel_ns<=o.arrival_ns:self._finish(o,"cancelled","cancel arrived before or at entry")
+-            else:self._fill(o)
+-        self.now=t
++            else:self._fill(o);self.matched_until=max(self.matched_until,due_at)
++        self.live=[o for o in self.live if o.status=="pending"];self.now=clock
+     def advance(self,t):
+         if self.closed:raise ValueError("terminal")
+         self._advance(t)
+@@ -289,7 +311,7 @@
+                 "partial":sum(o.status=="partial" for o in self.orders),
+                 "cash_atoms":self.cash,"residual_lots":self.held,"indicative_mark_atoms":marked,
+                 "mark_kind":"bid indicative, not liquidation" if bid is not None else "missing/stale",
+-                "fees_atoms":self.total_fees,"integrity_faults":self.integrity_faults,"integrity_ok":self.integrity_faults==0,
++                "fees_atoms":self.total_fees,"integrity_faults":self.integrity_faults,"integrity_ok":self.integrity_faults==0,"fault_times_ns":list(self.fault_times),"late_matches":self.late_matches,
+                 "scope":"synthetic-only; no empirical grade or profitability claim","orders":[asdict(o) for o in self.orders]}
+         self._log("terminal",attempts=report["attempts"],residual_lots=self.held,cash_atoms=self.cash)
+         report["head"]=self.audit[-1]["hash"]

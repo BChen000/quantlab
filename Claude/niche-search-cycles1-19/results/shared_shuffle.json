@@ -1,0 +1,37 @@
+{
+ "D business": {
+  "n": 46,
+  "quarters": 24,
+  "rho": 0.4493,
+  "p_shared": 0.00645,
+  "p_shared_circular": 0.0833
+ },
+ "D return": {
+  "n": 62,
+  "quarters": 38,
+  "rho": 0.026,
+  "p_shared": 0.42988,
+  "p_shared_circular": 0.4737
+ },
+ "K business": {
+  "n": 98,
+  "quarters": 49,
+  "rho": 0.1722,
+  "p_shared": 0.05825,
+  "p_shared_circular": 0.0816
+ },
+ "K return": {
+  "n": 156,
+  "quarters": 78,
+  "rho": -0.0142,
+  "p_shared": 0.57532,
+  "p_shared_circular": 0.5641
+ },
+ "E business": {
+  "n": 45,
+  "quarters": 45,
+  "rho": 0.4891,
+  "p_shared": 0.00055,
+  "p_shared_circular": 0.0222
+ }
+}

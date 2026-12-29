@@ -1,0 +1,18 @@
+data,source,url,terms_or_status,date_basis
+Drug adverse event reports,openFDA drug event API,https://api.fda.gov/drug/event.json,CC0 per open.fda.gov/terms,first received date
+FAERS file posting dates,FDA quarterly data page,https://fis.fda.gov/extensions/FPD-QDE-FAERS/FPD-QDE-FAERS.html,US government; 404 live and read from a stored copy,posted date 2019Q1 on
+Device adverse event reports,openFDA device event API,https://api.fda.gov/device/event.json,CC0 per open.fda.gov/terms,date received
+MAUDE update schedule,FDA,https://www.fda.gov/medical-devices/mandatory-reporting-requirements-manufacturers-importers-and-device-user-facilities/manufacturer-and-user-facility-device-experience-database-maude,US government,monthly through prior month end
+Mixed beverage gross receipts,Texas Comptroller,https://data.texas.gov/dataset/Mixed-Beverage-Gross-Receipts/naix-2893,public open data; licence field not checked,month of receipts; posting date unknown
+Daily snowfall,NWS climate reports via Iowa Environmental Mesonet,https://mesonet.agron.iastate.edu/json/cli.py,public service; terms not separately checked,daily
+Deaths in 122 cities,CDC,https://data.cdc.gov/resource/mr8w-325u,US government,weekly; published weekly at the time
+Weekly deaths 2014-2019,CDC NCHS,https://data.cdc.gov/resource/3yf8-kanr,US government works,final counts
+Weekly deaths 2020-2022,CDC NCHS,https://data.cdc.gov/resource/muzy-jte6,US government works,current version
+Trade case notices,Federal Register API,https://www.federalregister.gov/api/v1/documents.json,US government,publication date
+Company revenue,SEC XBRL company facts,https://data.sec.gov/api/xbrl/companyfacts/,US government,first filed value and filing date
+Earnings filing dates,SEC submissions,https://data.sec.gov/submissions/,US government,8-K Item 2.02 filing date
+Oil and gas monthly prices,EIA via GitHub datasets,https://github.com/datasets/oil-prices and https://github.com/datasets/natural-gas,public repositories,monthly average
+Stock prices,two public GitHub repositories (alm0421/alm0421 and Uwater1/csv),https://github.com,rights not certified; not redistributed here,daily through 2022-12-30
+Rival imports (not used),Census international trade API,https://api.census.gov/data/timeseries/intltrade/imports/hs,needs a registered key,blocked
+Insider trades,SEC Insider Transactions Data Sets,https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets,US government,filing date; 2006Q1 to 2022Q4
+Prices of delisted companies 2019-2022,DoltHub post-no-preference/stocks,https://www.dolthub.com/repositories/post-no-preference/stocks,CC BY-SA 4.0 per repository; upstream rights not certified,daily; dates to 2022-12-30

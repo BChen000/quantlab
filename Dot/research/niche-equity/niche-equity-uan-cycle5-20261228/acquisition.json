@@ -1,0 +1,414 @@
+[
+  {
+    "month": "2018-01",
+    "error": "no dated archive rows"
+  },
+  {
+    "month": "2018-02",
+    "error": "no dated archive rows"
+  },
+  {
+    "month": "2018-03",
+    "error": "no dated archive rows"
+  },
+  {
+    "month": "2018-04",
+    "error": "no dated archive rows"
+  },
+  {
+    "month": "2018-05",
+    "error": "no dated archive rows"
+  },
+  {
+    "month": "2018-06",
+    "error": "no dated archive rows"
+  },
+  {
+    "month": "2018-07",
+    "error": "no dated archive rows"
+  },
+  {
+    "month": "2018-08",
+    "error": "no dated archive rows"
+  },
+  {
+    "month": "2018-09",
+    "error": "no dated archive rows"
+  },
+  {
+    "month": "2018-10",
+    "error": "no dated archive rows"
+  },
+  {
+    "month": "2018-11",
+    "error": "no dated archive rows"
+  },
+  {
+    "month": "2018-12",
+    "date": "2018-12-20",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2018-12",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/gm80j076n/rr172228s/GX_GR210.TXT",
+    "file": "2018-12-20.txt",
+    "sha256": "29408a57b34e4a6f119392cafb7a6a2151e7875e7dbf35266e232fbb2ba1e376"
+  },
+  {
+    "month": "2019-01",
+    "date": "2019-01-31",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2019-01",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/2r36v411c/v692tc38t/GX_GR210.TXT",
+    "file": "2019-01-31.txt",
+    "sha256": "dff722309e671727a034ecf5ca8e309757dd4b3d77865f48f0a2c7f562e41fef"
+  },
+  {
+    "month": "2019-02",
+    "date": "2019-02-28",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2019-02",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/vq27zv41q/z890s1025/GX_GR210.TXT",
+    "file": "2019-02-28.txt",
+    "sha256": "aa32213159dca15aa72a7c9cb83e96d0c1193ecd6021b4de298aafa64a85915c"
+  },
+  {
+    "month": "2019-03",
+    "date": "2019-03-28",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2019-03",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/rr172504t/rf55zg29j/GX_GR210.TXT",
+    "file": "2019-03-28.txt",
+    "sha256": "b7ef5a03a1c745704a4796260a6891707c3a9e39b68b3aa3e9d1efbad5e5cf79"
+  },
+  {
+    "month": "2019-04",
+    "date": "2019-04-25",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2019-04",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/0r967c029/k3569c80w/GX_GR210.TXT",
+    "file": "2019-04-25.txt",
+    "sha256": "9915877ce4f8bc17fd070c5f71e68c1c44df8b03f157cf40a6be6a6ece228f76"
+  },
+  {
+    "month": "2019-05",
+    "date": "2019-05-23",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2019-05",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/9w032c03z/x633f861p/GX_GR210.TXT",
+    "file": "2019-05-23.txt",
+    "sha256": "c10038dbab85834bffde95d6eaaa84e9c9e074b1b4432862e644754765e187ab"
+  },
+  {
+    "month": "2019-06",
+    "date": "2019-06-20",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2019-06",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/b8515z86s/w3763h79f/GX_GR210.TXT",
+    "file": "2019-06-20.txt",
+    "sha256": "5309144fd1ddf81250a20c495b62543663721dbd48bce593f7d4d81619656f07"
+  },
+  {
+    "month": "2019-07",
+    "date": "2019-07-18",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2019-07",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/nv935d002/5138jr840/GX_GR210.TXT",
+    "file": "2019-07-18.txt",
+    "sha256": "8a56e972edda3b25d20d9136ece2272b86eea2846d6fe341fbdd10c1d9517d33"
+  },
+  {
+    "month": "2019-08",
+    "date": "2019-08-29",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2019-08",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/2514nz09m/r494vx90k/GX_GR210.TXT",
+    "file": "2019-08-29.txt",
+    "sha256": "95839248922ddd07a876e69bc4d5a98a5aa12a07a8eef7697105f7491f4e6337"
+  },
+  {
+    "month": "2019-09",
+    "date": "2019-09-26",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2019-09",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/6t053v50f/kp78gw377/GX_GR210.TXT",
+    "file": "2019-09-26.txt",
+    "sha256": "1bd190d004e89f391c70e8865ab5e0c0d777b985198b88cf5b33fb0b8a0ce53f"
+  },
+  {
+    "month": "2019-10",
+    "date": "2019-10-24",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2019-10",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/t722hq096/bv73cd71j/GX_GR210.TXT",
+    "file": "2019-10-24.txt",
+    "sha256": "5c528489db5458ca6dca28da27022fd29b74dc8086632349b168fa30e7a65f2f"
+  },
+  {
+    "month": "2019-11",
+    "date": "2019-11-21",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2019-11",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/vm40z6598/6395wn82x/GX_GR210.TXT",
+    "file": "2019-11-21.txt",
+    "sha256": "cce949d0b99faeaa9d916c6b99a700d7ac6f1e125946c222ed20668b3c48a629"
+  },
+  {
+    "month": "2019-12",
+    "date": "2019-12-19",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2019-12",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/bg257w19h/fj236h875/GX_GR210.TXT",
+    "file": "2019-12-19.txt",
+    "sha256": "241d6da2a26afc68fde8e47b0b1f32246297c3af012fb9282bb340c82d37b8af"
+  },
+  {
+    "month": "2020-01",
+    "date": "2020-01-30",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2020-01",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/r494w279k/3t946684j/GX_GR210.TXT",
+    "file": "2020-01-30.txt",
+    "sha256": "5da8a94830b7f5b5ca0bcac32650b8b9db1f70d92ac31dd4f6f301b5ac98a23c"
+  },
+  {
+    "month": "2020-02",
+    "date": "2020-02-27",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2020-02",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/ng452213j/1n79hm93m/GX_GR210.TXT",
+    "file": "2020-02-27.txt",
+    "sha256": "5d2d7bde046e549be2d6a2a0e89601f19bd64929e6edf3bc8dac3ee938fc626d"
+  },
+  {
+    "month": "2020-03",
+    "date": "2020-03-26",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2020-03",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/h989rm737/mw22vq85v/GX_GR210.TXT",
+    "file": "2020-03-26.txt",
+    "sha256": "9d9b6ada7d4df3d82965b34c174d6b421271ea60c74b4767d1f4b2d8d4fc8daa"
+  },
+  {
+    "month": "2020-04",
+    "date": "2020-04-23",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2020-04",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/k643bm297/3j333n54p/GX_GR210.TXT",
+    "file": "2020-04-23.txt",
+    "sha256": "600d2531ad5faeca05dff4ff4a6c5d09a9f0138825c97b351d334f00e8d04291"
+  },
+  {
+    "month": "2020-05",
+    "date": "2020-05-21",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2020-05",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/gf06gn65c/cv43ph56b/GX_GR210.TXT",
+    "file": "2020-05-21.txt",
+    "sha256": "b8dd81278913da15446566db37de8a7cc823a7023f4950089aa1f4d7f2a7c24b"
+  },
+  {
+    "month": "2020-06",
+    "date": "2020-06-18",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2020-06",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/3t946b17h/x346dq43k/GX_GR210.TXT",
+    "file": "2020-06-18.txt",
+    "sha256": "1387e49dbe7dcee3e079d2246741a00074d0cb4208adc32127822fce469df7aa"
+  },
+  {
+    "month": "2020-07",
+    "date": "2020-07-30",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2020-07",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/kw52jx90p/z603rk819/GX_GR210.TXT",
+    "file": "2020-07-30.txt",
+    "sha256": "cc7bf8b5e3d50ea7085ecb3bc656041fef6f7e3e5def42144547ac49fc90a05a"
+  },
+  {
+    "month": "2020-08",
+    "date": "2020-08-27",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2020-08",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/zc77td05d/ft849c79g/GX_GR210.TXT",
+    "file": "2020-08-27.txt",
+    "sha256": "3dd8249be7f2068fb021c38f2e514ae55c5d94ec99013e4fc17f8a3ad14df62e"
+  },
+  {
+    "month": "2020-09",
+    "date": "2020-09-24",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2020-09",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/34850601d/sq87ch99p/GX_GR210.TXT",
+    "file": "2020-09-24.txt",
+    "sha256": "5225b87d8bc840ca9424dd3f752df56ea6c0bea05cbdb9446e8e91e91761e707"
+  },
+  {
+    "month": "2020-10",
+    "date": "2020-10-22",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2020-10",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/sj139s59d/h989rs86b/GX_GR210.TXT",
+    "file": "2020-10-22.txt",
+    "sha256": "2c10272e97f83c7af2caa776dd71e3d92e94fcc082d70d2372d09abb7d07324c"
+  },
+  {
+    "month": "2020-11",
+    "date": "2020-11-19",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2020-11",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/h702qz10x/r781x698g/GX_GR210.TXT",
+    "file": "2020-11-19.txt",
+    "sha256": "6db0e5fdbadd2888e6fc468fa77113422158d5e264eec45702f0856d28175439"
+  },
+  {
+    "month": "2020-12",
+    "date": "2020-12-31",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2020-12",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/t148g916k/7h14bg05x/GX_GR210.TXT",
+    "file": "2020-12-31.txt",
+    "sha256": "7d9dfe59e59e76c890c1a3943dc620da25e3ce9d49b4635cccab7de5c4a84480"
+  },
+  {
+    "month": "2021-01",
+    "date": "2021-01-14",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2021-01",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/cf95k4183/pz50hp24f/GX_GR210.TXT",
+    "file": "2021-01-14.txt",
+    "sha256": "9351322226b7f07db851d6d6a07b35379545ce4d11fe2856967024c4c781b2ab"
+  },
+  {
+    "month": "2021-02",
+    "date": "2021-02-11",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2021-02",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/ks65j589p/cc08j7879/GX_GR210.TXT",
+    "file": "2021-02-11.txt",
+    "sha256": "9e53cc0fe826c0649de3af66163f2ece4cbd84df4ba7f1ee14b44f64ef4138b6"
+  },
+  {
+    "month": "2021-03",
+    "date": "2021-03-25",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2021-03",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/1831dd377/j0990636b/GX_GR210.TXT",
+    "file": "2021-03-25.txt",
+    "sha256": "d6dbf98c41e2293b04103351f6a7de2e94160f6dbc9fd3595c0ab2f80e60ecd4"
+  },
+  {
+    "month": "2021-04",
+    "date": "2021-04-22",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2021-04",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/d791t983q/z603rt40h/GX_GR210.TXT",
+    "file": "2021-04-22.txt",
+    "sha256": "ad0e7b3b8ae8b1250a5f7b5037ecb7eeb951e09da4736a50f2aececb7f8e5ab2"
+  },
+  {
+    "month": "2021-05",
+    "date": "2021-05-20",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2021-05",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/5999p057j/6682z0775/GX_GR210.TXT",
+    "file": "2021-05-20.txt",
+    "sha256": "512250de6c9ef9d25543edc09cc1227aae67dc9e7d3817ff3098e749b3a64fbb"
+  },
+  {
+    "month": "2021-06",
+    "date": "2021-06-17",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2021-06",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/3n204w31p/7d279p971/GX_GR210.TXT",
+    "file": "2021-06-17.txt",
+    "sha256": "48a4152bbf39585c42d7e2c67116f1b710858e5ddedad9897609bbdf66dd0d4b"
+  },
+  {
+    "month": "2021-07",
+    "date": "2021-07-29",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2021-07",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/sf2694046/v405t682p/GX_GR210.TXT",
+    "file": "2021-07-29.txt",
+    "sha256": "43c920f42da02f9701af02f947b0111a5f5bc36191b895e1ea7e7496ad35195a"
+  },
+  {
+    "month": "2021-08",
+    "date": "2021-08-27",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2021-08",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/zk51wg10d/73667278d/GX_GR210.TXT",
+    "file": "2021-08-27.txt",
+    "sha256": "b58d46c8a66da166bb4ec1f2fe442747a60648b601a92038a7aa7a969c198718"
+  },
+  {
+    "month": "2021-09",
+    "date": "2021-09-23",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2021-09",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/6h441s12x/6q183j66s/GX_GR210.TXT",
+    "file": "2021-09-23.txt",
+    "sha256": "a13825988c5f8760ddc81e7c1f6f22ee2847eb0d24fa2321ccb9b87b0eeab083"
+  },
+  {
+    "month": "2021-10",
+    "date": "2021-10-21",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2021-10",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/j9603172r/1g05gc82v/GX_GR210.TXT",
+    "file": "2021-10-21.txt",
+    "sha256": "c1c88a106e5a763329e4e147be2cfbb04743adfd5b17bcff0e863b89d3573535"
+  },
+  {
+    "month": "2021-11",
+    "date": "2021-11-18",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2021-11",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/8s45r994w/8g84nn829/GX_GR210.TXT",
+    "file": "2021-11-18.txt",
+    "sha256": "cdbfce0845e561e2427755016ff21d1205a873c85e9bbfbef556e271c0fb31fc"
+  },
+  {
+    "month": "2021-12",
+    "date": "2021-12-30",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2021-12",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/1j92h938q/05742t27b/GX_GR210.TXT",
+    "file": "2021-12-30.txt",
+    "sha256": "384b8e8262a2d592b1d424064a5ded0bac33a5a9895991e6cabd9fcd5b8c4c7a"
+  },
+  {
+    "month": "2022-01",
+    "date": "2022-01-27",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2022-01",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/g158ck377/5138kj09c/GX_GR210.TXT",
+    "file": "2022-01-27.txt",
+    "sha256": "c5910445a8729a551654af6303d438d32f70f4f540843e3d2a6054630bcbab5b"
+  },
+  {
+    "month": "2022-02",
+    "date": "2022-02-24",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly?date=2022-02",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/w37636771/6q183p36w/tb09k8808/GX_GR210.TXT",
+    "file": "2022-02-24.txt",
+    "sha256": "4706c9b53a9e7f99104ee6ded9864a0d404af6ae53b6c28d561ab456045688b3"
+  },
+  {
+    "month": "2022-03",
+    "date": "2022-03-24",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly-gxgr210?date=2022-03",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/rb68zg40v/j0990g688/ft849t61q/AMS_3195.PDF",
+    "file": "2022-03-24.pdf",
+    "sha256": "9301499aae9ad5586acc89ef91d7cd4daae5e9366a4012229e944bea765f0025"
+  },
+  {
+    "month": "2022-04",
+    "date": "2022-04-22",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly-gxgr210?date=2022-04",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/rb68zg40v/tx31rp42k/2f75sd97x/AMS_3195.PDF",
+    "file": "2022-04-22.pdf",
+    "sha256": "e3f43804e90ee42bea02b376f11a92582c1f1ac570af23e47bf97f8bdfaebadf"
+  },
+  {
+    "month": "2022-05",
+    "date": "2022-05-19",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly-gxgr210?date=2022-05",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/rb68zg40v/4f16d760x/34850p11j/AMS_3195.PDF",
+    "file": "2022-05-19.pdf",
+    "sha256": "097510f8c18a45836167de7f5dbaeb2670b9a6583cb65d5f1a677e74b5d5a556"
+  },
+  {
+    "month": "2022-06",
+    "date": "2022-06-16",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly-gxgr210?date=2022-06",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/rb68zg40v/jq086q926/m613p3670/AMS_3195.PDF",
+    "file": "2022-06-16.pdf",
+    "sha256": "70c51bb3d9cc2f581107efd0ef7737546dec6af3193ecb72b1c407017db5c71b"
+  },
+  {
+    "month": "2022-07",
+    "date": "2022-07-28",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly-gxgr210?date=2022-07",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/rb68zg40v/c821hs556/j6732b218/AMS_3195.PDF",
+    "file": "2022-07-28.pdf",
+    "sha256": "85d7b035df6093c28782ef4422a6f93f0b98729fa5a6604a5a9b763193969051"
+  },
+  {
+    "month": "2022-08",
+    "date": "2022-08-25",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly-gxgr210?date=2022-08",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/rb68zg40v/9s162d71m/08613v73h/AMS_3195.PDF",
+    "file": "2022-08-25.pdf",
+    "sha256": "49994470dd90795c0966dd3249629fe4441fc032d6f9a9ef5638058cda27dca4"
+  },
+  {
+    "month": "2022-09",
+    "date": "2022-09-22",
+    "archive": "https://esmis.nal.usda.gov/publication/illinois-production-cost-report-bi-weekly-gxgr210?date=2022-09",
+    "file_url": "https://esmis.nal.usda.gov/sites/default/release-files/rb68zg40v/1n79jc477/bz60f409f/AMS_3195.PDF",
+    "file": "2022-09-22.pdf",
+    "sha256": "2201cbf2772a8aff06905dbd24eb59cabf3b2ec06a06866c0df54d5724caa9ed"
+  }
+]

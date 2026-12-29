@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.1",
+  "submitted_by": "gj",
+  "batch_id": "example-1",
+  "total_collected": 1,
+  "hypotheses": [
+    {
+      "external_id": "QL-0001-ma12-timing",
+      "title": "12-month moving average timing on the S&P 500",
+      "claim": "Holding the S&P 500 only when its month-end total return index is above its 12-month simple average, and Treasury bills otherwise, earns a higher Sharpe ratio after costs than buying and holding.",
+      "family": "trend",
+      "mechanism": "Investors react slowly to news and sell late in long declines, so falls tend to continue for months. Volatility also clusters in falling markets.",
+      "asset_class": "etf",
+      "universe": {
+        "kind": "single_instrument",
+        "symbols": [
+          "SPY"
+        ]
+      },
+      "bar_frequency": "monthly",
+      "signal": {
+        "definition": "P_m is the total return index at the last close of month m. Hold SPY over the next month if P_m > (1/12) * sum of P_{m-i} for i = 0..11. Otherwise hold one-month Treasury bills.",
+        "parameters": [
+          {
+            "name": "lookback_months",
+            "value": 12,
+            "stated_by_source": false
+          }
+        ]
+      },
+      "position_rule": "100% SPY or 100% Treasury bills, decided once a month, traded at the next open.",
+      "benchmark": "Buy and hold SPY; a fixed SPY and T-bill mix with the same average exposure; a fixed mix with the same volatility",
+      "data_needed": [
+        "daily_prices",
+        "interest_rates"
+      ],
+      "first_public_date": "2006-05-01",
+      "concerns": [
+        "The cited paper uses 10 months, not 12; the 12-month length was chosen by the lab owner",
+        "The rule became popular after it avoided much of the 2000-2002 and 2008 falls",
+        "Similar 200-day rules were published earlier, in Siegel's 1994 book"
+      ],
+      "sources": [
+        {
+          "url": "https://ssrn.com/abstract=962461",
+          "kind": "paper",
+          "title": "A Quantitative Approach to Tactical Asset Allocation",
+          "author": "Mebane T. Faber",
+          "published_at": "2006-05-01",
+          "accessed_at": "2026-12-23",
+          "summary": "Tests a 10-month moving average rule on total return series, trading at the signal close."
+        }
+      ]
+    }
+  ]
+}

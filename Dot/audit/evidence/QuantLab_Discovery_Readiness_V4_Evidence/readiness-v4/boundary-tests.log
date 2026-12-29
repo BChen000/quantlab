@@ -1,0 +1,21 @@
+test_changed_code (__main__.BoundaryTests.test_changed_code) ... ok
+test_directory_link (__main__.BoundaryTests.test_directory_link) ... ok
+test_external_head_transition (__main__.BoundaryTests.test_external_head_transition) ... ok
+test_extra_source (__main__.BoundaryTests.test_extra_source) ... ok
+test_fifo (__main__.BoundaryTests.test_fifo) ... ok
+test_group_writable (__main__.BoundaryTests.test_group_writable) ... ok
+test_hardlink (__main__.BoundaryTests.test_hardlink) ... ok
+test_root_permissions (__main__.BoundaryTests.test_root_permissions) ... ok
+test_script_traversal (__main__.BoundaryTests.test_script_traversal) ... ok
+test_source_link (__main__.BoundaryTests.test_source_link) ... ok
+test_state_link (__main__.BoundaryTests.test_state_link) ... ok
+test_unexpected_state (__main__.BoundaryTests.test_unexpected_state) ... ok
+test_unsafe_commands (__main__.BoundaryTests.test_unsafe_commands) ... ok
+test_valid_frozen_inventory (__main__.BoundaryTests.test_valid_frozen_inventory) ... ok
+test_worker_os_isolation (__main__.BoundaryTests.test_worker_os_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.415s
+
+OK
+actual_OS_probe={"child_exec": true, "code_write": true, "environment_sanitized": true, "fixture_write_allowed": true, "network_bind": true, "network_connect": true, "outside_list": true, "outside_read": true, "outside_write": true, "symlink_read": true, "volume_alias_read": true}

@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/working-copy
+configfile: pyproject.toml
+plugins: anyio-4.12.1
+collecting ... collected 45 items / 2 deselected / 43 selected
+
+tests/test_event_freshness_audit.py::test_event_endpoint_freshness_counts_union_and_never_imputes_missing_coverage PASSED [  2%]
+tests/test_sealed_audit.py::test_seal_blocks_missing_download_and_quarantined_asset PASSED [  4%]
+tests/test_sealed_audit.py::test_risk_protocol_invalid_before_estimates_and_strict_bounds PASSED [  6%]
+tests/test_sealed_audit.py::test_unverifiable_daily_bitstamp_is_reference_only PASSED [  9%]
+tests/test_sealed_audit.py::test_sealed_market_replay_reads_cash_columns_only PASSED [ 11%]
+tests/test_reporting_audit_20261226.py::test_stale_mark_age_counts_unknown_leading_and_trailing PASSED [ 13%]
+tests/test_reporting_audit_20261226.py::test_cash_rate_carry_age_is_visible_in_export PASSED [ 16%]
+tests/test_reporting_audit_20261226.py::test_reproduction_evidence_and_loss_are_independent PASSED [ 18%]
+tests/test_reporting_audit_20261226.py::test_reporting_state_matches_frozen_export_until_review_or_family_changes PASSED [ 20%]
+tests/test_reporting_audit_20261226.py::test_adjusted_p_is_only_attributed_to_selected_run PASSED [ 23%]
+tests/test_shared_volume.py::test_f0031_a_stop_in_the_buying_minute_waits_for_volume_that_is_left PASSED [ 25%]
+tests/test_shared_volume.py::test_f0031_a_partly_used_minute_leaves_the_rest_to_the_stop PASSED [ 27%]
+tests/test_shared_volume.py::test_f0031_the_rest_of_a_stop_waits_through_empty_minutes PASSED [ 30%]
+tests/test_shared_volume.py::test_f0031_no_purchase_after_the_stop PASSED [ 32%]
+tests/test_shared_volume.py::test_stop_and_target_in_one_minute_use_the_volume_once PASSED [ 34%]
+tests/test_shared_volume.py::test_f0032_the_target_follows_the_average_paid_so_far PASSED [ 37%]
+tests/test_shared_volume.py::test_f0032_a_target_sells_only_what_was_held_before_the_minute PASSED [ 39%]
+tests/test_shared_volume.py::test_no_target_fill_in_the_first_buying_minute PASSED [ 41%]
+tests/test_shared_volume.py::test_f0032_an_order_is_cancelled_when_the_stop_is_reached_before_any_fill[changes0] PASSED [ 44%]
+tests/test_shared_volume.py::test_f0032_an_order_is_cancelled_when_the_stop_is_reached_before_any_fill[changes1] PASSED [ 46%]
+tests/test_shared_volume.py::test_f0032_an_order_is_cancelled_when_the_stop_is_reached_before_any_fill[changes2] PASSED [ 48%]
+tests/test_shared_volume.py::test_f0032_nothing_is_bought_in_a_minute_that_opens_below_the_stop PASSED [ 51%]
+tests/test_shared_volume.py::test_both_engines_agree_when_orders_crowd_into_the_same_minutes[0] PASSED [ 53%]
+tests/test_shared_volume.py::test_both_engines_agree_when_orders_crowd_into_the_same_minutes[1] PASSED [ 55%]
+tests/test_shared_volume.py::test_both_engines_agree_when_orders_crowd_into_the_same_minutes[2] PASSED [ 58%]
+tests/test_shared_volume.py::test_both_engines_agree_when_orders_crowd_into_the_same_minutes[3] PASSED [ 60%]
+tests/test_shared_volume.py::test_the_volume_audit_adds_up_all_orders_of_a_minute PASSED [ 62%]
+tests/test_shared_volume.py::test_f0028_volume_after_the_open_cannot_change_the_fill_at_the_open PASSED [ 65%]
+tests/test_shared_volume.py::test_f0028_the_check_for_the_future_catches_an_engine_that_uses_the_days_volume PASSED [ 67%]
+tests/test_shared_volume.py::test_the_look_ahead_check_catches_a_target_that_knows_the_final_average PASSED [ 69%]
+tests/test_shared_volume.py::test_old_opening_range_experiments_can_only_be_replayed_by_their_own_code PASSED [ 72%]
+tests/test_shared_volume.py::test_f0033_the_clock_control_finds_an_edge_that_is_there_and_none_that_is_not PASSED [ 74%]
+tests/test_shared_volume.py::test_event_contrast_by_hand_and_against_chance PASSED [ 76%]
+tests/test_shared_volume.py::test_crossings_and_failed_approaches_by_hand PASSED [ 79%]
+tests/test_shared_volume.py::test_the_event_study_measures_the_days_after_the_event PASSED [ 81%]
+tests/test_shared_volume.py::test_persistence_measures_are_centred_on_noise_and_see_trends PASSED [ 83%]
+tests/test_shared_volume.py::test_the_rescaled_range_by_hand PASSED      [ 86%]
+tests/test_shared_volume.py::test_the_switch_follows_or_fades_the_last_month PASSED [ 88%]
+tests/test_shared_volume.py::test_residuals_leave_nothing_of_the_removed_components PASSED [ 90%]
+tests/test_shared_volume.py::test_plain_momentum_picks_the_winners_of_the_months_before_last PASSED [ 93%]
+tests/test_shared_volume.py::test_a_panel_experiment_runs_on_the_reference_track PASSED [ 95%]
+tests/test_shared_volume.py::test_the_clock_control_starts_from_the_runs_own_trades_when_first_orders_fail PASSED [ 97%]
+tests/test_shared_volume.py::test_an_event_result_is_never_called_a_profit PASSED [100%]
+
+====================== 43 passed, 2 deselected in 25.64s =======================

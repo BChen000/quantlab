@@ -1,0 +1,17 @@
+{"type": "collection", "ids": ["tests/test_regression_integrity.py::test_identical_760_observations", "tests/test_regression_integrity.py::test_affine_and_unresolved_variance[0.0]", "tests/test_regression_integrity.py::test_affine_and_unresolved_variance[1e-18]", "tests/test_regression_integrity.py::test_rank_failure_and_date_alignment", "tests/test_regression_integrity.py::test_noisy_fit_preserves_hac_estimates"]}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_identical_760_observations", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_identical_760_observations", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_identical_760_observations", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_affine_and_unresolved_variance[0.0]", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_affine_and_unresolved_variance[0.0]", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_affine_and_unresolved_variance[0.0]", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_affine_and_unresolved_variance[1e-18]", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_affine_and_unresolved_variance[1e-18]", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_affine_and_unresolved_variance[1e-18]", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_rank_failure_and_date_alignment", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_rank_failure_and_date_alignment", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_rank_failure_and_date_alignment", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_noisy_fit_preserves_hac_estimates", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_noisy_fit_preserves_hac_estimates", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_regression_integrity.py::test_noisy_fit_preserves_hac_estimates", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "finish", "exit": 0}

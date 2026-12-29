@@ -1,0 +1,3 @@
+R-0055 reproduced bit for bit with the current code.
+Code: changed since it ran at commit b6cb0cf: data/store.py, experiment.py, audit_safety.py, cli.py, spy_risk_protocol.py, sync.py.
+Original code: replayed from Git, and the stored result matches bit for bit.

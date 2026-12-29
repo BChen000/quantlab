@@ -1,0 +1,190 @@
+{
+  "strict": {
+    "n": 7,
+    "mae_baseline": 154.57142857142858,
+    "mae_latest": 75.14285714285714,
+    "mae_model": 60.72000000000002,
+    "wins_base": 7,
+    "wins_latest": 6,
+    "rows": [
+      {
+        "quarter": "2020Q1",
+        "base": 357.0,
+        "latest": 253.0,
+        "actual": 235.0,
+        "pred": 242.61,
+        "feature": "2020-03-26",
+        "release": "2020-05-06"
+      },
+      {
+        "quarter": "2020Q2",
+        "base": 357.0,
+        "latest": 235.0,
+        "actual": 250.0,
+        "pred": 243.3366666666666,
+        "feature": "2020-06-18",
+        "release": "2020-07-29"
+      },
+      {
+        "quarter": "2020Q3",
+        "base": 252.0,
+        "latest": 250.0,
+        "actual": 182.0,
+        "pred": 192.52999999999997,
+        "feature": "2020-09-24",
+        "release": "2020-11-05"
+      },
+      {
+        "quarter": "2020Q4",
+        "base": 253.0,
+        "latest": 182.0,
+        "actual": 210.0,
+        "pred": 221.49,
+        "feature": "2020-12-31",
+        "release": "2021-02-24"
+      },
+      {
+        "quarter": "2021Q1",
+        "base": 235.0,
+        "latest": 210.0,
+        "actual": 283.0,
+        "pred": 292.96333333333337,
+        "feature": "2021-03-25",
+        "release": "2021-04-28"
+      },
+      {
+        "quarter": "2021Q2",
+        "base": 250.0,
+        "latest": 283.0,
+        "actual": 395.0,
+        "pred": 454.0266666666667,
+        "feature": "2021-06-17",
+        "release": "2021-07-28"
+      },
+      {
+        "quarter": "2021Q4",
+        "base": 210.0,
+        "latest": 545.0,
+        "actual": 757.0,
+        "pred": 1076.7566666666667,
+        "feature": "2021-12-30",
+        "release": "2022-02-23"
+      }
+    ],
+    "excluded": [
+      [
+        "2021Q3",
+        "archive date mismatch"
+      ],
+      [
+        "2022Q1",
+        "non-comparable consolidated product scope"
+      ],
+      [
+        "2022Q2",
+        "non-comparable consolidated product scope"
+      ],
+      [
+        "2022Q3",
+        "non-comparable consolidated product scope"
+      ]
+    ]
+  },
+  "sensitivity": {
+    "n": 8,
+    "mae_baseline": 180.625,
+    "mae_latest": 84.5,
+    "mae_model": 60.85291666666669,
+    "wins_base": 8,
+    "wins_latest": 7,
+    "rows": [
+      {
+        "quarter": "2020Q1",
+        "base": 357.0,
+        "latest": 253.0,
+        "actual": 235.0,
+        "pred": 242.61,
+        "feature": "2020-03-26",
+        "release": "2020-05-06"
+      },
+      {
+        "quarter": "2020Q2",
+        "base": 357.0,
+        "latest": 235.0,
+        "actual": 250.0,
+        "pred": 243.3366666666666,
+        "feature": "2020-06-18",
+        "release": "2020-07-29"
+      },
+      {
+        "quarter": "2020Q3",
+        "base": 252.0,
+        "latest": 250.0,
+        "actual": 182.0,
+        "pred": 192.52999999999997,
+        "feature": "2020-09-24",
+        "release": "2020-11-05"
+      },
+      {
+        "quarter": "2020Q4",
+        "base": 253.0,
+        "latest": 182.0,
+        "actual": 210.0,
+        "pred": 221.49,
+        "feature": "2020-12-31",
+        "release": "2021-02-24"
+      },
+      {
+        "quarter": "2021Q1",
+        "base": 235.0,
+        "latest": 210.0,
+        "actual": 283.0,
+        "pred": 292.96333333333337,
+        "feature": "2021-03-25",
+        "release": "2021-04-28"
+      },
+      {
+        "quarter": "2021Q2",
+        "base": 250.0,
+        "latest": 283.0,
+        "actual": 395.0,
+        "pred": 454.0266666666667,
+        "feature": "2021-06-17",
+        "release": "2021-07-28"
+      },
+      {
+        "quarter": "2021Q3",
+        "base": 182.0,
+        "latest": 395.0,
+        "actual": 545.0,
+        "pred": 483.21666666666664,
+        "feature": "2021-09-23",
+        "release": "2021-11-01"
+      },
+      {
+        "quarter": "2021Q4",
+        "base": 210.0,
+        "latest": 545.0,
+        "actual": 757.0,
+        "pred": 1076.7566666666667,
+        "feature": "2021-12-30",
+        "release": "2022-02-23"
+      }
+    ],
+    "excluded": [
+      [
+        "2022Q1",
+        "non-comparable consolidated product scope"
+      ],
+      [
+        "2022Q2",
+        "non-comparable consolidated product scope"
+      ],
+      [
+        "2022Q3",
+        "non-comparable consolidated product scope"
+      ]
+    ]
+  },
+  "inputs_sha256": "28f40c7639ed301651be2a6bdab18f747460ce3183bea839fa58b4392d5152da"
+}

@@ -1,0 +1,50 @@
+{
+  "README.md": {
+    "bytes": 2419,
+    "sha256": "a12ac1760193ec077c65f4ecfecd6ffd5144779775eecff70df1be1398750682"
+  },
+  "aflow.py": {
+    "bytes": 8701,
+    "sha256": "f6eca1638d8f7253a257b1ee0b517f5cb7135bf90b167dd48e3d807a9744d56d"
+  },
+  "five-seed-results.json": {
+    "bytes": 23261,
+    "sha256": "3b171e2b4b0f5355c4b9bfc0a3bb4d3a911031ec6c7507a92e6528b7f40946f0"
+  },
+  "mutations-initial.exit": {
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "mutations-initial.json": {
+    "bytes": 1619,
+    "sha256": "e97a92f80371aa1ddcbb6131190d9559ada2e239edd067be8cb108153f2ba727"
+  },
+  "mutations.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "mutations.json": {
+    "bytes": 1712,
+    "sha256": "280bf7abfcc309ac5511c34e487485cc53d7e07e1f089cae4a255cb35962936d"
+  },
+  "mutations.py": {
+    "bytes": 1570,
+    "sha256": "d8e09828de6dfe484323692c6a3d2aaea038cd1abe23ca390fc13178d5e9566c"
+  },
+  "results.json": {
+    "bytes": 4654,
+    "sha256": "b95b4fc4a484ffce5a781528a0205e5ba06b31d95e2e3311e8c9aa1a8b8c2b12"
+  },
+  "test.exit": {
+    "bytes": 2,
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "test.log": {
+    "bytes": 1139,
+    "sha256": "7521f321872822d1ce80caf6206e9b86a501d81a4c2c3f5ad1a3acba533fe61a"
+  },
+  "test_aflow.py": {
+    "bytes": 4891,
+    "sha256": "183d35996e9e059c160b81339fcc47011a13ef331c7cfa24b5a79b0647bd122d"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "source": "https://chatgpt.com/space/page_b1af211d7d20819189defba707d61515",
+  "source_title": "SPY trend timing \u00b7 Prospective risk study",
+  "source_sequence": 0,
+  "source_updated_at": "2026-12-26T08:00:23.744535Z",
+  "protocol_sha256": "3457db27183c24ce60b4f104a0aafaf9c482ee55b259c9746e7d92c21ee0c56d",
+  "status": "inactive; protocol snapshot only; no prospective registry activation",
+  "historical_family_size": 39,
+  "prospective_joint_decision_family_size": 1,
+  "primary_horizon_complete_months": 120,
+  "primary_bootstrap_seed": 26122026,
+  "primary_bootstrap_resamples": 10000,
+  "register_time": null,
+  "first_decision": null,
+  "first_open": null,
+  "terminal_open": null,
+  "data_feed_terms_vintage_and_required_fields_verified": false,
+  "activation_blockers": [
+    "live updating free feed with SPY opening/closing prices, splits, dividend ex-dates and payment dates not verified",
+    "complete independent prospective implementation and chronology registration not activated",
+    "future date manifest cannot be finalized before registration"
+  ],
+  "risk_return_holdout_protection": "SPY actual price snapshots end March 2021; US-equity proxy overlaps, April 2021 through registration remain quarantined; no prospective study run",
+  "market_proxy_access_history": [
+    {
+      "first_date": "1927-05-31",
+      "last_date": "2026-10-31",
+      "opened_at": "2026-12-23T05:18:55Z",
+      "market": "us_equities"
+    },
+    {
+      "first_date": "1927-05-31",
+      "last_date": "2026-10-31",
+      "opened_at": "2026-12-23T05:26:40Z",
+      "market": "us_equities"
+    },
+    {
+      "first_date": "1926-07-31",
+      "last_date": "2026-10-31",
+      "opened_at": "2026-12-25T17:01:08Z",
+      "market": "us_equities"
+    }
+  ],
+  "actual_spy_snapshot_last": "2021-03-31",
+  "code_branch": "audit-1.5.1-20261226",
+  "code_commit": "b6cb0cf77bd5e56d7d7fa7ceb3ef6dac9f087c9b",
+  "mac_environment": {
+    "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:30:20) [Clang 20.1.8 ]",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "pyarrow": "23.0.1",
+      "jsonschema": "4.25.1",
+      "requests": "2.34.2",
+      "pytest": "9.0.3"
+    }
+  }
+}

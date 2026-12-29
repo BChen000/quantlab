@@ -1,0 +1,3 @@
+PASS: independent Decimal-fee reference matches all 5 fills, partial counts, cash, inventory and fees.
+
+exit=0

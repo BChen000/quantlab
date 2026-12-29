@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "check": "whole-frame protected proxy rejected",
+      "passed": true,
+      "reason": "Sealed audit: 2fdd056806a5 is not permitted for asset decoding."
+    },
+    {
+      "check": "unregistered snapshot rejected",
+      "passed": true,
+      "reason": "Sealed audit: aaaaaaaaaaaa is not permitted for asset decoding."
+    },
+    {
+      "check": "new experiment registration rejected",
+      "passed": true,
+      "reason": "Sealed audit: new experiment registration is disabled. Existing development replays only."
+    },
+    {
+      "check": "provider fetch rejected even when cached",
+      "passed": true,
+      "reason": "Sealed audit: external data fetch is disabled; use an existing registered development experiment."
+    },
+    {
+      "check": "missing minute restoration rejected",
+      "passed": true,
+      "reason": "Sealed audit: snapshot e9247ca4f9f7 is missing; automatic download is disabled."
+    },
+    {
+      "check": "opaque approved development byte pin 106fa454a9d1",
+      "passed": true
+    },
+    {
+      "check": "opaque approved development byte pin aa2e9bd407bf",
+      "passed": true
+    },
+    {
+      "check": "opaque approved development byte pin e917a1c5ee5c",
+      "passed": true
+    }
+  ],
+  "prospective_decisions": 0,
+  "market_values_decoded": false,
+  "network_attempted": false
+}

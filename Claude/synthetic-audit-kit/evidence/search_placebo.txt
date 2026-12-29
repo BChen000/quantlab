@@ -1,0 +1,10 @@
+Synthetic only. NumPy 2.3.5 seed 26122027 histories per group 2000
+Single / best-of-96 5% reference cutoffs in paired bp: 5.5557 / 10.8799
+Fixed slot vs single cutoff: 95/2000 (4.75%)
+Selected slot vs single cutoff on selection days: 1887/2000 (94.35%)
+Selected slot vs best-of-96 cutoff on selection days: 96/2000 (4.80%)
+Frozen selection vs single cutoff on new independent days: 69/2000 (3.45%)
+Selected slot positive absolute net on selection days: 0/2000 (0.00%)
+Mean relative score, selection / new days (bp): 7.8299 / 0.0457
+Mean absolute net, selection / new days (bp): -20.0722 / -23.9984
+Positive control, fixed slot with +50bp gross shift clears relative cutoff and net >0: 2000/2000 (100.00%)

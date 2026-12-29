@@ -1,0 +1,24 @@
+test_book_sequence_and_recovery (__main__.Tests.test_book_sequence_and_recovery) ... ok
+test_cash_insufficient_and_no_short (__main__.Tests.test_cash_insufficient_and_no_short) ... ok
+test_clocks_and_units (__main__.Tests.test_clocks_and_units) ... ok
+test_decision_band_and_level_cap (__main__.Tests.test_decision_band_and_level_cap) ... ok
+test_depth_disappears_and_shared_liquidity (__main__.Tests.test_depth_disappears_and_shared_liquidity) ... ok
+test_duplicate_and_conflict (__main__.Tests.test_duplicate_and_conflict) ... ok
+test_feature_causality (__main__.Tests.test_feature_causality) ... ok
+test_gap_resets_feature_coverage (__main__.Tests.test_gap_resets_feature_coverage) ... ok
+test_late_exchange_book_not_fresh_at_receipt (__main__.Tests.test_late_exchange_book_not_fresh_at_receipt) ... ok
+test_malformed_attempt_is_retained (__main__.Tests.test_malformed_attempt_is_retained) ... ok
+test_no_stale_terminal_mark (__main__.Tests.test_no_stale_terminal_mark) ... ok
+test_passive_cancel_response (__main__.Tests.test_passive_cancel_response) ... ok
+test_residual_terminal (__main__.Tests.test_residual_terminal) ... ok
+test_self_financing_exact_reference (__main__.Tests.test_self_financing_exact_reference) ... ok
+test_sides_and_zero (__main__.Tests.test_sides_and_zero) ... ok
+test_stale_and_latency (__main__.Tests.test_stale_and_latency) ... ok
+test_trade_without_book_delta_blocks_arrival (__main__.Tests.test_trade_without_book_delta_blocks_arrival) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.002s
+
+OK
+
+exit=0

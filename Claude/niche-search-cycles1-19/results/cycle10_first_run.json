@@ -1,0 +1,120 @@
+{
+ "main_after_publication": {
+  "weeks": 603,
+  "long_share": 0.498,
+  "gross_week": 0.00308,
+  "net_week": 0.00275,
+  "net_year": 0.1429,
+  "hold_year": 0.1393,
+  "p": 0.0332,
+  "win": 0.534,
+  "sharpe": 0.45,
+  "net_year_without_best1pct": 0.026,
+  "total": 1.85,
+  "hold_total": 1.689
+ },
+ "2011-2016": {
+  "weeks": 291,
+  "long_share": 0.522,
+  "gross_week": 0.00132,
+  "net_week": 0.00095,
+  "net_year": 0.0494,
+  "hold_year": 0.1536,
+  "p": 0.2597,
+  "win": 0.526,
+  "sharpe": 0.19,
+  "net_year_without_best1pct": -0.0204,
+  "total": 0.087,
+  "hold_total": 0.951
+ },
+ "2017-2022": {
+  "weeks": 312,
+  "long_share": 0.474,
+  "gross_week": 0.00473,
+  "net_week": 0.00442,
+  "net_year": 0.23,
+  "hold_year": 0.1258,
+  "p": 0.0412,
+  "win": 0.542,
+  "sharpe": 0.63,
+  "net_year_without_best1pct": 0.0693,
+  "total": 1.62,
+  "hold_total": 0.378
+ },
+ "without_feb_to_jun_2020": {
+  "weeks": 582,
+  "long_share": 0.495,
+  "gross_week": 0.00222,
+  "net_week": 0.00188,
+  "net_year": 0.0976,
+  "hold_year": 0.1517,
+  "p": 0.0466,
+  "win": 0.531,
+  "sharpe": 0.39,
+  "net_year_without_best1pct": 0.0337,
+  "total": 1.104,
+  "hold_total": 2.853
+ },
+ "video_version_week_before_publication": {
+  "weeks": 603,
+  "long_share": 0.498,
+  "gross_week": -0.00047,
+  "net_week": -0.00081,
+  "net_year": -0.0422,
+  "hold_year": 0.1393,
+  "p": 0.5655,
+  "win": 0.516,
+  "sharpe": -0.13,
+  "net_year_without_best1pct": -0.1467,
+  "total": -0.674,
+  "hold_total": 1.689
+ },
+ "bought_1_day_before_publication_held_a_week": {
+  "weeks": 603,
+  "long_share": 0.498,
+  "gross_week": 0.00273,
+  "net_week": 0.00239,
+  "net_year": 0.1244,
+  "hold_year": 0.1317,
+  "p": 0.0468,
+  "win": 0.511,
+  "sharpe": 0.4,
+  "net_year_without_best1pct": 0.0194,
+  "total": 1.382,
+  "hold_total": 1.576
+ },
+ "publication_day_only": {
+  "mean": 0.00077,
+  "t": 1.0
+ },
+ "same_week_the_oil_was_counted": {
+  "mean_week": -0.00133,
+  "t": -0.85
+ },
+ "friday_to_publication": {
+  "mean": -0.00012,
+  "t": -0.09
+ },
+ "each_stock_after_publication": {
+  "PAA": {
+   "beats_random_pct": 97,
+   "video_version_beats_random_pct": 71
+  },
+  "OKE": {
+   "beats_random_pct": 97,
+   "video_version_beats_random_pct": 25
+  },
+  "EPD": {
+   "beats_random_pct": 98,
+   "video_version_beats_random_pct": 27
+  },
+  "ET": {
+   "beats_random_pct": 73,
+   "video_version_beats_random_pct": 54
+  },
+  "ENB": {
+   "beats_random_pct": 96,
+   "video_version_beats_random_pct": 21
+  }
+ }
+}

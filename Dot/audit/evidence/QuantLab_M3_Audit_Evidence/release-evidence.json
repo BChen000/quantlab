@@ -1,0 +1,36 @@
+{
+  "check_status": {
+    "zipHashes": true,
+    "reviewImport": true,
+    "historyIntact": true,
+    "ledgerCrosswalk": true,
+    "dataManifest": true,
+    "regression": true,
+    "fills": true,
+    "shiftCounts": true,
+    "benchmarks": true,
+    "reportLabels": true,
+    "fullSuite": true,
+    "independentReplay": true,
+    "macSmoke": true,
+    "studyLock": false,
+    "holdoutFence": true
+  },
+  "release_scope": "available development data and synthetic engineering only; historical BTC minute data quarantined; SPY lock inactive",
+  "final_collected": 441,
+  "final_pass": 435,
+  "final_skipped": 6,
+  "extra_historical_metadata_pass": 1,
+  "distinct_pass": 436,
+  "protected_data_skips": 5,
+  "first_attempt_exit": 139,
+  "remaining_attempt_exit": 0,
+  "initial_native_crash": "Python 3.14 native crash at synthetic checker after 284 passes; same test and every uncompleted test passed fresh",
+  "reference_synthetic_checks": 34,
+  "unresolved": [
+    "exact BTCUSD minute snapshot not found; 24 runs quarantined from historical replay",
+    "prospective SPY input feed terms/completeness and registration/activation prerequisites remain; inactive by instruction"
+  ],
+  "new_research_started": false,
+  "live_trading": false
+}

@@ -1,0 +1,209 @@
+[
+  {
+    "seed": 11,
+    "planted_gross_bp": 0,
+    "train_count": 25918,
+    "validation": {
+      "scheduled": 8640,
+      "eligible": 8635,
+      "coverage": 0.9994212962962963,
+      "label_eligible": 8635,
+      "missing_eligible_labels": 0,
+      "flags": 38,
+      "trades_B": 0,
+      "trades_BA": 0,
+      "mse_reduction": -0.000247187758230627,
+      "net_base": 0.0,
+      "increment_base": 0.0,
+      "severe_net": 0.0,
+      "costs": {
+        "favorable": {
+          "B": 0.0,
+          "BA": 0.0
+        },
+        "base": {
+          "B": 0.0,
+          "BA": 0.0
+        },
+        "severe": {
+          "B": 0.0,
+          "BA": 0.0
+        }
+      }
+    },
+    "test": {
+      "scheduled": 25920,
+      "eligible": 25915,
+      "coverage": 0.9998070987654321,
+      "label_eligible": 25915,
+      "missing_eligible_labels": 0,
+      "flags": 91,
+      "trades_B": 0,
+      "trades_BA": 0,
+      "mse_reduction": -5.945067794654868e-05,
+      "net_base": 0.0,
+      "increment_base": 0.0,
+      "severe_net": 0.0,
+      "costs": {
+        "favorable": {
+          "B": 0.0,
+          "BA": 0.0
+        },
+        "base": {
+          "B": 0.0,
+          "BA": 0.0
+        },
+        "severe": {
+          "B": 0.0,
+          "BA": 0.0
+        }
+      }
+    },
+    "gate": {
+      "status": "ungradable",
+      "reason": "coverage/trades/undefined"
+    }
+  },
+  {
+    "seed": 11,
+    "planted_gross_bp": 25,
+    "train_count": 25918,
+    "validation": {
+      "scheduled": 8640,
+      "eligible": 8635,
+      "coverage": 0.9994212962962963,
+      "label_eligible": 8635,
+      "missing_eligible_labels": 0,
+      "flags": 38,
+      "trades_B": 0,
+      "trades_BA": 0,
+      "mse_reduction": 0.021413407947338037,
+      "net_base": 0.0,
+      "increment_base": 0.0,
+      "severe_net": 0.0,
+      "costs": {
+        "favorable": {
+          "B": 0.0,
+          "BA": 0.0
+        },
+        "base": {
+          "B": 0.0,
+          "BA": 0.0
+        },
+        "severe": {
+          "B": 0.0,
+          "BA": 0.0
+        }
+      }
+    },
+    "test": {
+      "scheduled": 25920,
+      "eligible": 25915,
+      "coverage": 0.9998070987654321,
+      "label_eligible": 25915,
+      "missing_eligible_labels": 0,
+      "flags": 91,
+      "trades_B": 0,
+      "trades_BA": 0,
+      "mse_reduction": 0.014991351294672217,
+      "net_base": 0.0,
+      "increment_base": 0.0,
+      "severe_net": 0.0,
+      "costs": {
+        "favorable": {
+          "B": 0.0,
+          "BA": 0.0
+        },
+        "base": {
+          "B": 0.0,
+          "BA": 0.0
+        },
+        "severe": {
+          "B": 0.0,
+          "BA": 0.0
+        }
+      }
+    },
+    "gate": {
+      "status": "ungradable",
+      "reason": "coverage/trades/undefined"
+    }
+  },
+  {
+    "seed": 11,
+    "planted_gross_bp": 650,
+    "train_count": 25918,
+    "validation": {
+      "scheduled": 8640,
+      "eligible": 8635,
+      "coverage": 0.9994212962962963,
+      "label_eligible": 8635,
+      "missing_eligible_labels": 0,
+      "flags": 38,
+      "trades_B": 0,
+      "trades_BA": 38,
+      "mse_reduction": 0.925897631988837,
+      "net_base": 2.202316281511499,
+      "increment_base": 2.202316281511499,
+      "severe_net": 1.8109461386181211,
+      "costs": {
+        "favorable": {
+          "B": 0.0,
+          "BA": 2.8573125726191315
+        },
+        "base": {
+          "B": 0.0,
+          "BA": 2.202316281511499
+        },
+        "severe": {
+          "B": 0.0,
+          "BA": 1.8109461386181211
+        }
+      }
+    },
+    "test": {
+      "scheduled": 25920,
+      "eligible": 25915,
+      "coverage": 0.9998070987654321,
+      "label_eligible": 25915,
+      "missing_eligible_labels": 0,
+      "flags": 91,
+      "trades_B": 0,
+      "trades_BA": 91,
+      "mse_reduction": 0.8645013521280336,
+      "net_base": 1.7494876693829424,
+      "increment_base": 1.7494876693829424,
+      "severe_net": 1.4371175291384228,
+      "costs": {
+        "favorable": {
+          "B": 0.0,
+          "BA": 2.272272169175417
+        },
+        "base": {
+          "B": 0.0,
+          "BA": 1.7494876693829424
+        },
+        "severe": {
+          "B": 0.0,
+          "BA": 1.4371175291384228
+        }
+      }
+    },
+    "gate": {
+      "status": "synthetic_positive_control_pass",
+      "lower": [
+        0.8020415242717497,
+        1.3329707463256006,
+        1.3329707463256006
+      ],
+      "endpoint_p": [
+        9.999000099990002e-05,
+        9.999000099990002e-05,
+        9.999000099990002e-05
+      ],
+      "family_p": 9.999000099990002e-05,
+      "two_family_conservative_bound": 0.00019998000199980003,
+      "combined_holm": "not integrated"
+    }
+  }
+]

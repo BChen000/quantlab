@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "reviewer": "dot-codex-audit",
+  "run_id": "R-0055",
+  "result_sha256": "6e80152a30eed95d10a72bfd1a157d64d8e0ce7e324df77e0a152b5f49fe8323",
+  "verdict": "approve",
+  "reproduced": true,
+  "reproduction_method": "SPY-development-independent-check.log, SPY-development-independent-replays.json, R-0055-reproduce.log",
+  "summary": "Correction successor to R-0049. Calculation approval only. Independent order and cash reconciliation, date-aligned prior primary comparison and bit-for-bit replay. 122 orders and fills, max account discrepancy 2.1e-11. Sharpe comparison at observed exposures is not an equal-risk or matched-exposure primary test. Historical SPY development through March 2021 only.",
+  "findings": []
+}

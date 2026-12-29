@@ -1,0 +1,52 @@
+{
+ "all": {
+  "top_net": 0.0446,
+  "z": 3.47,
+  "halves": [
+   0.0247,
+   0.0665
+  ],
+  "gap": 0.1004,
+  "z_gap": 5.03
+ },
+ "without instruments": {
+  "top_net": 0.0364,
+  "z": 2.83,
+  "halves": [
+   0.0148,
+   0.0604
+  ],
+  "gap": 0.0747,
+  "z_gap": 3.66
+ },
+ "without drugs and chemicals": {
+  "top_net": 0.0407,
+  "z": 3.23,
+  "halves": [
+   0.0246,
+   0.0583
+  ],
+  "gap": 0.0968,
+  "z_gap": 4.76
+ },
+ "without software and services": {
+  "top_net": 0.045,
+  "z": 3.23,
+  "halves": [
+   0.0324,
+   0.0589
+  ],
+  "gap": 0.0957,
+  "z_gap": 4.5
+ },
+ "without all three": {
+  "top_net": 0.026,
+  "z": 1.87,
+  "halves": [
+   0.0169,
+   0.0361
+  ],
+  "gap": 0.0546,
+  "z_gap": 2.41
+ }
+}

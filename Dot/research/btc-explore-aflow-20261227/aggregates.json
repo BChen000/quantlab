@@ -1,0 +1,206 @@
+{
+  "mode": "quote_approximation",
+  "coverage": [
+    {
+      "day": "2024-01-01",
+      "features": 13,
+      "quote_rows": 261328,
+      "trade_rows": 19861
+    },
+    {
+      "day": "2024-02-01",
+      "features": 39,
+      "quote_rows": 374172,
+      "trade_rows": 21056
+    },
+    {
+      "day": "2024-03-01",
+      "features": 55,
+      "quote_rows": 594537,
+      "trade_rows": 37012
+    },
+    {
+      "day": "2024-04-01",
+      "features": 28,
+      "quote_rows": 605461,
+      "trade_rows": 30705
+    },
+    {
+      "day": "2024-05-01",
+      "features": 60,
+      "quote_rows": 1071088,
+      "trade_rows": 56781
+    },
+    {
+      "day": "2024-06-01",
+      "features": 10,
+      "quote_rows": 325418,
+      "trade_rows": 9993
+    },
+    {
+      "day": "2024-07-01",
+      "features": 35,
+      "quote_rows": 600829,
+      "trade_rows": 23125
+    },
+    {
+      "day": "2024-08-01",
+      "features": 47,
+      "quote_rows": 992878,
+      "trade_rows": 41128
+    },
+    {
+      "day": "2024-09-01",
+      "features": 27,
+      "quote_rows": 600564,
+      "trade_rows": 25729
+    },
+    {
+      "day": "2024-10-01",
+      "features": 26,
+      "quote_rows": 806225,
+      "trade_rows": 38695
+    },
+    {
+      "day": "2024-11-01",
+      "features": 28,
+      "quote_rows": 809633,
+      "trade_rows": 42755
+    },
+    {
+      "day": "2024-12-01",
+      "features": 27,
+      "quote_rows": 606220,
+      "trade_rows": 23451
+    }
+  ],
+  "results": {
+    "train_rows": 155,
+    "train_flags": 1,
+    "eval_planned": 1716,
+    "eval_features": 190,
+    "eval_labels": 160,
+    "eval_flags": 0,
+    "mse_B": 344.3955319853061,
+    "mse_BA": 345.67185263873944,
+    "arms": {
+      "B_10": {
+        "signals": 2,
+        "busy_skips": 0,
+        "entry_misses": 2,
+        "unresolved": 0,
+        "completed": 0,
+        "known": 1716,
+        "planned": 1716,
+        "net_bps_grid": 0.0,
+        "gross_bps_grid": 0.0,
+        "known_net_sum": 0.0,
+        "known_gross_sum": 0.0
+      },
+      "BA_10": {
+        "signals": 2,
+        "busy_skips": 0,
+        "entry_misses": 2,
+        "unresolved": 0,
+        "completed": 0,
+        "known": 1716,
+        "planned": 1716,
+        "net_bps_grid": 0.0,
+        "gross_bps_grid": 0.0,
+        "known_net_sum": 0.0,
+        "known_gross_sum": 0.0
+      },
+      "unconditional_10": {
+        "signals": 1716,
+        "busy_skips": 1684,
+        "entry_misses": 17,
+        "unresolved": 6,
+        "completed": 9,
+        "known": 1710,
+        "planned": 1716,
+        "net_bps_grid": null,
+        "gross_bps_grid": null,
+        "known_net_sum": -176.44353293694627,
+        "known_gross_sum": 39.518917051786225
+      },
+      "B_38": {
+        "signals": 0,
+        "busy_skips": 0,
+        "entry_misses": 0,
+        "unresolved": 0,
+        "completed": 0,
+        "known": 1716,
+        "planned": 1716,
+        "net_bps_grid": 0.0,
+        "gross_bps_grid": 0.0,
+        "known_net_sum": 0.0,
+        "known_gross_sum": 0.0
+      },
+      "BA_38": {
+        "signals": 0,
+        "busy_skips": 0,
+        "entry_misses": 0,
+        "unresolved": 0,
+        "completed": 0,
+        "known": 1716,
+        "planned": 1716,
+        "net_bps_grid": 0.0,
+        "gross_bps_grid": 0.0,
+        "known_net_sum": 0.0,
+        "known_gross_sum": 0.0
+      },
+      "unconditional_38": {
+        "signals": 1716,
+        "busy_skips": 1684,
+        "entry_misses": 17,
+        "unresolved": 6,
+        "completed": 9,
+        "known": 1710,
+        "planned": 1716,
+        "net_bps_grid": null,
+        "gross_bps_grid": null,
+        "known_net_sum": -678.0528491824268,
+        "known_gross_sum": 39.518917051786225
+      },
+      "B_80": {
+        "signals": 0,
+        "busy_skips": 0,
+        "entry_misses": 0,
+        "unresolved": 0,
+        "completed": 0,
+        "known": 1716,
+        "planned": 1716,
+        "net_bps_grid": 0.0,
+        "gross_bps_grid": 0.0,
+        "known_net_sum": 0.0,
+        "known_gross_sum": 0.0
+      },
+      "BA_80": {
+        "signals": 0,
+        "busy_skips": 0,
+        "entry_misses": 0,
+        "unresolved": 0,
+        "completed": 0,
+        "known": 1716,
+        "planned": 1716,
+        "net_bps_grid": 0.0,
+        "gross_bps_grid": 0.0,
+        "known_net_sum": 0.0,
+        "known_gross_sum": 0.0
+      },
+      "unconditional_80": {
+        "signals": 1716,
+        "busy_skips": 1684,
+        "entry_misses": 17,
+        "unresolved": 6,
+        "completed": 9,
+        "known": 1710,
+        "planned": 1716,
+        "net_bps_grid": null,
+        "gross_bps_grid": null,
+        "known_net_sum": -1425.2417265064,
+        "known_gross_sum": 39.518917051786225
+      }
+    }
+  }
+}

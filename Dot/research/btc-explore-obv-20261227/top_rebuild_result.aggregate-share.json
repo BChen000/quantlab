@@ -1,0 +1,377 @@
+{
+  "evaluation_summary": {
+    "random_half": {
+      "closed": 4,
+      "known_closed_net_sum_not_grade": {
+        "10/0": -7.591701345144644,
+        "10/2": -9.191783004875521,
+        "38/0": -29.992845725759516,
+        "38/2": -31.592927156614152,
+        "80/0": -63.59456229668076,
+        "80/2": -65.19464338422131
+      },
+      "missing_entry": 6,
+      "opportunities": 1716,
+      "signals": 29,
+      "unresolved": 6
+    },
+    "rebuild": {
+      "closed": 7,
+      "known_closed_net_sum_not_grade": {
+        "10/0": -15.215746177510312,
+        "10/2": -18.015503028274587,
+        "38/0": -54.41233868071768,
+        "38/2": -57.21209621298126,
+        "80/0": -113.20722743552709,
+        "80/2": -116.0069859900396
+      },
+      "missing_entry": 10,
+      "opportunities": 1716,
+      "signals": 52,
+      "unresolved": 5
+    },
+    "stall": {
+      "closed": 8,
+      "known_closed_net_sum_not_grade": {
+        "10/0": -18.315109697793634,
+        "10/2": -21.51464667585383,
+        "38/0": -63.108620901845,
+        "38/2": -66.30815917766422,
+        "80/0": -130.29888770792033,
+        "80/2": -133.4984279303784
+      },
+      "missing_entry": 9,
+      "opportunities": 1716,
+      "signals": 68,
+      "unresolved": 6
+    }
+  },
+  "joint_evaluation_features": 217,
+  "scope": "Stage1 proxy; all data previously viewed for other tests, no confirmation",
+  "training_diagnostics": [
+    {
+      "date": "2024-01-01",
+      "joint_features": 28,
+      "planned": 286,
+      "quote_features": 28,
+      "stats": {
+        "random_half": {
+          "closed": 1,
+          "missing_entry": 2,
+          "net_known": {
+            "10/0": -2.0304442511773244,
+            "10/2": -2.4304381623270763,
+            "38/0": -7.630358921945098,
+            "38/2": -8.030352850160773,
+            "80/0": -16.030230928096163,
+            "80/2": -16.430224881910547
+          },
+          "opportunities": 286,
+          "signals": 3,
+          "unresolved": 0
+        },
+        "rebuild": {
+          "closed": 0,
+          "missing_entry": 0,
+          "net_known": {
+            "10/0": 0.0,
+            "10/2": 0.0,
+            "38/0": 0.0,
+            "38/2": 0.0,
+            "80/0": 0.0,
+            "80/2": 0.0
+          },
+          "opportunities": 286,
+          "signals": 5,
+          "unresolved": 1
+        },
+        "stall": {
+          "closed": 0,
+          "missing_entry": 1,
+          "net_known": {
+            "10/0": 0.0,
+            "10/2": 0.0,
+            "38/0": 0.0,
+            "38/2": 0.0,
+            "80/0": 0.0,
+            "80/2": 0.0
+          },
+          "opportunities": 286,
+          "signals": 8,
+          "unresolved": 1
+        }
+      },
+      "trade_features": 259
+    },
+    {
+      "date": "2024-02-01",
+      "joint_features": 37,
+      "planned": 286,
+      "quote_features": 38,
+      "stats": {
+        "random_half": {
+          "closed": 0,
+          "missing_entry": 0,
+          "net_known": {
+            "10/0": 0.0,
+            "10/2": 0.0,
+            "38/0": 0.0,
+            "38/2": 0.0,
+            "80/0": 0.0,
+            "80/2": 0.0
+          },
+          "opportunities": 286,
+          "signals": 3,
+          "unresolved": 1
+        },
+        "rebuild": {
+          "closed": 1,
+          "missing_entry": 2,
+          "net_known": {
+            "10/0": -3.9071818181816416,
+            "10/2": -4.306800381817886,
+            "38/0": -9.501836363636514,
+            "38/2": -9.901455996363808,
+            "80/0": -17.893818181818226,
+            "80/2": -18.293439418181844
+          },
+          "opportunities": 286,
+          "signals": 3,
+          "unresolved": 0
+        },
+        "stall": {
+          "closed": 0,
+          "missing_entry": 0,
+          "net_known": {
+            "10/0": 0.0,
+            "10/2": 0.0,
+            "38/0": 0.0,
+            "38/2": 0.0,
+            "80/0": 0.0,
+            "80/2": 0.0
+          },
+          "opportunities": 286,
+          "signals": 6,
+          "unresolved": 1
+        }
+      },
+      "trade_features": 261
+    },
+    {
+      "date": "2024-03-01",
+      "joint_features": 21,
+      "planned": 286,
+      "quote_features": 23,
+      "stats": {
+        "random_half": {
+          "closed": 2,
+          "missing_entry": 4,
+          "net_known": {
+            "10/0": -4.640533499430974,
+            "10/2": -5.440405392730938,
+            "38/0": -15.838738210343877,
+            "38/2": -16.638610462701724,
+            "80/0": -32.63604527671258,
+            "80/2": -33.43591806765708
+          },
+          "opportunities": 286,
+          "signals": 6,
+          "unresolved": 0
+        },
+        "rebuild": {
+          "closed": 1,
+          "missing_entry": 2,
+          "net_known": {
+            "10/0": -3.760450445138672,
+            "10/2": -4.160098355049509,
+            "38/0": -9.355516249697084,
+            "38/2": -9.755165146447059,
+            "80/0": -17.748114956534344,
+            "80/2": -18.147765333543028
+          },
+          "opportunities": 286,
+          "signals": 8,
+          "unresolved": 1
+        },
+        "stall": {
+          "closed": 1,
+          "missing_entry": 1,
+          "net_known": {
+            "10/0": -3.760450445138672,
+            "10/2": -4.160098355049509,
+            "38/0": -9.355516249697084,
+            "38/2": -9.755165146447059,
+            "80/0": -17.748114956534344,
+            "80/2": -18.147765333543028
+          },
+          "opportunities": 286,
+          "signals": 9,
+          "unresolved": 1
+        }
+      },
+      "trade_features": 209
+    },
+    {
+      "date": "2024-04-01",
+      "joint_features": 25,
+      "planned": 286,
+      "quote_features": 25,
+      "stats": {
+        "random_half": {
+          "closed": 1,
+          "missing_entry": 0,
+          "net_known": {
+            "10/0": -2.282100309075549,
+            "10/2": -2.682043889013691,
+            "38/0": -7.881309637538644,
+            "38/2": -8.28125337561121,
+            "80/0": -16.28012363023339,
+            "80/2": -16.680067605507283
+          },
+          "opportunities": 286,
+          "signals": 4,
+          "unresolved": 1
+        },
+        "rebuild": {
+          "closed": 2,
+          "missing_entry": 1,
+          "net_known": {
+            "10/0": -4.286327818780223,
+            "10/2": -5.086270553216316,
+            "38/0": -15.485525298367477,
+            "38/2": -16.285468193307793,
+            "80/0": -32.284321517748054,
+            "80/2": -33.08426465344429
+          },
+          "opportunities": 286,
+          "signals": 4,
+          "unresolved": 1
+        },
+        "stall": {
+          "closed": 2,
+          "missing_entry": 0,
+          "net_known": {
+            "10/0": -4.286327818780223,
+            "10/2": -5.086270553216316,
+            "38/0": -15.485525298367477,
+            "38/2": -16.285468193307793,
+            "80/0": -32.284321517748054,
+            "80/2": -33.08426465344429
+          },
+          "opportunities": 286,
+          "signals": 7,
+          "unresolved": 1
+        }
+      },
+      "trade_features": 261
+    },
+    {
+      "date": "2024-05-01",
+      "joint_features": 14,
+      "planned": 286,
+      "quote_features": 14,
+      "stats": {
+        "random_half": {
+          "closed": 0,
+          "missing_entry": 1,
+          "net_known": {
+            "10/0": 0.0,
+            "10/2": 0.0,
+            "38/0": 0.0,
+            "38/2": 0.0,
+            "80/0": 0.0,
+            "80/2": 0.0
+          },
+          "opportunities": 286,
+          "signals": 1,
+          "unresolved": 0
+        },
+        "rebuild": {
+          "closed": 0,
+          "missing_entry": 1,
+          "net_known": {
+            "10/0": 0.0,
+            "10/2": 0.0,
+            "38/0": 0.0,
+            "38/2": 0.0,
+            "80/0": 0.0,
+            "80/2": 0.0
+          },
+          "opportunities": 286,
+          "signals": 1,
+          "unresolved": 0
+        },
+        "stall": {
+          "closed": 0,
+          "missing_entry": 1,
+          "net_known": {
+            "10/0": 0.0,
+            "10/2": 0.0,
+            "38/0": 0.0,
+            "38/2": 0.0,
+            "80/0": 0.0,
+            "80/2": 0.0
+          },
+          "opportunities": 286,
+          "signals": 1,
+          "unresolved": 0
+        }
+      },
+      "trade_features": 241
+    },
+    {
+      "date": "2024-06-01",
+      "joint_features": 60,
+      "planned": 286,
+      "quote_features": 64,
+      "stats": {
+        "random_half": {
+          "closed": 1,
+          "missing_entry": 0,
+          "net_known": {
+            "10/0": -2.0014798838016454,
+            "10/2": -2.4014795878249853,
+            "38/0": -7.601475735979386,
+            "38/2": -8.001475440832227,
+            "80/0": -16.00146951424567,
+            "80/2": -16.401469220342765
+          },
+          "opportunities": 286,
+          "signals": 6,
+          "unresolved": 1
+        },
+        "rebuild": {
+          "closed": 0,
+          "missing_entry": 0,
+          "net_known": {
+            "10/0": 0.0,
+            "10/2": 0.0,
+            "38/0": 0.0,
+            "38/2": 0.0,
+            "80/0": 0.0,
+            "80/2": 0.0
+          },
+          "opportunities": 286,
+          "signals": 13,
+          "unresolved": 1
+        },
+        "stall": {
+          "closed": 1,
+          "missing_entry": 0,
+          "net_known": {
+            "10/0": -2.0014798838016454,
+            "10/2": -2.4014795878249853,
+            "38/0": -7.601475735979386,
+            "38/2": -8.001475440832227,
+            "80/0": -16.00146951424567,
+            "80/2": -16.401469220342765
+          },
+          "opportunities": 286,
+          "signals": 22,
+          "unresolved": 1
+        }
+      },
+      "trade_features": 273
+    }
+  ]
+}

@@ -1,0 +1,1110 @@
+{
+  "btc-cycle3-aggressor-absorption-20261227/FROZEN_PROTOCOL.md": {
+    "sha256": "30d3fd335aa6353e3de58fb5d724817c8e8fd981720440ad94aafca4ab00041a",
+    "size": 1946
+  },
+  "btc-cycle3-aggressor-absorption-20261227/protocol.sha256": {
+    "sha256": "7b931197f4c92b8b06689d83405731c1d3d11b18f8e6dfa62910d6c484d3faca",
+    "size": 85
+  },
+  "btc-cycle3-aggressor-absorption-20261227/results.json": {
+    "sha256": "de1b91c1401d0bf8f2b33715fdfb101f0d2f87f78c317db54575a0be6264c76a",
+    "size": 25840
+  },
+  "btc-cycle3-aggressor-absorption-20261227/study.py": {
+    "sha256": "149263e112f9fc5aef9e06c5013b2626c495172f7c5ccad0c922fd40ea86f0eb",
+    "size": 4423
+  },
+  "btc-cycle3-liquidity-shock-20261227/E15_DIAGNOSTIC.md": {
+    "sha256": "db75324fddc162c2d44b9ec198f3cdc076bd35ec579127e7d00f07135ad74989",
+    "size": 406
+  },
+  "btc-cycle3-liquidity-shock-20261227/FROZEN_PROTOCOL.md": {
+    "sha256": "94266c5cca57554b20cd2847f2bbbfa1fbea276b09ab4cd5189d46196479d97e",
+    "size": 2523
+  },
+  "btc-cycle3-liquidity-shock-20261227/absorption-diagnostic.json": {
+    "sha256": "77a730087e847802033c3283386c1953be02710c53498002fb647affa8340df8",
+    "size": 282
+  },
+  "btc-cycle3-liquidity-shock-20261227/protocol.sha256": {
+    "sha256": "e2b62be9732a12c4daeaa73e3fc294c22dc60b3c6fcfee3852f1db608f74cd11",
+    "size": 85
+  },
+  "btc-cycle3-liquidity-shock-20261227/results.json": {
+    "sha256": "10b0c08934fd140b884a715684fe4a9c97da388ef1d44b32cd39f47518b0e297",
+    "size": 8528
+  },
+  "btc-cycle3-liquidity-shock-20261227/study.py": {
+    "sha256": "c5d8b5ff1f028cde1a907c95e46d3a92c1afaeae82a61ec15299202c659a76f2",
+    "size": 4345
+  },
+  "btc-cycle4-funding-2025-20261227/FROZEN_PROTOCOL.md": {
+    "sha256": "3c91d8aa84d8f95f7fa809a32e75b4b14c2ac83d6931c27a938a416b17b0479b",
+    "size": 2772
+  },
+  "btc-cycle4-funding-2025-20261227/TRANSPORT_SUCCESSOR.md": {
+    "sha256": "86cc3661a08952afac80c107742c14281f68c7e33d1542c93311ceb06e50ff6b",
+    "size": 421
+  },
+  "btc-cycle4-funding-2025-20261227/acquire.py": {
+    "sha256": "17df36f0ec1aefa8588e6390dfd60a72095cf4e08434bad318d7b38053c97730",
+    "size": 1649
+  },
+  "btc-cycle4-funding-2025-20261227/acquire_v2.py": {
+    "sha256": "78453b79d16ff38690977c2da8343329b910ac48e27057b91e7e6bbca0d474d0",
+    "size": 2306
+  },
+  "btc-cycle4-funding-2025-20261227/acquisition-v2.jsonl": {
+    "sha256": "734e88dd57f0ef9e043f0a39dbefb88bc99b769f3f0e9dcc2d4a0a31bde4c8e5",
+    "size": 48934
+  },
+  "btc-cycle4-funding-2025-20261227/acquisition-v2.log": {
+    "sha256": "734e88dd57f0ef9e043f0a39dbefb88bc99b769f3f0e9dcc2d4a0a31bde4c8e5",
+    "size": 48934
+  },
+  "btc-cycle4-funding-2025-20261227/acquisition.jsonl": {
+    "sha256": "693e60a5ccbc77a285db72d17ffcde2d9c3ce6347247bb972e51c4ef053c61e5",
+    "size": 183
+  },
+  "btc-cycle4-funding-2025-20261227/acquisition.log": {
+    "sha256": "693e60a5ccbc77a285db72d17ffcde2d9c3ce6347247bb972e51c4ef053c61e5",
+    "size": 183
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-01T07.parquet": {
+    "sha256": "d8368d682d27a2b78e649b0f0054cdffa793430e0d1d1c31afed6ffab918cd7b",
+    "size": 247466
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-01T07.parquet.zst": {
+    "sha256": "bc531d6ac4a2b35add5ab799d54165694437e7b7d3223d3529360bf75863ca40",
+    "size": 99183
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-02T07.parquet": {
+    "sha256": "cda37834e11a73f81be5c5f3ef2e53468a178ab80e16d565c94d9d3b80c34119",
+    "size": 232641
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-02T07.parquet.zst": {
+    "sha256": "14897690284ae1196f9e303b90230ce9cd8f1e5789da34bb63b9c8e8c8f6cb74",
+    "size": 94949
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-03T07.parquet": {
+    "sha256": "bfa55e55714ba0addcf858c36d5ecc147bbe00474ccf4a56ccaed49026e679c7",
+    "size": 219138
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-03T07.parquet.zst": {
+    "sha256": "4a6dc3bb4b3e4186f4efad7f52e0f4b8d28f6039d804ec7741f3bb7c8a234e7b",
+    "size": 89839
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-04T07.parquet": {
+    "sha256": "d2c90dbac32a1d0b316cadecc405a85896e7c64959df4baeea4fa53027d56b72",
+    "size": 228487
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-04T07.parquet.zst": {
+    "sha256": "c098e3ccd7bdb2b16d3d4da280c8680cc89a869e6b48c0b00f0c1cb1ea6c0fe9",
+    "size": 93583
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-05T07.parquet": {
+    "sha256": "536cad708527caa2d28c83be43aafd203d395885c97e5ba67b11b4b39937636b",
+    "size": 236838
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-05T07.parquet.zst": {
+    "sha256": "25dc786e40ebb5eecdbaaa1f9345b5d6b22630b2e53f76bc3ae4b8a762cba420",
+    "size": 96838
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-06T07.parquet": {
+    "sha256": "21cc6c2ce81422803ddd4f15f80a3889bf20b0fdfa055ac739051c801581da31",
+    "size": 238845
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-06T07.parquet.zst": {
+    "sha256": "12b7810a2c6deb9283fb6a8d82c36a8648ad07f563b6b57c0d2efddafa11b81e",
+    "size": 96028
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-07T07.parquet": {
+    "sha256": "ccbffdc73829f1536b17ad0a60fec5005fe673cad1ff9cbc51aabf5b0d5e9449",
+    "size": 217567
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-07T07.parquet.zst": {
+    "sha256": "34fea92e1e96e86fbf9d33cdcc5805eb205b89d8f904298d3536fac0d167bbb0",
+    "size": 91160
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-08T07.parquet": {
+    "sha256": "ec138414133b8a369bdcb02181729306ce2ee60a279833e77842db70e07a35ab",
+    "size": 235761
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-08T07.parquet.zst": {
+    "sha256": "f477ad90adf00c1eefb23cbdcf7a0ba0fc9c8ed68f0f8aaa8a3aa90d6e011a92",
+    "size": 92620
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-09T07.parquet": {
+    "sha256": "59ae4a4fd26d851432b99cca6feb1774b8c103ea27f244f11118dcb7130bd94c",
+    "size": 218777
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-09T07.parquet.zst": {
+    "sha256": "e023dbaebd9322140632b70550795084dfa08da4c20becd42ece1988f936320a",
+    "size": 88537
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-10T07.parquet": {
+    "sha256": "7855aa7e415450041f23e9bd3b17d097db194bed00c707e351fd70bc1c4e9b0e",
+    "size": 246634
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-10T07.parquet.zst": {
+    "sha256": "96dd3789f8663fb950ed2513e4b2161b47dee476ca5e44d40f5950a09b6dd29a",
+    "size": 95286
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-11T07.parquet": {
+    "sha256": "13cac344d3d7376ea494be37d8a883abb0e80d8565f558e3e33057a908859267",
+    "size": 250281
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-11T07.parquet.zst": {
+    "sha256": "a19c4a19b1d4acc9a6599ec7a9405327b8c7963d6a2ddb122116088b0d1c3cd7",
+    "size": 100674
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-12T07.parquet": {
+    "sha256": "a5d047054973055141c72873eab3af62dab47991868273383264a8ec97b1bf91",
+    "size": 231687
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-12T07.parquet.zst": {
+    "sha256": "75514fd01e670f536b696ef93293edbdbd9ed230d07c1a83c4d46330c4ae0e81",
+    "size": 94076
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-13T07.parquet": {
+    "sha256": "0ebe2baee3782161639e69616bf3adbc676ec56b07f0824ab212a7e8fb89f466",
+    "size": 238491
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-13T07.parquet.zst": {
+    "sha256": "6e09c591f75a8746a4ea2969a03abb41996d66d63d688762ba9fa7e1e6dac437",
+    "size": 96463
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-14T07.parquet": {
+    "sha256": "9df08894b6d77251e5a87829b1aef1b2af9431fea3ef0d99d4a1da32e3604bd2",
+    "size": 252541
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-14T07.parquet.zst": {
+    "sha256": "ea245767fcb417fe6b005b8442e4bcd6745048921afe8232304ff6aa81b4a8fe",
+    "size": 99543
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-15T07.parquet": {
+    "sha256": "99424e6f8fdb49a3e7f8b9332bac119d5f6de5d1016d57927cfc1a87eaa8efa1",
+    "size": 244306
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-15T07.parquet.zst": {
+    "sha256": "0fb10e791bc2ea6784b5571408748d502d09edcb21ed5da7312bf0844a5a478d",
+    "size": 98166
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-16T07.parquet": {
+    "sha256": "90e63559cd160a5de897d6944b03c17ea2a119ea1c9cafe0710e51ebb3c424da",
+    "size": 224414
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-16T07.parquet.zst": {
+    "sha256": "ae7b94452efaa403bf6b2f94ff8973d180bc11a01f892ea17d72d5419e667dd1",
+    "size": 89138
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-17T07.parquet": {
+    "sha256": "118d426b63930b8d984e12ecf64bfaeab0fc9985ccfb90b877b713493dd6e23f",
+    "size": 214810
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-17T07.parquet.zst": {
+    "sha256": "0c20af1f6b29cbe75f7d4cd391f46997172452f2b09cc28cdf0dbc83106130b3",
+    "size": 86938
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-18T07.parquet": {
+    "sha256": "40bdb1c54fdcd1ccdb0178594aa935335dcb31a6dab076d19cf02676c1d57205",
+    "size": 244059
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-18T07.parquet.zst": {
+    "sha256": "aa75010175688c3719bedd4423c662ad5882fe4bde16a138a3a9e83826c06276",
+    "size": 94040
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-19T07.parquet": {
+    "sha256": "63fd3b5b5a99cf66ebb8dd18616fd5841b3f9b66fdfe8938b6ef62eeca217771",
+    "size": 254667
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-19T07.parquet.zst": {
+    "sha256": "cb2c304b2d0d9423d536e70141f3f05f608749df7cecdb7b525e7f2b01e92b21",
+    "size": 98519
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-20T07.parquet": {
+    "sha256": "95b1ba14162b2f1c8d125eb5bddc4c063f26f1184002851d11a4edb1f910f717",
+    "size": 240118
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-20T07.parquet.zst": {
+    "sha256": "0f3548c391a3448def56f0e9dce7cc18e70e549cd44aa9d19531a9512dabe4d2",
+    "size": 95394
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-21T07.parquet": {
+    "sha256": "cfe87a1d82da866cb2dc6ac55c3a0f2b3b484f9d041883ff1529aeb423ad911a",
+    "size": 245272
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-21T07.parquet.zst": {
+    "sha256": "57b9c376a5da589a0ff9e9d6491985988bfecdf70f45a3d4c556842d27a9c768",
+    "size": 97624
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-22T07.parquet": {
+    "sha256": "9a2eea076978b10e7848e51242a35cc5caaa60efd76ad4c590d06b3a5ae922e2",
+    "size": 241125
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-22T07.parquet.zst": {
+    "sha256": "9c547770debc42bc62d2b4af1dea654065fe9c22a9095c241e700604ab18bb94",
+    "size": 97611
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-23T07.parquet": {
+    "sha256": "62c7ffca72626e2894a9d16c8f2c0e561222456d1ca7f19d81e45060667dc724",
+    "size": 236234
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-23T07.parquet.zst": {
+    "sha256": "68b220d7eff7396e800a99ffb70923ee726240585644261ca2d3f8bc67b698b9",
+    "size": 94617
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-24T07.parquet": {
+    "sha256": "afd04038d55c346a2fc10e0f1591a82c38907136a7837e53f803316392d746f9",
+    "size": 233448
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-24T07.parquet.zst": {
+    "sha256": "74d6b71372acd64f109805f3041abfa90e488fd0e763fd2164ae081227fd21d2",
+    "size": 93955
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-25T07.parquet": {
+    "sha256": "1a8dfadd52644bdf21ad6b744e285c98fd9038c03e98fa3318b94ccf5944f45a",
+    "size": 256879
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-25T07.parquet.zst": {
+    "sha256": "75a4ed1ef49d9c1a57730e554ce6fbe1b2202f3761dfe22182b7686962bc449a",
+    "size": 100935
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-26T07.parquet": {
+    "sha256": "ff76cd219602d6d14ff297c875cc06196a63a58c8d133b16bacd251d604a2d34",
+    "size": 254263
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-26T07.parquet.zst": {
+    "sha256": "606e8b1f1f3b8d5f2856fe77bc8ee3fc889ee7fa4bd35908eab2121e12ceed54",
+    "size": 101591
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-27T07.parquet": {
+    "sha256": "cf0b3d606f283aefed17f85cc19b5ba19ca10bfe977a529bb36b8f1f28fb94a9",
+    "size": 240989
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-27T07.parquet.zst": {
+    "sha256": "f1a2d24d484f702e657e6b242ff9694e8531d480d076355e4b97a1742237f415",
+    "size": 98379
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-28T07.parquet": {
+    "sha256": "ec1760b6f7c05973589daab882e95317f229d5da81812fd79a2c06146a75e101",
+    "size": 238466
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-28T07.parquet.zst": {
+    "sha256": "a70d105d2211697d1069f42232904687714e63fbd6cf2492ceb559e7cdc80fe8",
+    "size": 96999
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-29T07.parquet": {
+    "sha256": "8eb33a29c3682b3162ab9c8a0f2a41a140b0cb99a2f3c20378ff542c4ea68a84",
+    "size": 256099
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-29T07.parquet.zst": {
+    "sha256": "28eb738eae4069366e3330d8850f6b17ba98306f3bc5e6e67ac6606f6ec8d1cb",
+    "size": 101686
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-30T07.parquet": {
+    "sha256": "5c59c48e137652be8a2251d67a5f725d4421c7b9a9028980f003fb24b843fd46",
+    "size": 241428
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-30T07.parquet.zst": {
+    "sha256": "b2ce119610afc5a0837914bd4cdfaf00e8351ae798f1a663c4ac536e8a8f1149",
+    "size": 95459
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-31T07.parquet": {
+    "sha256": "11322b07c49397fefa56383d767c3a0fd9455e7599542bddbe93a7a3e2d1b49d",
+    "size": 224098
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-08-31T07.parquet.zst": {
+    "sha256": "8ba50f5ab3f63513c85c4c776fd6f7fced5ea1362db5622a1e8f3f1e7b4df765",
+    "size": 90612
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-01T07.parquet": {
+    "sha256": "4e487e1da70c8173bd121a3e2e1500367b20d64f47dfabceba44dc68a77a0816",
+    "size": 253681
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-01T07.parquet.zst": {
+    "sha256": "30984e8f8b69dce6213914230de36f3cb15a8df29e570b387b1dae7200b107d5",
+    "size": 100628
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-02T07.parquet": {
+    "sha256": "182816f0606a47a0a69c4a4ab5ec32ed46659d8880320ebc01b3fb0f07c56658",
+    "size": 242516
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-02T07.parquet.zst": {
+    "sha256": "b5f933f872a927d1438581ed6421fe9c41802c62328104beb8f6b18bdca2c76c",
+    "size": 98323
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-03T07.parquet": {
+    "sha256": "ceb390d87e898d602a9fe4f2713ce7e13195921d155e192a777cc14ae5036caa",
+    "size": 245047
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-03T07.parquet.zst": {
+    "sha256": "0d3560b899a0648af13cdacc89dc0b527bba9dc9f85fafe1bcdaaf3f12f8f077",
+    "size": 96890
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-04T07.parquet": {
+    "sha256": "7fa91abe39168b7fde59fd332b42ead995ef32ced3c6dc7fedbc614107eba1e6",
+    "size": 234916
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-04T07.parquet.zst": {
+    "sha256": "9e9287ba67f4dbeaae200da42daa96e021391214c0a0a96c230a7fee38cd3c94",
+    "size": 94587
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-05T07.parquet": {
+    "sha256": "a9e0a191fc59e0ad35682e25fb16f9f79eb18a86117090bbf0380d11538ee6c5",
+    "size": 248219
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-05T07.parquet.zst": {
+    "sha256": "3beefcc84c0f34ce18b6d94a87872b3386406a5ce75f22e57953be247874f7ec",
+    "size": 100800
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-06T07.parquet": {
+    "sha256": "26031b2e9e19789c7f08b215c355e7a7733ba2a24a209b84c04414159d7eea17",
+    "size": 212785
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-06T07.parquet.zst": {
+    "sha256": "b7da4636d023c49558510a6d56dc9834d916fbcd4ccb8cb0639f894e380532b9",
+    "size": 87833
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-07T07.parquet": {
+    "sha256": "94ac43157418cc426656e94e324164b388a341d3972ad05e5e4ff1250052e969",
+    "size": 219144
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-07T07.parquet.zst": {
+    "sha256": "42e1e8ad81166724fb5286e4c7b5b84aec6b015b73fc7268f330cc130dec66a4",
+    "size": 90277
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-08T07.parquet": {
+    "sha256": "65537931db964064761c4fa57328ded76636f7617ed1996be2004bcc2dbc2fb7",
+    "size": 228772
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-08T07.parquet.zst": {
+    "sha256": "9cb9ccb9fbefff1808f509fb9eeb647e3d5086ff387a8b1ba7ac95b1fba3ed9f",
+    "size": 93709
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-09T07.parquet": {
+    "sha256": "a60fccaf3cdb1536afdc63a9e1b2bc50bc87ae227bd94f2e3a0e5716c1084d70",
+    "size": 240833
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-09T07.parquet.zst": {
+    "sha256": "34325bc03af774a93632b1611d994001cc89faabcebb05c30ca77792d7a5a72a",
+    "size": 98896
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-10T07.parquet": {
+    "sha256": "b5c30dc21fd25b2a57c729abddcc69bd4ae94b5f2333aa9a1cdd44ed39ea3513",
+    "size": 238866
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-10T07.parquet.zst": {
+    "sha256": "7f0629260cd03eab8a0a4a46a307fbe71bc7ed6b8b3edeb614e5e9f8884c4cbd",
+    "size": 98420
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-11T07.parquet": {
+    "sha256": "4d5605ef0c2333cf837be01766edd363193275f2bbe27adb2186cab8fa9b4579",
+    "size": 233384
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-11T07.parquet.zst": {
+    "sha256": "e913649a1d5f7a155ceba82394c9513937394ddd2413ad7fad87d331e79d66b0",
+    "size": 96256
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-12T07.parquet": {
+    "sha256": "c5c5bf1051ace615c2f88df23cece52efe426641a04fb266840d5ff8f3be3798",
+    "size": 219557
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-12T07.parquet.zst": {
+    "sha256": "efa957dae2e368f01057369d6d62f17cd4af1e0dce2714a700efd424dcde67e8",
+    "size": 90287
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-13T07.parquet": {
+    "sha256": "1a56cc3a5d5ee5e5e5d941bec75d27d9f20a2f7d29e669595b42a0d5b6c4cac1",
+    "size": 213787
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-13T07.parquet.zst": {
+    "sha256": "b94a21e969dbea6bae9fa453783b55ef38ac5d9ab24c4e1f3b568ee250f093a5",
+    "size": 88526
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-14T07.parquet": {
+    "sha256": "18028972752d28697e6b0e192846d8922b2ae5289d5783f11a6b0e0f4a81cb6b",
+    "size": 208914
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-14T07.parquet.zst": {
+    "sha256": "c1a63b00e782386ae84da32bfec26bd1e03fae255c5dc2df7b4410b1523401b8",
+    "size": 86821
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-15T07.parquet": {
+    "sha256": "278510e02f292cb39432ac52da520cb9a106e723d4bf2a4ec84c98935329c552",
+    "size": 242028
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-15T07.parquet.zst": {
+    "sha256": "627aae8ee65062c4a22e8083e2b8f12e4009bc3048f666fe4b0d77bec8a24c97",
+    "size": 97464
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-16T07.parquet": {
+    "sha256": "d46575c54b2424d816ef56b63ebcaaebc945b06ec20eb79b2dfad00038ed2d5a",
+    "size": 225274
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-16T07.parquet.zst": {
+    "sha256": "e44d3c1ecf942db1782ab76aca59ca158463e6bc2a7d5fe305c8303ae711fc56",
+    "size": 92026
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-17T07.parquet": {
+    "sha256": "ad91087bf2363699d449ee343c3c53a7c01b6954a94cfeb60394339085c8d19f",
+    "size": 227096
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-17T07.parquet.zst": {
+    "sha256": "c4c218527f4efc099aa8c45020946c34143441e9b244ccd384236d1addfab87d",
+    "size": 92835
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-18T07.parquet": {
+    "sha256": "157245d8c463053f9c9ba73117e4c23175c64ca17019e3f72f54c31dc149125e",
+    "size": 218319
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-18T07.parquet.zst": {
+    "sha256": "327bafb1ab2f664176dd9dac8bf9af00ffae7d93173d52abac058789bb259e40",
+    "size": 89562
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-19T07.parquet": {
+    "sha256": "867f36d653dce20c9965f2b4620e2a04664391d78db86bad78a529711ce37a72",
+    "size": 229109
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-19T07.parquet.zst": {
+    "sha256": "59638d6f41f010d895e440096f78e5048e135e63f669a2ede7ea212d8b4e1ab5",
+    "size": 93058
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-20T07.parquet": {
+    "sha256": "83e319c001c0e65cd7fe1d80b557b1c4cd2cb251d1c21c7845ac23597944324b",
+    "size": 220600
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-20T07.parquet.zst": {
+    "sha256": "d3657792e34a6881aac44f6ec17f79c9e4c1c8a297abc66b67b2aa45ea41ccaa",
+    "size": 90487
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-21T07.parquet": {
+    "sha256": "fb19a547606524aada0b4dbadc1e57a7f71177408f01af8f28e577223061e969",
+    "size": 214167
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-21T07.parquet.zst": {
+    "sha256": "5738511f9055b133e20a316937950f3340191dffdbb356191d038bb150fc0765",
+    "size": 88227
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-22T07.parquet": {
+    "sha256": "1c66672d642b63af22aae50c2ccd8811f2ce6a14b1f45aff844e50e1ab7569e4",
+    "size": 232730
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-22T07.parquet.zst": {
+    "sha256": "44219cac5c4a5ea4e0741e90f448ed82f8677066aa2b0665c41b2fe80f4de1c1",
+    "size": 92681
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-23T07.parquet": {
+    "sha256": "0e2c139d58a006b708a0afcde0696f5948746117568f1b502904147e13cc6caf",
+    "size": 233617
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-23T07.parquet.zst": {
+    "sha256": "c7097549e62c75e92dffabaaf041cf0dea8d4e3f934b97d3921d68600f459422",
+    "size": 93911
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-24T07.parquet": {
+    "sha256": "be102b4f4569d3989a97da08228978132ba0312e4dca7a05f805ed73009d1b87",
+    "size": 225365
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-24T07.parquet.zst": {
+    "sha256": "e72587e87bb4ac50e76f99d7fe19cdc5e8e1b8d508bcf1baeae2e31efb86d949",
+    "size": 91628
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-25T07.parquet": {
+    "sha256": "3e6a454cb8708392f58b53203e5741e77c09b14dc38b56b145070cdfbd730914",
+    "size": 233961
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-25T07.parquet.zst": {
+    "sha256": "413e908da2983e2808cf28cc8c385f2f3c88cd5736f70443459e26c284148f06",
+    "size": 95718
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-26T07.parquet": {
+    "sha256": "fe2558136dde29e3cda8ce4c482e5e631091f0e7cc765d34d63e6a45d6eb9255",
+    "size": 235766
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-26T07.parquet.zst": {
+    "sha256": "cef23f143f9b13fa30a9cca33b0336c6baa7fbc68cf472c8cc0be7e7297be5b7",
+    "size": 97244
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-27T07.parquet": {
+    "sha256": "6cb55b75958ab81fba8077af8ba2068c303e1fb1f1a24b09b28fce1880024225",
+    "size": 215695
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-27T07.parquet.zst": {
+    "sha256": "be257f2feac318cae9eb60d94b1b9d598480cabc8384158ac24f3ff5f443e453",
+    "size": 88545
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-28T07.parquet": {
+    "sha256": "e98ab35b8a158fe2eb6e21e954413384f68b3668c3fc155a000f928abfb987c3",
+    "size": 219969
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-28T07.parquet.zst": {
+    "sha256": "7ff8503f91cc948095655375350f7ebacfd2e8a789082138041b8bd0109165df",
+    "size": 89973
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-29T07.parquet": {
+    "sha256": "d9543a8da13860e4d2e2eeb96be80ebcf34614c27be026ec1b3ad9ac8e9c9ae4",
+    "size": 232147
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-29T07.parquet.zst": {
+    "sha256": "b13ed4a56bcc0f9ecb02a7205119c16af5ceac8c96b6bb235e60bd06e5b8f363",
+    "size": 94606
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-30T07.parquet": {
+    "sha256": "1b37f0702442cf03221aa7271b0f45ed2abfa2a32b68b3bc7ac54fdd921694b8",
+    "size": 228967
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-09-30T07.parquet.zst": {
+    "sha256": "95b00e4b6a1d366d90c1cca3e499ca1701aa243e8dd7fc47b9bf3d0260e99d2e",
+    "size": 94021
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-01T07.parquet": {
+    "sha256": "05c6498539117d9e05d5b458882b5d9294b3446a9237e1518fa35e3cd39a6c06",
+    "size": 231465
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-01T07.parquet.zst": {
+    "sha256": "84c29ec78b8b2f2add8a8044092aef8094468f8a2f7b1331518446b0c80dfe17",
+    "size": 94527
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-02T07.parquet": {
+    "sha256": "581210eb7b38302b02fef78ef12e73c9afdf826c720752c39047e932d283a9bc",
+    "size": 233183
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-02T07.parquet.zst": {
+    "sha256": "8d2ba0730a4525ccc8b19d26e70f33df0a99ee08630d8726097ddf365da894f8",
+    "size": 93893
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-03T07.parquet": {
+    "sha256": "0e581f4ec31bc862d4ba1bac196bc4fd3f2dd280e6b3497bec66415e614b2ee9",
+    "size": 227531
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-03T07.parquet.zst": {
+    "sha256": "916465880f622a2349238cfc572aa8df04fac1b92d9fbd79a2a06016b8624002",
+    "size": 93257
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-04T07.parquet": {
+    "sha256": "f17a03a6e6ecce7fe6169cf97e6c369a89b830d658e20918f3c547a9e53efdae",
+    "size": 221707
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-04T07.parquet.zst": {
+    "sha256": "221e40a273219169e15bf643dfa3ea426750151b1fdba4ff4e9feca213765a7d",
+    "size": 90564
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-05T07.parquet": {
+    "sha256": "55303d808e18a096af42abdedb9c6f7d168e677214ffd2b9b27c58530a86d613",
+    "size": 242025
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-05T07.parquet.zst": {
+    "sha256": "8eb08024f27a9b2bc168a87829abd740e41e0f1796af4ccdc4da1e3cfb3ed662",
+    "size": 96388
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-06T07.parquet": {
+    "sha256": "9881b308fc9f237a6fdb10bfaec8a864404b3227cddb7413e974535d2a118dba",
+    "size": 232435
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-06T07.parquet.zst": {
+    "sha256": "b82a387e5dfe711cc8907cbb2f29508eccd148efdadb3628ce855181385893a5",
+    "size": 95207
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-07T07.parquet": {
+    "sha256": "0a42e558c4e32dc3780ffef62ecfeb8269adbb94928ee7e5727a540fd4059ae1",
+    "size": 233254
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-07T07.parquet.zst": {
+    "sha256": "5f59ee8af6bb87f0be6685b31cc35a2e95bbbf6a4f71e0c157540eb0ffa5f1d2",
+    "size": 94836
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-08T07.parquet": {
+    "sha256": "c97bdaed1b4c1117e07c2228299b6f943f3c555183619aea340fd0d2019ef79b",
+    "size": 242805
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-08T07.parquet.zst": {
+    "sha256": "32f9732023aeb9961f551a00262f3f70d48d10ef6ba74dfcd27dc0c6528b0ecb",
+    "size": 96598
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-09T07.parquet": {
+    "sha256": "490eebb406153d5128e26e4e70c830352ef0159cf78a311121462f7a34db17fb",
+    "size": 233906
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-09T07.parquet.zst": {
+    "sha256": "07e06dd412e711be3398e5b413663da5ef33ac9a1185f4e69b936eef30342cc4",
+    "size": 95101
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-10T07.parquet": {
+    "sha256": "bf95f3fee9f1baad300b6cf7661df9e6a6dc1252f69e1533b91c2891ef0956d4",
+    "size": 237429
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-10T07.parquet.zst": {
+    "sha256": "4b1cf0ce3c2b7d147744ffa18dc2605457f8aa0174cdae9724cef8c69afe7b01",
+    "size": 97665
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-11T07.parquet": {
+    "sha256": "170790abac6ffb80a0e73f00fa8467a3d5589a48ed9493c983791ea1880a6469",
+    "size": 254365
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-11T07.parquet.zst": {
+    "sha256": "98ac26e3bace479f98b14cd917496e1b869c7f35cb7584af173ea4a80d63b678",
+    "size": 103127
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-12T07.parquet": {
+    "sha256": "d3576e6d2e32d2bc4a3dd2aa9be2ffd423a61526ca7e3a77853d76d2f571ec25",
+    "size": 235373
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-12T07.parquet.zst": {
+    "sha256": "435ee071633af3871f59e12131cbd31e6351169f20f54dc8aaa7453170c6176c",
+    "size": 95333
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-13T07.parquet": {
+    "sha256": "acc640acc7931c9e4333f58ae56f48f8dc32066cce0868965d305c696f34cd57",
+    "size": 241788
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-13T07.parquet.zst": {
+    "sha256": "74788c5bf3f921cfaf15514e2631d02234bb9f8808b9d6f556703d3f94dd8ef2",
+    "size": 97858
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-14T07.parquet": {
+    "sha256": "fb3ff08016f6aaf6195795662e4d60f9d3ee53514e564fbe8475ac323f203da0",
+    "size": 244210
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-14T07.parquet.zst": {
+    "sha256": "23d80dd0b320921c11d2629508e91e50435f016b5807afd87b5199ea72259fc8",
+    "size": 100155
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-15T07.parquet": {
+    "sha256": "2fe4e36e7d77bba0fdcb38f6f3c3e708302f6b938569772d86a5eaf05bc089e6",
+    "size": 245451
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-15T07.parquet.zst": {
+    "sha256": "a5c8ba2e632d127ffaba4922bfcec361483eebb8510ff53221eabbd21edd89a4",
+    "size": 97146
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-16T07.parquet": {
+    "sha256": "61afb3c55edfcecec24802038ab729486ff28d1f2c7ee59fdfbfdaedcdd7e652",
+    "size": 237260
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-16T07.parquet.zst": {
+    "sha256": "ccfe3e6ca4737b641c70cd30454eef465919ac903cd587d5899a1e4a6b2554d8",
+    "size": 97369
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-17T07.parquet": {
+    "sha256": "49b92d119913ee1ac70b244b02cbec834e2321e91ef9f9186516e9ddca70f4b4",
+    "size": 251610
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-17T07.parquet.zst": {
+    "sha256": "66c8b7a4a2723d3e6da353a50c9edfea7fc921a889e1434a5ae77024dc500a62",
+    "size": 101895
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-18T07.parquet": {
+    "sha256": "336a863973e8cd37181b66860ec6c73b7847406858930475f0c16eafc6e25c79",
+    "size": 244563
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-18T07.parquet.zst": {
+    "sha256": "400e4244bcfd6a0175cf8d4c51111653e1ddd69febb16dd078ea88a321bc1771",
+    "size": 98331
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-19T07.parquet": {
+    "sha256": "21f16524d9533723bf64cf6f7128ecccc054eb00ce717b40a9ac4170e6e6cb8f",
+    "size": 222698
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-19T07.parquet.zst": {
+    "sha256": "07289723f0833c9ed4880669043762492e39adb7948cf60abba075c83ee3a4e5",
+    "size": 91599
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-20T07.parquet": {
+    "sha256": "8f3ba1005a5c5f0068abc93c8943da3501a204ccb78b32023baa1cd4bda98b13",
+    "size": 235989
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-20T07.parquet.zst": {
+    "sha256": "d76f0ecfe719c228ca39def323810dc9edb1b26a645fe5dc32a686e7bf45aef2",
+    "size": 95414
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-21T07.parquet": {
+    "sha256": "19fd7d06f6b2ffe704bd7409be6643e66c72efcf47e877d308de8b3452aadba8",
+    "size": 239973
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-21T07.parquet.zst": {
+    "sha256": "a8f84cb8aeba230be8376f2944dc75eba9423332d7784f3815d8b3249dc61334",
+    "size": 98763
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-22T07.parquet": {
+    "sha256": "ac21d9955f26b56b3248fad7a3e8581e4bd713f9869b0a244739e76efb4af578",
+    "size": 239200
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-22T07.parquet.zst": {
+    "sha256": "e20884287cdd67a0b9c13a88460737bd133344b037b9e74f1c1db737c9c449c0",
+    "size": 97650
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-23T07.parquet": {
+    "sha256": "b710f1838a3eaf599036c8397f4ad4737617cd90d198a8f04092eafebccdf1a7",
+    "size": 242088
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-23T07.parquet.zst": {
+    "sha256": "471f7a3bc525e7f1c3bd4761a02de196a7afa4ba6cf6507b8b5e3e00b129f691",
+    "size": 98785
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-24T07.parquet": {
+    "sha256": "ae7c940d7dfd1cea5fc3c4d8bf9b0a00ae947b992d7da020d0039e26f5b74dbe",
+    "size": 231328
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-24T07.parquet.zst": {
+    "sha256": "4d355d54cbac9186d096640a399fbd6f982ce1fa4bf37ee05bafebfb38f3bb5d",
+    "size": 95917
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-25T07.parquet": {
+    "sha256": "e39cdff3e8be0b354035d90708fe2bd4d469182df3342cbe2b10889d049a5cdb",
+    "size": 228490
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-25T07.parquet.zst": {
+    "sha256": "fbcbd9dba70083d25f5d61b7265fa72ac8b49b071996637b050d52d4faa469ba",
+    "size": 94200
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-26T07.parquet": {
+    "sha256": "8cab3750b7768a296c48f30ab0db665d466dcc7aa6bb1ae26af784ef9e002566",
+    "size": 215916
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-26T07.parquet.zst": {
+    "sha256": "1387ad0882ff28002c241dceb546586b87cd4d1043144e8b75c7b7a5c3f30cf7",
+    "size": 88450
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-27T07.parquet": {
+    "sha256": "fea2e45cbe851e9dab330a066adb06f700cf09abd2f828a40d38c651d0a1bc2a",
+    "size": 239745
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-27T07.parquet.zst": {
+    "sha256": "fb840f99128b588d613364f9f9826069236fc7adf6e22a86e02cf4b54675e55f",
+    "size": 97609
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-28T07.parquet": {
+    "sha256": "6025e45cea5096609e24efc9f21efb05e7c839599c14309b8a514b89a069453d",
+    "size": 235711
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-28T07.parquet.zst": {
+    "sha256": "f08f9b38d928436c3a468f337e79cde845028fa7cd0360b39baf60d678ee923d",
+    "size": 95709
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-29T07.parquet": {
+    "sha256": "c738294d86b3fb8b919d8b6ba723683c26bcd77e5760c74f55ee94d7b868a7b9",
+    "size": 231713
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-29T07.parquet.zst": {
+    "sha256": "232ed2e959c67db8f9841205974f60f25b81e2cf7e9a154cbe9cb6ebe01d0b30",
+    "size": 95699
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-30T07.parquet": {
+    "sha256": "65ad397907a3196659d45fc7e5719c3056d5e8f77a25f8764dc5871419f8204f",
+    "size": 244739
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-30T07.parquet.zst": {
+    "sha256": "d32d3a5d3be62c0ae128581212f997fc6a4850b8467af12ac3aae4b492b07902",
+    "size": 99077
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-31T07.parquet": {
+    "sha256": "c983865921a004ad2ac72c6bcb266f21b6c984eec5bb71f290002a226aed440d",
+    "size": 241787
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-10-31T07.parquet.zst": {
+    "sha256": "301f320838fbe80477a9d0f716cf19348837f393f41412c799db95125b24a5fa",
+    "size": 95863
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-01T07.parquet": {
+    "sha256": "eada5e3870df69a6f2e7c23251a5b5be56d4215a2d735f0b0ba3d91c65823587",
+    "size": 227547
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-01T07.parquet.zst": {
+    "sha256": "45cb69be3cc79ea424b39fcd64d84eaf818cbd64899d1cafe6af808f548493d3",
+    "size": 92912
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-02T07.parquet": {
+    "sha256": "39f45756f88f4b4a74ffb308eb5365a3fd21ece8d8a15cc634d0bd3de94582cc",
+    "size": 232136
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-02T07.parquet.zst": {
+    "sha256": "c38717e322471dacdc5ed609a69f394add2423f317a1cff22c5af5cf51d6c148",
+    "size": 95176
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-03T07.parquet": {
+    "sha256": "34fe845fdf4ee7213d03ec01705e3d5ade579a1d885c151a09771ed753a400b7",
+    "size": 247996
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-03T07.parquet.zst": {
+    "sha256": "ef91337adc37518f64a15359421ceb696afc30d87b6fd925b0bd32721f332a4d",
+    "size": 98217
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-04T07.parquet": {
+    "sha256": "37b7c9dd647c4b3a6ac74879c80c39ebe264a5f3dc87e96039b10127e32edec2",
+    "size": 241405
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-04T07.parquet.zst": {
+    "sha256": "9353b0589fcaa91bf3a4edb47b69633ed46570f4ddf6643e376fbe548f23ffba",
+    "size": 95861
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-05T07.parquet": {
+    "sha256": "99ff3715052d25645790ff28e03516842b0a3ef951229df1dcda4d9f15ce0820",
+    "size": 247940
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-05T07.parquet.zst": {
+    "sha256": "3767e2cb01f9d7c0e8d2e6f37163f9635c6ebc5dfec02e4a8c4245cbf128bc22",
+    "size": 98236
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-06T07.parquet": {
+    "sha256": "60979b17bbe9c2e8eb21d35921cb632a46f98bf39a7583ef10c471c326e0ae58",
+    "size": 245289
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-06T07.parquet.zst": {
+    "sha256": "f592e54398fd43883e48112ad85e683cb419c707d86b197a4f064049b4b1a3a0",
+    "size": 97767
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-07T07.parquet": {
+    "sha256": "2528ea56f960fdd47aed5249dd228a0532cb6eba78668d5054d231673c1a99cb",
+    "size": 243368
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-07T07.parquet.zst": {
+    "sha256": "2b6edeefcda5cfcb723a50762fc3bbb065e891a40c362417ac8207988236da1e",
+    "size": 96670
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-08T07.parquet": {
+    "sha256": "753b1dd7586ba543d1c580f456636c8ac7a75479e17ae5c234b69cc7977723fa",
+    "size": 229041
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-08T07.parquet.zst": {
+    "sha256": "be5f3737802c0685a1357b1f9c0f7f8f7158af8edc95f984205d4b2cf80517d3",
+    "size": 93342
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-09T07.parquet": {
+    "sha256": "7d58f31c0874c22a528ad4802011d5fe56efd3b21b37991b4b4936763cc4b7fe",
+    "size": 230739
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-09T07.parquet.zst": {
+    "sha256": "e21a8d76a319abe4e9353e9a7845e02a8c80aa3ff7a7236878f4ba5b5a557d46",
+    "size": 93840
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-10T07.parquet": {
+    "sha256": "ee134f5c84d55e56c6517ff9a9995611e0dc8ff083b1deab1cadbd922a9419ad",
+    "size": 242164
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-10T07.parquet.zst": {
+    "sha256": "e9405d82fd12cb5b31d80a5186da8f52832be7cf7981ca8e20a0858c7d03a015",
+    "size": 98094
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-11T07.parquet": {
+    "sha256": "1e645060544cd86509d1bc77a96c863ed940c17a4fcb50f6b09ed338569fa2be",
+    "size": 246026
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-11T07.parquet.zst": {
+    "sha256": "1d4a38541064a789188a112ba27463126247cd8890d26e19cc051e85d29e21aa",
+    "size": 98350
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-12T07.parquet": {
+    "sha256": "0c61ae0a3c9821c4e43c2bbe1b9c397bfd12416f6a3f983ad0975e9fbc152234",
+    "size": 231608
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-12T07.parquet.zst": {
+    "sha256": "12d9a090032d6cd1e0181c9eed3c5ad3b0962384bb3b1395426af4bb11d24fef",
+    "size": 94151
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-13T07.parquet": {
+    "sha256": "17a37cfbe152b0a644c86fa07fe9b38350badee35be5c77254ad9011d760c8b7",
+    "size": 248766
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-13T07.parquet.zst": {
+    "sha256": "cd3b1cc9ea077285a8e506ee74bd183d59e061eb877f5e581b2d12dc4e6eb50b",
+    "size": 98700
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-14T07.parquet": {
+    "sha256": "461601396ead0617b42b4c1357074f004430781c5146caed6c1fb44853c10b62",
+    "size": 242365
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-14T07.parquet.zst": {
+    "sha256": "efaf822e958043c5ea141114732b5d9b12823aa2cc0145644a3323b9d15c4ec3",
+    "size": 99693
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-15T07.parquet": {
+    "sha256": "1615da00c7144dbbaddc2b7ec2d687ab4a47e95a4d8d185ff4489780fdfe6e74",
+    "size": 233419
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-15T07.parquet.zst": {
+    "sha256": "c0b4d06761930a11077a6de5799e60ea602aeb88bf067f0a121fc7dccf48506b",
+    "size": 96157
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-16T07.parquet": {
+    "sha256": "7aaeb24950a74ff51649f42fa7980169155c60a95f8d343e34cbc94423e9e2bc",
+    "size": 226919
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-16T07.parquet.zst": {
+    "sha256": "d938601f672c3480622e91e5dcb5d621d5eb256449f090575d2d2728c9ddf76b",
+    "size": 94832
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-17T07.parquet": {
+    "sha256": "a209f7bd747b0c99dd616cbc419fcd3db198d35fe73a573f23ed28fe29b1cda9",
+    "size": 238187
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-17T07.parquet.zst": {
+    "sha256": "9e91376eeaf7b477e074e1077bb3ce2d82be315d13fd88f8ba4a0b0cecacaef5",
+    "size": 97891
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-18T07.parquet": {
+    "sha256": "5c54b737d35fd52fdd1f3cdcc259be23f6ce421ff641d8db178a1cf93c383206",
+    "size": 246721
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-18T07.parquet.zst": {
+    "sha256": "0caa973650389f55f4812ce691355ce3162de3d4c604adf1719a35d512753dbc",
+    "size": 101897
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-19T07.parquet": {
+    "sha256": "45b68643d49934237d8ede7554ad6c91759936da8857fc733ef6543c0d30f6b7",
+    "size": 240490
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-19T07.parquet.zst": {
+    "sha256": "1e28470312ef60359af06b6fff35371343aed7a5d9e1ae40f6551c66e1041c94",
+    "size": 99503
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-20T07.parquet": {
+    "sha256": "2edfde180d6f1a8568288b5cbff914e47d7d222ed455767f6d853e0b712fee38",
+    "size": 237777
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-20T07.parquet.zst": {
+    "sha256": "5678510fe9b5fed55484718597e45bb3a535eda712707d6cec1153eb10762723",
+    "size": 99050
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-21T07.parquet": {
+    "sha256": "793eb9af2821890b4609c7fd23bfc207eddc7c3fe567c7200471c2663aba0719",
+    "size": 252829
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-21T07.parquet.zst": {
+    "sha256": "9684e207b29dd44e0a71a39f47ccbba479efe5ba6ec9aa8fa0017334ca031d17",
+    "size": 104717
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-22T07.parquet": {
+    "sha256": "587e16eb273735339bbe3d25fa768654a1d483e4469f0912f50a9b13b7896fc4",
+    "size": 234299
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-22T07.parquet.zst": {
+    "sha256": "7196f290ccfb73fcd0eb28b043acf8e5e6e440b9e5def5183bafc3e771d8f8c1",
+    "size": 96213
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-23T07.parquet": {
+    "sha256": "e1b871e2afb1ab9aa7a6c520ca21f1d37a95a56271d80dd16cf1df6f3e5cb765",
+    "size": 236532
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-23T07.parquet.zst": {
+    "sha256": "fa74a34db347a1945456052d0d57074a6a344fc8aa45fc2b167881d9d0aaedc8",
+    "size": 97728
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-24T07.parquet": {
+    "sha256": "deb035be4ad778d9004c62280a4219ddd7a88f8b95e072269e8e09acdc8079c2",
+    "size": 242383
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-24T07.parquet.zst": {
+    "sha256": "b6a505770eae27ff0c5428bb51b395b0642aa2c719952c33540b5b7ab3542c2a",
+    "size": 100484
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-25T07.parquet": {
+    "sha256": "3932801ef37a48f37ce769171734b354030a80edd6366d965d43b6a72a52cae8",
+    "size": 240791
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-25T07.parquet.zst": {
+    "sha256": "58ad359215e886d90a1853364e5fbcc9c486de3f0e1ef0e68f2f778137fd050d",
+    "size": 97632
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-26T07.parquet": {
+    "sha256": "afb816a11bc0fa9abeaaba90f06de817c2907dce5ac2b31516ccb5cdf95d0e54",
+    "size": 236503
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-26T07.parquet.zst": {
+    "sha256": "5703f541e9148da403311e151c61675a0e3224dae85f3d4193a19982afb0c439",
+    "size": 95908
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-27T07.parquet": {
+    "sha256": "754a9a99013a0a665615b54ce2334f4c5cdb0afd54d520b06be0c2d92991e78a",
+    "size": 229594
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-27T07.parquet.zst": {
+    "sha256": "3433024789151cd2b5e1ca34625f2a60e0dac2fe2b1eb69546b3b7ee62e6a53d",
+    "size": 95559
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-28T07.parquet": {
+    "sha256": "5eb05f4b66fbd96e2349589ad503b8be03c5f0754e4247f1d05cc9b9a202f5b7",
+    "size": 225630
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-28T07.parquet.zst": {
+    "sha256": "647f0b1037c5c2cd20a744169f346ccb626be27bef1cc851ed80b300110ff949",
+    "size": 95932
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-29T07.parquet": {
+    "sha256": "229b7031aa441099e323728320f6fd955a2d9ec1448d6a7108488834225ac215",
+    "size": 223584
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-29T07.parquet.zst": {
+    "sha256": "2c45abce72c5adcd99dfb2cc0d524ead928cc34cab5276343e7fd9a1d61a2cd2",
+    "size": 93660
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-30T07.parquet": {
+    "sha256": "bd8ab57846f98e151b1c944c146f3c4d162170e60dcb39f01656133950d90dfe",
+    "size": 216486
+  },
+  "btc-cycle4-funding-2025-20261227/data/2025-11-30T07.parquet.zst": {
+    "sha256": "91905da9a5cfe55f95b8f851edbb23c0c964372ea500103e6898aadb4d4ebaae",
+    "size": 90598
+  },
+  "btc-cycle4-funding-2025-20261227/protocol.sha256": {
+    "sha256": "470651d1d3a5d24666eb4010e2e86c4e99fbe030d958e0cf99b673486949b39f",
+    "size": 85
+  },
+  "btc-cycle4-funding-2025-20261227/results.json": {
+    "sha256": "3f1970bf8b1cfdb153c904defc709979144ca5fe32cbdbd2c1cbc2d8cc56450c",
+    "size": 42978
+  },
+  "btc-cycle4-funding-2025-20261227/study.py": {
+    "sha256": "f9856019f8b225da5b678ac802d341e8503c12fe07b485ee9323332b9a58925c",
+    "size": 4308
+  },
+  "btc-cycle5-block-arrival-20261227/0xb10c_peer-observer-alice.csv": {
+    "sha256": "e7ac6bb1275c32a84e0436c1504a81d760f8f9d33fbd1e26ffc4a44a9b6ccee8",
+    "size": 9503271
+  },
+  "btc-cycle5-block-arrival-20261227/0xb10c_peer-observer-bob.csv": {
+    "sha256": "3bcc4e6c8d8b0ab9b507294240fddfd7ca01221f3a2f8f5327ce6281ac0a8155",
+    "size": 9589836
+  },
+  "btc-cycle5-block-arrival-20261227/FROZEN_PROTOCOL.md": {
+    "sha256": "60bce3879e4f8d5de5c438553d97602d145568b3c7d0bc15732dbd564ca72a91",
+    "size": 2802
+  },
+  "btc-cycle5-block-arrival-20261227/protocol.sha256": {
+    "sha256": "92b868ee92ce930b0281f2ca8ac453cdbe4cb0c06ca9b6190419d53ad525aefe",
+    "size": 85
+  },
+  "btc-cycle5-block-arrival-20261227/results.json": {
+    "sha256": "4856be14783cd643189af888d54f55b3d9deb90024159fa1276919ca30e77070",
+    "size": 6585
+  },
+  "btc-cycle5-block-arrival-20261227/study.py": {
+    "sha256": "4bda9f24cff83415673dcb4f5e7fe7c382cdfd863d88445b04fbb2465648b43d",
+    "size": 4793
+  },
+  "btc-cycle6-cross-market-20261227/FROZEN_PROTOCOL.md": {
+    "sha256": "babe72f05e2c2a0406d324aa3c14fc42dafe970a77c8ec639bf61f510770850e",
+    "size": 2161
+  },
+  "btc-cycle6-cross-market-20261227/protocol.sha256": {
+    "sha256": "c47c5a1b2781be90022a993d498b845b862a6c93bcee1242cfa93319b87d5f82",
+    "size": 85
+  },
+  "btc-cycle6-cross-market-20261227/results.json": {
+    "sha256": "1964f5b0ea2d4905dd31140d72e5eb0d8b9c8369db49a73f051f65aa5ce959a3",
+    "size": 6179
+  },
+  "btc-cycle6-cross-market-20261227/study.py": {
+    "sha256": "908ae26366c449680bda6632c42c0e161a4459b1132a2725be4839599d1ec59e",
+    "size": 3754
+  },
+  "btc-cycles3-6-evidence-20261227/checks.log": {
+    "sha256": "5ed341494cec240accdcda36f434aaf5edfb2ff48c62937da6774efeff607ed4",
+    "size": 162
+  },
+  "btc-cycles3-6-evidence-20261227/checks.py": {
+    "sha256": "e5959a06e687cc6a09a1a84918868d1f1dee8e47f2f90ab0f93234d64314ef6c",
+    "size": 1936
+  }
+}

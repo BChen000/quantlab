@@ -1,0 +1,12 @@
+# Cycle 7 details fixed before scoring (2026-12-28)
+- SEC price dates: a listed price equals the previous trading day's close (96.6% match DoltHub to the cent at that offset, under 8% at any other).
+- DoltHub is keyed by later tickers, so an old ticker can show another company's prices. Where most of the nearest five SEC prices differ from it by over 20%, DoltHub is ignored for that stretch.
+- A single SEC price more than 50% away from both neighbours, when the neighbours agree within 20%, is treated as a typing error and dropped.
+- Splits on SEC-only stretches: same ratio list and tolerance as cycle 6. A reverse split also needs a CUSIP change, which every real reverse split has. A forward split needs dollar volume under 3 times normal.
+- A ticker passed to another company (CUSIP issuer code changes together with a gap over 5 days or a price jump over 50% that is not a split) starts a new series. No trade crosses it.
+- Entry is the first observed close from the entry day to 5 days later, never an older price. Exit is the last observed close on or before day 63.
+- After a stock leaves its ticker, later SEC prices for the same CUSIP are followed, including over-the-counter prices.
+- The company's ticker is the one written on its insider filings at the time.
+- One owner ID per person: IDs with and without leading zeros are the same person (cycle 6 double-counted these in 1 event).
+- Footnote filter as frozen. A narrower one (private placement, offering, subscription, purchase from the issuer; not dividend plans, conversions or mergers) is reported as a sensitivity, because the frozen words also catch notes that merely mention a dividend plan.
+- Spread model: log quoted relative spread on log price, log dollar volume and log 60-day volatility, one row per stock per month of 2013.

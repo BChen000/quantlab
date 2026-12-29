@@ -1,0 +1,388 @@
+{
+  "annual_descriptive": {
+    "2022": {
+      "all_planned_mean_bps": {
+        "gross": -1.1611096639315022,
+        "net10": -1.5388220512831183,
+        "net38": -2.416638984974863,
+        "net80": -3.7242204591198025
+      },
+      "cash": 189,
+      "closed": 4,
+      "closed_only_mean_bps": {
+        "gross": -73.14990882768463,
+        "net10": -96.94578923083647,
+        "net38": -152.24825605341636,
+        "net80": -234.62588892454755
+      },
+      "known_count": 252,
+      "known_only_mean_bps": {
+        "gross": -1.1611096639315022,
+        "net10": -1.5388220512831183,
+        "net38": -2.416638984974863,
+        "net80": -3.7242204591198025
+      },
+      "missing_day": 0,
+      "missing_signal": 59,
+      "no_entry": 0,
+      "planned": 252,
+      "positive_gross_closed": 1,
+      "unresolved": 0
+    },
+    "2023": {
+      "all_planned_mean_bps": {
+        "gross": 0.01028037871358526,
+        "net10": -0.08486819211870086,
+        "net38": -0.30599683256066124,
+        "net80": -0.6353863698856561
+      },
+      "cash": 198,
+      "closed": 1,
+      "closed_only_mean_bps": {
+        "gross": 2.5906554358234857,
+        "net10": -21.38678441391262,
+        "net38": -77.11120180528664,
+        "net80": -160.11736521118536
+      },
+      "known_count": 252,
+      "known_only_mean_bps": {
+        "gross": 0.01028037871358526,
+        "net10": -0.08486819211870086,
+        "net38": -0.30599683256066124,
+        "net80": -0.6353863698856561
+      },
+      "missing_day": 0,
+      "missing_signal": 53,
+      "no_entry": 0,
+      "planned": 252,
+      "positive_gross_closed": 1,
+      "unresolved": 0
+    }
+  },
+  "coverage": [
+    {
+      "day": "2020-01-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 5611,
+      "same_receipt_rows": 3420
+    },
+    {
+      "day": "2020-02-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 6255,
+      "same_receipt_rows": 3620
+    },
+    {
+      "day": "2020-03-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 9241,
+      "same_receipt_rows": 5523
+    },
+    {
+      "day": "2020-04-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 27335,
+      "same_receipt_rows": 18798
+    },
+    {
+      "day": "2020-05-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 24971,
+      "same_receipt_rows": 16433
+    },
+    {
+      "day": "2020-06-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 30371,
+      "same_receipt_rows": 20129
+    },
+    {
+      "day": "2020-07-01",
+      "future_exchange_vs_receipt": 11609,
+      "rows": 11919,
+      "same_receipt_rows": 7132
+    },
+    {
+      "day": "2020-08-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 26409,
+      "same_receipt_rows": 16872
+    },
+    {
+      "day": "2020-09-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 19516,
+      "same_receipt_rows": 11676
+    },
+    {
+      "day": "2020-10-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 19067,
+      "same_receipt_rows": 12228
+    },
+    {
+      "day": "2020-11-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 10405,
+      "same_receipt_rows": 6463
+    },
+    {
+      "day": "2020-12-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 57554,
+      "same_receipt_rows": 38467
+    },
+    {
+      "day": "2021-01-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 33284,
+      "same_receipt_rows": 21165
+    },
+    {
+      "day": "2021-02-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 43954,
+      "same_receipt_rows": 25385
+    },
+    {
+      "day": "2021-03-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 61653,
+      "same_receipt_rows": 40196
+    },
+    {
+      "day": "2021-04-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 37981,
+      "same_receipt_rows": 24274
+    },
+    {
+      "day": "2021-05-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 39746,
+      "same_receipt_rows": 26829
+    },
+    {
+      "day": "2021-06-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 42879,
+      "same_receipt_rows": 26329
+    },
+    {
+      "day": "2021-07-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 29006,
+      "same_receipt_rows": 19690
+    },
+    {
+      "day": "2021-08-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 28294,
+      "same_receipt_rows": 18555
+    },
+    {
+      "day": "2021-09-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 26879,
+      "same_receipt_rows": 16977
+    },
+    {
+      "day": "2021-10-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 39543,
+      "same_receipt_rows": 24462
+    },
+    {
+      "day": "2021-11-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 31588,
+      "same_receipt_rows": 19964
+    },
+    {
+      "day": "2021-12-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 41435,
+      "same_receipt_rows": 25918
+    },
+    {
+      "day": "2022-01-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 19092,
+      "same_receipt_rows": 9859
+    },
+    {
+      "day": "2022-02-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 27133,
+      "same_receipt_rows": 14884
+    },
+    {
+      "day": "2022-03-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 68728,
+      "same_receipt_rows": 38876
+    },
+    {
+      "day": "2022-04-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 36541,
+      "same_receipt_rows": 21940
+    },
+    {
+      "day": "2022-05-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 21895,
+      "same_receipt_rows": 10479
+    },
+    {
+      "day": "2022-06-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 30702,
+      "same_receipt_rows": 18010
+    },
+    {
+      "day": "2022-07-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 32005,
+      "same_receipt_rows": 17488
+    },
+    {
+      "day": "2022-08-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 21989,
+      "same_receipt_rows": 12030
+    },
+    {
+      "day": "2022-09-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 23094,
+      "same_receipt_rows": 9380
+    },
+    {
+      "day": "2022-10-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 19047,
+      "same_receipt_rows": 10179
+    },
+    {
+      "day": "2022-11-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 14305,
+      "same_receipt_rows": 6175
+    },
+    {
+      "day": "2022-12-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 22032,
+      "same_receipt_rows": 9545
+    },
+    {
+      "day": "2023-01-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 15823,
+      "same_receipt_rows": 4540
+    },
+    {
+      "day": "2023-02-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 38182,
+      "same_receipt_rows": 20156
+    },
+    {
+      "day": "2023-03-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 35797,
+      "same_receipt_rows": 20000
+    },
+    {
+      "day": "2023-04-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 28641,
+      "same_receipt_rows": 14005
+    },
+    {
+      "day": "2023-05-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 41037,
+      "same_receipt_rows": 21967
+    },
+    {
+      "day": "2023-06-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 31298,
+      "same_receipt_rows": 14496
+    },
+    {
+      "day": "2023-07-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 15722,
+      "same_receipt_rows": 6857
+    },
+    {
+      "day": "2023-08-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 25470,
+      "same_receipt_rows": 13907
+    },
+    {
+      "day": "2023-09-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 35311,
+      "same_receipt_rows": 20036
+    },
+    {
+      "day": "2023-10-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 21223,
+      "same_receipt_rows": 9761
+    },
+    {
+      "day": "2023-11-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 45518,
+      "same_receipt_rows": 25074
+    },
+    {
+      "day": "2023-12-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 34052,
+      "same_receipt_rows": 18333
+    }
+  ],
+  "days_loaded": 48,
+  "errors": {},
+  "eval": {
+    "all_planned_mean_bps": {
+      "gross": -0.5754146426089584,
+      "net10": -0.8118451217009096,
+      "net38": -1.361317908767762,
+      "net80": -2.179803414502729
+    },
+    "cash": 387,
+    "closed": 5,
+    "closed_only_mean_bps": {
+      "gross": -58.001795974983004,
+      "net10": -81.8339882674517,
+      "net38": -137.22084520379042,
+      "net80": -219.72418418187513
+    },
+    "known_count": 504,
+    "known_only_mean_bps": {
+      "gross": -0.5754146426089584,
+      "net10": -0.8118451217009096,
+      "net38": -1.361317908767762,
+      "net80": -2.179803414502729
+    },
+    "missing_day": 0,
+    "missing_signal": 112,
+    "no_entry": 0,
+    "planned": 504,
+    "positive_gross_closed": 2,
+    "unresolved": 0
+  },
+  "scope": "retrospective exploratory trade-print proxy; no holdout, no executable claims",
+  "sigma_log": 0.011311288958495778,
+  "train_planned": 504,
+  "train_valid": 289,
+  "triggered": 5
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantLab dashboard</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--page:#f6f6f4;--surface:#ffffff;--ink:#191919;--muted:#5f5f5f;--line:#e4e4e1;--axis:#b9b9b4;--s1:#257de0;--track:#cce3fd;--wash:#eef4fc;--good:#006c10;--bad:#b3261e;--warn:#7a5200}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#111111;--surface:#191919;--ink:#efefef;--muted:#a6a6a6;--line:#2e2e2e;--axis:#565656;--s1:#338ced;--track:#17375c;--wash:#17273a;--good:#4cc760;--bad:#ff8a80;--warn:#f0b84a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 72px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:20px}
+h1{font-size:26px;margin:0;letter-spacing:-.01em}
+#fresh{color:var(--muted);font-size:13px}
+h2{font-size:18px;margin:36px 0 4px}
+.note{color:var(--muted);font-size:14px;margin:0 0 8px;max-width:75ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 16px;margin:8px 0;overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stats b{display:block;font-size:26px;line-height:1.2;font-weight:650;font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:13px}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.id{white-space:nowrap}
+td.wide{min-width:210px}
+small{display:block;color:var(--muted);font-size:13px}
+a{color:var(--s1)}
+ul.todo{list-style:none;margin:0;padding:0}
+ul.todo li{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.todo li:last-child{border-bottom:0}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--wash);border-radius:5px;padding:2px 7px;overflow-wrap:anywhere}
+.meter{width:150px;height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin:7px 0 3px}
+.meter i{display:block;height:100%;background:var(--s1)}
+.empty{color:var(--muted);padding:12px 0;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.filters button{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--s1);background:var(--wash)}
+.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+details{margin-top:32px}summary{cursor:pointer;font-size:18px;font-weight:650}
+</style>
+</head>
+<body>
+<main>
+<header><h1>QuantLab</h1><span id="fresh">Loading</span></header>
+<div id="app"></div>
+</main>
+<script type="application/json" id="state">__STATE__</script>
+<script>
+const saved=JSON.parse(document.getElementById('state').textContent),app=document.getElementById('app'),fresh=document.getElementById('fresh');
+let filter='all',last='',openLog=false;
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;return n}
+function add(p,...k){k.forEach(x=>p.appendChild(x));return p}
+const minus=t=>t.replace('-','−');
+const pct=(x,d=1)=>x===undefined||x===null?'–':minus((x*100).toFixed(d))+'%';
+const num=(x,d=2)=>x===undefined||x===null?'–':minus(x.toFixed(d));
+const when=t=>t?new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'–';
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const STATUS={needs_formulation:'Needs a coded rule',blocked:'Blocked',duplicate:'Duplicate',registered:'Registered',tested:'Tested'};
+const KIND={hypothesis_added:'Idea added',batch_received:'File from Dot read',experiment_registered:'Experiment registered',run_started:'Run started',run_completed:'Run finished',run_failed:'Run failed',review_added:'Review imported',dataset_saved:'Data saved',schema_upgraded:'Database upgraded',decision_recorded:'Forward decision recorded',finding_answered:'Finding answered',audit_received:'Audit archive read',text_cleared:'Flagged text cleared',final_data_frozen:'Final data frozen',plan_frozen:'Test plan frozen'};
+function cell(v,cls,sub){const c=el('td',null,cls);if(v instanceof Node)c.appendChild(v);else c.appendChild(document.createTextNode(v));if(sub)c.appendChild(el('small',sub));return c}
+function table(head,rows){const t=el('table'),r=el('tr');head.forEach(h=>r.appendChild(el('th',h[0],h[1]||'')));add(t,add(el('thead'),r));const b=el('tbody');rows.forEach(cs=>b.appendChild(add(el('tr'),...cs)));t.appendChild(b);return add(el('div',null,'card'),t)}
+function section(title,note){app.appendChild(el('h2',title));if(note)app.appendChild(el('p',note,'note'))}
+function nothing(text){app.appendChild(add(el('div',null,'card'),el('p',text,'empty')))}
+function link(text,href){const a=el('a',text);a.href=href;return a}
+const pnum=x=>x===null||x===undefined?'–':x<.001?'<0.001':x.toFixed(3);
+function resultRows(list){return list.map(r=>{const s=r.metrics.strategy||{},h=r.metrics.buy_and_hold||{},q=r.reporting||{},stat=q.statistics||{},m=stat.multiplicity||{},rep=q.reproduction||{},net=q.net_performance||{},ci=stat.confidence_interval;
+ const raw=stat.raw_two_sided_p,rev=(rep.reviews||[]).map(v=>v.reviewer+': '+v.verdict.replace('_',' ')+(v.reproduced?' (reproduced)':' (not reproduced)')).join(', ');
+ const sample=stat.primary_periods??'unknown';
+ return [cell(link(r.name,r.report),'wide',r.id+' · '+r.hypothesis_id+' · '+r.stage+(stat.timing_proxy?' · timing proxy':'')),cell(r.track,'wide',r.track_reason),cell(rep.status||'Not recorded','wide',rev),cell(stat.status||'Not recorded','wide','Raw '+pnum(raw)+'; BY '+pnum(m.by_adjusted_p)+'; Holm '+pnum(m.holm_adjusted_p)+'; '+(m.family_size??'?')+' ideas; selected '+(m.selected_run||'none')),cell(ci?num(ci[0],3)+' to '+num(ci[1],3):'–','wide',(stat.benchmark||'unknown')+'; observations: '+sample+'; '+(stat.comparison_basis||'comparison basis not recorded')),cell(r.evidence_grade,'n'),cell(net.status||'unavailable','n','Costs '+pct(net.strategy_cost_per_year,3)),cell(pct(s.cagr),'n',pct(h.cagr)),cell(num(s.sharpe),'n',num(h.sharpe)),cell(pct(s.max_drawdown,0),'n',pct(h.max_drawdown,0)),cell((q.freshness||[]).join(' ')||'No carried marks identified in available metadata','wide')]})}
+const HEAD=[['Experiment'],['Track'],['Reproduction'],['Statistical evidence (current family)'],['Confidence interval (raw)'],['Grade','n'],['Net performance','n'],['Return a year','n'],['Sharpe','n'],['Worst fall','n'],['Data freshness']];
+function draw(d){
+ app.replaceChildren();const c=d.accounting.counts,ex=d.results.filter(r=>r.track==='executable'),ref=d.results.filter(r=>r.track==='reference'),open=d.findings.filter(f=>f.decision==='open').length;
+ const st=el('div',null,'stats');[[c.received,'ideas received'],[d.accounting.tested_ideas,'ideas tested'],[ex.filter(r=>r.reporting?.statistics?.status==='statistical evidence on fresh data; not a trading approval').length,'statistical evidence on fresh data'],[d.waiting_for_review.length+open,'reviews and findings waiting']].forEach(([n,t])=>st.appendChild(add(el('div'),el('b',String(n)),el('span',t))));app.appendChild(st);
+ section('Needs you');
+ if(!d.attention.length)nothing('Nothing right now.');else{const u=el('ul',null,'todo');d.attention.forEach(a=>{const li=add(el('li'),el('span',a.text));if(a.command)li.appendChild(el('code',a.command));u.appendChild(li)});app.appendChild(add(el('div',null,'card'),u))}
+ section('Executable simulations (not approved strategies)',`Small gray numbers are buy and hold. Sharpe here uses daily returns. Raw p is two-sided; BY and Holm adjust selected hypothesis-stage results for ${plural(d.accounting.ideas_corrected_for,'idea')}. That correction only looks for rules that do better. A nonselected run has no run-level adjusted p. Reproduction, evidence and net performance are independent. This dashboard is current; exported reports freeze the state at completion. Opening-range accounts are refilled every day, so their return is an index, not one account’s money.`);
+ ex.length?app.appendChild(table(HEAD,resultRows(ex))):nothing('No finished experiments yet.');
+ d.overlaps.forEach(t=>app.appendChild(el('p',t,'note')));
+ if(ref.length){section('Reference only','Nobody could have traded these as shown: the price is an index, the fill used the price that gave the signal, or the orders were too large for the market. They never count as proof.');app.appendChild(table(HEAD,resultRows(ref)))}
+ section('Forward tests','Registered before their data exists. Results stay hidden until the end date.');
+ d.prospective.length?app.appendChild(table([['Test'],['Phase'],['Progress'],['Decisions recorded','n'],['Can detect','n']],d.prospective.map(p=>{const m=el('div',null,'meter'),i=el('i');i.style.width=(100*p.months_done/p.months_total)+'%';m.appendChild(i);const box=add(el('div'),m,el('small',`${p.months_done} of ${p.months_total} months`));return [cell(p.name,'wide',`${p.experiment} · ${p.start} to ${p.end}`),cell(p.phase),cell(box),cell(String(p.recorded),'n',p.late?`${p.late} late`:''),cell(p.smallest_detectable_sharpe_difference?`Sharpe gap of ${num(p.smallest_detectable_sharpe_difference)}`:'–','n')]}))):nothing('None yet.');
+ section('Ideas',d.plan?`Test plan ${d.plan.id}, frozen ${when(d.plan.created_at)}: ${d.plan.test} to test, ${d.plan.skip} skipped, ${d.plan.duplicate} duplicates.`:'No frozen test plan yet.');
+ const kinds=['all',...Object.keys(STATUS).filter(k=>d.ideas.some(i=>i.status===k))],bar=el('div',null,'filters');
+ if(!kinds.includes(filter))filter='all';
+ kinds.forEach(k=>{const n=k==='all'?d.ideas.length:d.ideas.filter(i=>i.status===k).length,b=el('button',`${k==='all'?'All':STATUS[k]} ${n}`);b.setAttribute('aria-pressed',k===filter);b.onclick=()=>{filter=k;draw(d)};bar.appendChild(b)});
+ if(d.ideas.length){app.appendChild(bar);app.appendChild(table([['ID'],['Idea'],['Family'],['Status']],d.ideas.filter(i=>filter==='all'||i.status===filter).map(i=>[cell(i.id,'id'),cell(i.title,'wide',`${i.submitted_by} · ${i.external_id}`),cell(i.family.replaceAll('_',' ')),cell(STATUS[i.status]||i.status,i.status==='blocked'?'warn wide':'wide',i.status_reason)])))}else nothing('No ideas yet. Put Dot’s file in the inbox folder.');
+ section('Codex findings');
+ d.findings.length?app.appendChild(table([['ID'],['Finding'],['Severity'],['Answer']],d.findings.map(f=>[cell(f.id,'id',f.run_id),cell(f.statement,'wide',f.location),cell(f.severity,f.severity==='blocker'||f.severity==='major'?'bad':''),cell(f.decision,'wide',f.response)]))):nothing(d.reviews.length?'The reviews had no findings.':'No reviews yet. Put Codex’s .json or .zip file in the reviews folder.');
+ const log=el('details');log.open=openLog;log.ontoggle=()=>openLog=log.open;add(log,el('summary','Recent activity'),table([['When'],['What'],['Item']],d.activity.map(a=>[cell(when(a.at),'id'),cell(KIND[a.kind]||a.kind),cell(a.ref.length>20?a.ref.slice(0,12):a.ref)])));app.appendChild(log)}
+function status(d,live){const bad=d.integrity.length||d.sync&&d.sync.problem;fresh.className=bad?'bad':'';fresh.textContent=(live?`Live. Last import check ${d.sync?when(d.sync.at):'starting'}`:`Snapshot from ${when(d.generated_at)}`)+(d.integrity.length?'. History check failed':'. History intact')+(d.sync&&d.sync.problem?`. ${d.sync.problem}`:'')}
+async function poll(){try{const r=await fetch('/api/state');if(!r.ok)throw 0;const d=await r.json(),k=JSON.stringify({...d,generated_at:0,sync:0});status(d,true);if(k!==last){last=k;draw(d)}}catch(e){fresh.className='bad';fresh.textContent='The dashboard has stopped. Start it again with: quantlab dashboard'}setTimeout(poll,5000)}
+if(saved){status(saved,false);draw(saved)}else poll();
+</script>
+</body>
+</html>

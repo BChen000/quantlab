@@ -1,0 +1,27 @@
+{
+  "simulations": 1000,
+  "bootstrap_reps": 399,
+  "nominal_level": 0.05,
+  "months": {
+    "267": {
+      "sharpe_difference": 0.059,
+      "sharpe_difference_greater": 0.059,
+      "sharpe_difference_less": 0.063,
+      "sharpe_difference_power_0.2": 0.29,
+      "best_of_8_equal_variants": 0.05,
+      "signal_shift": 0.009,
+      "no_trend_shuffle": 0.051,
+      "no_trend_random_sign": 0.026
+    },
+    "1191": {
+      "sharpe_difference": 0.057,
+      "sharpe_difference_greater": 0.069,
+      "sharpe_difference_less": 0.047,
+      "sharpe_difference_power_0.2": 0.883,
+      "best_of_8_equal_variants": 0.065,
+      "signal_shift": 0.063,
+      "no_trend_shuffle": 0.099,
+      "no_trend_random_sign": 0.037
+    }
+  }
+}

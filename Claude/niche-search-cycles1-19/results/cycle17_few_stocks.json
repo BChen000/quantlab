@@ -1,0 +1,20 @@
+{
+ "30": {
+  "net_year": 0.04492678646411962,
+  "luck_one_year": 0.0967713078689162,
+  "share_of_years_behind": 0.33375,
+  "share_of_3_years_behind": 0.190625
+ },
+ "50": {
+  "net_year": 0.04697791210852159,
+  "luck_one_year": 0.08072128847400668,
+  "share_of_years_behind": 0.28,
+  "share_of_3_years_behind": 0.1234375
+ },
+ "100": {
+  "net_year": 0.046946355437435056,
+  "luck_one_year": 0.06392652572595804,
+  "share_of_years_behind": 0.23,
+  "share_of_3_years_behind": 0.0421875
+ }
+}

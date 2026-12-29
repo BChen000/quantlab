@@ -1,0 +1,850 @@
+[
+  {
+    "date": "2020-01-02",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01022020.pdf",
+    "sha256": "160eeee47a533a279aa480549517af7bdac37281d348bb860861f43c792bfb1d",
+    "bytes": 791763
+  },
+  {
+    "date": "2020-01-09",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01092020.pdf",
+    "sha256": "bbdb0ab8426ad7d0f379fcfe623a9638a172ad3daf2be41b62b4c7daba1bde27",
+    "bytes": 841402
+  },
+  {
+    "date": "2020-01-16",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01162020.pdf",
+    "sha256": "ea85709c2ba198a42fe1593e12f456516cec8ce37e7d2626b300271d6fefac78",
+    "bytes": 919247
+  },
+  {
+    "date": "2020-01-23",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01232020.pdf",
+    "sha256": "a304dcd8d80049ce0c9c394633449fb4421e44494d2f41698433a33d4f13e809",
+    "bytes": 831631
+  },
+  {
+    "date": "2020-01-30",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01302020.pdf",
+    "sha256": "3532fe7a1a08786b8c2298f010d7ff0e598c654a7dbcd7b902f297eb8af0c4a2",
+    "bytes": 888885
+  },
+  {
+    "date": "2020-02-06",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR02062020.pdf",
+    "sha256": "5654409e4bf950aaffd649c31fd6f79740ef5720d165d93a8db5763a526c4760",
+    "bytes": 885302
+  },
+  {
+    "date": "2020-02-13",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR02132020.pdf",
+    "sha256": "fca08d9352870343cfc621d92b9f9dbcc0d8aa15be1e9cfda5bf77081ac53b65",
+    "bytes": 870390
+  },
+  {
+    "date": "2020-02-20",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR02202020.pdf",
+    "sha256": "e473d05b11bdde0cacab7a835f6ccc7ad27e5ac2e41fd2e3906ae089ed462922",
+    "bytes": 859598
+  },
+  {
+    "date": "2020-02-27",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR02272020.pdf",
+    "sha256": "8d43e42096823fb4464b28cc06953a0ac5449075660951cfd6c1e4bcadfc47de",
+    "bytes": 914585
+  },
+  {
+    "date": "2020-03-05",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR03052020.pdf",
+    "sha256": "9eb24de0e23afb3c95be1f011eff8572b8e748711623831c09932239ef2f83e0",
+    "bytes": 856283
+  },
+  {
+    "date": "2020-03-12",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR03122020.pdf",
+    "sha256": "c5e93803de57e85f01757d4d2b415a5bcb4075d58a55ec0e01a96e2f735db9f3",
+    "bytes": 911052
+  },
+  {
+    "date": "2020-03-26",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR03262020.pdf",
+    "error": "<HTTPError 404: 'Not Found'>"
+  },
+  {
+    "date": "2020-04-02",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04022020.pdf",
+    "error": "<HTTPError 404: 'Not Found'>"
+  },
+  {
+    "date": "2020-04-09",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04092020.pdf",
+    "error": "<HTTPError 404: 'Not Found'>"
+  },
+  {
+    "date": "2020-04-16",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04162020.pdf",
+    "error": "<HTTPError 404: 'Not Found'>"
+  },
+  {
+    "date": "2020-04-23",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04232020.pdf",
+    "sha256": "833e0a127b6e3186a57ed82bc9a7bffcf076d06c504dca77d8fa83cd0b2b5bb3",
+    "bytes": 1149887
+  },
+  {
+    "date": "2020-04-30",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04302020.pdf",
+    "sha256": "6e0cd6a56cdd6a5903ca6f1a19fd28aa155ba4fb5b5606094aab6cdab3d3dd23",
+    "bytes": 979950
+  },
+  {
+    "date": "2020-05-07",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR05072020.pdf",
+    "sha256": "2e2db49ee386215497e7dc4b32ce85fbb6be6019475905d36fcc949b3ede3097",
+    "bytes": 813783
+  },
+  {
+    "date": "2020-05-14",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR05142020.pdf",
+    "sha256": "41e8f822199be8f3010733c278807e2308611829e167ca218e588f2449f2900e",
+    "bytes": 929576
+  },
+  {
+    "date": "2020-05-21",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR05212020.pdf",
+    "sha256": "79e61c0670689e5e3cd42113ddc3e0af1d657f18871ff1c04c417e699086b26d",
+    "bytes": 954735
+  },
+  {
+    "date": "2020-05-28",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR05282020.pdf",
+    "sha256": "cab305415bf36ef5692812e2fe4e9926c0e3c78f2ab1eef6664b01a23702235e",
+    "bytes": 884607
+  },
+  {
+    "date": "2020-06-04",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06042020.pdf",
+    "sha256": "5514f1213007e95f4c02b3e3d645acad765ca25055264afeb0b9f42cb3f194d1",
+    "bytes": 964498
+  },
+  {
+    "date": "2020-06-11",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06112020.pdf",
+    "sha256": "60114698786da19e737377005132a4f43f4baeab157398b3debb6c9b260821fc",
+    "bytes": 848871
+  },
+  {
+    "date": "2020-06-18",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06182020.pdf",
+    "sha256": "aa8f375e454cb4ec9281d09e3cbd4754e2c0a41a6d7bd5a778a0a188e2267104",
+    "bytes": 968816
+  },
+  {
+    "date": "2020-06-25",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06252020.pdf",
+    "sha256": "d6c90295c781bf1804f6ae75835461c5dd3437c618dcab02417816f363b63bd6",
+    "bytes": 1579565
+  },
+  {
+    "date": "2020-07-02",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07022020.pdf",
+    "sha256": "e6cd81933c3d58a6128d5efb7d4814da08e68347ea159c1c1b12cef954e204dd",
+    "bytes": 876471
+  },
+  {
+    "date": "2020-07-09",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07092020.pdf",
+    "sha256": "020e289cae596e57843e79655231240f5add605ed6c3e3cad0ee7fe8516ae474",
+    "bytes": 1317545
+  },
+  {
+    "date": "2020-07-16",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07162020.pdf",
+    "sha256": "ada65c9ebcae5c37abf2dfdee80011e801aa956279f6a9423bd0ef5f15e7db44",
+    "bytes": 904697
+  },
+  {
+    "date": "2020-07-23",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07232020.pdf",
+    "sha256": "60b233d144fcc1874885d2c8898b2e8dc0c50c517c61796c672122ff7cbdf1e0",
+    "bytes": 871852
+  },
+  {
+    "date": "2020-07-30",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07302020.pdf",
+    "sha256": "4671630bedceedfe6d84330ef2dc39846744adf4ed25e5e91178b28adedde49d",
+    "bytes": 1313085
+  },
+  {
+    "date": "2020-08-06",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR08062020.pdf",
+    "sha256": "68f2fc651dfd029c481aee61fe91cef161c91168746c51b6ffda61781faba3f1",
+    "bytes": 1218951
+  },
+  {
+    "date": "2020-08-13",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR08132020.pdf",
+    "sha256": "c4a0528b029bf5105c9053eed8f7b49c42688ff32ff7e6b59941206946240dfc",
+    "bytes": 873539
+  },
+  {
+    "date": "2020-08-20",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR08202020.pdf",
+    "sha256": "279417888dc20154be2fc20f3f37c6417c3327b668305ff3607ad69f8b4bc46b",
+    "bytes": 1001299
+  },
+  {
+    "date": "2020-08-27",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR08272020.pdf",
+    "sha256": "5a33e7aa1b10228c12493452d574bf274882b2f1b6cd141c0640d9bdde0a2840",
+    "bytes": 1215799
+  },
+  {
+    "date": "2020-09-10",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09102020.pdf",
+    "sha256": "d6d1afec2f2fcc81635166352d9436bec2d37cbcbaf9bbe9a898e404611b3595",
+    "bytes": 1042770
+  },
+  {
+    "date": "2020-09-17",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09172020.pdf",
+    "sha256": "fdda1f700a59f13acff0869864c69a0d1dd50b3389612fd12e294c0ed890a460",
+    "bytes": 1178966
+  },
+  {
+    "date": "2020-09-24",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09242020.pdf",
+    "sha256": "02702a0dd148cb3ca988ebbb486f3575e03fb6af99b80905f0c13fe3924b0a36",
+    "bytes": 841726
+  },
+  {
+    "date": "2020-10-01",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR10012020.pdf",
+    "sha256": "ce93fd87a20c745c0c2c507866c0094d98c8b9f2ef0f17004123e83ec4f93b2f",
+    "bytes": 933017
+  },
+  {
+    "date": "2020-10-08",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR10082020.pdf",
+    "sha256": "2573aef88f816530bd06a77b441fd8ecf30d1381013d5c7af2bb4646a5525ae6",
+    "bytes": 963995
+  },
+  {
+    "date": "2020-10-15",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR10152020.pdf",
+    "sha256": "1ea9ecf8a90575bb1cce6b7b0f874d091158248670be0b44f7d21d63bda0bc89",
+    "bytes": 914893
+  },
+  {
+    "date": "2020-10-22",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR10222020.pdf",
+    "sha256": "1b0292f9515deeac523cbaf4cad030a32c5feec027a1eb2d037981987744ed5b",
+    "bytes": 969565
+  },
+  {
+    "date": "2020-10-29",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR10292020.pdf",
+    "sha256": "9dd2a2ff0e88e4014f35e1c7720211f233c82a4bb89e6da005a619bdbcc148e1",
+    "bytes": 1025761
+  },
+  {
+    "date": "2020-11-05",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR11052020.pdf",
+    "sha256": "360d31fc2c2c11d529145b82e7a55bedc121404ba31d98810c239bcdf68a25db",
+    "bytes": 958648
+  },
+  {
+    "date": "2020-11-12",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR11122020.pdf",
+    "sha256": "cf547964a03a41b9e1cd8663c9e2aff55c1c23adf693b6667f1f0c37dfd84fc9",
+    "bytes": 963002
+  },
+  {
+    "date": "2020-11-19",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR11192020.pdf",
+    "sha256": "d15c4b3b98b3166dcd4db2c23e8d906f2e17f8353cff01121fa0948bfbfaf66b",
+    "bytes": 871155
+  },
+  {
+    "date": "2020-11-26",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR11262020.pdf",
+    "sha256": "3fa3f1cdcbef631e451f3e6ebf64496d3c11f32523695c58926dff48bb14d2cf",
+    "bytes": 877473
+  },
+  {
+    "date": "2020-12-03",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR12032020.pdf",
+    "sha256": "bba1158ca109c1d0e6a3a414e6686afacc29986d3a07e9deb3e6a20ac935d497",
+    "bytes": 895517
+  },
+  {
+    "date": "2020-12-10",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR12102020.pdf",
+    "sha256": "35d832faea0e16cd273df8ccd92681308ec524b64c4a0658c9470d7a1bbdbd0d",
+    "bytes": 1354727
+  },
+  {
+    "date": "2020-12-17",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR12172020.pdf",
+    "sha256": "1190a895d57992a5dc1f97b50ac04026473f54178de149fa0845c75ff332b222",
+    "bytes": 861266
+  },
+  {
+    "date": "2020-12-24",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR12232020.pdf",
+    "sha256": "fc209fab58e43c0c7e569390ef5dab6a3684013d027cf80a1703cc77342b56a8",
+    "bytes": 827104
+  },
+  {
+    "date": "2020-12-31",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR12312020.pdf",
+    "sha256": "82117b2bfb33fc2885b3fbb9a575c947331f1a904f43717ab46b5c87fa757966",
+    "bytes": 848781
+  },
+  {
+    "date": "2021-01-07",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01072021.pdf",
+    "sha256": "b873e2a317e3811affb29f0a8288cb8c658fc3569412157158b05518f8198524",
+    "bytes": 1357003
+  },
+  {
+    "date": "2021-01-14",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01142021.pdf",
+    "sha256": "ae64f517cbab9a2ff78cd90123d4453976bc6d9d6cd34857cef38c439c5c7555",
+    "bytes": 840188
+  },
+  {
+    "date": "2021-01-21",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01212021.pdf",
+    "sha256": "784fe3ce44f539888309d9025243f608078632954a3679393bb336497e6c7a48",
+    "bytes": 987808
+  },
+  {
+    "date": "2021-01-28",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01282021.pdf",
+    "sha256": "9c254cffa5b9bd21092b775026d926a8776c50cda6f40e44a6e69e73fd4a50c0",
+    "bytes": 1037708
+  },
+  {
+    "date": "2021-02-04",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR02042021.pdf",
+    "sha256": "85c9cd100a3e1744efabcf85d44493b531038b97d87fa5718791100411647c3b",
+    "bytes": 939577
+  },
+  {
+    "date": "2021-02-11",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR02112021.pdf",
+    "sha256": "dca25d159c6346a90a641959962139550c449712d512cca896ab5ac1f22d9fbb",
+    "bytes": 884693
+  },
+  {
+    "date": "2021-02-18",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR02182021.pdf",
+    "sha256": "f7c1202eb77625e49096dac581d092601e37a02136a3e0737059ee55c5dd6c6b",
+    "bytes": 1271152
+  },
+  {
+    "date": "2021-02-25",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR02252021.pdf",
+    "sha256": "e75e68df8bd1a09a48fc98bddd38de2cc58e4b00163e02b20465e7f0d441866a",
+    "bytes": 1174103
+  },
+  {
+    "date": "2021-03-04",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR03042021.pdf",
+    "sha256": "e3f817ed9c3d1e17ac6e0623be2145fb003c3f16d5bb14bcd851108b95c9890c",
+    "bytes": 860931
+  },
+  {
+    "date": "2021-03-11",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR03112021.pdf",
+    "sha256": "66b7eef72dd2c80be20f70b1f0c6b3eb0e3fe6f53627cfcc85eb44e66251c3db",
+    "bytes": 942634
+  },
+  {
+    "date": "2021-03-18",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR03182021.pdf",
+    "sha256": "3d69d81c98ca5f63c898e81c8e58d10349010ef1be02b8c7ee61cc0f47d06087",
+    "bytes": 873267
+  },
+  {
+    "date": "2021-03-25",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR03252021.pdf",
+    "sha256": "cdc45ae3201c9cfb1e6fd3a7eabf22a9ab0946b0c30b51a7b9104826e20603de",
+    "bytes": 1461170
+  },
+  {
+    "date": "2021-04-01",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04012021.pdf",
+    "sha256": "d36ce8c72cbe3af86b829310a355d8e3ab5dad1bcbbd84185616f4162c092b69",
+    "bytes": 939145
+  },
+  {
+    "date": "2021-04-08",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04082021.pdf",
+    "sha256": "563abc0e2d5fdef88b54c72754cbd923f4493173f4668fc1d536df4e98c1b54d",
+    "bytes": 878662
+  },
+  {
+    "date": "2021-04-15",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04152021.pdf",
+    "sha256": "f61f2089b1fa05f0fd8add3a64922730ceb31584df5ccef8e460fa683b977d1b",
+    "bytes": 954370
+  },
+  {
+    "date": "2021-04-22",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04222021.pdf",
+    "sha256": "1a7a3d234ef4cabcd81b461551ce55697cd08085bc6e76c8ad80e81793cdfa82",
+    "bytes": 1084979
+  },
+  {
+    "date": "2021-04-29",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04292021.pdf",
+    "sha256": "1dc87bfb3fbddb26d0c464218d9a3b4da651c161fc6f8bc7319f9ff37224ff00",
+    "bytes": 945980
+  },
+  {
+    "date": "2021-05-06",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR05062021.pdf",
+    "sha256": "0c22f66c54d91189167125ebbf900e6b64fc52a4c9d2e18a00b4c18696e5ccbb",
+    "bytes": 827462
+  },
+  {
+    "date": "2021-05-13",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR05132021.pdf",
+    "sha256": "101e2792f546f3393611ba3136f081fda54b66cee842a5722dace861bf95f49a",
+    "bytes": 1027327
+  },
+  {
+    "date": "2021-05-20",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR05202021.pdf",
+    "sha256": "f51e1314d2a89c9a9730066952a2b20b9daacf7c1b419c0685cacab8bfd80203",
+    "bytes": 1214414
+  },
+  {
+    "date": "2021-05-27",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR05272021.pdf",
+    "sha256": "147e53ab9279bb714cc395eef7081831376bb26c496724974ee447c88d8613c2",
+    "bytes": 881422
+  },
+  {
+    "date": "2021-06-03",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06032021.pdf",
+    "sha256": "08a81abbc3b608c1efb49ea73737e7a4239bc34f291f881558cefcf1e1acd0c8",
+    "bytes": 856465
+  },
+  {
+    "date": "2021-06-10",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06102021.pdf",
+    "sha256": "980fa54d6e6371bdcf2ea14000b339d0a565447b98df4218a2294c5a5f32008d",
+    "bytes": 1444704
+  },
+  {
+    "date": "2021-06-17",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06172021.pdf",
+    "sha256": "5515ebe3050e0b67b4211d6a459c1dce9267dd672fb3b00748c299bcc19b4e57",
+    "bytes": 970818
+  },
+  {
+    "date": "2021-06-24",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06242021.pdf",
+    "sha256": "082b9ffa4c7adf7baf1e62b7e5cf495ea74e049afc6723b35f5ad5589d97f8db",
+    "bytes": 971396
+  },
+  {
+    "date": "2021-07-01",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07012021.pdf",
+    "sha256": "e1a7a14fbdf401eebbf6b97faee356f262b48efef137e57f0321eb74577c3374",
+    "bytes": 946233
+  },
+  {
+    "date": "2021-07-08",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07082021.pdf",
+    "sha256": "ab77e4963be83f6e515696f62c253fb0e104f3e2a29171ad31c6b43fe3962e39",
+    "bytes": 1110761
+  },
+  {
+    "date": "2021-07-15",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07152021.pdf",
+    "sha256": "1c66d8f87b834adfcd78073c1a57b12753c4895b8c6031d1e17fbecb5921ed5e",
+    "bytes": 1052165
+  },
+  {
+    "date": "2021-07-22",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07222021.pdf",
+    "sha256": "6825c7c9a333617d06e489512b685861b6c1a1509f7e21a3e28b008c4adb4992",
+    "bytes": 1041417
+  },
+  {
+    "date": "2021-07-29",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07292021.pdf",
+    "sha256": "d5ae3e2c02502a5008edd31ae1bcde905943b1c7cfd2fb53a752554f489876ac",
+    "bytes": 847617
+  },
+  {
+    "date": "2021-08-05",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR08052021.pdf",
+    "sha256": "189a780f8fb9e1bb21a26a5a3af5dd02b0cc113fac6c9792ff2e3767cb4d8503",
+    "bytes": 932264
+  },
+  {
+    "date": "2021-08-12",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR08122021.pdf",
+    "sha256": "20c37a8da8d79500fac4c42d36d8a65cf8e06ba155179c4c980304cf2615e85e",
+    "bytes": 855653
+  },
+  {
+    "date": "2021-08-19",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR08192021.pdf",
+    "sha256": "a460fb2eedf9e173d810fec1f3a922b4ff731a38a9a6b7cbfe2e7f50e93d122e",
+    "bytes": 999549
+  },
+  {
+    "date": "2021-08-26",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR08262021.pdf",
+    "sha256": "851dfc7dbc7f7e9a066eb55cc946f77d554c53cbdbd73c9d66242b5648ba2899",
+    "bytes": 843759
+  },
+  {
+    "date": "2021-09-02",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09022021.pdf",
+    "sha256": "6f9a590989ad425e41e06e6b43336ce0deb4215dc64cd2bb90a33a9bb4150d0e",
+    "bytes": 950980
+  },
+  {
+    "date": "2021-09-09",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09092021.pdf",
+    "sha256": "9bda903136a9c98b8549138d889172fb79574f37d85df5a663f743ed2032d200",
+    "bytes": 856371
+  },
+  {
+    "date": "2021-09-16",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09162021.pdf",
+    "sha256": "f1c131e34e8a82b6ea76540a2e7a28b963a0f791179ce0818d3dec095bdc2da0",
+    "bytes": 991917
+  },
+  {
+    "date": "2021-09-23",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09232021.pdf",
+    "sha256": "610ca68eaff69a29ecfdb5d958d88db83ec4a2f9da4c4b49c3e37e14a2cd7166",
+    "bytes": 921428
+  },
+  {
+    "date": "2021-09-30",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09302021.pdf",
+    "sha256": "f4630c0f3c389927d82ff06738797a3b13a31a690b4644714b8d0a540f52b1cf",
+    "bytes": 1128258
+  },
+  {
+    "date": "2021-10-07",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR10072021.pdf",
+    "sha256": "3cac7c432b91298f28999890a2b3e826223639e8d8c7e85063c64a9c611f2454",
+    "bytes": 1114608
+  },
+  {
+    "date": "2021-10-14",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR10142021.pdf",
+    "sha256": "36cee13d8dec6fc376eec1591af48e0ec27c64bf23d90440628379f8e4f066c5",
+    "bytes": 901625
+  },
+  {
+    "date": "2021-10-21",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR10212021.pdf",
+    "sha256": "f321e8b4be2550c8b4e9a107bd897881750bbb1bc06996a0ec649728c1f028da",
+    "bytes": 886130
+  },
+  {
+    "date": "2021-10-28",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR10282021.pdf",
+    "sha256": "59b2c044953e7a8ec35569e10dcb9c322d04332a0fbcbf2b2e1f581091cb67f5",
+    "bytes": 1011453
+  },
+  {
+    "date": "2021-11-04",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR11042021.pdf",
+    "sha256": "5365b67d6d867ad9db1c8ed5fad8b984a9a3e1d2f2654564ccddbd48e5a48607",
+    "bytes": 1018967
+  },
+  {
+    "date": "2021-11-11",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR11112021.pdf",
+    "sha256": "a1d222ff19f30f6670c84873aa6202f3d1f4b5feafb69d4bca127716a94f8201",
+    "bytes": 902654
+  },
+  {
+    "date": "2021-11-18",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR11182021.pdf",
+    "sha256": "3d46c531b7b61b2454f3946ba69110dfb205a3389f12b5275cca9cab7ebf230f",
+    "bytes": 1248279
+  },
+  {
+    "date": "2021-11-25",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR11252021.pdf",
+    "sha256": "8aded3e1a7d02c70d99a041fe2fed0a8f458c0af06e615ddcb71ccbba83859bd",
+    "bytes": 1055691
+  },
+  {
+    "date": "2021-12-02",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR12022021.pdf",
+    "sha256": "e176b61866312382b80a166eb51b942582f132526c42546052de873408d84fe4",
+    "bytes": 961351
+  },
+  {
+    "date": "2021-12-09",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR12092021.pdf",
+    "sha256": "cd4ebd94357c04a75aee66a3017a4262ef67150feb5c4738ddb2378d300579e2",
+    "bytes": 1227865
+  },
+  {
+    "date": "2021-12-16",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR12162021.pdf",
+    "sha256": "1167c8616c5c443156cc3b183e629fee44da77523047690d750f3dd80365a615",
+    "bytes": 1102118
+  },
+  {
+    "date": "2021-12-23",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR12232021.pdf",
+    "sha256": "2d199728196a6c61d8c8f35b12a465e991412dbc2beab518a4feb8971b7d7f91",
+    "bytes": 890658
+  },
+  {
+    "date": "2021-12-30",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR12302021.pdf",
+    "sha256": "89eff703726fd0df5d09a5ae24ccc11552bc3ecdc7dd8f6bfe68f796d52ce32e",
+    "bytes": 1233692
+  },
+  {
+    "date": "2022-01-06",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01062022.pdf",
+    "sha256": "91c950c8a72ca8158b45459999bb2f1d08039db76d4e2fd3b93201e411cb4055",
+    "bytes": 926787
+  },
+  {
+    "date": "2022-01-13",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01132022.pdf",
+    "sha256": "4971b6558f0cd4f245ad2621fd002b53a519cb201d2ddbaa812ee29d7f1da3d1",
+    "bytes": 1292718
+  },
+  {
+    "date": "2022-01-20",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01202022.pdf",
+    "sha256": "deedc029a99afe97233a2c7b2eaafea89c26513934651dca664cce55eff50012",
+    "bytes": 1356402
+  },
+  {
+    "date": "2022-01-27",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR01272022.pdf",
+    "sha256": "202026bd2dd4574c1b5fb0b172c2d613c81281fe6d821e543d8919120ae43849",
+    "bytes": 1339722
+  },
+  {
+    "date": "2022-02-03",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR02032022.pdf",
+    "sha256": "d6cdf9ba95180ac0c2993fa405220267758c2d7cdfcf06259b54efebc8c896f5",
+    "bytes": 1091303
+  },
+  {
+    "date": "2022-02-10",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR02102022.pdf",
+    "sha256": "129f2e363aaf9e9dc870a531bcb372d0b14d2c5ee69f9fce8b06a720442761ea",
+    "bytes": 984898
+  },
+  {
+    "date": "2022-02-17",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR02172022.pdf",
+    "sha256": "93bae6a7ee9b92d8115a2044de7d50c737096ab592a1be311715e44df8130271",
+    "bytes": 1139673
+  },
+  {
+    "date": "2022-02-24",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR02242022.pdf",
+    "sha256": "610e86f566748541cb4f7388b79dc6caecc91e253011a9c57466c5eeb98b9ccd",
+    "bytes": 990940
+  },
+  {
+    "date": "2022-03-03",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR03032022.pdf",
+    "sha256": "8d8677af6e310d24e8a3ce9af65a6189ab9f743d086118e7573579dcc36480e1",
+    "bytes": 1268804
+  },
+  {
+    "date": "2022-03-10",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR03102022.pdf",
+    "sha256": "b00e19e246af81cad05c711bd062dcd5bfb795e7459ed0e8e39195bcfa6b289d",
+    "bytes": 936959
+  },
+  {
+    "date": "2022-03-17",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR03172022.pdf",
+    "sha256": "e2dd627f7c76e396e73737f81833a424a48ce6c5ebe7d687d682a41f2990aeb3",
+    "bytes": 985577
+  },
+  {
+    "date": "2022-03-24",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR03242022.pdf",
+    "sha256": "1d8959fff073acf6839068b737a871dd16d828f8d3f47798610ff7070cabcebf",
+    "bytes": 1064233
+  },
+  {
+    "date": "2022-03-31",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR03312022.pdf",
+    "sha256": "8339e0be8bb61bc1936ab0019978f86ef20b48f14e1421402ddf4dd8f5520b87",
+    "bytes": 1034069
+  },
+  {
+    "date": "2022-04-07",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04072022.pdf",
+    "sha256": "bf4d092a231dd612fc86a4b2423337f547a9e40aca9d77bd37c2e5142b7e3c10",
+    "bytes": 1033773
+  },
+  {
+    "date": "2022-04-14",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04142022.pdf",
+    "sha256": "6151fccb9737f68bbb6012882a14fb7403bf9b06ff40fbaa1e4141bb98e349c0",
+    "bytes": 973951
+  },
+  {
+    "date": "2022-04-21",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04212022.pdf",
+    "sha256": "55d2b1be8c2f458e4b0af08e31f8512175a4dbc8425fd772db4b2815c929cc94",
+    "bytes": 1119518
+  },
+  {
+    "date": "2022-04-28",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR04282022.pdf",
+    "sha256": "af04ffe838c2ad3c9a767464ab743e441b9e9444a0f439fce9832a93c912eccd",
+    "bytes": 936156
+  },
+  {
+    "date": "2022-05-05",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR05052022.pdf",
+    "sha256": "0fc9a960d7b3c6a6471109babcec49982316af5f152f2392bec91f7833714be4",
+    "bytes": 1036049
+  },
+  {
+    "date": "2022-05-12",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR05122022.pdf",
+    "sha256": "a5beba4dc354ee114ade2cc4b0aaaa2595fb7613a159569a66e5844a741a29e2",
+    "bytes": 1172504
+  },
+  {
+    "date": "2022-05-19",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR05192022.pdf",
+    "sha256": "5bc25ed1c8ac78922333c42ba66eb4723c2b8d5d8f74d3460d522aad4f8a0125",
+    "bytes": 1006177
+  },
+  {
+    "date": "2022-05-26",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR05262022.pdf",
+    "sha256": "0531e9fa2fc23a3dd7a9c3738e54119c7952c3c3df0302e621fa262fc02574f5",
+    "bytes": 1084411
+  },
+  {
+    "date": "2022-06-02",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06022022.pdf",
+    "sha256": "aabb5142cefd3ec85b8a3df52691b1f6bfa33a2cfbc8837abd674faee1db7802",
+    "bytes": 901583
+  },
+  {
+    "date": "2022-06-09",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06092022.pdf",
+    "sha256": "176bebba5eeb0b1376f79cae726b4707d6a200efe70de57b5a313df1a4240091",
+    "bytes": 893482
+  },
+  {
+    "date": "2022-06-16",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06162022.pdf",
+    "sha256": "68b0388c0fc11c3bdc59d5136b72ccbce93313dc285a239f257bc75a841b6ffa",
+    "bytes": 958077
+  },
+  {
+    "date": "2022-06-23",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06232022.pdf",
+    "sha256": "86ddf900f7eb99e765c5046bbf9972ae70f1b8895508907a0dfa5be048266b24",
+    "bytes": 982984
+  },
+  {
+    "date": "2022-06-30",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR06302022.pdf",
+    "sha256": "5e7fd75c77581e1387e2c59cd17608e0877ef41a89f5032d4a43642367557453",
+    "bytes": 998492
+  },
+  {
+    "date": "2022-07-07",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07072022.pdf",
+    "sha256": "96e1d4cfb0a191f5015d269c601efcaa737a379eaeb983392e001bbe21982ee8",
+    "bytes": 1243824
+  },
+  {
+    "date": "2022-07-14",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07142022.pdf",
+    "sha256": "2c87b64606670f8c1098312517257031b622dc3afc83996a77de8ae38a6b7a46",
+    "bytes": 1062103
+  },
+  {
+    "date": "2022-07-21",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07212022.pdf",
+    "sha256": "3bd9aad43b5c403460a5d910e1ebad2781ccb7ce7134a95db8c8d25c9580e5ca",
+    "bytes": 950658
+  },
+  {
+    "date": "2022-07-28",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR07282022.pdf",
+    "sha256": "97e26fb2d08ba5f2d73bb2cf62f77ded8dd49fe0f5938e4f74196a565a80d68d",
+    "bytes": 910633
+  },
+  {
+    "date": "2022-08-04",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR08042022.pdf",
+    "sha256": "9e07477c5f101c0daf17401535b8b2600a2a3eac16a0374a31dcce53989e772d",
+    "bytes": 944625
+  },
+  {
+    "date": "2022-08-11",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR08112022.pdf",
+    "sha256": "8de5209b6561d5c309fbf54e4ef953a3d9bfedfef821026a1e29c0b8cc343d97",
+    "bytes": 965723
+  },
+  {
+    "date": "2022-08-18",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR08182022.pdf",
+    "sha256": "4a517a235d16eb76b162e2c77608a8d8acb3187fdba601153caf372d7a085c85",
+    "bytes": 1037145
+  },
+  {
+    "date": "2022-08-25",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR08252022.pdf",
+    "sha256": "ea31f29b63bcfd8d0a18db7cef8fc26eeb801770c9fa34390aa1e2134fb51764",
+    "bytes": 996867
+  },
+  {
+    "date": "2022-09-01",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09012022.pdf",
+    "sha256": "b4447f0bdb6245ed8371c62136905bfc2b9ac2c39de84685146e25642b3caff8",
+    "bytes": 980896
+  },
+  {
+    "date": "2022-09-08",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09082022.pdf",
+    "sha256": "88fe7ac9d320682f77b89d68877e7b17f12b98214350642b6b99a25c5d5ce27d",
+    "bytes": 1053199
+  },
+  {
+    "date": "2022-09-15",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09152022.pdf",
+    "sha256": "a93b37d8eec7c0d83c8511e3ceff7b73c81398cea43a0f495e1f7dfd294876da",
+    "bytes": 897998
+  },
+  {
+    "date": "2022-09-22",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09222022.pdf",
+    "sha256": "015139751a7dedf2d5acfbfb95f88e3015da509ca43ea96ea7d4e382a8c27ae6",
+    "bytes": 943426
+  },
+  {
+    "date": "2022-09-29",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/GTR09292022.pdf",
+    "sha256": "8bd78eca0f9c7f56badfec44a61fb93b2fe7612950c947ac31381d3504072f7b",
+    "bytes": 1071738
+  }
+]

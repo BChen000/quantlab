@@ -1,0 +1,78 @@
+[
+  {
+    "quarter": "2018Q1",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2018/04/"
+  },
+  {
+    "quarter": "2018Q2",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2018/07/"
+  },
+  {
+    "quarter": "2018Q3",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2018/10/"
+  },
+  {
+    "quarter": "2018Q4",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2019/01/"
+  },
+  {
+    "quarter": "2019Q1",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2019/04/"
+  },
+  {
+    "quarter": "2019Q2",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2019/07/"
+  },
+  {
+    "quarter": "2019Q3",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2019/10/"
+  },
+  {
+    "quarter": "2019Q4",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2020/01/"
+  },
+  {
+    "quarter": "2020Q1",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2020/04/"
+  },
+  {
+    "quarter": "2020Q2",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2020/07/"
+  },
+  {
+    "quarter": "2020Q3",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2020/10/"
+  },
+  {
+    "quarter": "2020Q4",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2021/01/"
+  },
+  {
+    "quarter": "2021Q1",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2021/04/"
+  },
+  {
+    "quarter": "2021Q2",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2021/07/"
+  },
+  {
+    "quarter": "2021Q3",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2021/10/"
+  },
+  {
+    "quarter": "2021Q4",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2022/01/"
+  },
+  {
+    "quarter": "2022Q1",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2022/04/"
+  },
+  {
+    "quarter": "2022Q2",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2022/07/"
+  },
+  {
+    "quarter": "2022Q3",
+    "error": "403 Client Error: Forbidden for url: https://www.eia.gov/petroleum/drilling/archive/2022/10/"
+  }
+]

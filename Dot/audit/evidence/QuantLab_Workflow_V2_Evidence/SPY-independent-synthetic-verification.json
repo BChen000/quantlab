@@ -1,0 +1,62 @@
+{
+  "fixture": "artificial two-session months, deterministic sin/cos prices; not NYSE history",
+  "monthly_score_intervals": 120,
+  "independent_shadow_weight_max_abs_error": 8.881784197001252e-16,
+  "performance_abs_differences": {
+    "timing": {
+      "drawdown": 1.1102230246251565e-16,
+      "cagr": 2.220446049250313e-16,
+      "annualized_daily_volatility": 5.551115123125783e-17,
+      "costs_dollars": 0.0,
+      "average_post_open_exposure": 1.1102230246251565e-16
+    },
+    "matched": {
+      "drawdown": 2.220446049250313e-16,
+      "cagr": 2.220446049250313e-16,
+      "annualized_daily_volatility": 2.220446049250313e-16,
+      "costs_dollars": 1.7053025658242404e-13,
+      "average_post_open_exposure": 3.3306690738754696e-16
+    },
+    "spy": {
+      "drawdown": 0.0,
+      "cagr": 0.0,
+      "annualized_daily_volatility": 2.220446049250313e-16,
+      "costs_dollars": 5.968558980384842e-13,
+      "average_post_open_exposure": 2.220446049250313e-16
+    },
+    "fixed70": {
+      "drawdown": 2.220446049250313e-16,
+      "cagr": 2.220446049250313e-16,
+      "annualized_daily_volatility": 1.1102230246251565e-16,
+      "costs_dollars": 2.842170943040401e-14,
+      "average_post_open_exposure": 1.1102230246251565e-16
+    }
+  },
+  "bootstrap_absolute_differences": {
+    "6": {
+      "benefit_lower": 5.273559366969494e-16,
+      "growth_lower": 4.163336342344337e-16
+    },
+    "12": {
+      "benefit_lower": 3.3306690738754696e-16,
+      "growth_lower": 4.163336342344337e-16
+    },
+    "24": {
+      "benefit_lower": 3.3306690738754696e-16,
+      "growth_lower": 4.440892098500626e-16
+    }
+  },
+  "bootstrap_configurations": [
+    6,
+    12,
+    24
+  ],
+  "resamples_each": 10000,
+  "tolerances": {
+    "weight_absolute": 1e-10,
+    "performance_and_ci_absolute": 1e-08,
+    "costs_dollars_absolute": 1e-05
+  },
+  "market_data_read": false,
+  "activation": false
+}

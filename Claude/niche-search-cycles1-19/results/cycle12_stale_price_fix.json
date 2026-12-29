@@ -1,0 +1,26 @@
+{
+ "main": {
+  "ends": 3671,
+  "stale": 1366,
+  "real_otc": 624,
+  "no_later_price": 1681,
+  "cells_removed": 10854,
+  "false_change_mean": 0.3464,
+  "false_change_median": 0.0,
+  "share_off_over_5pct": 0.127,
+  "share_down": 0.121,
+  "share_up": 0.067
+ },
+ "upper": {
+  "ends": 3671,
+  "stale": 1366,
+  "real_otc": 624,
+  "no_later_price": 1681,
+  "cells_removed": 10854,
+  "false_change_mean": 0.3464,
+  "false_change_median": 0.0,
+  "share_off_over_5pct": 0.127,
+  "share_down": 0.121,
+  "share_up": 0.067
+ }
+}

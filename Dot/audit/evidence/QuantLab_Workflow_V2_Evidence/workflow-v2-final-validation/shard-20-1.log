@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_spy_risk_protocol_synthetic.py::test_signal_strict_tie_and_split_only_common_basis PASSED [ 12%]
+tests/test_spy_risk_protocol_synthetic.py::test_self_financing_open_rebalance_and_terminal_liquidation PASSED [ 25%]
+tests/test_spy_risk_protocol_synthetic.py::test_dividend_entitlement_split_receivable_payment_and_final_open PASSED [ 37%]
+tests/test_spy_risk_protocol_synthetic.py::test_independent_bisection_portfolio_replay_with_gaps_and_costs PASSED [ 50%]
+tests/test_spy_risk_protocol_synthetic.py::test_60_completed_return_cutoff_matches_independent_shadow_slices PASSED [ 62%]
+tests/test_spy_risk_protocol_synthetic.py::test_invalid_or_late_inputs_ungradable_not_missing_metrics_exception PASSED [ 75%]
+tests/test_spy_risk_protocol_synthetic.py::test_paired_bootstrap_keeps_entry_and_exit_cost_once_and_seed_is_stable PASSED [ 87%]
+tests/test_spy_risk_protocol_synthetic.py::test_full_lock_runs_only_synthetic_120_month_intervals PASSED [100%]
+
+============================== 8 passed in 0.12s ===============================

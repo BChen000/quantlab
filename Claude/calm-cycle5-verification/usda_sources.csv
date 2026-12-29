@@ -1,0 +1,17 @@
+signal_date,url,file_timestamp_utc,sha256,price_year_ago,price_current,ratio_year_ago,ratio_current
+2019-02-28,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/7w62fg32b/n009w815n/agpr0219.txt,2019-02-28 20:01:18,344a82d7eba11c2dcd48d80fe8e916d9a4c79dc5c8be780f15810541500ed57c,0.962,0.800,11.6,9.6
+2019-05-31,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/bc386t90p/vx021r07n/agpr0519.txt,2019-05-31 19:00:41,c8ec6e9fc4c25f6a7559b88e2aa61da2ffbe936cdd1f8028e615a13f295f6488,1.01,0.373,11.3,4.6
+2019-08-30,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/dj52wh46h/6h4415461/agpr0819.txt,2019-08-30 19:00:44,e24f8663bf446a31a7200668e8bad99f541429df8d04bbcf2b24a18da94dec11,0.889,0.224,10.5,2.5
+2019-11-27,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/pk02cs02b/qv33sb94g/agpr1119.txt,2019-11-27 20:00:52,0aa1f09a97221270b790b16ca9c2f0ff6342ba9a9edb452325b8da759529e837,0.690,0.406,8.5,4.7
+2020-02-28,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/9019sk86q/n583zc299/agpr0220.txt,2020-02-28 20:00:55,037f571e68cf462586f2e0d7d2de3848ca989aa1d320821a387925b859f0f246,0.797,0.453,9.5,5.2
+2020-05-29,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/jm2159057/76537m642/agpr0520.txt,2020-05-29 19:00:40,8cf5f45ed280727d0cde4036312af0d4b724313cae491adaa58f8afd2a48ab34,0.373,0.797,4.6,10.1
+2020-08-28,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/fb494z50g/47429z21d/agpr0820.txt,2020-08-28 19:00:52,7a8d60c827319c7df374732d2b4fb044d7289ea7a37e4ffb061e33665fcc9bca,0.224,0.475,2.5,6.1
+2020-11-30,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/8623jp83z/4f16ct38r/agpr1120.txt,2020-11-30 20:00:47,b70225ca6f7a43a4fcca030eb6b29a8f4b8b9f987e4f1979980734bdc93198f4,0.407,0.750,4.7,8.5
+2021-02-26,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/r207vg444/k3569z306/agpr0221.txt,2021-02-26 20:01:17,e9e77105b637dd41c97fb387960818393bba4b95c56a9d0ecb64bf5f05a4c272,0.487,0.670,5.6,6.6
+2021-05-28,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/pr76g0340/fj236z51g/agpr0521.txt,2021-05-28 19:00:47,977aa5f2e6b044f113c5f8ff3b36a1b4d8a43525c80091ada0ef5e90824370c6,0.797,0.568,10.1,4.4
+2021-08-31,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/vh53xt683/s1785k576/agpr0821.txt,2021-08-31 19:00:47,0f834ef1a8574c71ebf635bb44b0263ef1d441ecb14a5287875043ff15bc8bb8,0.475,0.578,6.1,4.1
+2021-11-30,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/3n2051337/sn00c036c/agpr1121.txt,2021-11-30 20:01:01,d533f096f014dd502b8638f29892ea7d693bd1ac7c854c793ded8aed474ffb23,0.750,0.623,8.5,5.3
+2022-02-28,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/6m312r739/s7527f352/agpr0222.txt,2022-02-28 20:02:26,f7ce86eb01dae90bf3490dee3c019c7c13b5333f02e790d31129a551124518eb,0.670,1.27,6.6,9.9
+2022-05-31,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/r494wr10s/rf560d49x/agpr0522.txt,2022-05-31 19:03:25,6dd37bdafa7f651cfa15a8339c84ef0706f33b49a574c2b0afe8cf7ccbce1f5f,0.569,2.21,4.4,13.8
+2022-08-31,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/b2775362n/kp78hr351/agpr0822.txt,2022-08-31 19:02:27,43a21c3f4a965151d7aad307dc3844bb7373575270fbee218ffc7bf311dddcbb,0.580,2.61,4.1,16.1
+2022-11-30,https://esmis.nal.usda.gov/sites/default/release-files/c821gj76b/2n49vb91v/0v8399613/agpr1122.txt,2022-11-30 20:01:44,926236a4e0188b10995f1e2c98d27dd6fd9e5515baf9dfc88bac4497c8f06ef1,0.626,2.82,5.4,19.7

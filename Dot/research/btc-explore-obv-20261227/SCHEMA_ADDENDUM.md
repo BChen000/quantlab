@@ -1,0 +1,1 @@
+Pre-outcome schema-only correction: Tardis file path symbol XBT-USD uses native CSV field XBT/USD (verified by acquisition agent). Same native Kraken BTC/USD spot pair, no rule, date, threshold or scope changes. No result had been computed.

@@ -1,0 +1,54 @@
+{
+  "BTC_INTRA_SYN_01_DRAFT.md": {
+    "bytes": 16598,
+    "sha256": "4ae2a04074ca22fc40983906ad99700ceb2bcfbbb07a08afdc3776e5a3e1cc43"
+  },
+  "CLAUDE_REVIEW_PROMPT.md": {
+    "bytes": 2693,
+    "sha256": "d4216be3dee992fe036b0397dca2f4ae6ad142df20bae8f079eb6e9df05b110e"
+  },
+  "FINAL_SYNTHETIC_EVIDENCE.md": {
+    "bytes": 2325,
+    "sha256": "e3dbac6bf230af927c2201fba615ae48b59a5ba48adfeac453db0b3821d3a1c0"
+  },
+  "independent_randomized_oracle.log": {
+    "bytes": 225,
+    "sha256": "cfaa4327efcc23c6cd227520c3001ffc9c38f22542acc3dbf34c79830c8c0d3a"
+  },
+  "independent_randomized_oracle.py": {
+    "bytes": 2214,
+    "sha256": "066e71660bd09bf7fbb1595fa9636dfae8fbd92bb4876e6f0aaefca74ae98465"
+  },
+  "synthetic_cost_calibration.js": {
+    "bytes": 2006,
+    "sha256": "e25121c7fcf481dea73986616c90dbf169f273393a6458af862997a18b016996"
+  },
+  "synthetic_cost_calibration.json": {
+    "bytes": 3584,
+    "sha256": "5b17de231e724924e0d018a62e280ada95a29eb30a62b8baa50af64ec3a4d3f3"
+  },
+  "synthetic_replay_integration.log": {
+    "bytes": 528,
+    "sha256": "6e55969b8c6c9c105803b8b203944890e8d368b35299b03314d079fb6cb6f708"
+  },
+  "synthetic_replay_integration.py": {
+    "bytes": 1897,
+    "sha256": "6f7177f447e2d94337e1232d5a502e38ecf84112e4657cbbd5a8e20d581e313c"
+  },
+  "synthetic_statistical_gate.py": {
+    "bytes": 6277,
+    "sha256": "a16e518d52c3d22997e937bde046f53ab86a442ee692b628e6d1df4510eb404b"
+  },
+  "synthetic_statistical_mutations.py": {
+    "bytes": 1411,
+    "sha256": "0670b01dfb9ea00640ea40375d800f9f2ca30e59d221044f8682cf302cdddf13"
+  },
+  "synthetic_statistical_tests.log": {
+    "bytes": 109,
+    "sha256": "95b1871a9ce945be8dd0a868e84d01a629bc717e58ded0e5115393e352ac4362"
+  },
+  "v4_metadata_recheck.json": {
+    "bytes": 5554,
+    "sha256": "1da27eb90921a98fab70921f741c4f046bbb2cddfa820b75278f36571f6fc511"
+  }
+}

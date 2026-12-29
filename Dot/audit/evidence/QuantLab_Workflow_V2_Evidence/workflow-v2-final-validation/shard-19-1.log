@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 35 items
+
+tests/test_shared_volume.py::test_f0031_a_stop_in_the_buying_minute_waits_for_volume_that_is_left PASSED [  2%]
+tests/test_shared_volume.py::test_f0031_a_partly_used_minute_leaves_the_rest_to_the_stop PASSED [  5%]
+tests/test_shared_volume.py::test_f0031_the_rest_of_a_stop_waits_through_empty_minutes PASSED [  8%]
+tests/test_shared_volume.py::test_f0031_no_purchase_after_the_stop PASSED [ 11%]
+tests/test_shared_volume.py::test_stop_and_target_in_one_minute_use_the_volume_once PASSED [ 14%]
+tests/test_shared_volume.py::test_f0032_the_target_follows_the_average_paid_so_far PASSED [ 17%]
+tests/test_shared_volume.py::test_f0032_a_target_sells_only_what_was_held_before_the_minute PASSED [ 20%]
+tests/test_shared_volume.py::test_no_target_fill_in_the_first_buying_minute PASSED [ 22%]
+tests/test_shared_volume.py::test_f0032_an_order_is_cancelled_when_the_stop_is_reached_before_any_fill[changes0] PASSED [ 25%]
+tests/test_shared_volume.py::test_f0032_an_order_is_cancelled_when_the_stop_is_reached_before_any_fill[changes1] PASSED [ 28%]
+tests/test_shared_volume.py::test_f0032_an_order_is_cancelled_when_the_stop_is_reached_before_any_fill[changes2] PASSED [ 31%]
+tests/test_shared_volume.py::test_f0032_nothing_is_bought_in_a_minute_that_opens_below_the_stop PASSED [ 34%]
+tests/test_shared_volume.py::test_both_engines_agree_when_orders_crowd_into_the_same_minutes[0] PASSED [ 37%]
+tests/test_shared_volume.py::test_both_engines_agree_when_orders_crowd_into_the_same_minutes[1] PASSED [ 40%]
+tests/test_shared_volume.py::test_both_engines_agree_when_orders_crowd_into_the_same_minutes[2] PASSED [ 42%]
+tests/test_shared_volume.py::test_both_engines_agree_when_orders_crowd_into_the_same_minutes[3] PASSED [ 45%]
+tests/test_shared_volume.py::test_the_volume_audit_adds_up_all_orders_of_a_minute PASSED [ 48%]
+tests/test_shared_volume.py::test_f0028_volume_after_the_open_cannot_change_the_fill_at_the_open PASSED [ 51%]
+tests/test_shared_volume.py::test_f0028_the_check_for_the_future_catches_an_engine_that_uses_the_days_volume PASSED [ 54%]
+tests/test_shared_volume.py::test_the_look_ahead_check_catches_a_target_that_knows_the_final_average PASSED [ 57%]
+tests/test_shared_volume.py::test_f0029_the_main_test_and_its_table_row_are_the_same_numbers PASSED [ 60%]
+tests/test_shared_volume.py::test_old_opening_range_experiments_can_only_be_replayed_by_their_own_code PASSED [ 62%]
+tests/test_shared_volume.py::test_f0033_the_clock_control_finds_an_edge_that_is_there_and_none_that_is_not PASSED [ 65%]
+tests/test_shared_volume.py::test_event_contrast_by_hand_and_against_chance PASSED [ 68%]
+tests/test_shared_volume.py::test_crossings_and_failed_approaches_by_hand PASSED [ 71%]
+tests/test_shared_volume.py::test_the_event_study_measures_the_days_after_the_event PASSED [ 74%]
+tests/test_shared_volume.py::test_persistence_measures_are_centred_on_noise_and_see_trends PASSED [ 77%]
+tests/test_shared_volume.py::test_the_rescaled_range_by_hand PASSED      [ 80%]
+tests/test_shared_volume.py::test_the_switch_follows_or_fades_the_last_month PASSED [ 82%]
+tests/test_shared_volume.py::test_residuals_leave_nothing_of_the_removed_components PASSED [ 85%]
+tests/test_shared_volume.py::test_plain_momentum_picks_the_winners_of_the_months_before_last PASSED [ 88%]
+tests/test_shared_volume.py::test_a_panel_experiment_runs_on_the_reference_track PASSED [ 91%]
+tests/test_shared_volume.py::test_an_event_experiment_names_what_it_compares PASSED [ 94%]
+tests/test_shared_volume.py::test_the_clock_control_starts_from_the_runs_own_trades_when_first_orders_fail PASSED [ 97%]
+tests/test_shared_volume.py::test_an_event_result_is_never_called_a_profit PASSED [100%]
+
+======================== 35 passed in 98.69s (0:01:38) =========================

@@ -1,0 +1,17 @@
+invert Coinbase side CAUGHT exit 1
+ignore sequence gap CAUGHT exit 1
+refresh stale exchange event at receipt CAUGHT exit 1
+consume same liquidity twice CAUGHT exit 1
+omit fees CAUGHT exit 1
+premature order CAUGHT exit 1
+allow passive touched order CAUGHT exit 1
+hide terminal residual CAUGHT exit 1
+permit overdraw CAUGHT exit 1
+allow incomplete post-gap flow window CAUGHT exit 1
+fill quote after trade without book update CAUGHT exit 1
+remove decision price band CAUGHT exit 1
+ignore displayed-level cap CAUGHT exit 1
+unobserved account response CAUGHT exit 1
+ALL_PLANTED_DEFECTS_CAUGHT True 14
+
+exit=0

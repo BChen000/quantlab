@@ -1,0 +1,6 @@
+N1 ask left the venue at T-100ms, order arrives at T: filled 10 at [10000] accepted True integrity_ok True
+N3 two messages with one receipt time: first True second False | after a clean new snapshot integrity_ok = False
+N4 best quote simply has not changed for 1.2 s: order rejected - invalid/stale decision book
+N6 exit and next entry submitted together: exit unfilled new buy filled -> lots held 20
+N2 5000 lots print BELOW our resting bid of 9998: filled 0 status cancelled - snapshot reset/price removed; no inferred fills
+N10 speed 26,124 events/s empty, 8,574 events/s once 2,000 past orders exist

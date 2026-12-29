@@ -1,0 +1,21 @@
+cross-check vs helper (different generator): lower 1.0075 vs 1.0066, p 0.03880 vs 0.04090
+false approvals when the true edge equals the margin exactly; nominal 2.5%; 4000 histories
+  independent normal days                            lower bound clears  4.0%   both tests  3.7%
+  day-to-day correlation 0.3                         lower bound clears  4.4%   both tests  4.2%
+  day-to-day correlation 0.55 (Dot's own JS noise)   lower bound clears  6.1%   both tests  5.6%
+  heavy tails (t, 3 df)                              lower bound clears  3.9%   both tests  2.9%
+  volatility clustering                              lower bound clears  3.2%   both tests  2.3%
+  rare winners: most days zero                       lower bound clears  0.6%   both tests  0.2%
+effect needed for 80% approval (daily mean, in units of daily SD), independent days
+   0.2 -> approved 49.8 %
+   0.25 -> approved 66.8 %
+   0.3 -> approved 81.8 %
+   0.35 -> approved 91.4 %
+   0.4 -> approved 97.0 %
+chance that one unresolved exit voids the whole 90-day study
+   per-trade failure 0.001%: QH 8,640 trades -> 8.3% void
+   per-trade failure 0.010%: QH 8,640 trades -> 57.9% void
+   per-trade failure 0.100%: QH 8,640 trades -> 100.0% void
+   per-trade failure 2.000%: QH 8,640 trades -> 100.0% void
+Dot's actual QH unresolved rate on Kraken 111/1079 entered = 10.3%, Binance.US 169/242 = 69.8%
+break-even table re-derived: [165.36, 80.32, 54.15, 24.03] maker40/taker80: 122.99 | 2.5bp: 9.0 2bp no concession 4.0

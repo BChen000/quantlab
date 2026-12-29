@@ -1,0 +1,58 @@
+[
+  {
+    "predecessor": "R-0040",
+    "corrected": "R-0054",
+    "hash": "85d0d73bb7ce2376a9ed12873822eb5fbb7ca7da9bad4fe753426d39c948fd31",
+    "window_last": "2021-03-31",
+    "unique_rows": 5818,
+    "max_relative_wealth_error": 1.0169642905566434e-13,
+    "primary_absolute_differences": {
+      "difference": 0.0,
+      "p_value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "comparison_tolerance": 1e-06,
+    "exposure_match": {
+      "kind": "full-sample descriptive; not a prospective or tradable allocation",
+      "exposure_basis": "daily closing inventory at closing NAV",
+      "target_weight": 0.102982455,
+      "strategy_average_exposure": 0.105033898,
+      "comparator_average_exposure": 0.104959603,
+      "match_error": -7.42950146e-05,
+      "absolute_tolerance": 0.0001,
+      "matched_within_tolerance": true,
+      "costs_included": true
+    },
+    "cash_access": "risk-free rate only, through 2021-03, no market_return parsed",
+    "independent_account_check": "passed"
+  },
+  {
+    "predecessor": "R-0049",
+    "corrected": "R-0055",
+    "hash": "6e80152a30eed95d10a72bfd1a157d64d8e0ce7e324df77e0a152b5f49fe8323",
+    "window_last": "2021-03-31",
+    "unique_rows": 5579,
+    "max_relative_wealth_error": 1.056932319443149e-13,
+    "primary_absolute_differences": {
+      "difference": 0.0,
+      "p_value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+    },
+    "comparison_tolerance": 1e-06,
+    "exposure_match": {
+      "kind": "full-sample descriptive; not a prospective or tradable allocation",
+      "exposure_basis": "daily closing inventory at closing NAV",
+      "target_weight": 0.468773315,
+      "strategy_average_exposure": 0.47015071,
+      "comparator_average_exposure": 0.470211397,
+      "match_error": 6.06877891e-05,
+      "absolute_tolerance": 0.0001,
+      "matched_within_tolerance": true,
+      "costs_included": true
+    },
+    "cash_access": "risk-free rate only, through 2021-03, no market_return parsed",
+    "independent_account_check": "passed"
+  }
+]

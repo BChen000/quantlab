@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "name": "DOT-X3.3 timing proxy: SPY opening low against any falling session, 1998 to 2021",
+  "hypothesis": "H-0025",
+  "stage": "exploratory",
+  "strategy": {
+    "key": "opening_low",
+    "params": {
+      "sessions": 5,
+      "low_rule": "prior_opens"
+    }
+  },
+  "data": {
+    "market": "us_equities",
+    "asset": {
+      "provider": "lean",
+      "symbol": "SPY"
+    },
+    "cash": {
+      "provider": "french_pinned",
+      "symbol": "US"
+    }
+  },
+  "window": {
+    "start": null,
+    "end": null
+  },
+  "execution": {
+    "fill": "next_open",
+    "half_spread_bps": 2,
+    "slippage_bps": 3,
+    "initial_capital": 100000
+  },
+  "liquidity": {
+    "fee_tiers": [
+      [
+        0,
+        0
+      ]
+    ],
+    "half_spread_bps": 5,
+    "impact_coefficient": 0.9,
+    "max_participation": 0.01,
+    "latency_bars": 0,
+    "max_wait_bars": 1,
+    "trailing_days": 30,
+    "fill_price": "open",
+    "idle_cash": "bills",
+    "capital_mode": "compounding"
+  },
+  "inference": {
+    "primary_metric": "sharpe_difference_vs_first_rival",
+    "alpha": 0.05,
+    "reps": 10000,
+    "seed": 20261226,
+    "minimum_block_months": 6
+  },
+  "rivals": [
+    {
+      "name": "Buy after any falling session",
+      "key": "opening_low",
+      "params": {
+        "sessions": 5,
+        "low_rule": "none"
+      }
+    },
+    {
+      "name": "Opening below the lowest price of four days",
+      "key": "opening_low",
+      "params": {
+        "sessions": 5,
+        "low_rule": "prior_lows"
+      }
+    }
+  ],
+  "capacity": [
+    100000,
+    1000000,
+    10000000,
+    100000000,
+    1000000000
+  ],
+  "sensitivity": {
+    "liquidity": {
+      "impact_coefficient": [
+        0,
+        0.9,
+        1.8
+      ],
+      "half_spread_bps": [
+        0,
+        1,
+        5,
+        10
+      ],
+      "idle_cash": [
+        "none",
+        "bills"
+      ]
+    },
+    "blocks_months": [
+      1,
+      3,
+      6,
+      12,
+      24
+    ],
+    "split_dates": [
+      "2006-04-30",
+      "2009-12-31"
+    ]
+  },
+  "notes": [
+    "This is a timing proxy, not the original idea. The idea buys just before the close and sells at the next close. This version buys at the next open and sells at the open after that (finding F-0022).",
+    "The main test compares it with a control held for the same time: buying after every falling session, whether or not the open was a five-day low. That isolates what the opening low adds.",
+    "An order takes at most 1% of the 30-day average volume and must fill at the opening price that day. The daily file cannot show how much traded at the open itself.",
+    "Costs are 0.05% a side plus market impact with the same formula as Bitcoin. The coefficient 0.9 is near the values published for stocks, but it was not measured on SPY.",
+    "The free SPY file runs from January 1998 to 31 March 2021. The test starts once 30 days of volume are known, in February 1998. Prices after March 2021 were not looked at.",
+    "The result of E-0007 was known when this was registered. No setting was changed because of it."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "owner": "post-no-preference",
+  "name": "stocks",
+  "description": "This repository contains four tables:\n\n1. symbol : This table contains stock ticker symbols, security names, listing exchange, and other data for US equities.\n2. ohlcv : This table contains daily open, high, low, and close prices and volumes for US equities.\n3. split : This table contains stock split ratios\n4. dividend : This table contains past dividend payouts\n\nData covers all symbols in the `symbol` table. ohlcv data is updated daily, symbol data is updated weekly, and split / dividend data is updated monthly.\n\nIn line with https://www.dolthub.com/blog/2020-02-26-copyrightable-material/, the facts in this database are viewed as public domain. The column names and data arrangement are similarly viewed as public domain. In the off chance that the \"selection and arrangement\" of data is viewed as being copyrightable, that component, which should not apply to the actual facts in the database, is covered by LICENSE.md.",
+  "visibility": "public",
+  "fork_network_count": 46,
+  "star_count": 123,
+  "size_bytes": 4811460059,
+  "last_write_at": "2026-12-27T12:50:08.765Z"
+}

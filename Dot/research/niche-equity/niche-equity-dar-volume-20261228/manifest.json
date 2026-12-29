@@ -1,0 +1,169 @@
+{
+  "files": [
+    {
+      "name": "2020-02-20.txt",
+      "bytes": 68106,
+      "sha256": "d7e6d5b5fd71fa96fb9a272a05a8dcd3701e52fb5d7f45de90fba332db261e48"
+    },
+    {
+      "name": "2020-03-19.txt",
+      "bytes": 73277,
+      "sha256": "b06e2a7191d0a2fdd34b8d3391603167bcd04019dd1bf9e97b76665ddff1f8f8"
+    },
+    {
+      "name": "2020-04-23.txt",
+      "bytes": 73007,
+      "sha256": "e6598b1951d48bf323f8b569ab2586a6883ebd4af2d38646a21110caf7a16cab"
+    },
+    {
+      "name": "2020-05-21.txt",
+      "bytes": 72838,
+      "sha256": "8e2cf70dbaece7e7a1c4f4c52ee6c97f47757ce06322b77427851a83fd7396f3"
+    },
+    {
+      "name": "2020-06-25.txt",
+      "bytes": 72799,
+      "sha256": "62aae2ed4260c2ad286558a14a78f69ff73bfd7aecbfedec20264461ed4d5be6"
+    },
+    {
+      "name": "2020-07-23.txt",
+      "bytes": 73148,
+      "sha256": "8bdb3af7fa6149bdea0e8012a6b331dcd1c28274f54d04b587cf6910f302acdc"
+    },
+    {
+      "name": "2020-08-20.txt",
+      "bytes": 72806,
+      "sha256": "7d5f1dfe218ea07eb6938c20cffebd1f5d09282c6f3856ed6207d5d2580e4745"
+    },
+    {
+      "name": "2020-09-24.txt",
+      "bytes": 73035,
+      "sha256": "fa58854b42d465822bee835099832f46262c5c8d81db620bbe9ef29181be1dd8"
+    },
+    {
+      "name": "2020-10-22.txt",
+      "bytes": 73153,
+      "sha256": "5c8b5d5011da772b795714a111947bf0872b1e004c16b6e77522b31abcf66273"
+    },
+    {
+      "name": "2021-02-25.txt",
+      "bytes": 68005,
+      "sha256": "612fcd159409fe1940a71af58cf1a6446332f5b14c4a7164ed60fd0aebe7d71d"
+    },
+    {
+      "name": "2021-03-25.txt",
+      "bytes": 73107,
+      "sha256": "beae4d3e95dc0b92c87563620621cccc19e1691b234b0b410b580986fd96e2f1"
+    },
+    {
+      "name": "2021-04-22.txt",
+      "bytes": 72830,
+      "sha256": "38d183389a3f83ad7707765683f5ad3e692d26ae9445917c99a0446716b31a85"
+    },
+    {
+      "name": "2021-05-20.txt",
+      "bytes": 72826,
+      "sha256": "8325bfa9978e173ed0a77e539db84a49b38b27be2c6fba2ff84331ac1fd7df9d"
+    },
+    {
+      "name": "2021-06-24.txt",
+      "bytes": 72625,
+      "sha256": "effa5fce0b6c6d2faf775f8fab892332907ca862db186213767ca5e5b7c7a993"
+    },
+    {
+      "name": "2021-07-22.txt",
+      "bytes": 72823,
+      "sha256": "e94857a57afc3ef591277b3aefb5bb48acc1fadca63c2ebb29c0988a12eabe5a"
+    },
+    {
+      "name": "2021-08-19.txt",
+      "bytes": 73010,
+      "sha256": "ad7a4add25e6b6683a2f30d9cf95654e31f5c7d9cac3eee90dbd0855a245432b"
+    },
+    {
+      "name": "2021-09-23.txt",
+      "bytes": 73149,
+      "sha256": "386f2ea0116124c3ad3180fe8e65d0f6003ea25a4adf997ae5553e8f61f66a20"
+    },
+    {
+      "name": "2021-10-21.txt",
+      "bytes": 73250,
+      "sha256": "898c2cfa9e78ac705490017c2b52ba5149189b4649b9161880b02e621ce546ca"
+    },
+    {
+      "name": "2022-02-24.txt",
+      "bytes": 67824,
+      "sha256": "c959a54969898a0bcb9e522f072ba61793fcfd671332ac6ce506955d5d657199"
+    },
+    {
+      "name": "2022-03-24.txt",
+      "bytes": 72924,
+      "sha256": "4bc7873b007c0db7d8fc3b91e6a021e46bfc270137212ea04a3a3f61783eadfc"
+    },
+    {
+      "name": "2022-04-21.txt",
+      "bytes": 72818,
+      "sha256": "dc3bc4ac99c46cde049ab9fb70e9e1797d9f2680ff0a0d6d67e038b923b1c4f2"
+    },
+    {
+      "name": "2022-05-19.txt",
+      "bytes": 72836,
+      "sha256": "ed56f1efee5b08a1e606ddad96f215d0b803f38af310d50e136767c9861df7ab"
+    },
+    {
+      "name": "2022-06-23.txt",
+      "bytes": 72791,
+      "sha256": "4c839b6df5533689c0a3c99665263c3eac1308611f60602d1dc851d386080a3d"
+    },
+    {
+      "name": "2022-07-21.txt",
+      "bytes": 73145,
+      "sha256": "f2ca766a46c5eef56c195c048471c91bd21948083d78d7a400005e41d2f12749"
+    },
+    {
+      "name": "2022-08-25.txt",
+      "bytes": 73172,
+      "sha256": "0a4d2f786127a5b3ae149ff461ae9dc70f202e5c534cd115c955dbb7fa15ba85"
+    },
+    {
+      "name": "2022-09-22.txt",
+      "bytes": 73224,
+      "sha256": "90501502960ba52c3848e8c63802677ef268020a01413d698aa39b2c4f9b4872"
+    },
+    {
+      "name": "2022-10-20.txt",
+      "bytes": 73593,
+      "sha256": "93f4e03f84def89bace0cdf5d8fe3bccfcb50cffe925bc3c029fb393026540d7"
+    },
+    {
+      "name": "FROZEN_PROTOCOL.md",
+      "bytes": 1666,
+      "sha256": "027a272a77763572332c149efcf3cb21dd7c5d3edff31b78fdcc5431527d5498"
+    },
+    {
+      "name": "README.md",
+      "bytes": 4474,
+      "sha256": "d6629c43c3822d1ccbe1fc08535d3ac0c6c9231431cc1d37d6ea27d6530a4b0f"
+    },
+    {
+      "name": "get_reports.py",
+      "bytes": 1214,
+      "sha256": "0e9e1f4587efc70a62886bb7ef5c588f22f2516d12c75799c88ff389f51b2f03"
+    },
+    {
+      "name": "results.json",
+      "bytes": 12666,
+      "sha256": "f84c599c94e7b955ab89fe3516c706a4c2495353ab6e2d4f3d1d9fe25dbe548b"
+    },
+    {
+      "name": "sources.json",
+      "bytes": 6698,
+      "sha256": "8fef38068e9ff78b61dcdab06fef0cbaaf5c83435ae83728a5951bf952a7b1b8"
+    },
+    {
+      "name": "study.py",
+      "bytes": 2926,
+      "sha256": "0d6fda8db889143b6ad50a5cffb429323833da1c7c38698e049a21c6032ce23c"
+    }
+  ]
+}

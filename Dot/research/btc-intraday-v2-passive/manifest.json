@@ -1,0 +1,56 @@
+{
+  "active": false,
+  "files": {
+    "README.md": {
+      "bytes": 5454,
+      "sha256": "61bbf3a688fef5a3dee8668a5f6959cdc573fd396a4f83ad50c543ff4b600eec"
+    },
+    "fence.sb": {
+      "bytes": 709,
+      "sha256": "9d7cbc2303df31b977eb3f50228aa2f43cb8b2c66f425939a58c6c5bc8b5fb9b"
+    },
+    "independent.log": {
+      "bytes": 125,
+      "sha256": "b8e28e0224167230e06d103b78e7bff6d1f8bacf94e16174f2abb93b5c0b6081"
+    },
+    "independent_reference.py": {
+      "bytes": 1437,
+      "sha256": "75886d145f4f0b5be8cb3dbbe9188b2790b08e0a3af2e0d0a50519ce76ba28a6"
+    },
+    "mutations.log": {
+      "bytes": 455,
+      "sha256": "c9ace7be70d4ef753db3d1afa7ef79dba75df3d907e3d23e54022094568d8774"
+    },
+    "mutations.py": {
+      "bytes": 2279,
+      "sha256": "ef787cfc055b652c90fc909709880fc4d7a0846647d90f62b4c67bbbe92fb7ca"
+    },
+    "passive.py": {
+      "bytes": 8652,
+      "sha256": "e2652b18e6199dc2ff92554712c9d129304f3bd5e826c9dd271e112469f70d59"
+    },
+    "replay.py": {
+      "bytes": 16606,
+      "sha256": "c5d7818806cad41edd22fc2a95767eaa7f36b847b7aac634f055febf589f4184"
+    },
+    "test_passive.py": {
+      "bytes": 6588,
+      "sha256": "242dc9127d4fc77c845a22bb7f6866804f5358ffd5cd578e3a390d743152d13c"
+    },
+    "tests.log": {
+      "bytes": 1589,
+      "sha256": "1363c2b60a6529974be6ae4a140317813384466aad52db94209623748a02a884"
+    }
+  },
+  "focused_tests_passed": 17,
+  "historical_btc_quarantine_count": 25,
+  "holdout_access": false,
+  "independent_oracle_fills": 3,
+  "live_trading": false,
+  "market_data_access": false,
+  "mutations_caught": 17,
+  "profitability_test": false,
+  "real_admission_proof": null,
+  "v1_replay_sha256": "c5d7818806cad41edd22fc2a95767eaa7f36b847b7aac634f055febf589f4184",
+  "version": "btc-intraday-v2-passive-synthetic"
+}

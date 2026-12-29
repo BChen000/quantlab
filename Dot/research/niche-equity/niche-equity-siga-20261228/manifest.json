@@ -1,0 +1,74 @@
+{
+  "late_meta.py": {
+    "size": 1333,
+    "sha256": "c19f3b5ac9b29a07127872dc0bac7dac7a96301165296311132ba0609383d2af"
+  },
+  "legacy_contract_history_matched.json": {
+    "size": 3637,
+    "sha256": "4a6ab41f3bf0582ad0992d76ac15ceb84298e3d154187c3a8a825ef390db93c0"
+  },
+  "legacy_awards.csv": {
+    "size": 270662818,
+    "sha256": "13b4eb82269bb7a495aa6ed897f10a78cc79b17d66a802fa6599009735034f72"
+  },
+  "usa_siga_actions.json": {
+    "size": 53822,
+    "sha256": "3f143cac0a388889a5770ba91fede050fb7bac48e2066ac11f3ea88311222927"
+  },
+  "excluded_later_amendments_metadata_only.json": {
+    "size": 277,
+    "sha256": "bcde5ea0917efe83412db62e017faded001803115eb4794521179f88e3406a32"
+  },
+  "census.json": {
+    "size": 32004,
+    "sha256": "c3b333e46c167127d20c6d5181d0999e4035c26e3a3ef29ed5a248c5d55175a8"
+  },
+  "RESULTS.md": {
+    "size": 9417,
+    "sha256": "fd16cc059cb945cac165a499bbb3415fa19c7c2962eaaa950c2cde6881e0f309"
+  },
+  "census.log": {
+    "size": 2026,
+    "sha256": "d4e109bc8dd7e41d5f322f5eb833d13870ad10359d3a90659a3e4159df2900cc"
+  },
+  "history-2019-2020.csv": {
+    "size": 19537460,
+    "sha256": "e58a952f57f3ce0192e7873a36783ac180677d169f3981c8a66ca987499d390b"
+  },
+  "history_scan.py": {
+    "size": 1154,
+    "sha256": "732c01effd78a1b53e9ebcc6ac118158988a0a6f1a62bd9f579a8fcf0f6f8a8f"
+  },
+  "scan.py": {
+    "size": 2787,
+    "sha256": "326232747d7e16f1db35744f8d0f297b0e127d33557f1ae63cfe399a604e0273"
+  },
+  "history-2021-2022.csv": {
+    "size": 17576798,
+    "sha256": "6d0be2de15219ef873eef240f0977e9fa2bdc0966bcbede89f5a64b31c3458fc"
+  },
+  "usa_scan.py": {
+    "size": 1230,
+    "sha256": "19399bcde2b5f8ebea8658e67d504197e3467aeaa5f6886a8c0cbcd07e491a01"
+  },
+  "history-2020-2021.csv": {
+    "size": 19801245,
+    "sha256": "4f8a866371b068cc32a1c82a8a8a7d18f97a7b952778cd9a03c1f8d34b1340b7"
+  },
+  "usa_api_doc.md": {
+    "size": 17889,
+    "sha256": "23bc2e1207f5873e29d2253e7c53461b9b50c44c2bc4e0f36ca263b2ad3c75b6"
+  },
+  "usa_meridian_actions.json": {
+    "size": 155626,
+    "sha256": "b9ff12633cdd96d999c231ab55bfe6ab9ed3d89088af3b8f3b21d7331f89c813"
+  },
+  "legacy_tenders.csv": {
+    "size": 558413231,
+    "sha256": "59f4e0af9e527d5b0b4c59bb864d62c28d22efcfb2b913d37790e24bc788040e"
+  },
+  "PROTOCOL.md": {
+    "size": 2190,
+    "sha256": "c4eec34b73a4e6db7b5c14f6a9d012199b986a5fcabc30b4f578fcda234f25ec"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "actual_data_access": false,
+  "actual_proof_hashes": {},
+  "actual_registration": null,
+  "canonical_import_authorized": false,
+  "files": {
+    "README.md": {
+      "bytes": 6865,
+      "sha256": "f47bc8029b907e00604ce8c3195cc808b089818efb105999702beb8f345d2c13"
+    },
+    "fence.sb": {
+      "bytes": 711,
+      "sha256": "11285ad4dcdf9f7aba580903bd59018a5a2961d6979c9804f658ccc272f7d6fb"
+    },
+    "independent.log": {
+      "bytes": 111,
+      "sha256": "c8e77445943361ca4be71bc75ccc3e76c11e559dc86c4dc53af694357f3364ed"
+    },
+    "independent_reference.py": {
+      "bytes": 1454,
+      "sha256": "c059030c59e69828782968524b00543d99956efbd9abea777b7e4a40c750cc8e"
+    },
+    "mutations.log": {
+      "bytes": 605,
+      "sha256": "135b4ede0073f045b6085957911fc205d0110097262e74bc2888cd0542728694"
+    },
+    "mutations.py": {
+      "bytes": 3029,
+      "sha256": "ff208e41ac08533fdea3844aeb5de5d880b075a98ddf0da0d860bb406bb09ef9"
+    },
+    "replay.py": {
+      "bytes": 16606,
+      "sha256": "c5d7818806cad41edd22fc2a95767eaa7f36b847b7aac634f055febf589f4184"
+    },
+    "test_replay.py": {
+      "bytes": 7675,
+      "sha256": "826c3db86614f84f006617c61a811d82db9416dcfcc3b0836fd0557dc19cf12f"
+    },
+    "tests.log": {
+      "bytes": 1583,
+      "sha256": "f514254a6002f9d39286f2395e7a51b0ceb439dae2674438d45b812f407f57cf"
+    }
+  },
+  "holdout_opened": false,
+  "independent_reference_fills": 5,
+  "mutants_caught": 14,
+  "quarantines_cleared": false,
+  "scope": "BTC/USD spot, one synthetic venue, market IOC only",
+  "status": "inactive synthetic engineering candidate only",
+  "synthetic_tests_passed": 17,
+  "trade_authorized": false
+}

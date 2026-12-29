@@ -1,0 +1,118 @@
+{
+  "scope": "SYNTHETIC ONLY — not designed as real market model",
+  "seed": 26122027,
+  "n_days": 90,
+  "attempts_day": 96,
+  "block_days": 7,
+  "bootstrap_draws": 10000,
+  "result": [
+    {
+      "synthetic_planted_gross_bp": 0,
+      "fee_each_leg_bp": 10,
+      "synthetic_net_bp_per_attempt": -23.36,
+      "lower_97_5pct_block_bound": -24.884,
+      "paired_increment_bp": 0.397,
+      "paired_lower_97_5pct": -0.075,
+      "clears_example_gate": false
+    },
+    {
+      "synthetic_planted_gross_bp": 0,
+      "fee_each_leg_bp": 38,
+      "synthetic_net_bp_per_attempt": -79.074,
+      "lower_97_5pct_block_bound": -80.589,
+      "paired_increment_bp": 0.395,
+      "paired_lower_97_5pct": -0.074,
+      "clears_example_gate": false
+    },
+    {
+      "synthetic_planted_gross_bp": 0,
+      "fee_each_leg_bp": 80,
+      "synthetic_net_bp_per_attempt": -162.063,
+      "lower_97_5pct_block_bound": -163.566,
+      "paired_increment_bp": 0.392,
+      "paired_lower_97_5pct": -0.074,
+      "clears_example_gate": false
+    },
+    {
+      "synthetic_planted_gross_bp": 0.58,
+      "fee_each_leg_bp": 10,
+      "synthetic_net_bp_per_attempt": -22.782,
+      "lower_97_5pct_block_bound": -24.305,
+      "paired_increment_bp": 0.976,
+      "paired_lower_97_5pct": 0.504,
+      "clears_example_gate": false
+    },
+    {
+      "synthetic_planted_gross_bp": 0.58,
+      "fee_each_leg_bp": 38,
+      "synthetic_net_bp_per_attempt": -78.498,
+      "lower_97_5pct_block_bound": -80.013,
+      "paired_increment_bp": 0.971,
+      "paired_lower_97_5pct": 0.501,
+      "clears_example_gate": false
+    },
+    {
+      "synthetic_planted_gross_bp": 0.58,
+      "fee_each_leg_bp": 80,
+      "synthetic_net_bp_per_attempt": -161.493,
+      "lower_97_5pct_block_bound": -162.995,
+      "paired_increment_bp": 0.963,
+      "paired_lower_97_5pct": 0.497,
+      "clears_example_gate": false
+    },
+    {
+      "synthetic_planted_gross_bp": 25,
+      "fee_each_leg_bp": 10,
+      "synthetic_net_bp_per_attempt": 1.58,
+      "lower_97_5pct_block_bound": 0.056,
+      "paired_increment_bp": 25.338,
+      "paired_lower_97_5pct": 24.865,
+      "clears_example_gate": false
+    },
+    {
+      "synthetic_planted_gross_bp": 25,
+      "fee_each_leg_bp": 38,
+      "synthetic_net_bp_per_attempt": -54.273,
+      "lower_97_5pct_block_bound": -55.788,
+      "paired_increment_bp": 25.196,
+      "paired_lower_97_5pct": 24.727,
+      "clears_example_gate": false
+    },
+    {
+      "synthetic_planted_gross_bp": 25,
+      "fee_each_leg_bp": 80,
+      "synthetic_net_bp_per_attempt": -137.47,
+      "lower_97_5pct_block_bound": -138.972,
+      "paired_increment_bp": 24.985,
+      "paired_lower_97_5pct": 24.52,
+      "clears_example_gate": false
+    },
+    {
+      "synthetic_planted_gross_bp": 200,
+      "fee_each_leg_bp": 10,
+      "synthetic_net_bp_per_attempt": 176.16,
+      "lower_97_5pct_block_bound": 174.637,
+      "paired_increment_bp": 199.918,
+      "paired_lower_97_5pct": 199.446,
+      "clears_example_gate": true
+    },
+    {
+      "synthetic_planted_gross_bp": 200,
+      "fee_each_leg_bp": 38,
+      "synthetic_net_bp_per_attempt": 119.333,
+      "lower_97_5pct_block_bound": 117.818,
+      "paired_increment_bp": 198.802,
+      "paired_lower_97_5pct": 198.332,
+      "clears_example_gate": true
+    },
+    {
+      "synthetic_planted_gross_bp": 200,
+      "fee_each_leg_bp": 80,
+      "synthetic_net_bp_per_attempt": 34.683,
+      "lower_97_5pct_block_bound": 33.181,
+      "paired_increment_bp": 197.139,
+      "paired_lower_97_5pct": 196.673,
+      "clears_example_gate": true
+    }
+  ]
+}

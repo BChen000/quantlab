@@ -1,0 +1,79 @@
+{
+  "predecessor": "R-0048",
+  "corrected": "R-0053",
+  "predecessor_hash": "3f34f838d24daf9df6e7f58dd2be14d0fec9d58558ce7c2864b02c025a57adfd",
+  "corrected_hash": "379c490cc0fc5af25c17c01cdc5ee4fc7d182af3a7f38496e2e249515e6c9f1d",
+  "registered_experiment": "E-0025",
+  "source_last": "2017-03-31",
+  "unique_aligned_wealth_rows": 760,
+  "paired_return_intervals": 759,
+  "max_paired_excess_return_difference": 0.0,
+  "alpha_inference": {
+    "alpha_t_stat": null,
+    "alpha_p_value": null,
+    "reason": "zero_or_numerically_unresolved_residual_variance"
+  },
+  "comparison_tolerances": {
+    "absolute_primary_or_performance": 1e-07,
+    "relative_wealth": 1e-07,
+    "paired_excess": 1e-12
+  },
+  "primary_differences": {
+    "difference": {
+      "old": -0.0160835262,
+      "new": -0.0160835262,
+      "abs_delta": 0.0
+    },
+    "p_value": {
+      "old": 0.773322668,
+      "new": 0.773322668,
+      "abs_delta": 0.0
+    },
+    "low": {
+      "old": -0.127519419,
+      "new": -0.127519419,
+      "abs_delta": 0.0
+    },
+    "high": {
+      "old": 0.0953523666,
+      "new": 0.0953523666,
+      "abs_delta": 0.0
+    }
+  },
+  "performance_differences": {
+    "strategy": {
+      "cagr": 0.0,
+      "sharpe": 0.0,
+      "max_drawdown": 0.0,
+      "average_exposure": 0.0,
+      "cost_drag_per_year": 0.0,
+      "max_relative_wealth_error": 0.0
+    },
+    "buy_and_hold": {
+      "cagr": 0.0,
+      "sharpe": 0.0,
+      "max_drawdown": 0.0,
+      "average_exposure": 0.0,
+      "cost_drag_per_year": 0.0,
+      "max_relative_wealth_error": 0.0
+    },
+    "exposure_matched": {
+      "cagr": 0.0,
+      "sharpe": 0.0,
+      "max_drawdown": 0.0,
+      "average_exposure": 0.0,
+      "cost_drag_per_year": 0.0,
+      "max_relative_wealth_error": 0.0
+    },
+    "volatility_matched": {
+      "cagr": 0.0,
+      "sharpe": 0.0,
+      "max_drawdown": 0.0,
+      "average_exposure": 0.0,
+      "cost_drag_per_year": 0.0,
+      "max_relative_wealth_error": 0.0
+    }
+  },
+  "report_markdown_html_json_agree": true,
+  "scope": "already viewed non-investable industry portfolio 1949\u20132017, no holdout"
+}

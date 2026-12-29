@@ -1,0 +1,108 @@
+{
+ "start 2012-06-29": {
+  "account": {
+   "end": 44326,
+   "growth_year": 0.152,
+   "worst_fall": -0.497,
+   "trades_year": 51.3,
+   "cost_total": 626,
+   "held": 39.3,
+   "invested": 0.971,
+   "years_ahead": 7,
+   "of": 10
+  },
+  "all_ranked": {
+   "end": 26597,
+   "growth_year": 0.0974,
+   "worst_fall": -0.486
+  }
+ },
+ "by_year": {
+  "2012": [
+   -0.005,
+   0.049
+  ],
+  "2013": [
+   0.456,
+   0.48
+  ],
+  "2014": [
+   0.037,
+   0.017
+  ],
+  "2015": [
+   -0.026,
+   -0.054
+  ],
+  "2016": [
+   0.226,
+   0.244
+  ],
+  "2017": [
+   0.264,
+   0.157
+  ],
+  "2018": [
+   0.079,
+   -0.109
+  ],
+  "2019": [
+   0.145,
+   0.22
+  ],
+  "2020": [
+   0.479,
+   0.323
+  ],
+  "2021": [
+   0.219,
+   0.168
+  ],
+  "2022": [
+   -0.129,
+   -0.274
+  ]
+ },
+ "start 2012-07-31": {
+  "account": {
+   "end": 32391,
+   "growth_year": 0.1192,
+   "worst_fall": -0.489,
+   "trades_year": 44.7,
+   "cost_total": 481,
+   "held": 38.0,
+   "invested": 0.989,
+   "years_ahead": 6,
+   "of": 10
+  },
+  "all_ranked": {
+   "end": 26998,
+   "growth_year": 0.0998,
+   "worst_fall": -0.486
+  }
+ },
+ "start 2012-08-29": {
+  "account": {
+   "end": 45833,
+   "growth_year": 0.1584,
+   "worst_fall": -0.423,
+   "trades_year": 41.8,
+   "cost_total": 583,
+   "held": 39.4,
+   "invested": 0.978,
+   "years_ahead": 9,
+   "of": 10
+  },
+  "all_ranked": {
+   "end": 26022,
+   "growth_year": 0.0968,
+   "worst_fall": -0.486
+  }
+ },
+ "random_40": {
+  "mean": 0.1464,
+  "p10": 0.1206,
+  "p90": 0.1685,
+  "share_beating_all": 1.0
+ }
+}

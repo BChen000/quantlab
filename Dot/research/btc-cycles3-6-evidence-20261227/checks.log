@@ -1,0 +1,1 @@
+11 synthetic/independent Decimal checks passed: candle freshness, eligibility, cost, unresolved, Holm, receipt ties, gaps, two-node causal competing-hash timing.

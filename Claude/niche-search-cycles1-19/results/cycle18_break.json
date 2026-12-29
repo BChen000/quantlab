@@ -1,0 +1,152 @@
+{
+ "B second method": {
+  "top_minus_average": {
+   "year": 0.0482,
+   "z": 3.06
+  },
+  "top_minus_average_after_cost": {
+   "year": 0.0412,
+   "z": 2.61
+  },
+  "first_half": {
+   "year": 0.0271,
+   "z": 1.55
+  },
+  "second_half": {
+   "year": 0.057,
+   "z": 2.1
+  },
+  "bottom_minus_average": {
+   "year": -0.0819,
+   "z": -3.26
+  },
+  "top_minus_bottom": {
+   "year": 0.1301,
+   "z": 3.56
+  },
+  "turnover_month": 0.165
+ },
+ "B no industry groups": {
+  "top_minus_average": {
+   "year": 0.0276,
+   "z": 1.7
+  },
+  "top_minus_average_after_cost": {
+   "year": 0.0224,
+   "z": 1.38
+  },
+  "first_half": {
+   "year": 0.005,
+   "z": 0.25
+  },
+  "second_half": {
+   "year": 0.0419,
+   "z": 1.63
+  },
+  "bottom_minus_average": {
+   "year": -0.0799,
+   "z": -2.87
+  },
+  "top_minus_bottom": {
+   "year": 0.1074,
+   "z": 2.8
+  },
+  "turnover_month": 0.122
+ },
+ "B regression": {
+  "best_minus_worst_stock_year": 0.1714,
+  "z": 4.9
+ },
+ "C trailing year": {
+  "top_minus_average": {
+   "year": 0.047,
+   "z": 3.02
+  },
+  "top_minus_average_after_cost": {
+   "year": 0.0411,
+   "z": 2.64
+  },
+  "first_half": {
+   "year": 0.0224,
+   "z": 1.31
+  },
+  "second_half": {
+   "year": 0.0621,
+   "z": 2.32
+  },
+  "bottom_minus_average": {
+   "year": -0.0746,
+   "z": -3.07
+  },
+  "top_minus_bottom": {
+   "year": 0.1216,
+   "z": 3.48
+  },
+  "turnover_month": 0.138
+ },
+ "C filled share": [
+  0.255,
+  0.24
+ ],
+ "D extra 30% loss": {
+  "top_minus_average": {
+   "year": 0.0476,
+   "z": 3.0
+  },
+  "top_minus_average_after_cost": {
+   "year": 0.0406,
+   "z": 2.56
+  },
+  "first_half": {
+   "year": 0.026,
+   "z": 1.47
+  },
+  "second_half": {
+   "year": 0.0569,
+   "z": 2.1
+  },
+  "bottom_minus_average": {
+   "year": -0.0827,
+   "z": -3.28
+  },
+  "top_minus_bottom": {
+   "year": 0.1303,
+   "z": 3.54
+  },
+  "turnover_month": 0.165
+ },
+ "D extra 100% loss": {
+  "top_minus_average": {
+   "year": 0.0461,
+   "z": 2.84
+  },
+  "top_minus_average_after_cost": {
+   "year": 0.0391,
+   "z": 2.41
+  },
+  "first_half": {
+   "year": 0.0234,
+   "z": 1.28
+  },
+  "second_half": {
+   "year": 0.0567,
+   "z": 2.05
+  },
+  "bottom_minus_average": {
+   "year": -0.0846,
+   "z": -3.28
+  },
+  "top_minus_bottom": {
+   "year": 0.1307,
+   "z": 3.47
+  },
+  "turnover_month": 0.165
+ },
+ "A data check": {
+  "checked": 40,
+  "match": 36,
+  "wrong": 0,
+  "not_available": 4,
+  "details": []
+ }
+}

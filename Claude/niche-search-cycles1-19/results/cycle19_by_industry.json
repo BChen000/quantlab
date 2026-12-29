@@ -1,0 +1,80 @@
+[
+ {
+  "sic2": 38,
+  "months": 127,
+  "gap_year": 0.4207,
+  "companies": 84
+ },
+ {
+  "sic2": 50,
+  "months": 96,
+  "gap_year": 0.217,
+  "companies": 22
+ },
+ {
+  "sic2": 37,
+  "months": 99,
+  "gap_year": 0.2166,
+  "companies": 40
+ },
+ {
+  "sic2": 34,
+  "months": 87,
+  "gap_year": 0.196,
+  "companies": 26
+ },
+ {
+  "sic2": 80,
+  "months": 85,
+  "gap_year": 0.1703,
+  "companies": 14
+ },
+ {
+  "sic2": 35,
+  "months": 127,
+  "gap_year": 0.1469,
+  "companies": 53
+ },
+ {
+  "sic2": 28,
+  "months": 127,
+  "gap_year": 0.1339,
+  "companies": 93
+ },
+ {
+  "sic2": 73,
+  "months": 127,
+  "gap_year": 0.1242,
+  "companies": 127
+ },
+ {
+  "sic2": 51,
+  "months": 110,
+  "gap_year": 0.0857,
+  "companies": 16
+ },
+ {
+  "sic2": 87,
+  "months": 77,
+  "gap_year": 0.0687,
+  "companies": 15
+ },
+ {
+  "sic2": 36,
+  "months": 127,
+  "gap_year": 0.0529,
+  "companies": 94
+ },
+ {
+  "sic2": 20,
+  "months": 110,
+  "gap_year": 0.0525,
+  "companies": 19
+ },
+ {
+  "sic2": 48,
+  "months": 69,
+  "gap_year": -0.1748,
+  "companies": 17
+ }
+]

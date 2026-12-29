@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0",
+  "name": "Round 2: corrected fills and opening-range ideas",
+  "alpha": 0.05,
+  "primary_comparison": "named_in_each_experiment",
+  "ideas": [
+    {
+      "id": "H-0001",
+      "external_id": "QL-0001-ma12-timing",
+      "title": "12-month moving average timing on the S&P 500",
+      "action": "skip",
+      "reason": "tested in round 1 (R-0007), nothing new to test",
+      "overlaps_with": [
+        "H-0014",
+        "H-0017"
+      ]
+    },
+    {
+      "id": "H-0002",
+      "external_id": "DOT-Y1.1",
+      "title": "Low-volatility stock selection",
+      "action": "skip",
+      "reason": "point-in-time fundamentals are not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0003",
+      "external_id": "DOT-Y1.2",
+      "title": "Sector and beta controls",
+      "action": "skip",
+      "reason": "point-in-time fundamentals are not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0004",
+      "external_id": "DOT-Y2.1",
+      "title": "Density peak breakouts",
+      "action": "test",
+      "reason": null,
+      "overlaps_with": [
+        "H-0005",
+        "H-0006"
+      ]
+    },
+    {
+      "id": "H-0005",
+      "external_id": "DOT-Y2.2",
+      "title": "Density weighting and bandwidth",
+      "action": "skip",
+      "reason": "the bandwidth and weighting variants are reported inside DOT-Y2.1's test, so this is not counted as a separate test",
+      "overlaps_with": [
+        "H-0004",
+        "H-0006"
+      ]
+    },
+    {
+      "id": "H-0006",
+      "external_id": "DOT-Y2.3",
+      "title": "Crossings versus failed approaches",
+      "action": "skip",
+      "reason": "can be tested with free data, but its rule is not coded yet: needs matched crossings and failed approaches",
+      "overlaps_with": [
+        "H-0004",
+        "H-0005"
+      ]
+    },
+    {
+      "id": "H-0007",
+      "external_id": "DOT-Y3.1",
+      "title": "Opening range breakout",
+      "action": "test",
+      "reason": null,
+      "overlaps_with": [
+        "H-0008",
+        "H-0009",
+        "H-0010",
+        "H-0011"
+      ]
+    },
+    {
+      "id": "H-0008",
+      "external_id": "DOT-Y3.2",
+      "title": "Breakout confirmation",
+      "action": "test",
+      "reason": null,
+      "overlaps_with": [
+        "H-0007",
+        "H-0009",
+        "H-0010",
+        "H-0011"
+      ]
+    },
+    {
+      "id": "H-0009",
+      "external_id": "DOT-Y3.3",
+      "title": "Session filters",
+      "action": "test",
+      "reason": null,
+      "overlaps_with": [
+        "H-0007",
+        "H-0008",
+        "H-0010",
+        "H-0011"
+      ]
+    },
+    {
+      "id": "H-0010",
+      "external_id": "DOT-Y3.4",
+      "title": "Repeat entries",
+      "action": "test",
+      "reason": null,
+      "overlaps_with": [
+        "H-0007",
+        "H-0008",
+        "H-0009",
+        "H-0011"
+      ]
+    },
+    {
+      "id": "H-0011",
+      "external_id": "DOT-Y3.5",
+      "title": "Holding beyond the close",
+      "action": "test",
+      "reason": null,
+      "overlaps_with": [
+        "H-0007",
+        "H-0008",
+        "H-0009",
+        "H-0010"
+      ]
+    },
+    {
+      "id": "H-0012",
+      "external_id": "DOT-I1.1",
+      "title": "VWAP band fades",
+      "action": "skip",
+      "reason": "minute history is free only for Bitcoin; order book history is not free; no universe given",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0013",
+      "external_id": "DOT-I1.2",
+      "title": "Limit-order fill realism",
+      "action": "skip",
+      "reason": "minute history is free only for Bitcoin; order book history is not free; no universe given",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0014",
+      "external_id": "DOT-I2.1",
+      "title": "Momentum by horizon",
+      "action": "skip",
+      "reason": "tested in round 1 (R-0015 and R-0016), nothing new to test",
+      "overlaps_with": [
+        "H-0001"
+      ]
+    },
+    {
+      "id": "H-0015",
+      "external_id": "DOT-I2.2",
+      "title": "Residual momentum",
+      "action": "skip",
+      "reason": "can be tested with free data, but its rule is not coded yet: needs a set of funds traded together",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0016",
+      "external_id": "DOT-I2.3",
+      "title": "Hurst regime filter",
+      "action": "skip",
+      "reason": "can be tested with free data, but its rule is not coded yet: needs a Hurst estimator and its autocorrelation control",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0017",
+      "external_id": "DOT-I3.1",
+      "title": "S&P 500 monthly price trend",
+      "action": "skip",
+      "reason": "tested in round 1 (R-0017), nothing new to test",
+      "overlaps_with": [
+        "H-0001"
+      ]
+    },
+    {
+      "id": "H-0018",
+      "external_id": "DOT-X1.1",
+      "title": "Nasdaq inclusion pressure",
+      "action": "skip",
+      "reason": "point-in-time index membership is not loaded; timestamped news history is not free; point-in-time fundamentals are not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0019",
+      "external_id": "DOT-X1.2",
+      "title": "Nasdaq inclusion reversal",
+      "action": "skip",
+      "reason": "point-in-time index membership is not loaded; timestamped news history is not free; point-in-time fundamentals are not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0020",
+      "external_id": "DOT-X2.1",
+      "title": "NQ first-hour rebound",
+      "action": "skip",
+      "reason": "minute history is free only for Bitcoin",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0021",
+      "external_id": "DOT-X2.2",
+      "title": "ES gap recovery",
+      "action": "skip",
+      "reason": "minute history is free only for Bitcoin",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0022",
+      "external_id": "DOT-X2.3",
+      "title": "QQQ VWAP rebound",
+      "action": "skip",
+      "reason": "minute history is free only for Bitcoin",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0023",
+      "external_id": "DOT-X3.1",
+      "title": "SPY losing streak",
+      "action": "skip",
+      "reason": "tested in round 1 (R-0018), nothing new to test",
+      "overlaps_with": [
+        "H-0025"
+      ]
+    },
+    {
+      "id": "H-0024",
+      "external_id": "DOT-X3.2",
+      "title": "FXI overnight short",
+      "action": "skip",
+      "reason": "needs short selling and the history of FXI borrowing costs, which is not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0025",
+      "external_id": "DOT-X3.3",
+      "title": "SPY opening low",
+      "action": "test",
+      "reason": null,
+      "overlaps_with": [
+        "H-0023"
+      ]
+    },
+    {
+      "id": "H-0026",
+      "external_id": "DOT-R1.1",
+      "title": "ETF overnight reversal",
+      "action": "skip",
+      "reason": "minute history is free only for Bitcoin; no universe given",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0027",
+      "external_id": "DOT-R1.2",
+      "title": "ETF gap reversal",
+      "action": "skip",
+      "reason": "minute history is free only for Bitcoin; no universe given",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0028",
+      "external_id": "DOT-R2.1",
+      "title": "Spread stability screen",
+      "action": "skip",
+      "reason": "needs prices of stocks that were later delisted, which are not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0029",
+      "external_id": "DOT-R2.2",
+      "title": "CUSUM spread protection",
+      "action": "skip",
+      "reason": "needs prices of stocks that were later delisted, which are not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0030",
+      "external_id": "DOT-R3.1",
+      "title": "Queue imbalance",
+      "action": "skip",
+      "reason": "order book history is not free; no universe given; minute history is free only for Bitcoin, so the test has to use Bitcoin",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0031",
+      "external_id": "DOT-R3.2",
+      "title": "Order flow imbalance",
+      "action": "skip",
+      "reason": "order book history is not free; no universe given; minute history is free only for Bitcoin, so the test has to use Bitcoin",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0032",
+      "external_id": "DOT-R3.3",
+      "title": "Adverse selection filter",
+      "action": "skip",
+      "reason": "order book history is not free; no universe given; minute history is free only for Bitcoin, so the test has to use Bitcoin",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0033",
+      "external_id": "DOT-L1.1",
+      "title": "Dividend status and momentum",
+      "action": "skip",
+      "reason": "point-in-time fundamentals are not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0034",
+      "external_id": "DOT-L1.2",
+      "title": "Concentration by horizon",
+      "action": "skip",
+      "reason": "point-in-time fundamentals are not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0035",
+      "external_id": "DOT-L1.3",
+      "title": "Momentum exit buffer",
+      "action": "skip",
+      "reason": "point-in-time fundamentals are not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0036",
+      "external_id": "DOT-L1.4",
+      "title": "Momentum volatility overlay",
+      "action": "skip",
+      "reason": "point-in-time fundamentals are not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0037",
+      "external_id": "DOT-L1.5",
+      "title": "Dividend perception",
+      "action": "skip",
+      "reason": "point-in-time fundamentals are not free; timestamped news history is not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0038",
+      "external_id": "DOT-L1.6",
+      "title": "Long-run nonpayer reversal",
+      "action": "skip",
+      "reason": "point-in-time fundamentals are not free",
+      "overlaps_with": []
+    },
+    {
+      "id": "H-0039",
+      "external_id": "DOT-L1.7",
+      "title": "Dividend changes and momentum",
+      "action": "skip",
+      "reason": "point-in-time fundamentals are not free",
+      "overlaps_with": []
+    }
+  ]
+}

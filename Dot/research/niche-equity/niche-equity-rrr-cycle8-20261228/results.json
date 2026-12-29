@@ -1,0 +1,561 @@
+{
+  "months": {
+    "2018-01": {
+      "date": "2018-02-28",
+      "regions": {
+        "North Las Vegas": 28770138,
+        "Boulder Strip": 90626951,
+        "Balance of County": 104713011
+      },
+      "sum": 224110100
+    },
+    "2018-02": {
+      "date": "2018-03-28",
+      "regions": {
+        "North Las Vegas": 22944667,
+        "Boulder Strip": 63824507,
+        "Balance of County": 89563458
+      },
+      "sum": 176332632
+    },
+    "2018-04": {
+      "date": "2018-05-31",
+      "regions": {
+        "North Las Vegas": 27254055,
+        "Boulder Strip": 78376573,
+        "Balance of County": 101311990
+      },
+      "sum": 206942618
+    },
+    "2018-05": {
+      "date": "2018-06-29",
+      "regions": {
+        "North Las Vegas": 27238151,
+        "Boulder Strip": 79824545,
+        "Balance of County": 107386355
+      },
+      "sum": 214449051
+    },
+    "2018-07": {
+      "date": "2018-08-30",
+      "regions": {
+        "North Las Vegas": 27243376,
+        "Boulder Strip": 78742212,
+        "Balance of County": 100260642
+      },
+      "sum": 206246230
+    },
+    "2018-08": {
+      "date": "2018-09-27",
+      "regions": {
+        "North Las Vegas": 23231883,
+        "Boulder Strip": 62170627,
+        "Balance of County": 99078066
+      },
+      "sum": 184480576
+    },
+    "2018-10": {
+      "date": "2018-11-27",
+      "regions": {
+        "North Las Vegas": 27258665,
+        "Boulder Strip": 78322636,
+        "Balance of County": 105376670
+      },
+      "sum": 210957971
+    },
+    "2018-11": {
+      "date": "2018-12-27",
+      "regions": {
+        "North Las Vegas": 22749772,
+        "Boulder Strip": 63961738,
+        "Balance of County": 103348419
+      },
+      "sum": 190059929
+    },
+    "2019-01": {
+      "date": "2019-02-28",
+      "regions": {
+        "North Las Vegas": 29252545,
+        "Boulder Strip": 81858909,
+        "Balance of County": 107108485
+      },
+      "sum": 218219939
+    },
+    "2019-02": {
+      "date": "2019-03-28",
+      "regions": {
+        "North Las Vegas": 24148266,
+        "Boulder Strip": 65330374,
+        "Balance of County": 97275536
+      },
+      "sum": 186754176
+    },
+    "2019-04": {
+      "date": "2019-05-29",
+      "regions": {
+        "North Las Vegas": 27129030,
+        "Boulder Strip": 78186235,
+        "Balance of County": 102078720
+      },
+      "sum": 207393985
+    },
+    "2019-05": {
+      "date": "2019-06-27",
+      "regions": {
+        "North Las Vegas": 25604545,
+        "Boulder Strip": 69758577,
+        "Balance of County": 111013878
+      },
+      "sum": 206377000
+    },
+    "2019-07": {
+      "date": "2019-08-28",
+      "regions": {
+        "North Las Vegas": 26988745,
+        "Boulder Strip": 81754653,
+        "Balance of County": 103491550
+      },
+      "sum": 212234948
+    },
+    "2019-08": {
+      "date": "2019-09-27",
+      "regions": {
+        "North Las Vegas": 19397704,
+        "Boulder Strip": 54706764,
+        "Balance of County": 102974937
+      },
+      "sum": 177079405
+    },
+    "2019-10": {
+      "date": "2019-11-26",
+      "regions": {
+        "North Las Vegas": 26359738,
+        "Boulder Strip": 78514377,
+        "Balance of County": 110683750
+      },
+      "sum": 215557865
+    },
+    "2019-11": {
+      "date": "2019-12-27",
+      "regions": {
+        "North Las Vegas": 19277320,
+        "Boulder Strip": 57993004,
+        "Balance of County": 104899097
+      },
+      "sum": 182169421
+    },
+    "2020-01": {
+      "date": "2020-02-28",
+      "regions": {
+        "North Las Vegas": 26575894,
+        "Boulder Strip": 71854302,
+        "Balance of County": 115619727
+      },
+      "sum": 214049923
+    },
+    "2020-02": {
+      "date": "2020-03-26",
+      "regions": {
+        "North Las Vegas": 21953356,
+        "Boulder Strip": 65011081,
+        "Balance of County": 99157183
+      },
+      "sum": 186121620
+    },
+    "2020-04": {
+      "date": "2020-05-29",
+      "regions": {
+        "North Las Vegas": 2617,
+        "Boulder Strip": -51314,
+        "Balance of County": -46274
+      },
+      "sum": -94971
+    },
+    "2020-05": {
+      "date": "2020-06-30",
+      "regions": {
+        "North Las Vegas": 4714,
+        "Boulder Strip": 11225,
+        "Balance of County": 123619
+      },
+      "sum": 139558
+    },
+    "2020-07": {
+      "date": "2020-08-26",
+      "regions": {
+        "North Las Vegas": 19313382,
+        "Boulder Strip": 65477002,
+        "Balance of County": 109962473
+      },
+      "sum": 194752857
+    },
+    "2020-08": {
+      "date": "2020-09-30",
+      "regions": {
+        "North Las Vegas": 19754000,
+        "Boulder Strip": 70914958,
+        "Balance of County": 104653743
+      },
+      "sum": 195322701
+    },
+    "2020-10": {
+      "date": "2020-11-24",
+      "regions": {
+        "North Las Vegas": 19334732,
+        "Boulder Strip": 59067273,
+        "Balance of County": 113290837
+      },
+      "sum": 191692842
+    },
+    "2020-11": {
+      "date": "2020-12-29",
+      "regions": {
+        "North Las Vegas": 18862956,
+        "Boulder Strip": 68566718,
+        "Balance of County": 105281950
+      },
+      "sum": 192711624
+    },
+    "2021-01": {
+      "date": "2021-02-25",
+      "regions": {
+        "North Las Vegas": 21021351,
+        "Boulder Strip": 66179204,
+        "Balance of County": 113049750
+      },
+      "sum": 200250305
+    },
+    "2021-02": {
+      "date": "2021-03-25",
+      "regions": {
+        "North Las Vegas": 19271845,
+        "Boulder Strip": 63770628,
+        "Balance of County": 102792585
+      },
+      "sum": 185835058
+    },
+    "2021-04": {
+      "date": "2021-05-27",
+      "regions": {
+        "North Las Vegas": 26358290,
+        "Boulder Strip": 80823722,
+        "Balance of County": 137641255
+      },
+      "sum": 244823267
+    },
+    "2021-05": {
+      "date": "2021-06-30",
+      "regions": {
+        "North Las Vegas": 26799220,
+        "Boulder Strip": 88945880,
+        "Balance of County": 142707428
+      },
+      "sum": 258452528
+    },
+    "2021-07": {
+      "date": "2021-08-26",
+      "regions": {
+        "North Las Vegas": 25916467,
+        "Boulder Strip": 70037867,
+        "Balance of County": 144816172
+      },
+      "sum": 240770506
+    },
+    "2021-08": {
+      "date": "2021-09-30",
+      "regions": {
+        "North Las Vegas": 23155808,
+        "Boulder Strip": 91146522,
+        "Balance of County": 135740063
+      },
+      "sum": 250042393
+    },
+    "2021-10": {
+      "date": "2021-11-30",
+      "regions": {
+        "North Las Vegas": 22902755,
+        "Boulder Strip": 67734257,
+        "Balance of County": 131826918
+      },
+      "sum": 222463930
+    },
+    "2021-11": {
+      "date": "2021-12-29",
+      "regions": {
+        "North Las Vegas": 23385336,
+        "Boulder Strip": 93565715,
+        "Balance of County": 146564719
+      },
+      "sum": 263515770
+    },
+    "2022-01": {
+      "date": "2022-02-25",
+      "regions": {
+        "North Las Vegas": 22285132,
+        "Boulder Strip": 85046524,
+        "Balance of County": 129795410
+      },
+      "sum": 237127066
+    },
+    "2022-02": {
+      "date": "2022-03-30",
+      "regions": {
+        "North Las Vegas": 22848231,
+        "Boulder Strip": 72773153,
+        "Balance of County": 127390382
+      },
+      "sum": 223011766
+    },
+    "2022-04": {
+      "date": "2022-05-26",
+      "regions": {
+        "North Las Vegas": 24802138,
+        "Boulder Strip": 72490164,
+        "Balance of County": 139982851
+      },
+      "sum": 237275153
+    },
+    "2022-05": {
+      "date": "2022-06-30",
+      "regions": {
+        "North Las Vegas": 25415995,
+        "Boulder Strip": 88531469,
+        "Balance of County": 140957499
+      },
+      "sum": 254904963
+    },
+    "2022-07": {
+      "date": "2022-08-30",
+      "regions": {
+        "North Las Vegas": 24593315,
+        "Boulder Strip": 72738591,
+        "Balance of County": 135638921
+      },
+      "sum": 232970827
+    },
+    "2022-08": {
+      "date": "2022-09-29",
+      "regions": {
+        "North Las Vegas": 23184640,
+        "Boulder Strip": 88473909,
+        "Balance of County": 138497097
+      },
+      "sum": 250155646
+    }
+  },
+  "rows": [
+    {
+      "quarter": "2019Q1",
+      "base": 395.2,
+      "actual": 422.4,
+      "latest": 409.5,
+      "pred": 399.6720565975961,
+      "feature": "2019-03-28",
+      "release": "2019-04-30",
+      "lead_days": 33,
+      "num": 404974115,
+      "denom": 400442732
+    },
+    {
+      "quarter": "2019Q2",
+      "base": 393.7,
+      "actual": 457.8,
+      "latest": 422.4,
+      "pred": 386.58010772040205,
+      "feature": "2019-06-27",
+      "release": "2019-08-06",
+      "lead_days": 40,
+      "num": 413770985,
+      "denom": 421391669
+    },
+    {
+      "quarter": "2019Q3",
+      "base": 389.7,
+      "actual": 440.7,
+      "latest": 457.8,
+      "pred": 388.2912588395586,
+      "feature": "2019-09-27",
+      "release": "2019-11-05",
+      "lead_days": 39,
+      "num": 389314353,
+      "denom": 390726806
+    },
+    {
+      "quarter": "2019Q4",
+      "base": 409.5,
+      "actual": 437.9,
+      "latest": 440.7,
+      "pred": 406.1397848250664,
+      "feature": "2019-12-27",
+      "release": "2020-02-04",
+      "lead_days": 39,
+      "num": 397727286,
+      "denom": 401017900
+    },
+    {
+      "quarter": "2020Q1",
+      "base": 422.4,
+      "actual": 356.5,
+      "latest": 437.9,
+      "pred": 417.3907751195406,
+      "feature": "2020-03-26",
+      "release": "2020-05-19",
+      "lead_days": 54,
+      "num": 400171543,
+      "denom": 404974115
+    },
+    {
+      "quarter": "2020Q2",
+      "base": 457.8,
+      "actual": 101.0,
+      "latest": 356.5,
+      "pred": 0.04933146436065352,
+      "feature": "2020-06-30",
+      "release": "2020-08-04",
+      "lead_days": 35,
+      "num": 44587,
+      "denom": 413770985
+    },
+    {
+      "quarter": "2020Q3",
+      "base": 440.7,
+      "actual": 320.8,
+      "latest": 101.0,
+      "pred": 441.5616765370066,
+      "feature": "2020-09-30",
+      "release": "2020-10-27",
+      "lead_days": 27,
+      "num": 390075558,
+      "denom": 389314353
+    },
+    {
+      "quarter": "2020Q4",
+      "base": 437.9,
+      "actual": 316.2,
+      "latest": 320.8,
+      "pred": 423.2314995391088,
+      "feature": "2020-12-29",
+      "release": "2021-02-09",
+      "lead_days": 42,
+      "num": 384404466,
+      "denom": 397727286
+    },
+    {
+      "quarter": "2021Q1",
+      "base": 356.5,
+      "actual": 342.8,
+      "latest": 316.2,
+      "pred": 343.95107377612806,
+      "feature": "2021-03-25",
+      "release": "2021-05-04",
+      "lead_days": 40,
+      "num": 386085363,
+      "denom": 400171543
+    },
+    {
+      "quarter": "2021Q2",
+      "base": 101.0,
+      "actual": 426.4,
+      "latest": 342.8,
+      "pred": 1140037.5736201135,
+      "feature": "2021-06-30",
+      "release": "2021-07-28",
+      "lead_days": 28,
+      "num": 503275795,
+      "denom": 44587
+    },
+    {
+      "quarter": "2021Q3",
+      "base": 320.8,
+      "actual": 412.7,
+      "latest": 426.4,
+      "pred": 403.64686986924727,
+      "feature": "2021-09-30",
+      "release": "2021-11-02",
+      "lead_days": 33,
+      "num": 490812899,
+      "denom": 390075558
+    },
+    {
+      "quarter": "2021Q4",
+      "base": 316.2,
+      "actual": 420.5,
+      "latest": 412.7,
+      "pred": 399.7528507902403,
+      "feature": "2021-12-29",
+      "release": "2022-02-02",
+      "lead_days": 35,
+      "num": 485979700,
+      "denom": 384404466
+    },
+    {
+      "quarter": "2022Q1",
+      "base": 342.8,
+      "actual": 399.7,
+      "latest": 420.5,
+      "pred": 408.5510789218912,
+      "feature": "2022-03-30",
+      "release": "2022-05-03",
+      "lead_days": 34,
+      "num": 460138832,
+      "denom": 386085363
+    },
+    {
+      "quarter": "2022Q2",
+      "base": 426.4,
+      "actual": 420.1,
+      "latest": 399.7,
+      "pred": 416.99919516773105,
+      "feature": "2022-06-30",
+      "release": "2022-08-09",
+      "lead_days": 40,
+      "num": 492180116,
+      "denom": 503275795
+    },
+    {
+      "quarter": "2022Q3",
+      "base": 412.7,
+      "actual": 411.6,
+      "latest": 420.1,
+      "pred": 406.23686910701997,
+      "feature": "2022-09-29",
+      "release": "2022-10-27",
+      "lead_days": 28,
+      "num": 483126473,
+      "denom": 490812899
+    }
+  ],
+  "excluded": [],
+  "all": {
+    "n": 15,
+    "mae_base": 95.63999999999999,
+    "mae_latest": 54.06000000000001,
+    "mae_model": 76015.1460933084,
+    "wins_base": 9,
+    "wins_latest": 8
+  },
+  "dev": {
+    "n": 12,
+    "mae_base": 114.19166666666666,
+    "mae_latest": 63.43333333333334,
+    "mae_model": 95017.48969874825,
+    "wins_base": 7,
+    "wins_latest": 5
+  },
+  "eval": {
+    "n": 3,
+    "mae_base": 21.433333333333298,
+    "mae_latest": 16.56666666666668,
+    "mae_model": 5.771671549046744,
+    "wins_base": 2,
+    "wins_latest": 3
+  },
+  "shutdown_diagnostic": {
+    "n": 13,
+    "mae_base": 57.87692307692306,
+    "mae_latest": 36.2923076923077,
+    "mae_model": 39.62054699821642,
+    "wins_base": 8,
+    "wins_latest": 7
+  }
+}

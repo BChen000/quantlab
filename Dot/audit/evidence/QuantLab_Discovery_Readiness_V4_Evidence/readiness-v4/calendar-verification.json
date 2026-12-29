@@ -1,0 +1,10 @@
+{
+  "calendar_successor_verified": true,
+  "calendar_tests_independent": 12,
+  "calendar_mutants_independent": 15,
+  "successor_sha256": "14860ed763b1cc8b4503b66b169b99d243946fbf57a8303f0cbf93b8fe897fc7",
+  "inactive_manifest_sha256": "e8b7844b007c5ea4175eb418633ca39c084667c1ff9a1415fb236c31b44205e3",
+  "actual_registration": false,
+  "actual_proof_hashes_present": false,
+  "spy_study_lock_valid": false
+}

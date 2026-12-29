@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/working-copy
+configfile: pyproject.toml
+plugins: anyio-4.12.1
+collecting ... collected 18 items
+
+tests/test_regression_integrity.py::test_identical_760_observations PASSED [  5%]
+tests/test_regression_integrity.py::test_affine_and_unresolved_variance[0.0] PASSED [ 11%]
+tests/test_regression_integrity.py::test_affine_and_unresolved_variance[1e-18] PASSED [ 16%]
+tests/test_regression_integrity.py::test_rank_failure_and_date_alignment PASSED [ 22%]
+tests/test_regression_integrity.py::test_noisy_fit_preserves_hac_estimates PASSED [ 27%]
+tests/test_sealed_audit.py::test_seal_blocks_missing_download_and_quarantined_asset PASSED [ 33%]
+tests/test_sealed_audit.py::test_risk_protocol_invalid_before_estimates_and_strict_bounds PASSED [ 38%]
+tests/test_sealed_audit.py::test_unverifiable_daily_bitstamp_is_reference_only PASSED [ 44%]
+tests/test_reporting_audit_20261226.py::test_stale_mark_age_counts_unknown_leading_and_trailing PASSED [ 50%]
+tests/test_reporting_audit_20261226.py::test_cash_rate_carry_age_is_visible_in_export PASSED [ 55%]
+tests/test_reporting_audit_20261226.py::test_reproduction_evidence_and_loss_are_independent PASSED [ 61%]
+tests/test_reporting_audit_20261226.py::test_reporting_state_matches_frozen_export_until_review_or_family_changes PASSED [ 66%]
+tests/test_reporting_audit_20261226.py::test_adjusted_p_is_only_attributed_to_selected_run PASSED [ 72%]
+tests/test_audit_minute_exposure.py::test_partial_fill_minute_start_weights_and_residual_inventory PASSED [ 77%]
+tests/test_audit_minute_exposure.py::test_inventory_gap_and_opening_weight_gross_return PASSED [ 83%]
+tests/test_audit_minute_exposure.py::test_session_book_replays_actual_amounts_not_final_quantity PASSED [ 88%]
+tests/test_audit_minute_exposure.py::test_comparator_rebuilds_own_costs_and_matches_realized_weight PASSED [ 94%]
+tests/test_audit_minute_exposure.py::test_shift_denominators_use_completed_positions_and_preserve_attempts PASSED [100%]
+
+============================== 18 passed in 2.72s ==============================

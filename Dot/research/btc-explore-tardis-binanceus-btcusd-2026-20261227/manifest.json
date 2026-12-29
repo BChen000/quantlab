@@ -1,0 +1,130 @@
+{
+  "brokers_or_live_trades": false,
+  "dataset_id": "EXP-BINANCEUS-BTCUSD-TARDIS-2026-M05-M12-FIRST-01",
+  "file_count": 29,
+  "files": {
+    "README.md": {
+      "bytes": 3619,
+      "sha256": "ba9befd8eeb45744534b51ee7e3cc732b9a4a90f15613ffb08c5789e84e84966"
+    },
+    "acquire_quotes.py": {
+      "bytes": 2506,
+      "sha256": "ac57205dc75575095e36aab450a47a1a196c8e55b18d7a681e55528c374db40a"
+    },
+    "acquire_trades.py": {
+      "bytes": 2506,
+      "sha256": "ac57205dc75575095e36aab450a47a1a196c8e55b18d7a681e55528c374db40a"
+    },
+    "acquisition.jsonl": {
+      "bytes": 5066,
+      "sha256": "191edb57e7e23d29272c5076dc7aac53bfd5ef10b2dd9e77d308646a9be0d9a1"
+    },
+    "aggregates.json": {
+      "bytes": 15708,
+      "sha256": "457fb02d172e6bb3eafa401e3dbe083731ae3584c558fe9aa1e02e41330896b7"
+    },
+    "data/2026-05-01-quotes.csv.gz": {
+      "bytes": 932930,
+      "sha256": "f08dbc6695f83a5fe1f69699a908bec3ba16b08ffe53c4afa40f44400e2b1b6f"
+    },
+    "data/2026-05-01-trades.csv.gz": {
+      "bytes": 47640,
+      "sha256": "35f479178aa6f257e383c122a45f2ba1339786bc2add0e807c52b45123bb406c"
+    },
+    "data/2026-06-01-quotes.csv.gz": {
+      "bytes": 1267659,
+      "sha256": "b202f4338f908833caf1282ca6dbd18f0c727b293805efd2e9b45cd2e1e8730b"
+    },
+    "data/2026-06-01-trades.csv.gz": {
+      "bytes": 38857,
+      "sha256": "bbf2f46047d7c50d442468376e54cfae81e89f30baa097e45c5782ca4174b44f"
+    },
+    "data/2026-07-01-quotes.csv.gz": {
+      "bytes": 1164749,
+      "sha256": "1aa09230044de1387aab9eb4dd313c8b8f7fc282a748fb5ca331cdc613c6a83c"
+    },
+    "data/2026-07-01-trades.csv.gz": {
+      "bytes": 82286,
+      "sha256": "cc9012e45812a92521de70ae0bf135104188c803c7c1998dccd4d5ff1980a741"
+    },
+    "data/2026-08-01-quotes.csv.gz": {
+      "bytes": 338861,
+      "sha256": "44b9b3a8a1c359aff35a8fa844884ad8039caaa4177f0461887945a8300e913b"
+    },
+    "data/2026-08-01-trades.csv.gz": {
+      "bytes": 25612,
+      "sha256": "607f1826db65752eb40554f3a58b6021e92c0591738caa7aedb6edb13a9ce357"
+    },
+    "data/2026-09-01-quotes.csv.gz": {
+      "bytes": 1068244,
+      "sha256": "83121ff542839ce1c01b62e063275aab790f703fab616488786dd04639ddd500"
+    },
+    "data/2026-09-01-trades.csv.gz": {
+      "bytes": 53372,
+      "sha256": "5c9ddddc982a108fd0d151a4c301d74cafc5bc922b496e1129260df26ced8ae9"
+    },
+    "data/2026-10-01-quotes.csv.gz": {
+      "bytes": 1032921,
+      "sha256": "982a0b3857317508198b138ebe6f24ed5fdfd1f941bfdfd7eff12a4224578d53"
+    },
+    "data/2026-10-01-trades.csv.gz": {
+      "bytes": 103768,
+      "sha256": "03a676c7f4b774a400aaec9aa3fc75359148e0345c605aaebaff8b51f1b55d91"
+    },
+    "data/2026-11-01-quotes.csv.gz": {
+      "bytes": 291015,
+      "sha256": "3485bf757d49da35de29ddf6cae1e56ad8fc50649a3b4d07a3714f9f55a671e2"
+    },
+    "data/2026-11-01-trades.csv.gz": {
+      "bytes": 33070,
+      "sha256": "f94c6d4542cf5707806debe51ded2a1517866d0a6ab6731508d8f065379f1c90"
+    },
+    "data/2026-12-01-quotes.csv.gz": {
+      "bytes": 1745137,
+      "sha256": "fb454e5c9420461ef41bdcb9d8586be38ed0ab42a6d81343b15ea0d2fc61d511"
+    },
+    "data/2026-12-01-trades.csv.gz": {
+      "bytes": 1301129,
+      "sha256": "ec56a9d7e9b772935f0f75663ce4fd5b5d3189154800882e46e3932adc6e855e"
+    },
+    "fence.sb": {
+      "bytes": 735,
+      "sha256": "e09f5d5d9ae84747c5c413720b8e056b2e802a34cdcf3cb045291ad9e91fe06a"
+    },
+    "independent.log": {
+      "bytes": 180,
+      "sha256": "31c8ad7218c65e0edfc5fa75ab75c533aeaa71ee2ae2d87f43af57899c4cd2ca"
+    },
+    "independent.py": {
+      "bytes": 2806,
+      "sha256": "3df8716b2a3d1eb3a16317811726f61aebfe72833b038e1197718ec0e8029ad8"
+    },
+    "protocol.sha256": {
+      "bytes": 79,
+      "sha256": "55c26a8f7d31b859af5540c864544a6ce8364c001b271af6595a9fda4f147c8f"
+    },
+    "protocol.txt": {
+      "bytes": 2999,
+      "sha256": "fe0444c8b519630662c68f27b77cf162c39cedc6327c4f98b86504b9ffea89d6"
+    },
+    "study.py": {
+      "bytes": 6937,
+      "sha256": "161acfc8c1333a27725fd0b5bd47598cbaf0c241c340df8ba23220fdebf5021a"
+    },
+    "supplemental.json": {
+      "bytes": 569,
+      "sha256": "791accac5a18fdc8edb3d6568d525793397047b612c5646ab00958bc4442167b"
+    },
+    "supplemental.py": {
+      "bytes": 969,
+      "sha256": "053e11ffcc9f4c311936e68ea357b8be7fe2f4fe392bab4324a6e08f4a04e0a3"
+    }
+  },
+  "holdout_access": false,
+  "old_quarantines_preserved": 25,
+  "owner_authorized_exploration": true,
+  "quote_rows": 526079,
+  "sample_days": 8,
+  "seen_exploratory": true,
+  "trade_rows": 129318
+}

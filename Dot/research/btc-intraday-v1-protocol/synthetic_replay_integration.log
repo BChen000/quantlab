@@ -1,0 +1,6 @@
+planted gross 0bp | all 8640 synthetic opportunities | net -164.0100bp per requested notional | reject sub-cost
+planted gross 0.58bp | all 8640 synthetic opportunities | net -163.4100bp per requested notional | reject sub-cost
+planted gross 25bp | all 8640 synthetic opportunities | net -139.2100bp per requested notional | reject sub-cost
+planted gross 200bp | all 8640 synthetic opportunities | net 34.3900bp per requested notional | positive control
+PASS 34,560 synthetic round-trips; independent Decimal cash check on all.
+

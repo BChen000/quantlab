@@ -1,0 +1,11 @@
+{
+  "planned": 1716,
+  "six_boundary_quote_failure": 1130,
+  "boundary_missing": 6,
+  "ofi_sequence_invalid": 266,
+  "boundary_stale": 1941,
+  "ambiguous_duplicate_trade_window": 128,
+  "features": 190,
+  "no_trade_window": 2,
+  "boundary_ambiguous": 1
+}

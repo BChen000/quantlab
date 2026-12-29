@@ -1,0 +1,6 @@
+omit_buy_fee CAUGHT
+accept_stale CAUGHT
+ignore_depth_cap CAUGHT
+invent_exit CAUGHT
+accept_future_clock CAUGHT
+allow_ties CAUGHT

@@ -1,0 +1,115 @@
+{
+  "source": "https://chatgpt.com/space/page_b1af211d7d20819189defba707d61515",
+  "source_title": "SPY trend timing \u00b7 Prospective risk study",
+  "source_sequence": 0,
+  "source_updated_at": "2026-12-26T08:00:23.744535Z",
+  "protocol_sha256": "3457db27183c24ce60b4f104a0aafaf9c482ee55b259c9746e7d92c21ee0c56d",
+  "status": "registration v3 planning draft only; no formal or external registration",
+  "historical_family_size": 39,
+  "prospective_joint_decision_family_size": 1,
+  "primary_horizon_complete_months": 120,
+  "primary_bootstrap_seed": 26122026,
+  "primary_bootstrap_resamples": 10000,
+  "register_time": null,
+  "first_decision": null,
+  "first_open": null,
+  "terminal_open": null,
+  "data_feed_terms_vintage_and_required_fields_verified": false,
+  "activation_blockers": [
+    "confirm authorized zero-cost data-only historical SIP auctions, exact warm-up availability and archival-use/retention terms without fetching protected data",
+    "validated independent adapter with market clock, raw auction prices, dividend ex-date/payment time and vintage provenance; Treasury sensitivity data missing",
+    "approve immutable versioned 120-month schedule and unscheduled closure handling; freeze actual future registration dates"
+  ],
+  "risk_return_holdout_protection": "SPY actual price snapshots end March 2021; US-equity proxy overlaps, April 2021 through registration remain quarantined; no prospective study run",
+  "market_proxy_access_history": [
+    {
+      "first_date": "1927-05-31",
+      "last_date": "2026-10-31",
+      "opened_at": "2026-12-23T05:18:55Z",
+      "market": "us_equities"
+    },
+    {
+      "first_date": "1927-05-31",
+      "last_date": "2026-10-31",
+      "opened_at": "2026-12-23T05:26:40Z",
+      "market": "us_equities"
+    },
+    {
+      "first_date": "1926-07-31",
+      "last_date": "2026-10-31",
+      "opened_at": "2026-12-25T17:01:08Z",
+      "market": "us_equities"
+    }
+  ],
+  "actual_spy_snapshot_last": "2021-03-31",
+  "code_branch": "audit-1.5.1-20261226",
+  "code_commit": "bce2d126c09856c502ead7632ca033ee556d83e5",
+  "mac_environment": {
+    "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:30:20) [Clang 20.1.8 ]",
+    "dependencies": {
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "pyarrow": "23.0.1",
+      "jsonschema": "4.25.1",
+      "requests": "2.34.2",
+      "pytest": "9.0.3"
+    }
+  },
+  "formal_lock_status": "blocked-inactive",
+  "synthetic_kernel_verified": true,
+  "synthetic_tests_passed": 8,
+  "synthetic_bootstrap_resamples_per_block": 10000,
+  "synthetic_block_sizes": [
+    12,
+    6,
+    24
+  ],
+  "synthetic_mutations_caught": 6,
+  "prospective_implementation_independently_verified": false,
+  "provider_feasibility_sha256": "5d59125864f550375f47cfd2e2f6c03d609df3893708670c3a8dc46d9e6df16c",
+  "provider_candidate": "Alpaca delayed historical SIP and official auctions documentation only; paper-only eligibility and retention terms unverified",
+  "actual_market_data_fetched": false,
+  "prospective_activation": false,
+  "scouting_started": false,
+  "independent_synthetic_replication": true,
+  "independent_synthetic_replication_sha256": "f939adfb9c767cfceb42c41a13fc95c6f4fca823350a4a6340b15a9e8027cc2e",
+  "study_lock_evidence": {},
+  "provider_admission_spec_sha256": "fd5d76c14ed4ac2afd45fc03466bef746bbcc7ba7d4e31114f8acc23bb75ed6b",
+  "previous_manifest_sha256": "d48bfd46ea384d4348e235ab69dc546cb1c24778752f9027b572eb2b74877c1e",
+  "draft_artifacts": {
+    "QUALIFICATION_AND_RELEASE_DECISION.md": {
+      "sha256": "7d2a5774c07a1952cde03fd664af23960d41653bd6e4052323a46737dd5a5890",
+      "bytes": 17208
+    },
+    "calendar_projection.py": {
+      "sha256": "4d3dc6dc01f1f6460000f8385bd212a32a97a4785c115bb0de837ca9c19efaee",
+      "bytes": 5618
+    },
+    "illustrative-calendar-not-registration.json": {
+      "sha256": "c44ca1a3af06af69a84fdab34a9bb26299399672bc09e1cd2458a8e3a45be15b",
+      "bytes": 486453
+    },
+    "calendar-validation.log": {
+      "sha256": "2e0387dc45525086f952365ec0ff42383a583d703abe5edb40a7ebac3f369512",
+      "bytes": 162
+    },
+    "rechecked-v2-release-gate.json": {
+      "sha256": "7f571636af4fb7a6ac116275fdbce61aebaf526853404417af5723332cc6f7d8",
+      "bytes": 1433
+    }
+  },
+  "current_gate": {
+    "engineering_evidence_valid": true,
+    "study_lock_valid": false,
+    "scouting_prerequisites_met": false,
+    "restricted_discovery_policy_approved": false,
+    "restricted_queue_implemented_and_validated": false,
+    "scouting_authorized": false,
+    "canonical_intake_authorized": false
+  },
+  "source_qualification_status": "no complete free source qualified; direct Treasury CC0 candidate secondary only",
+  "calendar_status": "three official years crosschecked; remainder projection; rule decision pending; no real registration",
+  "btc_quarantine_dependent_count": 25
+}

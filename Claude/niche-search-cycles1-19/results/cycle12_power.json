@@ -1,0 +1,61 @@
+{
+ "Insider cluster buys": {
+  "trades": 1647,
+  "noise": 0.0094,
+  "needed_loose_63d": 0.0155,
+  "needed_strict_63d": 0.0289,
+  "needed_loose_year": 0.062,
+  "needed_strict_year": 0.116,
+  "chance_to_see_a_real_4pct_year_edge_loose": 0.28,
+  "strict": 0.025,
+  "chance_to_see_12pct_year_loose": 0.95
+ },
+ "Double earnings surprise": {
+  "trades": 2155,
+  "noise": 0.0098,
+  "needed_loose_63d": 0.0162,
+  "needed_strict_63d": 0.0302,
+  "needed_loose_year": 0.065,
+  "needed_strict_year": 0.121,
+  "chance_to_see_a_real_4pct_year_edge_loose": 0.28,
+  "strict": 0.018,
+  "chance_to_see_12pct_year_loose": 0.93
+ },
+ "Unchanged reports": {
+  "trades": 10680,
+  "noise": 0.0047,
+  "needed_loose_63d": 0.0077,
+  "needed_strict_63d": 0.0143,
+  "needed_loose_year": 0.031,
+  "needed_strict_year": 0.057,
+  "chance_to_see_a_real_4pct_year_edge_loose": 0.67,
+  "strict": 0.154,
+  "chance_to_see_12pct_year_loose": 1.0
+ },
+ "Cash earners": {
+  "trades": 1268,
+  "noise": 0.0106,
+  "needed_loose_63d": 0.0174,
+  "needed_strict_63d": 0.0325,
+  "needed_loose_year": 0.07,
+  "needed_strict_year": 0.13,
+  "chance_to_see_a_real_4pct_year_edge_loose": 0.21,
+  "strict": 0.018,
+  "chance_to_see_12pct_year_loose": 0.87
+ },
+ "Company buyback offers": {
+  "trades": 89,
+  "noise": 0.0259,
+  "needed_loose_63d": 0.0427,
+  "needed_strict_63d": 0.0796,
+  "needed_loose_year": 0.171,
+  "needed_strict_year": 0.318,
+  "chance_to_see_a_real_4pct_year_edge_loose": 0.11,
+  "strict": 0.007,
+  "chance_to_see_12pct_year_loose": 0.3
+ },
+ "all_14_together": {
+  "z": 0.81,
+  "p": 0.21
+ }
+}

@@ -1,0 +1,17 @@
+test_all_attempt_denominator (__main__.TestAflow.test_all_attempt_denominator) ... ok
+test_cost_math_and_hurdle (__main__.TestAflow.test_cost_math_and_hurdle) ... ok
+test_duplicate_grid (__main__.TestAflow.test_duplicate_grid) ... ok
+test_future_label_missing_never_changes_signal (__main__.TestAflow.test_future_label_missing_never_changes_signal) ... ok
+test_future_receipt (__main__.TestAflow.test_future_receipt) ... ok
+test_missing_features_denominator (__main__.TestAflow.test_missing_features_denominator) ... ok
+test_no_retuning_stress (__main__.TestAflow.test_no_retuning_stress) ... ok
+test_null_and_subcost (__main__.TestAflow.test_null_and_subcost) ... ok
+test_positive_and_severe_block (__main__.TestAflow.test_positive_and_severe_block) ... ok
+test_ridge_independent_closed_form (__main__.TestAflow.test_ridge_independent_closed_form) ... ok
+test_split_and_train_guard (__main__.TestAflow.test_split_and_train_guard) ... ok
+test_train_only_suffix_and_quantiles (__main__.TestAflow.test_train_only_suffix_and_quantiles) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.204s
+
+OK

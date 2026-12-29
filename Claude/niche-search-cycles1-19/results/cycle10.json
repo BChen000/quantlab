@@ -1,0 +1,148 @@
+{
+ "main_after_publication": {
+  "weeks": 603,
+  "long_share": 0.498,
+  "gross_week": 0.00319,
+  "net_week": 0.00285,
+  "net_year": 0.1481,
+  "hold_year": 0.134,
+  "p": 0.0318,
+  "win": 0.534,
+  "sharpe": 0.46,
+  "net_year_without_best1pct": 0.026,
+  "total": 1.985,
+  "hold_total": 1.458
+ },
+ "2011-2016": {
+  "weeks": 291,
+  "long_share": 0.522,
+  "gross_week": 0.00132,
+  "net_week": 0.00095,
+  "net_year": 0.0494,
+  "hold_year": 0.1536,
+  "p": 0.2597,
+  "win": 0.526,
+  "sharpe": 0.19,
+  "net_year_without_best1pct": -0.0204,
+  "total": 0.087,
+  "hold_total": 0.951
+ },
+ "2017-2022": {
+  "weeks": 312,
+  "long_share": 0.474,
+  "gross_week": 0.00493,
+  "net_week": 0.00462,
+  "net_year": 0.2402,
+  "hold_year": 0.1157,
+  "p": 0.039,
+  "win": 0.542,
+  "sharpe": 0.64,
+  "net_year_without_best1pct": 0.0693,
+  "total": 1.745,
+  "hold_total": 0.26
+ },
+ "2011-2014_not_in_video": {
+  "weeks": 187,
+  "long_share": 0.481,
+  "gross_week": -2e-05,
+  "net_week": -0.00041,
+  "net_year": -0.0214,
+  "hold_year": 0.1883,
+  "p": 0.4447,
+  "win": 0.513,
+  "sharpe": -0.13,
+  "net_year_without_best1pct": -0.0612,
+  "total": -0.116,
+  "hold_total": 0.879
+ },
+ "2015-2022_also_in_video": {
+  "weeks": 416,
+  "long_share": 0.505,
+  "gross_week": 0.00463,
+  "net_week": 0.00431,
+  "net_year": 0.2243,
+  "hold_year": 0.1096,
+  "p": 0.0282,
+  "win": 0.543,
+  "sharpe": 0.6,
+  "net_year_without_best1pct": 0.0788,
+  "total": 2.374,
+  "hold_total": 0.308
+ },
+ "without_feb_to_jun_2020": {
+  "weeks": 582,
+  "long_share": 0.495,
+  "gross_week": 0.00222,
+  "net_week": 0.00188,
+  "net_year": 0.0976,
+  "hold_year": 0.1517,
+  "p": 0.0466,
+  "win": 0.531,
+  "sharpe": 0.39,
+  "net_year_without_best1pct": 0.0337,
+  "total": 1.104,
+  "hold_total": 2.853
+ },
+ "video_version_week_before_publication": {
+  "weeks": 603,
+  "long_share": 0.498,
+  "gross_week": -0.00057,
+  "net_week": -0.00091,
+  "net_year": -0.0475,
+  "hold_year": 0.134,
+  "p": 0.5849,
+  "win": 0.516,
+  "sharpe": -0.15,
+  "net_year_without_best1pct": -0.152,
+  "total": -0.702,
+  "hold_total": 1.458
+ },
+ "bought_1_day_before_publication_held_a_week": {
+  "weeks": 603,
+  "long_share": 0.498,
+  "gross_week": 0.00284,
+  "net_week": 0.0025,
+  "net_year": 0.1301,
+  "hold_year": 0.126,
+  "p": 0.0424,
+  "win": 0.511,
+  "sharpe": 0.41,
+  "net_year_without_best1pct": 0.0194,
+  "total": 1.509,
+  "hold_total": 1.353
+ },
+ "publication_day_only": {
+  "mean": 0.00077,
+  "t": 1.0
+ },
+ "same_week_the_oil_was_counted": {
+  "mean_week": -0.00144,
+  "t": -0.89
+ },
+ "friday_to_publication": {
+  "mean": -0.00024,
+  "t": -0.16
+ },
+ "each_stock_after_publication": {
+  "PAA": {
+   "beats_random_pct": 97,
+   "video_version_beats_random_pct": 71
+  },
+  "OKE": {
+   "beats_random_pct": 97,
+   "video_version_beats_random_pct": 25
+  },
+  "EPD": {
+   "beats_random_pct": 98,
+   "video_version_beats_random_pct": 27
+  },
+  "ET": {
+   "beats_random_pct": 78,
+   "video_version_beats_random_pct": 45
+  },
+  "ENB": {
+   "beats_random_pct": 96,
+   "video_version_beats_random_pct": 21
+  }
+ }
+}

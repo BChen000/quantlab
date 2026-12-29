@@ -1,0 +1,46 @@
+{
+  "CALM_ACCOUNTING_ADDENDUM.md": {
+    "sha256": "e8c7148c57bcccdbe5532e0bd1a9c77d65e4c75857b113b0ed8d96d4bdff30b8",
+    "bytes": 1896
+  },
+  "CALM_RETURN_PROTOCOL.md": {
+    "sha256": "f0e7b93da12a30b1d65f83efa1ccb59789ba38a0afb9c5cd5c62e29e2b2a85cc",
+    "bytes": 2788
+  },
+  "CHECKPOINT.md": {
+    "sha256": "41b39905f453971fc574449d60dd8c032aca4e017c9ad266d6ee8ed50ff08e28",
+    "bytes": 3402
+  },
+  "FLL_SCREEN.json": {
+    "sha256": "aa5da98281cc0ab59946dfd2d554e1decc82a2761ce21ef09af2b48bec991cae",
+    "bytes": 2167
+  },
+  "SOURCES.md": {
+    "sha256": "dbfe24ed3644e0ac4f4f8054acb52900d287ddea33d9e1ca6e8cbfdf22fd7cc4",
+    "bytes": 7327
+  },
+  "calm_business.py": {
+    "sha256": "16063fcdb9e7c0f3c2f9eb23481d5bd29b98a2c419d40f0bb3c38f22ffc50ef8",
+    "bytes": 1656
+  },
+  "calm_business_results.json": {
+    "sha256": "20acbba40e1125205f5942198d946f6648cd5f6a15c527299ff4f5008dca52a6",
+    "bytes": 12384
+  },
+  "calm_inputs.csv": {
+    "sha256": "d6231183cc95aaa288558e4f5b736432f78732ce30480d8c5fc71609d2d64dd2",
+    "bytes": 1781
+  },
+  "calm_return.py": {
+    "sha256": "10464ae73713c5d367e0af622a384b087abe8091698831c1776e477b320cc41a",
+    "bytes": 6214
+  },
+  "calm_return_eligibility.json": {
+    "sha256": "d5f32694f94cf59d7a09805fb102413444b9769a5688b712147251a28aece63d",
+    "bytes": 3139
+  },
+  "calm_return_results.json": {
+    "sha256": "2ec8a09e65f8e9c0a4dfce8cdc1460351eeceb96f03345acf3c421e530e91bd8",
+    "bytes": 17584
+  }
+}

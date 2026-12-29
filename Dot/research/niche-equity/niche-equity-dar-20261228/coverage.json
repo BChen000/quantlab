@@ -1,0 +1,354 @@
+{
+  "report_count": 30,
+  "valid_months": [
+    [
+      "2020-02",
+      [
+        {
+          "price": 24.5,
+          "age": "A"
+        },
+        {
+          "price": 235.0,
+          "age": "B"
+        }
+      ]
+    ],
+    [
+      "2020-03",
+      [
+        {
+          "price": 18.0,
+          "age": "D"
+        },
+        {
+          "price": 255.0,
+          "age": "D"
+        }
+      ]
+    ],
+    [
+      "2020-09",
+      [
+        {
+          "price": 24.0,
+          "age": "fresh"
+        },
+        {
+          "price": 250.0,
+          "age": "fresh"
+        }
+      ]
+    ],
+    [
+      "2021-04",
+      [
+        {
+          "price": 46.5,
+          "age": "B"
+        },
+        {
+          "price": 390.0,
+          "age": "A"
+        }
+      ]
+    ],
+    [
+      "2021-05",
+      [
+        {
+          "price": 50.5,
+          "age": "B"
+        },
+        {
+          "price": 400.0,
+          "age": "B"
+        }
+      ]
+    ],
+    [
+      "2021-07",
+      [
+        {
+          "price": 56.5,
+          "age": "B"
+        },
+        {
+          "price": 400.0,
+          "age": "B"
+        }
+      ]
+    ],
+    [
+      "2021-09",
+      [
+        {
+          "price": 48.0,
+          "age": "A"
+        },
+        {
+          "price": 360.0,
+          "age": "fresh"
+        }
+      ]
+    ],
+    [
+      "2021-10",
+      [
+        {
+          "price": 53.0,
+          "age": "B"
+        },
+        {
+          "price": 340.0,
+          "age": "B"
+        }
+      ]
+    ],
+    [
+      "2022-06",
+      [
+        {
+          "price": 63.0,
+          "age": "A"
+        },
+        {
+          "price": 465.0,
+          "age": "A"
+        }
+      ]
+    ]
+  ],
+  "excluded_months": [
+    [
+      "2020-01",
+      "missing fixed quote",
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      "2020-04",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 335.0,
+          "age": "E"
+        }
+      ]
+    ],
+    [
+      "2020-05",
+      "missing fixed quote",
+      [
+        {
+          "price": 19.5,
+          "age": "B"
+        },
+        null
+      ]
+    ],
+    [
+      "2020-06",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 206.11,
+          "age": "D"
+        }
+      ]
+    ],
+    [
+      "2020-07",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 200.0,
+          "age": "B"
+        }
+      ]
+    ],
+    [
+      "2020-08",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 218.18,
+          "age": "C"
+        }
+      ]
+    ],
+    [
+      "2020-10",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 310.0,
+          "age": "C"
+        }
+      ]
+    ],
+    [
+      "2020-11",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 340.0,
+          "age": "B"
+        }
+      ]
+    ],
+    [
+      "2020-12",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 350.0,
+          "age": "B"
+        }
+      ]
+    ],
+    [
+      "2021-01",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 390.0,
+          "age": "B"
+        }
+      ]
+    ],
+    [
+      "2021-02",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 410.0,
+          "age": "B"
+        }
+      ]
+    ],
+    [
+      "2021-03",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 415.0,
+          "age": "fresh"
+        }
+      ]
+    ],
+    [
+      "2021-06",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 425.0,
+          "age": "E"
+        }
+      ]
+    ],
+    [
+      "2021-08",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 400.0,
+          "age": "C"
+        }
+      ]
+    ],
+    [
+      "2021-11",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 330.0,
+          "age": "C"
+        }
+      ]
+    ],
+    [
+      "2021-12",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 347.65,
+          "age": "A"
+        }
+      ]
+    ],
+    [
+      "2022-01",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 360.0,
+          "age": "B"
+        }
+      ]
+    ],
+    [
+      "2022-02",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 410.0,
+          "age": "C"
+        }
+      ]
+    ],
+    [
+      "2022-03",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 440.0,
+          "age": "A"
+        }
+      ]
+    ],
+    [
+      "2022-04",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 430.0,
+          "age": "A"
+        }
+      ]
+    ],
+    [
+      "2022-05",
+      "missing fixed quote",
+      [
+        null,
+        {
+          "price": 420.0,
+          "age": "C"
+        }
+      ]
+    ]
+  ],
+  "matched_quarters": 0,
+  "reason": "Every quarter lacks one or more required fixed price rows; no eligible comparison. No issuer sales target looked up for model."
+}

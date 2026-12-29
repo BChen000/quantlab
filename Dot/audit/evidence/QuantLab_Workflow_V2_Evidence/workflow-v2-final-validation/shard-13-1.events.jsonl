@@ -1,0 +1,17 @@
+{"type": "collection", "ids": ["tests/test_release_guard.py::test_immutable_evidence_refuses_tampered_and_traversal", "tests/test_release_guard.py::test_study_lock_cannot_pass_with_draft_or_stale_commit", "tests/test_release_guard.py::test_test_result_self_attestation_cannot_hide_missing_or_stale_cases", "tests/test_release_guard.py::test_archive_guard_rejects_absent_quarantine_or_missing_preservation", "tests/test_release_guard.py::test_quarantine_reconciles_exact_dependencies_not_a_hardcoded_count"]}
+{"type": "phase", "id": "tests/test_release_guard.py::test_immutable_evidence_refuses_tampered_and_traversal", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_immutable_evidence_refuses_tampered_and_traversal", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_immutable_evidence_refuses_tampered_and_traversal", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_study_lock_cannot_pass_with_draft_or_stale_commit", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_study_lock_cannot_pass_with_draft_or_stale_commit", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_study_lock_cannot_pass_with_draft_or_stale_commit", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_test_result_self_attestation_cannot_hide_missing_or_stale_cases", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_test_result_self_attestation_cannot_hide_missing_or_stale_cases", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_test_result_self_attestation_cannot_hide_missing_or_stale_cases", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_archive_guard_rejects_absent_quarantine_or_missing_preservation", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_archive_guard_rejects_absent_quarantine_or_missing_preservation", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_archive_guard_rejects_absent_quarantine_or_missing_preservation", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_quarantine_reconciles_exact_dependencies_not_a_hardcoded_count", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_quarantine_reconciles_exact_dependencies_not_a_hardcoded_count", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_release_guard.py::test_quarantine_reconciles_exact_dependencies_not_a_hardcoded_count", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "finish", "exit": 0}

@@ -1,0 +1,164 @@
+[
+  {
+    "date": "2020-02-20",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/0v838h73z/k643bj502/lstk0220.txt",
+    "sha256": "d7e6d5b5fd71fa96fb9a272a05a8dcd3701e52fb5d7f45de90fba332db261e48",
+    "bytes": 68106
+  },
+  {
+    "date": "2020-03-19",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/t722ht54n/xp68m127r/lstk0320.txt",
+    "sha256": "b06e2a7191d0a2fdd34b8d3391603167bcd04019dd1bf9e97b76665ddff1f8f8",
+    "bytes": 73277
+  },
+  {
+    "date": "2020-04-23",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/b85167397/d504s533v/lstk0420.txt",
+    "sha256": "e6598b1951d48bf323f8b569ab2586a6883ebd4af2d38646a21110caf7a16cab",
+    "bytes": 73007
+  },
+  {
+    "date": "2020-05-21",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/1831d5250/fb494w146/lstk0520.txt",
+    "sha256": "8e2cf70dbaece7e7a1c4f4c52ee6c97f47757ce06322b77427851a83fd7396f3",
+    "bytes": 72838
+  },
+  {
+    "date": "2020-06-25",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/gq67kc15b/pr76fq655/lstk0620.txt",
+    "sha256": "62aae2ed4260c2ad286558a14a78f69ff73bfd7aecbfedec20264461ed4d5be6",
+    "bytes": 72799
+  },
+  {
+    "date": "2020-07-23",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/nc581911k/pk02cz68g/lstk0720.txt",
+    "sha256": "8bdb3af7fa6149bdea0e8012a6b331dcd1c28274f54d04b587cf6910f302acdc",
+    "bytes": 73148
+  },
+  {
+    "date": "2020-08-20",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/j3860w52j/tt44q9793/lstk0820.txt",
+    "sha256": "7d5f1dfe218ea07eb6938c20cffebd1f5d09282c6f3856ed6207d5d2580e4745",
+    "bytes": 72806
+  },
+  {
+    "date": "2020-09-24",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/76537q60k/f4753651c/lstk0920.txt",
+    "sha256": "fa58854b42d465822bee835099832f46262c5c8d81db620bbe9ef29181be1dd8",
+    "bytes": 73035
+  },
+  {
+    "date": "2020-10-22",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/dv140h83n/9w032s29k/lstk1020.txt",
+    "sha256": "5c8b5d5011da772b795714a111947bf0872b1e004c16b6e77522b31abcf66273",
+    "bytes": 73153
+  },
+  {
+    "date": "2021-02-25",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/0z709q707/j9602v24w/lstk0221.txt",
+    "sha256": "612fcd159409fe1940a71af58cf1a6446332f5b14c4a7164ed60fd0aebe7d71d",
+    "bytes": 68005
+  },
+  {
+    "date": "2021-03-25",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/nk323790j/j9602v875/lstk0321.txt",
+    "sha256": "beae4d3e95dc0b92c87563620621cccc19e1691b234b0b410b580986fd96e2f1",
+    "bytes": 73107
+  },
+  {
+    "date": "2021-04-22",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/dz011k24r/fj236x77d/lstk0421.txt",
+    "sha256": "38d183389a3f83ad7707765683f5ad3e692d26ae9445917c99a0446716b31a85",
+    "bytes": 72830
+  },
+  {
+    "date": "2021-05-20",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/st74dm14v/1v53ks702/lstk0521.txt",
+    "sha256": "8325bfa9978e173ed0a77e539db84a49b38b27be2c6fba2ff84331ac1fd7df9d",
+    "bytes": 72826
+  },
+  {
+    "date": "2021-06-24",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/zg64vh38f/8k71pd937/lstk0621.txt",
+    "sha256": "effa5fce0b6c6d2faf775f8fab892332907ca862db186213767ca5e5b7c7a993",
+    "bytes": 72625
+  },
+  {
+    "date": "2021-07-22",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/k930ct71b/6108w8838/lstk0721.txt",
+    "sha256": "e94857a57afc3ef591277b3aefb5bb48acc1fadca63c2ebb29c0988a12eabe5a",
+    "bytes": 72823
+  },
+  {
+    "date": "2021-08-19",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/fb495691b/6682z256t/lstk0821.txt",
+    "sha256": "ad7a4add25e6b6683a2f30d9cf95654e31f5c7d9cac3eee90dbd0855a245432b",
+    "bytes": 73010
+  },
+  {
+    "date": "2021-09-23",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/hx11zd91c/2r36vx90s/lstk0921.txt",
+    "sha256": "386f2ea0116124c3ad3180fe8e65d0f6003ea25a4adf997ae5553e8f61f66a20",
+    "bytes": 73149
+  },
+  {
+    "date": "2021-10-21",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/7w62g859p/0g355f98w/lstk1021.txt",
+    "sha256": "898c2cfa9e78ac705490017c2b52ba5149189b4649b9161880b02e621ce546ca",
+    "bytes": 73250
+  },
+  {
+    "date": "2022-02-24",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/z890sx795/qv33t091r/lstk0222.txt",
+    "sha256": "c959a54969898a0bcb9e522f072ba61793fcfd671332ac6ce506955d5d657199",
+    "bytes": 67824
+  },
+  {
+    "date": "2022-03-24",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/4f16d632j/nk323j14k/lstk0322.txt",
+    "sha256": "4bc7873b007c0db7d8fc3b91e6a021e46bfc270137212ea04a3a3f61783eadfc",
+    "bytes": 72924
+  },
+  {
+    "date": "2022-04-21",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/9c67xs711/j0990h480/lstk0422.txt",
+    "sha256": "dc3bc4ac99c46cde049ab9fb70e9e1797d9f2680ff0a0d6d67e038b923b1c4f2",
+    "bytes": 72818
+  },
+  {
+    "date": "2022-05-19",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/9p291g64r/9019t764s/lstk0522.txt",
+    "sha256": "ed56f1efee5b08a1e606ddad96f215d0b803f38af310d50e136767c9861df7ab",
+    "bytes": 72836
+  },
+  {
+    "date": "2022-06-23",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/t722jf88c/pk02dh939/lstk0622.txt",
+    "sha256": "4c839b6df5533689c0a3c99665263c3eac1308611f60602d1dc851d386080a3d",
+    "bytes": 72791
+  },
+  {
+    "date": "2022-07-21",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/nc581v17j/th83n560v/lstk0722.txt",
+    "sha256": "f2ca766a46c5eef56c195c048471c91bd21948083d78d7a400005e41d2f12749",
+    "bytes": 73145
+  },
+  {
+    "date": "2022-08-25",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/fb495h26w/f1882t517/lstk0822.txt",
+    "sha256": "0a4d2f786127a5b3ae149ff461ae9dc70f202e5c534cd115c955dbb7fa15ba85",
+    "bytes": 73172
+  },
+  {
+    "date": "2022-09-22",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/6t054r500/4j03f6802/lstk0922.txt",
+    "sha256": "90501502960ba52c3848e8c63802677ef268020a01413d698aa39b2c4f9b4872",
+    "bytes": 73224
+  },
+  {
+    "date": "2022-10-20",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/rx913p88g/vh53z5027/w6635c242/lstk1022.txt",
+    "sha256": "93f4e03f84def89bace0cdf5d8fe3bccfcb50cffe925bc3c029fb393026540d7",
+    "bytes": 73593
+  }
+]

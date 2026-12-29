@@ -1,0 +1,184 @@
+{
+  "coverage": [
+    {
+      "day": "2024-01-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 19861,
+      "same_receipt_rows": 11287
+    },
+    {
+      "day": "2024-02-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 21056,
+      "same_receipt_rows": 13049
+    },
+    {
+      "day": "2024-03-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 37012,
+      "same_receipt_rows": 21186
+    },
+    {
+      "day": "2024-04-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 30705,
+      "same_receipt_rows": 16291
+    },
+    {
+      "day": "2024-05-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 56781,
+      "same_receipt_rows": 30397
+    },
+    {
+      "day": "2024-06-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 9993,
+      "same_receipt_rows": 3334
+    },
+    {
+      "day": "2024-07-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 23125,
+      "same_receipt_rows": 13913
+    },
+    {
+      "day": "2024-08-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 41128,
+      "same_receipt_rows": 23107
+    },
+    {
+      "day": "2024-09-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 25729,
+      "same_receipt_rows": 15118
+    },
+    {
+      "day": "2024-10-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 38695,
+      "same_receipt_rows": 26677
+    },
+    {
+      "day": "2024-11-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 42755,
+      "same_receipt_rows": 29510
+    },
+    {
+      "day": "2024-12-01",
+      "future_exchange_vs_receipt": 0,
+      "rows": 23451,
+      "same_receipt_rows": 12683
+    }
+  ],
+  "days": 12,
+  "errors": {},
+  "paired_known_difference": {
+    "all_planned_mean_bps": null,
+    "cash": 0,
+    "closed": 965,
+    "closed_only_mean_bps": {
+      "gross": 0.04868790522404201,
+      "net10": -0.7463296879130215,
+      "net38": -2.593978664245919,
+      "net80": -5.3462057852417795
+    },
+    "known_count": 965,
+    "known_only_mean_bps": {
+      "gross": 0.04868790522404201,
+      "net10": -0.7463296879130215,
+      "net38": -2.593978664245919,
+      "net80": -5.3462057852417795
+    },
+    "missing_day": 0,
+    "missing_signal": 0,
+    "no_entry": 0,
+    "planned": 1152,
+    "positive_gross_closed": 457,
+    "unresolved": 187
+  },
+  "quarter_hour": {
+    "all_planned_mean_bps": null,
+    "cash": 0,
+    "closed": 968,
+    "closed_only_mean_bps": {
+      "gross": -0.1218451358605961,
+      "net10": -24.092782788162722,
+      "net38": -79.80208884296016,
+      "net80": -162.78574265374942
+    },
+    "known_count": 1041,
+    "known_only_mean_bps": {
+      "gross": -0.1133007603391518,
+      "net10": -22.403279288128257,
+      "net38": -74.20597694523097,
+      "net80": -151.37041199695432
+    },
+    "missing_day": 0,
+    "missing_signal": 0,
+    "no_entry": 73,
+    "planned": 1152,
+    "positive_gross_closed": 417,
+    "unresolved": 111
+  },
+  "scope": "exploratory trade-price proxy, not executable or holdout",
+  "shift_plus_5m": {
+    "all_planned_mean_bps": null,
+    "cash": 0,
+    "closed": 954,
+    "closed_only_mean_bps": {
+      "gross": -0.12970521965863835,
+      "net10": -24.100624030373275,
+      "net38": -79.80988629665585,
+      "net80": -162.79347488080313
+    },
+    "known_count": 1061,
+    "known_only_mean_bps": {
+      "gross": -0.1166246744150245,
+      "net10": -21.670118119675877,
+      "net38": -71.7611984231948,
+      "net80": -146.37603679197565
+    },
+    "missing_day": 0,
+    "missing_signal": 0,
+    "no_entry": 107,
+    "planned": 1152,
+    "positive_gross_closed": 416,
+    "unresolved": 91
+  },
+  "shock": {
+    "all_planned_mean_bps": {
+      "gross": 0.6761477160338327,
+      "net10": 0.2940311968093904,
+      "net38": -0.5940210949634349,
+      "net80": -1.9168489879165989
+    },
+    "calibration_planned": 126,
+    "calibration_valid": 92,
+    "cash": 91,
+    "closed": 2,
+    "closed_only_mean_bps": {
+      "gross": 42.59730611013146,
+      "net10": 18.523965398991592,
+      "net38": -37.423328982696404,
+      "net80": -120.76148623874572
+    },
+    "known_count": 126,
+    "known_only_mean_bps": {
+      "gross": 0.6761477160338327,
+      "net10": 0.2940311968093904,
+      "net38": -0.5940210949634349,
+      "net80": -1.9168489879165989
+    },
+    "missing_day": 0,
+    "missing_signal": 33,
+    "no_entry": 0,
+    "planned": 126,
+    "positive_gross_closed": 2,
+    "sigma_log": 0.009793955503561344,
+    "triggered": 2,
+    "unresolved": 0
+  }
+}

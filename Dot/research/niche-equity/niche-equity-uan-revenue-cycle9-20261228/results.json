@@ -1,0 +1,320 @@
+{
+  "strict": {
+    "rows": [
+      {
+        "quarter": "2020Q1",
+        "feature_date": "2020-03-26",
+        "ammonia_pred": 9.093960000000001,
+        "ammonia_base": 13.212,
+        "ammonia_latest": 20.088,
+        "ammonia_actual": 14.256,
+        "total_pred": 87.88196,
+        "total_base": 92.0,
+        "total_latest": 86.0,
+        "total_actual": 75.0
+      },
+      {
+        "quarter": "2020Q2",
+        "feature_date": "2020-06-18",
+        "ammonia_pred": 37.65703333333333,
+        "ammonia_base": 50.16,
+        "ammonia_latest": 14.256,
+        "ammonia_actual": 36.852,
+        "total_pred": 125.49703333333333,
+        "total_base": 138.0,
+        "total_latest": 75.0,
+        "total_actual": 105.0
+      },
+      {
+        "quarter": "2020Q3",
+        "feature_date": "2020-09-24",
+        "ammonia_pred": 9.158490000000002,
+        "ammonia_base": 11.121,
+        "ammonia_latest": 36.852,
+        "ammonia_actual": 13.068,
+        "total_pred": 87.03749,
+        "total_base": 89.0,
+        "total_latest": 105.0,
+        "total_actual": 79.0
+      },
+      {
+        "quarter": "2020Q4",
+        "feature_date": "2020-12-31",
+        "ammonia_pred": 18.13438,
+        "ammonia_base": 20.088,
+        "ammonia_latest": 13.068,
+        "ammonia_actual": 30.438,
+        "total_pred": 84.04638,
+        "total_base": 86.0,
+        "total_latest": 79.0,
+        "total_actual": 90.0
+      },
+      {
+        "quarter": "2021Q1",
+        "feature_date": "2021-03-25",
+        "ammonia_pred": 17.386020000000002,
+        "ammonia_base": 14.256,
+        "ammonia_latest": 30.438,
+        "ammonia_actual": 9.6,
+        "total_pred": 78.13002,
+        "total_base": 75.0,
+        "total_latest": 90.0,
+        "total_actual": 61.0
+      },
+      {
+        "quarter": "2021Q2",
+        "feature_date": "2021-06-17",
+        "ammonia_pred": 59.49896,
+        "ammonia_base": 36.852,
+        "ammonia_latest": 9.6,
+        "ammonia_actual": 32.24,
+        "total_pred": 127.64696,
+        "total_base": 105.0,
+        "total_latest": 61.0,
+        "total_actual": 138.0
+      },
+      {
+        "quarter": "2021Q4",
+        "feature_date": "2021-12-30",
+        "ammonia_pred": 129.24826,
+        "ammonia_base": 30.438,
+        "ammonia_latest": 26.364,
+        "ammonia_actual": 78.225,
+        "total_pred": 188.81025999999997,
+        "total_base": 90.0,
+        "total_latest": 145.0,
+        "total_actual": 189.0
+      },
+      {
+        "quarter": "2022Q1",
+        "feature_date": "2022-03-24",
+        "ammonia_pred": 39.948479999999996,
+        "ammonia_base": 9.6,
+        "ammonia_latest": 78.225,
+        "ammonia_actual": 42.2,
+        "total_pred": 91.34848,
+        "total_base": 61.0,
+        "total_latest": 189.0,
+        "total_actual": 223.0
+      }
+    ],
+    "all": {
+      "n": 8,
+      "ammonia_pred_mae": 13.812495416666666,
+      "ammonia_base_mae": 14.537999999999998,
+      "ammonia_latest_mae": 25.118249999999996,
+      "ammonia_wins_base": 2,
+      "ammonia_wins_latest": 7,
+      "total_pred_mae": 25.83680291666667,
+      "total_base_mae": 46.5,
+      "total_latest_mae": 32.75,
+      "total_wins_base": 6,
+      "total_wins_latest": 6
+    },
+    "dev": {
+      "n": 7,
+      "ammonia_pred_mae": 15.464063333333332,
+      "ammonia_base_mae": 11.957714285714284,
+      "ammonia_latest_mae": 23.560142857142854,
+      "ammonia_wins_base": 1,
+      "ammonia_wins_latest": 6,
+      "total_pred_mae": 10.720414761904767,
+      "total_base_mae": 30.0,
+      "total_latest_mae": 32.57142857142857,
+      "total_wins_base": 5,
+      "total_wins_latest": 6
+    },
+    "eval": {
+      "n": 1,
+      "ammonia_pred_mae": 2.2515200000000064,
+      "ammonia_base_mae": 32.6,
+      "ammonia_latest_mae": 36.02499999999999,
+      "ammonia_wins_base": 1,
+      "ammonia_wins_latest": 1,
+      "total_pred_mae": 131.65152,
+      "total_base_mae": 162.0,
+      "total_latest_mae": 34.0,
+      "total_wins_base": 1,
+      "total_wins_latest": 0
+    }
+  },
+  "sensitivity": {
+    "rows": [
+      {
+        "quarter": "2020Q1",
+        "feature_date": "2020-03-26",
+        "ammonia_pred": 9.093960000000001,
+        "ammonia_base": 13.212,
+        "ammonia_latest": 20.088,
+        "ammonia_actual": 14.256,
+        "total_pred": 87.88196,
+        "total_base": 92.0,
+        "total_latest": 86.0,
+        "total_actual": 75.0
+      },
+      {
+        "quarter": "2020Q2",
+        "feature_date": "2020-06-18",
+        "ammonia_pred": 37.65703333333333,
+        "ammonia_base": 50.16,
+        "ammonia_latest": 14.256,
+        "ammonia_actual": 36.852,
+        "total_pred": 125.49703333333333,
+        "total_base": 138.0,
+        "total_latest": 75.0,
+        "total_actual": 105.0
+      },
+      {
+        "quarter": "2020Q3",
+        "feature_date": "2020-09-24",
+        "ammonia_pred": 9.158490000000002,
+        "ammonia_base": 11.121,
+        "ammonia_latest": 36.852,
+        "ammonia_actual": 13.068,
+        "total_pred": 87.03749,
+        "total_base": 89.0,
+        "total_latest": 105.0,
+        "total_actual": 79.0
+      },
+      {
+        "quarter": "2020Q4",
+        "feature_date": "2020-12-31",
+        "ammonia_pred": 18.13438,
+        "ammonia_base": 20.088,
+        "ammonia_latest": 13.068,
+        "ammonia_actual": 30.438,
+        "total_pred": 84.04638,
+        "total_base": 86.0,
+        "total_latest": 79.0,
+        "total_actual": 90.0
+      },
+      {
+        "quarter": "2021Q1",
+        "feature_date": "2021-03-25",
+        "ammonia_pred": 17.386020000000002,
+        "ammonia_base": 14.256,
+        "ammonia_latest": 30.438,
+        "ammonia_actual": 9.6,
+        "total_pred": 78.13002,
+        "total_base": 75.0,
+        "total_latest": 90.0,
+        "total_actual": 61.0
+      },
+      {
+        "quarter": "2021Q2",
+        "feature_date": "2021-06-17",
+        "ammonia_pred": 59.49896,
+        "ammonia_base": 36.852,
+        "ammonia_latest": 9.6,
+        "ammonia_actual": 32.24,
+        "total_pred": 127.64696,
+        "total_base": 105.0,
+        "total_latest": 61.0,
+        "total_actual": 138.0
+      },
+      {
+        "quarter": "2021Q3",
+        "feature_date": "2021-09-23",
+        "ammonia_pred": 29.3337,
+        "ammonia_base": 13.068,
+        "ammonia_latest": 32.24,
+        "ammonia_actual": 26.364,
+        "total_pred": 95.26570000000001,
+        "total_base": 79.0,
+        "total_latest": 138.0,
+        "total_actual": 145.0
+      },
+      {
+        "quarter": "2021Q4",
+        "feature_date": "2021-12-30",
+        "ammonia_pred": 129.24826,
+        "ammonia_base": 30.438,
+        "ammonia_latest": 26.364,
+        "ammonia_actual": 78.225,
+        "total_pred": 188.81025999999997,
+        "total_base": 90.0,
+        "total_latest": 145.0,
+        "total_actual": 189.0
+      },
+      {
+        "quarter": "2022Q1",
+        "feature_date": "2022-03-24",
+        "ammonia_pred": 39.948479999999996,
+        "ammonia_base": 9.6,
+        "ammonia_latest": 78.225,
+        "ammonia_actual": 42.2,
+        "total_pred": 91.34848,
+        "total_base": 61.0,
+        "total_latest": 189.0,
+        "total_actual": 223.0
+      },
+      {
+        "quarter": "2022Q2",
+        "feature_date": "2022-06-16",
+        "ammonia_pred": 104.31946666666667,
+        "ammonia_base": 32.24,
+        "ammonia_latest": 42.2,
+        "ammonia_actual": 61.464,
+        "total_pred": 210.07946666666666,
+        "total_base": 138.0,
+        "total_latest": 223.0,
+        "total_actual": 244.0
+      },
+      {
+        "quarter": "2022Q3",
+        "feature_date": "2022-09-22",
+        "ammonia_pred": 53.72449333333334,
+        "ammonia_base": 26.364,
+        "ammonia_latest": 61.464,
+        "ammonia_actual": 22.599,
+        "total_pred": 172.36049333333335,
+        "total_base": 145.0,
+        "total_latest": 244.0,
+        "total_actual": 156.0
+      }
+    ],
+    "all": {
+      "n": 11,
+      "ammonia_pred_mae": 17.04096575757576,
+      "ammonia_base_mae": 14.78081818181818,
+      "ammonia_latest_mae": 24.086454545454544,
+      "ammonia_wins_base": 3,
+      "ammonia_wins_latest": 9,
+      "total_pred_mae": 27.88270454545455,
+      "total_base_mae": 50.45454545454545,
+      "total_latest_mae": 34.36363636363637,
+      "total_wins_base": 8,
+      "total_wins_latest": 7
+    },
+    "dev": {
+      "n": 8,
+      "ammonia_pred_mae": 13.902267916666665,
+      "ammonia_base_mae": 12.124999999999998,
+      "ammonia_latest_mae": 21.349625,
+      "ammonia_wins_base": 2,
+      "ammonia_wins_latest": 7,
+      "total_pred_mae": 15.59715041666667,
+      "total_base_mae": 34.5,
+      "total_latest_mae": 29.375,
+      "total_wins_base": 6,
+      "total_wins_latest": 6
+    },
+    "eval": {
+      "n": 3,
+      "ammonia_pred_mae": 25.410826666666672,
+      "ammonia_base_mae": 21.863,
+      "ammonia_latest_mae": 31.38466666666666,
+      "ammonia_wins_base": 1,
+      "ammonia_wins_latest": 2,
+      "total_pred_mae": 60.644182222222234,
+      "total_base_mae": 93.0,
+      "total_latest_mae": 47.666666666666664,
+      "total_wins_base": 2,
+      "total_wins_latest": 1
+    }
+  },
+  "input_sha256": {
+    "issuer.csv": "06e8768b05d7dd26e22ef9b8b8f378d113a38720376fc47646b5ae22690f7b2e",
+    "results.json": "28f40c7639ed301651be2a6bdab18f747460ce3183bea839fa58b4392d5152da"
+  }
+}

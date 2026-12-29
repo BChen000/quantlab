@@ -1,0 +1,15 @@
+Processing ./mac-final-install
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: quantlab
+  Building wheel for quantlab (pyproject.toml): started
+  Building wheel for quantlab (pyproject.toml): finished with status 'done'
+  Created wheel for quantlab: filename=quantlab-1.5.0-py3-none-any.whl size=179304 sha256=27be60991153854428c31a93d5dd9049b28eeac5cb7c41c97733f37eb71e27dc
+  Stored in directory: /private/var/folders/z7/ss6l0cms1zddl7pcnrx94kyc0000gn/T/pip-ephem-wheel-cache-ts55zgec/wheels/9e/e0/ec/ca6ef26eaa1afdeaa537c4fa24a606662ff6434fdaa89ad050
+Successfully built quantlab
+Installing collected packages: quantlab
+  Attempting uninstall: quantlab
+    Found existing installation: quantlab 1.5.0
+    Uninstalling quantlab-1.5.0:
+      Successfully uninstalled quantlab-1.5.0
+Successfully installed quantlab-1.5.0

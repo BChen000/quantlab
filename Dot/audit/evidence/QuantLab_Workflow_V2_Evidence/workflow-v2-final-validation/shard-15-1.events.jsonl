@@ -1,0 +1,17 @@
+{"type": "collection", "ids": ["tests/test_reporting_audit_20261226.py::test_stale_mark_age_counts_unknown_leading_and_trailing", "tests/test_reporting_audit_20261226.py::test_cash_rate_carry_age_is_visible_in_export", "tests/test_reporting_audit_20261226.py::test_reproduction_evidence_and_loss_are_independent", "tests/test_reporting_audit_20261226.py::test_reporting_state_matches_frozen_export_until_review_or_family_changes", "tests/test_reporting_audit_20261226.py::test_adjusted_p_is_only_attributed_to_selected_run"]}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_stale_mark_age_counts_unknown_leading_and_trailing", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_stale_mark_age_counts_unknown_leading_and_trailing", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_stale_mark_age_counts_unknown_leading_and_trailing", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_cash_rate_carry_age_is_visible_in_export", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_cash_rate_carry_age_is_visible_in_export", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_cash_rate_carry_age_is_visible_in_export", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_reproduction_evidence_and_loss_are_independent", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_reproduction_evidence_and_loss_are_independent", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_reproduction_evidence_and_loss_are_independent", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_reporting_state_matches_frozen_export_until_review_or_family_changes", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_reporting_state_matches_frozen_export_until_review_or_family_changes", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_reporting_state_matches_frozen_export_until_review_or_family_changes", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_adjusted_p_is_only_attributed_to_selected_run", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_adjusted_p_is_only_attributed_to_selected_run", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_reporting_audit_20261226.py::test_adjusted_p_is_only_attributed_to_selected_run", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "finish", "exit": 0}

@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 43 items
+
+tests/test_self_audit.py::test_s01_primary_trial_uses_the_registered_window PASSED [  2%]
+tests/test_self_audit.py::test_s02_the_same_rule_written_two_ways_is_one_trial PASSED [  4%]
+tests/test_self_audit.py::test_s02_walk_forward_counts_as_a_rule_that_was_tried PASSED [  6%]
+tests/test_self_audit.py::test_s02_rerunning_an_experiment_adds_no_rules PASSED [  9%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[audits] PASSED [ 11%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[clearances] PASSED [ 13%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[datasets] PASSED [ 16%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[downloads] PASSED [ 18%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[events] PASSED [ 20%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[experiment_data] PASSED [ 23%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[experiments] PASSED [ 25%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[finding_responses] PASSED [ 27%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[findings] PASSED [ 30%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[formulations] PASSED [ 32%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[hypotheses] PASSED [ 34%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[hypothesis_sources] PASSED [ 37%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[intake_batches] PASSED [ 39%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[intake_rejections] PASSED [ 41%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[prospective_decisions] PASSED [ 44%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[results] PASSED [ 46%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[reviews] PASSED [ 48%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[run_flags] PASSED [ 51%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[run_labels] PASSED [ 53%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[run_tests] PASSED [ 55%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[runs] PASSED [ 58%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[sources] PASSED [ 60%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[test_plan_items] PASSED [ 62%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[test_plans] PASSED [ 65%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[trial_windows] PASSED [ 67%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[trials] PASSED [ 69%]
+tests/test_self_audit.py::test_s03_replace_cannot_overwrite_history[window_openings] PASSED [ 72%]
+tests/test_self_audit.py::test_s04_correction_uses_the_same_p_value_as_the_verdict PASSED [ 74%]
+tests/test_self_audit.py::test_s04_two_experiments_on_one_idea_are_one_idea PASSED [ 76%]
+tests/test_self_audit.py::test_s04_a_second_try_at_one_idea_raises_its_p_value PASSED [ 79%]
+tests/test_self_audit.py::test_s05_survivorship_override_does_not_unblock_flagged_text PASSED [ 81%]
+tests/test_self_audit.py::test_s05_flagged_stock_list_stays_blocked_even_with_the_override PASSED [ 83%]
+tests/test_self_audit.py::test_s06_a_new_market_label_does_not_make_old_data_fresh PASSED [ 86%]
+tests/test_self_audit.py::test_s06_two_experiments_cannot_both_open_one_fresh_window PASSED [ 88%]
+tests/test_self_audit.py::test_s06_a_crashed_run_still_opens_the_window PASSED [ 90%]
+tests/test_self_audit.py::test_s08_one_bad_idea_does_not_stop_the_other_37 PASSED [ 93%]
+tests/test_self_audit.py::test_s09_report_names_the_provider_that_was_asked PASSED [ 95%]
+tests/test_self_audit.py::test_s10_live_data_is_downloaded_again_at_registration PASSED [ 97%]
+tests/test_self_audit.py::test_s11_result_hash_ignores_rounding_noise_between_the_engines PASSED [100%]
+
+============================= 43 passed in 10.61s ==============================

@@ -1,0 +1,49 @@
+{
+  "current_commit": "bce2d126c09856c502ead7632ca033ee556d83e5",
+  "engineering_evidence_valid": true,
+  "study_lock_valid": false,
+  "scouting_prerequisites_met": false,
+  "engineering_blockers": [],
+  "study_blockers": [
+    "free updating source terms, vintage, availability, opens/closes, splits and dividend payment/ex-date verification missing",
+    "complete independent prospective implementation not certified",
+    "formal immutable inactive study lock not recorded",
+    "formal study evidence must pin distinct provider, adapter, vintage, calendar and registration proof files",
+    "actual future registration and 120-month scoring chronology not frozen"
+  ],
+  "minute_data_quarantine": {
+    "status": "blocked until exact snapshot recovered",
+    "snapshot_sha256": "e9247ca4f9f7ac6d4ecc2273b9e37065335bceb5f8e1666e287461b75a94eb7d",
+    "dependent_run_count": 25,
+    "dependent_run_ids": [
+      "R-0021",
+      "R-0024",
+      "R-0025",
+      "R-0026",
+      "R-0027",
+      "R-0028",
+      "R-0029",
+      "R-0030",
+      "R-0033",
+      "R-0034",
+      "R-0035",
+      "R-0036",
+      "R-0037",
+      "R-0038",
+      "R-0039",
+      "R-0041",
+      "R-0042",
+      "R-0043",
+      "R-0044",
+      "R-0045",
+      "R-0046",
+      "R-0047",
+      "R-0050",
+      "R-0051",
+      "R-0052"
+    ]
+  },
+  "automatic_scouting": false,
+  "prospective_activation_authorized": false,
+  "live_trading_authorized": false
+}

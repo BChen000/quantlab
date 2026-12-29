@@ -1,0 +1,150 @@
+{
+  "original_desktop_files_unchanged": true,
+  "original_db_unchanged": true,
+  "old_report_data_review_files_unchanged": true,
+  "archive_hash": "0295dd43f754f651e480242f828c1e7469cb6c6a1af0bbb9ef0821ec21cce5c5",
+  "preserved_database_tables": {
+    "runs": {
+      "before": 52,
+      "now": 55,
+      "prior_rows_unchanged": true
+    },
+    "results": {
+      "before": 4212,
+      "now": 4470,
+      "prior_rows_unchanged": true
+    },
+    "trials": {
+      "before": 308,
+      "now": 315,
+      "prior_rows_unchanged": true
+    },
+    "experiments": {
+      "before": 27,
+      "now": 27,
+      "prior_rows_unchanged": true
+    },
+    "datasets": {
+      "before": 5,
+      "now": 5,
+      "prior_rows_unchanged": true
+    },
+    "downloads": {
+      "before": 5,
+      "now": 5,
+      "prior_rows_unchanged": true
+    },
+    "run_tests": {
+      "before": 46,
+      "now": 49,
+      "prior_rows_unchanged": true
+    },
+    "test_plans": {
+      "before": 3,
+      "now": 3,
+      "prior_rows_unchanged": true
+    },
+    "test_plan_items": {
+      "before": 117,
+      "now": 117,
+      "prior_rows_unchanged": true
+    },
+    "trial_windows": {
+      "before": 151,
+      "now": 158,
+      "prior_rows_unchanged": true
+    },
+    "window_openings": {
+      "before": 29,
+      "now": 29,
+      "prior_rows_unchanged": true
+    },
+    "prospective_decisions": {
+      "before": 0,
+      "now": 0,
+      "prior_rows_unchanged": true
+    },
+    "events": {
+      "before": 262,
+      "now": 300,
+      "prior_rows_unchanged": true
+    },
+    "reviews": {
+      "before": 19,
+      "now": 34,
+      "prior_rows_unchanged": true
+    },
+    "findings": {
+      "before": 45,
+      "now": 61,
+      "prior_rows_unchanged": true
+    },
+    "finding_responses": {
+      "before": 45,
+      "now": 61,
+      "prior_rows_unchanged": true
+    },
+    "audits": {
+      "before": 3,
+      "now": 4,
+      "prior_rows_unchanged": true
+    },
+    "run_labels": {
+      "before": 48,
+      "now": 51,
+      "prior_rows_unchanged": true
+    },
+    "run_flags": {
+      "before": 13,
+      "now": 13,
+      "prior_rows_unchanged": true
+    }
+  },
+  "hypothesis_status_reason_successors": [
+    {
+      "id": "H-0016",
+      "external_id": "DOT-I2.3",
+      "changed": {
+        "status_reason": [
+          "R-0050: inconclusive",
+          "R-0055: inconclusive"
+        ]
+      }
+    },
+    {
+      "id": "H-0025",
+      "external_id": "DOT-X3.3",
+      "changed": {
+        "status_reason": [
+          "R-0040: inconclusive",
+          "R-0054: inconclusive"
+        ]
+      }
+    }
+  ],
+  "new_runs": [
+    {
+      "id": "R-0053",
+      "experiment_id": "E-0025",
+      "result_sha256": "379c490cc0fc5af25c17c01cdc5ee4fc7d182af3a7f38496e2e249515e6c9f1d",
+      "status": "completed",
+      "verdict": "inconclusive"
+    },
+    {
+      "id": "R-0054",
+      "experiment_id": "E-0010",
+      "result_sha256": "85d0d73bb7ce2376a9ed12873822eb5fbb7ca7da9bad4fe753426d39c948fd31",
+      "status": "completed",
+      "verdict": "inconclusive"
+    },
+    {
+      "id": "R-0055",
+      "experiment_id": "E-0026",
+      "result_sha256": "6e80152a30eed95d10a72bfd1a157d64d8e0ce7e324df77e0a152b5f49fe8323",
+      "status": "completed",
+      "verdict": "inconclusive"
+    }
+  ],
+  "event_chain_valid": true,
+  "prospective_decisions": 0
+}

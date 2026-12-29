@@ -1,0 +1,19 @@
+R-0053
+ok   first decision                                                713318.00000000 report  713318.00000000
+ok   strategy: return a year                                       0.13270792 report  0.13270792
+ok   strategy: Sharpe ratio                                        0.62011324 report  0.62011324
+ok   strategy: worst fall                                         -0.43110951 report -0.43110951
+ok   buy_and_hold: return a year                                   0.11703562 report  0.11703562
+ok   buy_and_hold: Sharpe ratio                                    0.54392786 report  0.54392786
+ok   buy_and_hold: worst fall                                     -0.49701338 report -0.49701338
+ok   Plain momentum: return a year                                 0.13865036 report  0.13865036
+ok   Plain momentum: Sharpe ratio                                  0.63618616 report  0.63618616
+ok   Plain momentum: worst fall                                   -0.42661758 report -0.42661758
+ok   Momentum divided by its own volatility: return a year         0.13883843 report  0.13883844
+ok   Momentum divided by its own volatility: Sharpe ratio          0.66368235 report  0.66368235
+ok   Momentum divided by its own volatility: worst fall           -0.44617227 report -0.44617227
+ok   Residual reversal: return a year                              0.09652156 report  0.09652156
+ok   Residual reversal: Sharpe ratio                               0.38785179 report  0.38785179
+ok   Residual reversal: worst fall                                -0.56915843 report -0.56915843
+ok   main test: Sharpe gap                                        -0.01608353 report -0.01608353
+Independent check passed.

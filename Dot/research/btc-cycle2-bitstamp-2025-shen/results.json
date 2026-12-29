@@ -1,0 +1,1677 @@
+{
+  "source": {
+    "expected": 515520,
+    "rows": 515520,
+    "zero_volume": 5160,
+    "gaps": 0,
+    "sha256": "f17f02f381f7cbbfed3047ce62bb9ce74eb53d39ec6635a38bc30ccde9483de6",
+    "start": "2025-01-08",
+    "end": "2025-12-31"
+  },
+  "shen_fixed_EST": {
+    "metrics": {
+      "on": {
+        "0": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 84,
+            "missing_signal": 2,
+            "miss_entry": 11,
+            "closed": 84,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 4.049501333736341,
+          "net_closed_mean_bp": 4.049501333736299,
+          "net_known_sum_bp": 340.1581120338491,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 53
+        },
+        "2.5": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 84,
+            "missing_signal": 2,
+            "miss_entry": 11,
+            "closed": 84,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 4.049501333736341,
+          "net_closed_mean_bp": -4.952320739389009,
+          "net_known_sum_bp": -415.99494210867675,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 33
+        },
+        "10": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 84,
+            "missing_signal": 2,
+            "miss_entry": 11,
+            "closed": 84,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 4.049501333736341,
+          "net_closed_mean_bp": -19.955357257962383,
+          "net_known_sum_bp": -1676.2500096688402,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 10
+        },
+        "38": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 84,
+            "missing_signal": 2,
+            "miss_entry": 11,
+            "closed": 84,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 4.049501333736341,
+          "net_closed_mean_bp": -75.96669359397772,
+          "net_known_sum_bp": -6381.202261894128,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 84,
+            "missing_signal": 2,
+            "miss_entry": 11,
+            "closed": 84,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 4.049501333736341,
+          "net_closed_mean_bp": -159.9836980979979,
+          "net_known_sum_bp": -13438.630640231822,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        }
+      },
+      "sl": {
+        "0": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 97,
+            "missing_signal": 3,
+            "miss_entry": 5,
+            "closed": 76,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 9.102772120922621,
+          "net_closed_mean_bp": 9.102772120922587,
+          "net_known_sum_bp": 691.8106811901166,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 49
+        },
+        "2.5": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 97,
+            "missing_signal": 3,
+            "miss_entry": 5,
+            "closed": 76,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 9.102772120922621,
+          "net_closed_mean_bp": 0.09867632860669902,
+          "net_known_sum_bp": 7.499400974109125,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 34
+        },
+        "10": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 97,
+            "missing_signal": 3,
+            "miss_entry": 5,
+            "closed": 76,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 9.102772120922621,
+          "net_closed_mean_bp": -14.908149385066638,
+          "net_known_sum_bp": -1133.0193532650644,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 14
+        },
+        "38": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 97,
+            "missing_signal": 3,
+            "miss_entry": 5,
+            "closed": 76,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 9.102772120922621,
+          "net_closed_mean_bp": -70.93363204945435,
+          "net_known_sum_bp": -5390.956035758531,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 1
+        },
+        "80": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 97,
+            "missing_signal": 3,
+            "miss_entry": 5,
+            "closed": 76,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 9.102772120922621,
+          "net_closed_mean_bp": -154.97185604603334,
+          "net_known_sum_bp": -11777.861059498533,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 1
+        }
+      },
+      "both": {
+        "0": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 132,
+            "missing_signal": 5,
+            "miss_entry": 5,
+            "closed": 39,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 2.107266042870265,
+          "net_closed_mean_bp": 2.1072660428701813,
+          "net_known_sum_bp": 82.18337567193707,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 24
+        },
+        "2.5": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 132,
+            "missing_signal": 5,
+            "miss_entry": 5,
+            "closed": 39,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 2.107266042870265,
+          "net_closed_mean_bp": -6.893682121486044,
+          "net_known_sum_bp": -268.8536027379557,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 13
+        },
+        "10": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 132,
+            "missing_signal": 5,
+            "miss_entry": 5,
+            "closed": 39,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 2.107266042870265,
+          "net_closed_mean_bp": -21.89526225492658,
+          "net_known_sum_bp": -853.9152279421367,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 4
+        },
+        "38": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 132,
+            "missing_signal": 5,
+            "miss_entry": 5,
+            "closed": 39,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 2.107266042870265,
+          "net_closed_mean_bp": -77.90116141977916,
+          "net_known_sum_bp": -3038.1452953713874,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 132,
+            "missing_signal": 5,
+            "miss_entry": 5,
+            "closed": 39,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 2.107266042870265,
+          "net_closed_mean_bp": -161.91001016705542,
+          "net_known_sum_bp": -6314.490396515162,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        }
+      },
+      "random_on": {
+        "0": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 115,
+            "missing_signal": 2,
+            "miss_entry": 7,
+            "closed": 57,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 3.4578751501790546,
+          "net_closed_mean_bp": 3.457875150179022,
+          "net_known_sum_bp": 197.09888356020426,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 37
+        },
+        "2.5": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 115,
+            "missing_signal": 2,
+            "miss_entry": 7,
+            "closed": 57,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 3.4578751501790546,
+          "net_closed_mean_bp": -5.54368072074487,
+          "net_known_sum_bp": -315.98980108245763,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 23
+        },
+        "10": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 115,
+            "missing_signal": 2,
+            "miss_entry": 7,
+            "closed": 57,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 3.4578751501790546,
+          "net_closed_mean_bp": -20.54627360842463,
+          "net_known_sum_bp": -1171.137595680204,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 7
+        },
+        "38": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 115,
+            "missing_signal": 2,
+            "miss_entry": 7,
+            "closed": 57,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 3.4578751501790546,
+          "net_closed_mean_bp": -76.55595372243666,
+          "net_known_sum_bp": -4363.6893621788895,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 115,
+            "missing_signal": 2,
+            "miss_entry": 7,
+            "closed": 57,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 3.4578751501790546,
+          "net_closed_mean_bp": -160.5704738934518,
+          "net_known_sum_bp": -9152.517011926753,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        }
+      },
+      "random_sl": {
+        "0": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 101,
+            "missing_signal": 3,
+            "miss_entry": 6,
+            "closed": 71,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 3.3328052959471157,
+          "net_closed_mean_bp": 3.332805295947129,
+          "net_known_sum_bp": 236.62917601224615,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 42
+        },
+        "2.5": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 101,
+            "missing_signal": 3,
+            "miss_entry": 6,
+            "closed": 71,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 3.3328052959471157,
+          "net_closed_mean_bp": -5.668694299795858,
+          "net_known_sum_bp": -402.47729528550593,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 26
+        },
+        "10": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 101,
+            "missing_signal": 3,
+            "miss_entry": 6,
+            "closed": 71,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 3.3328052959471157,
+          "net_closed_mean_bp": -20.671193403845376,
+          "net_known_sum_bp": -1467.6547316730218,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 11
+        },
+        "38": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 101,
+            "missing_signal": 3,
+            "miss_entry": 6,
+            "closed": 71,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 3.3328052959471157,
+          "net_closed_mean_bp": -76.68052339230469,
+          "net_known_sum_bp": -5444.317160853634,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 101,
+            "missing_signal": 3,
+            "miss_entry": 6,
+            "closed": 71,
+            "unresolved": 3
+          },
+          "gross_closed_mean_bp": 3.3328052959471157,
+          "net_closed_mean_bp": -160.6945183749909,
+          "net_known_sum_bp": -11409.310804624354,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        }
+      },
+      "random_both": {
+        "0": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 135,
+            "missing_signal": 5,
+            "miss_entry": 3,
+            "closed": 40,
+            "unresolved": 1
+          },
+          "gross_closed_mean_bp": 4.181004209758754,
+          "net_closed_mean_bp": 4.181004209758833,
+          "net_known_sum_bp": 167.24016839035335,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 24
+        },
+        "2.5": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 135,
+            "missing_signal": 5,
+            "miss_entry": 3,
+            "closed": 40,
+            "unresolved": 1
+          },
+          "gross_closed_mean_bp": 4.181004209758754,
+          "net_closed_mean_bp": -4.820877033085364,
+          "net_known_sum_bp": -192.83508132341456,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 15
+        },
+        "10": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 135,
+            "missing_signal": 5,
+            "miss_entry": 3,
+            "closed": 40,
+            "unresolved": 1
+          },
+          "gross_closed_mean_bp": 4.181004209758754,
+          "net_closed_mean_bp": -19.824012159090437,
+          "net_known_sum_bp": -792.9604863636174,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 5
+        },
+        "38": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 135,
+            "missing_signal": 5,
+            "miss_entry": 3,
+            "closed": 40,
+            "unresolved": 1
+          },
+          "gross_closed_mean_bp": 4.181004209758754,
+          "net_closed_mean_bp": -75.83571662951691,
+          "net_known_sum_bp": -3033.4286651806765,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 135,
+            "missing_signal": 5,
+            "miss_entry": 3,
+            "closed": 40,
+            "unresolved": 1
+          },
+          "gross_closed_mean_bp": 4.181004209758754,
+          "net_closed_mean_bp": -159.85327333515406,
+          "net_known_sum_bp": -6394.130933406162,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        }
+      }
+    },
+    "inference_10bp": {
+      "on": {
+        "cash": null,
+        "activity": null,
+        "intersection_union_holm_p": 1
+      },
+      "sl": {
+        "cash": null,
+        "activity": null,
+        "intersection_union_holm_p": 1
+      },
+      "both": {
+        "cash": null,
+        "activity": null,
+        "intersection_union_holm_p": 1
+      }
+    },
+    "always_long": {
+      "0": {
+        "scheduled": 184,
+        "counts": {
+          "cash": 0,
+          "missing_signal": 0,
+          "miss_entry": 15,
+          "closed": 162,
+          "unresolved": 7
+        },
+        "gross_closed_mean_bp": 6.920469355492728,
+        "net_closed_mean_bp": 6.920469355492713,
+        "net_known_sum_bp": 1121.1160355898196,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 104
+      },
+      "2.5": {
+        "scheduled": 184,
+        "counts": {
+          "cash": 0,
+          "missing_signal": 0,
+          "miss_entry": 15,
+          "closed": 162,
+          "unresolved": 7
+        },
+        "gross_closed_mean_bp": 6.920469355492728,
+        "net_closed_mean_bp": -2.0826445096939152,
+        "net_known_sum_bp": -337.38841057041424,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 73
+      },
+      "10": {
+        "scheduled": 184,
+        "counts": {
+          "cash": 0,
+          "missing_signal": 0,
+          "miss_entry": 15,
+          "closed": 162,
+          "unresolved": 7
+        },
+        "gross_closed_mean_bp": 6.920469355492728,
+        "net_closed_mean_bp": -17.08783382363853,
+        "net_known_sum_bp": -2768.2290794294418,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 27
+      },
+      "38": {
+        "scheduled": 184,
+        "counts": {
+          "cash": 0,
+          "missing_signal": 0,
+          "miss_entry": 15,
+          "closed": 162,
+          "unresolved": 7
+        },
+        "gross_closed_mean_bp": 6.920469355492728,
+        "net_closed_mean_bp": -73.10720726237263,
+        "net_known_sum_bp": -11843.367576504364,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 1
+      },
+      "80": {
+        "scheduled": 184,
+        "counts": {
+          "cash": 0,
+          "missing_signal": 0,
+          "miss_entry": 15,
+          "closed": 162,
+          "unresolved": 7
+        },
+        "gross_closed_mean_bp": 6.920469355492728,
+        "net_closed_mean_bp": -157.13626742047106,
+        "net_known_sum_bp": -25456.07532211631,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 1
+      }
+    },
+    "train_signal_freq": {
+      "on": 0.46745562130177515,
+      "sl": 0.436046511627907,
+      "both": 0.2215568862275449
+    },
+    "train_days": 174,
+    "eval_days": 184,
+    "original_signed_gross_reference_only": {
+      "paired_days": 178,
+      "on_mean_bp": -4.275184296947561,
+      "sl_mean_bp": 2.318875376444239,
+      "both_mean_bp": -0.978154460251661
+    },
+    "train_gross_proxy_diagnostic": {
+      "on": {
+        "scheduled": 174,
+        "counts": {
+          "cash": 90,
+          "missing_signal": 5,
+          "miss_entry": 11,
+          "closed": 59,
+          "unresolved": 9
+        },
+        "gross_closed_mean_bp": -5.732735313227601,
+        "net_closed_mean_bp": -29.725857177397206,
+        "net_known_sum_bp": -1753.8255734664351,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 6
+      },
+      "sl": {
+        "scheduled": 174,
+        "counts": {
+          "cash": 97,
+          "missing_signal": 2,
+          "miss_entry": 13,
+          "closed": 54,
+          "unresolved": 8
+        },
+        "gross_closed_mean_bp": -0.5134920338833183,
+        "net_closed_mean_bp": -24.51287594613959,
+        "net_known_sum_bp": -1323.6953010915379,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 10
+      },
+      "both": {
+        "scheduled": 174,
+        "counts": {
+          "cash": 130,
+          "missing_signal": 7,
+          "miss_entry": 5,
+          "closed": 26,
+          "unresolved": 6
+        },
+        "gross_closed_mean_bp": -4.6522516393995215,
+        "net_closed_mean_bp": -28.646669867881116,
+        "net_known_sum_bp": -744.813416564909,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 2
+      }
+    }
+  },
+  "shen_DST_sensitivity": {
+    "metrics": {
+      "on": {
+        "0": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 81,
+            "missing_signal": 1,
+            "miss_entry": 6,
+            "closed": 92,
+            "unresolved": 4
+          },
+          "gross_closed_mean_bp": -1.7749022015848437,
+          "net_closed_mean_bp": -1.7749022015848324,
+          "net_known_sum_bp": -163.29100254580456,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 45
+        },
+        "2.5": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 81,
+            "missing_signal": 1,
+            "miss_entry": 6,
+            "closed": 92,
+            "unresolved": 4
+          },
+          "gross_closed_mean_bp": -1.7749022015848437,
+          "net_closed_mean_bp": -10.77410358433939,
+          "net_known_sum_bp": -991.2175297592239,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 29
+        },
+        "10": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 81,
+            "missing_signal": 1,
+            "miss_entry": 6,
+            "closed": 92,
+            "unresolved": 4
+          },
+          "gross_closed_mean_bp": -1.7749022015848437,
+          "net_closed_mean_bp": -25.77277267392189,
+          "net_known_sum_bp": -2371.095086000814,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 7
+        },
+        "38": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 81,
+            "missing_signal": 1,
+            "miss_entry": 6,
+            "closed": 92,
+            "unresolved": 4
+          },
+          "gross_closed_mean_bp": -1.7749022015848437,
+          "net_closed_mean_bp": -81.76780394170426,
+          "net_known_sum_bp": -7522.637962636792,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 81,
+            "missing_signal": 1,
+            "miss_entry": 6,
+            "closed": 92,
+            "unresolved": 4
+          },
+          "gross_closed_mean_bp": -1.7749022015848437,
+          "net_closed_mean_bp": -165.760350843375,
+          "net_known_sum_bp": -15249.9522775905,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        }
+      },
+      "sl": {
+        "0": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 101,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 77,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": -0.5850870806501396,
+          "net_closed_mean_bp": -0.5850870806500927,
+          "net_known_sum_bp": -45.051705210057136,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 40
+        },
+        "2.5": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 101,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 77,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": -0.5850870806501396,
+          "net_closed_mean_bp": -9.584823820718134,
+          "net_known_sum_bp": -738.0314341952962,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 28
+        },
+        "10": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 101,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 77,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": -0.5850870806501396,
+          "net_closed_mean_bp": -24.58438509316917,
+          "net_known_sum_bp": -1892.9976521740261,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 8
+        },
+        "38": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 101,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 77,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": -0.5850870806501396,
+          "net_closed_mean_bp": -80.58274717699373,
+          "net_known_sum_bp": -6204.871532628517,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 101,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 77,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": -0.5850870806501396,
+          "net_closed_mean_bp": -164.58029030272772,
+          "net_known_sum_bp": -12672.682353310036,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        }
+      },
+      "both": {
+        "0": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 136,
+            "missing_signal": 2,
+            "miss_entry": 2,
+            "closed": 42,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": -2.7084234664386306,
+          "net_closed_mean_bp": -2.708423466438609,
+          "net_known_sum_bp": -113.75378559042159,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 19
+        },
+        "2.5": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 136,
+            "missing_signal": 2,
+            "miss_entry": 2,
+            "closed": 42,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": -2.7084234664386306,
+          "net_closed_mean_bp": -11.707204811299949,
+          "net_known_sum_bp": -491.70260207459785,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 12
+        },
+        "10": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 136,
+            "missing_signal": 2,
+            "miss_entry": 2,
+            "closed": 42,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": -2.7084234664386306,
+          "net_closed_mean_bp": -26.705173899962084,
+          "net_known_sum_bp": -1121.6173037984074,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 1
+        },
+        "38": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 136,
+            "missing_signal": 2,
+            "miss_entry": 2,
+            "closed": 42,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": -2.7084234664386306,
+          "net_closed_mean_bp": -82.69759183097477,
+          "net_known_sum_bp": -3473.2988569009403,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 136,
+            "missing_signal": 2,
+            "miss_entry": 2,
+            "closed": 42,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": -2.7084234664386306,
+          "net_closed_mean_bp": -166.686218727491,
+          "net_known_sum_bp": -7000.821186554622,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        }
+      },
+      "random_on": {
+        "0": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 116,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 60,
+            "unresolved": 4
+          },
+          "gross_closed_mean_bp": 7.015395119231031,
+          "net_closed_mean_bp": 7.015395119231039,
+          "net_known_sum_bp": 420.9237071538623,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 41
+        },
+        "2.5": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 116,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 60,
+            "unresolved": 4
+          },
+          "gross_closed_mean_bp": 7.015395119231031,
+          "net_closed_mean_bp": -1.9877614578029221,
+          "net_known_sum_bp": -119.26568746817533,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 28
+        },
+        "10": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 116,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 60,
+            "unresolved": 4
+          },
+          "gross_closed_mean_bp": 7.015395119231031,
+          "net_closed_mean_bp": -16.99302195183152,
+          "net_known_sum_bp": -1019.5813171098912,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 9
+        },
+        "38": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 116,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 60,
+            "unresolved": 4
+          },
+          "gross_closed_mean_bp": 7.015395119231031,
+          "net_closed_mean_bp": -73.01266112954572,
+          "net_known_sum_bp": -4380.759667772743,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 116,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 60,
+            "unresolved": 4
+          },
+          "gross_closed_mean_bp": 7.015395119231031,
+          "net_closed_mean_bp": -157.04211989611414,
+          "net_known_sum_bp": -9422.527193766848,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        }
+      },
+      "random_sl": {
+        "0": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 104,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 74,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": 1.28959148698275,
+          "net_closed_mean_bp": 1.2895914869827856,
+          "net_known_sum_bp": 95.42977003672614,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 37
+        },
+        "2.5": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 104,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 74,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": 1.28959148698275,
+          "net_closed_mean_bp": -7.710988764706931,
+          "net_known_sum_bp": -570.6131685883129,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 27
+        },
+        "10": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 104,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 74,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": 1.28959148698275,
+          "net_closed_mean_bp": -22.711955764881765,
+          "net_known_sum_bp": -1680.6847266012508,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 11
+        },
+        "38": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 104,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 74,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": 1.28959148698275,
+          "net_closed_mean_bp": -78.71556589887574,
+          "net_known_sum_bp": -5824.951876516805,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 104,
+            "missing_signal": 1,
+            "miss_entry": 3,
+            "closed": 74,
+            "unresolved": 2
+          },
+          "gross_closed_mean_bp": 1.28959148698275,
+          "net_closed_mean_bp": -162.72098109986388,
+          "net_known_sum_bp": -12041.352601389926,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        }
+      },
+      "random_both": {
+        "0": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 142,
+            "missing_signal": 2,
+            "miss_entry": 2,
+            "closed": 37,
+            "unresolved": 1
+          },
+          "gross_closed_mean_bp": 0.7317238513976214,
+          "net_closed_mean_bp": 0.7317238513977014,
+          "net_known_sum_bp": 27.073782501714952,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 19
+        },
+        "2.5": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 142,
+            "missing_signal": 2,
+            "miss_entry": 2,
+            "closed": 37,
+            "unresolved": 1
+          },
+          "gross_closed_mean_bp": 0.7317238513976214,
+          "net_closed_mean_bp": -8.268605387749437,
+          "net_known_sum_bp": -305.93839934672917,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 9
+        },
+        "10": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 142,
+            "missing_signal": 2,
+            "miss_entry": 2,
+            "closed": 37,
+            "unresolved": 1
+          },
+          "gross_closed_mean_bp": 0.7317238513976214,
+          "net_closed_mean_bp": -23.269154070877722,
+          "net_known_sum_bp": -860.9587006224757,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 5
+        },
+        "38": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 142,
+            "missing_signal": 2,
+            "miss_entry": 2,
+            "closed": 37,
+            "unresolved": 1
+          },
+          "gross_closed_mean_bp": 0.7317238513976214,
+          "net_closed_mean_bp": -79.2712024878978,
+          "net_known_sum_bp": -2933.0344920522184,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 184,
+          "counts": {
+            "cash": 142,
+            "missing_signal": 2,
+            "miss_entry": 2,
+            "closed": 37,
+            "unresolved": 1
+          },
+          "gross_closed_mean_bp": 0.7317238513976214,
+          "net_closed_mean_bp": -163.2742751134253,
+          "net_known_sum_bp": -6041.148179196735,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 0
+        }
+      }
+    },
+    "inference_10bp": {
+      "on": {
+        "cash": null,
+        "activity": null,
+        "intersection_union_holm_p": 1
+      },
+      "sl": {
+        "cash": null,
+        "activity": null,
+        "intersection_union_holm_p": 1
+      },
+      "both": {
+        "cash": null,
+        "activity": null,
+        "intersection_union_holm_p": 1
+      }
+    },
+    "always_long": {
+      "0": {
+        "scheduled": 184,
+        "counts": {
+          "cash": 0,
+          "missing_signal": 0,
+          "miss_entry": 9,
+          "closed": 167,
+          "unresolved": 8
+        },
+        "gross_closed_mean_bp": 0.47878584429002413,
+        "net_closed_mean_bp": 0.4787858442900069,
+        "net_known_sum_bp": 79.95723599643115,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 89
+      },
+      "2.5": {
+        "scheduled": 184,
+        "counts": {
+          "cash": 0,
+          "missing_signal": 0,
+          "miss_entry": 9,
+          "closed": 167,
+          "unresolved": 8
+        },
+        "gross_closed_mean_bp": 0.47878584429002413,
+        "net_closed_mean_bp": -8.52142958540071,
+        "net_known_sum_bp": -1423.0787407619187,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 60
+      },
+      "10": {
+        "scheduled": 184,
+        "counts": {
+          "cash": 0,
+          "missing_signal": 0,
+          "miss_entry": 9,
+          "closed": 167,
+          "unresolved": 8
+        },
+        "gross_closed_mean_bp": 0.47878584429002413,
+        "net_closed_mean_bp": -23.521788602964467,
+        "net_known_sum_bp": -3928.138696695066,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 24
+      },
+      "38": {
+        "scheduled": 184,
+        "counts": {
+          "cash": 0,
+          "missing_signal": 0,
+          "miss_entry": 9,
+          "closed": 167,
+          "unresolved": 8
+        },
+        "gross_closed_mean_bp": 0.47878584429002413,
+        "net_closed_mean_bp": -79.52312893520997,
+        "net_known_sum_bp": -13280.362532180065,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 0
+      },
+      "80": {
+        "scheduled": 184,
+        "counts": {
+          "cash": 0,
+          "missing_signal": 0,
+          "miss_entry": 9,
+          "closed": 167,
+          "unresolved": 8
+        },
+        "gross_closed_mean_bp": 0.47878584429002413,
+        "net_closed_mean_bp": -163.5251394335755,
+        "net_known_sum_bp": -27308.69828540711,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 0
+      }
+    },
+    "train_signal_freq": {
+      "on": 0.4678362573099415,
+      "sl": 0.4117647058823529,
+      "both": 0.20359281437125748
+    },
+    "train_days": 174,
+    "eval_days": 184,
+    "original_signed_gross_reference_only": {
+      "paired_days": 181,
+      "on_mean_bp": -2.7042543586040164,
+      "sl_mean_bp": 0.01607909513335881,
+      "both_mean_bp": -1.3440876317353287
+    },
+    "train_gross_proxy_diagnostic": {
+      "on": {
+        "scheduled": 174,
+        "counts": {
+          "cash": 91,
+          "missing_signal": 3,
+          "miss_entry": 13,
+          "closed": 60,
+          "unresolved": 7
+        },
+        "gross_closed_mean_bp": -2.978093935206631,
+        "net_closed_mean_bp": -26.974520818101574,
+        "net_known_sum_bp": -1618.4712490860943,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 10
+      },
+      "sl": {
+        "scheduled": 174,
+        "counts": {
+          "cash": 100,
+          "missing_signal": 4,
+          "miss_entry": 16,
+          "closed": 50,
+          "unresolved": 4
+        },
+        "gross_closed_mean_bp": 0.12370270188681864,
+        "net_closed_mean_bp": -23.876445716613354,
+        "net_known_sum_bp": -1193.8222858306676,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 8
+      },
+      "both": {
+        "scheduled": 174,
+        "counts": {
+          "cash": 133,
+          "missing_signal": 7,
+          "miss_entry": 5,
+          "closed": 27,
+          "unresolved": 2
+        },
+        "gross_closed_mean_bp": -0.5511875799354454,
+        "net_closed_mean_bp": -24.55052626507548,
+        "net_known_sum_bp": -662.8642091570379,
+        "net_per_scheduled_bp": null,
+        "terminal_sample_path_drawdown_bp": null,
+        "positive_days": 4
+      }
+    }
+  },
+  "curve_fmean": {
+    "metrics": {
+      "fmean": {
+        "0": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 0,
+            "missing_signal": 0,
+            "miss_entry": 5,
+            "closed": 163,
+            "unresolved": 8
+          },
+          "gross_closed_mean_bp": 1.2928875947177705,
+          "net_closed_mean_bp": 1.292887594717718,
+          "net_known_sum_bp": 210.74067793898806,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 91
+        },
+        "2.5": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 0,
+            "missing_signal": 0,
+            "miss_entry": 5,
+            "closed": 163,
+            "unresolved": 8
+          },
+          "gross_closed_mean_bp": 1.2928875947177705,
+          "net_closed_mean_bp": -7.707694140055605,
+          "net_known_sum_bp": -1256.3541448290637,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 77
+        },
+        "10": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 0,
+            "missing_signal": 0,
+            "miss_entry": 5,
+            "closed": 163,
+            "unresolved": 8
+          },
+          "gross_closed_mean_bp": 1.2928875947177705,
+          "net_closed_mean_bp": -22.708663611816853,
+          "net_known_sum_bp": -3701.5121687261467,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 63
+        },
+        "38": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 0,
+            "missing_signal": 0,
+            "miss_entry": 5,
+            "closed": 163,
+            "unresolved": 8
+          },
+          "gross_closed_mean_bp": 1.2928875947177705,
+          "net_closed_mean_bp": -78.71228297306659,
+          "net_known_sum_bp": -12830.102124609855,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 30
+        },
+        "80": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 0,
+            "missing_signal": 0,
+            "miss_entry": 5,
+            "closed": 163,
+            "unresolved": 8
+          },
+          "gross_closed_mean_bp": 1.2928875947177705,
+          "net_closed_mean_bp": -162.71771201493848,
+          "net_known_sum_bp": -26522.987058434974,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 16
+        }
+      },
+      "hurdle": {
+        "0": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 176,
+            "missing_signal": 0,
+            "miss_entry": 0,
+            "closed": 0,
+            "unresolved": 0
+          },
+          "gross_closed_mean_bp": null,
+          "net_closed_mean_bp": null,
+          "net_known_sum_bp": 0.0,
+          "net_per_scheduled_bp": 0.0,
+          "terminal_sample_path_drawdown_bp": 0.0,
+          "positive_days": 0
+        },
+        "2.5": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 176,
+            "missing_signal": 0,
+            "miss_entry": 0,
+            "closed": 0,
+            "unresolved": 0
+          },
+          "gross_closed_mean_bp": null,
+          "net_closed_mean_bp": null,
+          "net_known_sum_bp": 0.0,
+          "net_per_scheduled_bp": 0.0,
+          "terminal_sample_path_drawdown_bp": 0.0,
+          "positive_days": 0
+        },
+        "10": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 176,
+            "missing_signal": 0,
+            "miss_entry": 0,
+            "closed": 0,
+            "unresolved": 0
+          },
+          "gross_closed_mean_bp": null,
+          "net_closed_mean_bp": null,
+          "net_known_sum_bp": 0.0,
+          "net_per_scheduled_bp": 0.0,
+          "terminal_sample_path_drawdown_bp": 0.0,
+          "positive_days": 0
+        },
+        "38": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 176,
+            "missing_signal": 0,
+            "miss_entry": 0,
+            "closed": 0,
+            "unresolved": 0
+          },
+          "gross_closed_mean_bp": null,
+          "net_closed_mean_bp": null,
+          "net_known_sum_bp": 0.0,
+          "net_per_scheduled_bp": 0.0,
+          "terminal_sample_path_drawdown_bp": 0.0,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 176,
+            "missing_signal": 0,
+            "miss_entry": 0,
+            "closed": 0,
+            "unresolved": 0
+          },
+          "gross_closed_mean_bp": null,
+          "net_closed_mean_bp": null,
+          "net_known_sum_bp": 0.0,
+          "net_per_scheduled_bp": 0.0,
+          "terminal_sample_path_drawdown_bp": 0.0,
+          "positive_days": 0
+        }
+      },
+      "random_fmean": {
+        "0": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 0,
+            "missing_signal": 0,
+            "miss_entry": 6,
+            "closed": 164,
+            "unresolved": 6
+          },
+          "gross_closed_mean_bp": -8.12117657803252,
+          "net_closed_mean_bp": -8.121176578032532,
+          "net_known_sum_bp": -1331.8729587973353,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 82
+        },
+        "2.5": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 0,
+            "missing_signal": 0,
+            "miss_entry": 6,
+            "closed": 164,
+            "unresolved": 6
+          },
+          "gross_closed_mean_bp": -8.12117657803252,
+          "net_closed_mean_bp": -17.117522454631477,
+          "net_known_sum_bp": -2807.273682559562,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 68
+        },
+        "10": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 0,
+            "missing_signal": 0,
+            "miss_entry": 6,
+            "closed": 164,
+            "unresolved": 6
+          },
+          "gross_closed_mean_bp": -8.12117657803252,
+          "net_closed_mean_bp": -32.11143279037264,
+          "net_known_sum_bp": -5266.274977621113,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 57
+        },
+        "38": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 0,
+            "missing_signal": 0,
+            "miss_entry": 6,
+            "closed": 164,
+            "unresolved": 6
+          },
+          "gross_closed_mean_bp": -8.12117657803252,
+          "net_closed_mean_bp": -88.08869804381472,
+          "net_known_sum_bp": -14446.546479185612,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 29
+        },
+        "80": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 0,
+            "missing_signal": 0,
+            "miss_entry": 6,
+            "closed": 164,
+            "unresolved": 6
+          },
+          "gross_closed_mean_bp": -8.12117657803252,
+          "net_closed_mean_bp": -172.05459592397492,
+          "net_known_sum_bp": -28216.95373153189,
+          "net_per_scheduled_bp": null,
+          "terminal_sample_path_drawdown_bp": null,
+          "positive_days": 14
+        }
+      },
+      "random_hurdle": {
+        "0": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 176,
+            "missing_signal": 0,
+            "miss_entry": 0,
+            "closed": 0,
+            "unresolved": 0
+          },
+          "gross_closed_mean_bp": null,
+          "net_closed_mean_bp": null,
+          "net_known_sum_bp": 0.0,
+          "net_per_scheduled_bp": 0.0,
+          "terminal_sample_path_drawdown_bp": 0.0,
+          "positive_days": 0
+        },
+        "2.5": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 176,
+            "missing_signal": 0,
+            "miss_entry": 0,
+            "closed": 0,
+            "unresolved": 0
+          },
+          "gross_closed_mean_bp": null,
+          "net_closed_mean_bp": null,
+          "net_known_sum_bp": 0.0,
+          "net_per_scheduled_bp": 0.0,
+          "terminal_sample_path_drawdown_bp": 0.0,
+          "positive_days": 0
+        },
+        "10": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 176,
+            "missing_signal": 0,
+            "miss_entry": 0,
+            "closed": 0,
+            "unresolved": 0
+          },
+          "gross_closed_mean_bp": null,
+          "net_closed_mean_bp": null,
+          "net_known_sum_bp": 0.0,
+          "net_per_scheduled_bp": 0.0,
+          "terminal_sample_path_drawdown_bp": 0.0,
+          "positive_days": 0
+        },
+        "38": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 176,
+            "missing_signal": 0,
+            "miss_entry": 0,
+            "closed": 0,
+            "unresolved": 0
+          },
+          "gross_closed_mean_bp": null,
+          "net_closed_mean_bp": null,
+          "net_known_sum_bp": 0.0,
+          "net_per_scheduled_bp": 0.0,
+          "terminal_sample_path_drawdown_bp": 0.0,
+          "positive_days": 0
+        },
+        "80": {
+          "scheduled": 176,
+          "counts": {
+            "cash": 176,
+            "missing_signal": 0,
+            "miss_entry": 0,
+            "closed": 0,
+            "unresolved": 0
+          },
+          "gross_closed_mean_bp": null,
+          "net_closed_mean_bp": null,
+          "net_known_sum_bp": 0.0,
+          "net_per_scheduled_bp": 0.0,
+          "terminal_sample_path_drawdown_bp": 0.0,
+          "positive_days": 0
+        }
+      }
+    },
+    "inference_10bp": {
+      "fmean": {
+        "cash": null,
+        "activity": null,
+        "intersection_union_holm_p": 1
+      },
+      "hurdle": {
+        "cash": null,
+        "activity": null,
+        "intersection_union_holm_p": 1
+      }
+    },
+    "predicted_log_edge_bp": {
+      "valid_days": 176,
+      "mean": 15.614871843981613,
+      "max": 28.967247629708616
+    }
+  },
+  "scope": "Stage 1 exploratory candle price-proxy only; no actual fills/protected holdout; all 2025 only."
+}

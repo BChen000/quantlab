@@ -1,0 +1,24 @@
+Filter active, no opens, sockets, process creation or exec permitted.
+3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+test_replay (17, 0, 0) .................
+----------------------------------------------------------------------
+Ran 17 tests in 0.014s
+
+OK
+
+synthetic_statistical_gate (5, 0, 0) .....
+----------------------------------------------------------------------
+Ran 5 tests in 0.320s
+
+OK
+
+independent_reference
+PASS: independent Decimal-fee reference matches all 5 fills, partial counts, cash, inventory and fees.
+independent_randomized_oracle
+Independent randomized exact decimal accounting: PASS 500 synthetic books; 1500 attempted orders
+synthetic_replay_integration
+planted gross 0bp | all 8640 synthetic opportunities | net -164.0100bp per requested notional | reject sub-cost
+planted gross 0.58bp | all 8640 synthetic opportunities | net -163.4100bp per requested notional | reject sub-cost
+planted gross 25bp | all 8640 synthetic opportunities | net -139.2100bp per requested notional | reject sub-cost
+planted gross 200bp | all 8640 synthetic opportunities | net 34.3900bp per requested notional | positive control
+PASS 34,560 synthetic round-trips; independent Decimal cash check on all.

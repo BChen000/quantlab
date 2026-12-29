@@ -1,0 +1,254 @@
+{
+  "files": [
+    {
+      "name": "2020-01-31.txt",
+      "sha256": "d189d98bf9db87bd369aa722c1a1f13cdff362ce31ba0203e42de1c256054dbf",
+      "size": 1883
+    },
+    {
+      "name": "2020-02-28.txt",
+      "sha256": "f46b4f4ffcb345109cad6631134618ff8ff7f47b2396544c0a2271e42ec5bb70",
+      "size": 1883
+    },
+    {
+      "name": "2020-03-27.txt",
+      "sha256": "77c33971714bb8335adc33151a576e532c51e1da552537cd5ac8a1c092a5ac6b",
+      "size": 1883
+    },
+    {
+      "name": "2020-04-24.txt",
+      "sha256": "ee7d3f0867d4684e344d6fce29b5905c512e5988ebb209e861e469d09f2cd662",
+      "size": 1889
+    },
+    {
+      "name": "2020-05-29.txt",
+      "sha256": "a998fab62dd38db3c6dd58d2e7380bd3187719b3b1a73be76e0949ed6f7d5082",
+      "size": 1888
+    },
+    {
+      "name": "2020-06-26.txt",
+      "sha256": "1d038b43aa25093c8ba150d1934524ce6fa3b98cc2477e31bf37567395cf1fdd",
+      "size": 1888
+    },
+    {
+      "name": "2020-07-31.txt",
+      "sha256": "6da139073c8f0e06cad6a75bfc6aa5cdb9c227d9dbcf3aef3e934bcb5dac3ad2",
+      "size": 1888
+    },
+    {
+      "name": "2020-08-28.txt",
+      "sha256": "3621fa8c69af6811701d637f4167dc6695144580a4283c5c8474d6fb6b465e63",
+      "size": 1888
+    },
+    {
+      "name": "2020-09-25.txt",
+      "sha256": "94f60686f09b215f77e7e4695073f1f833abfb6ffedd0d8b2d59fc8b1ccb14f7",
+      "size": 1888
+    },
+    {
+      "name": "2020-10-30.txt",
+      "sha256": "bf8e1d29523e2a2742d4364c38a5be9af3439686233922a57cb9a1f49f37ea92",
+      "size": 1888
+    },
+    {
+      "name": "2020-11-27.txt",
+      "sha256": "f72ffb92a2baa6c046935b3581ba808e6317d702dd01159cd586be31053456e1",
+      "size": 1888
+    },
+    {
+      "name": "2020-12-31.txt",
+      "sha256": "cf9dc4fce70e43c74b9a9438bfe9bf8fbe1ce401f4532790932f2bf359d51749",
+      "size": 1888
+    },
+    {
+      "name": "2021-01-29.txt",
+      "sha256": "0a19f34e70157cd3364e4904faa1b11bf2ff795ad6b5c2a0cc9e6606df4014fd",
+      "size": 1883
+    },
+    {
+      "name": "2021-02-26.txt",
+      "sha256": "22cd5a52baa2fab893c058bf8fa6f809d3f8deca2fdff5515dbdf9bffc400650",
+      "size": 1883
+    },
+    {
+      "name": "2021-03-26.txt",
+      "sha256": "b818b38632d99d869760837bc929b3758574444950bdff626d186c43848afc4e",
+      "size": 1883
+    },
+    {
+      "name": "2021-04-30.txt",
+      "sha256": "a6db89811bb657b9bd362121b1f5c94a61bdada923273657917e9de1d8f14691",
+      "size": 1883
+    },
+    {
+      "name": "2021-05-28.txt",
+      "sha256": "a00ba14124567c5483ef1ed090544472573ef31630aa416044ea28a94b7c0c92",
+      "size": 1883
+    },
+    {
+      "name": "2021-06-25.txt",
+      "sha256": "69c0ceedcca11216dd8d4a7d7bed142c60a6fa196ded5fac37c6f61cb4ef0d40",
+      "size": 1883
+    },
+    {
+      "name": "2021-07-30.txt",
+      "sha256": "def5e9fbd521d325dce4dbd0e729d37f2de50d1fff9ea5f86b101ce331c12e1e",
+      "size": 1883
+    },
+    {
+      "name": "2021-08-27.txt",
+      "sha256": "526bb46577e05553a7174bef264be47cb58ba7910a96092ac32d2f6f24387a12",
+      "size": 1883
+    },
+    {
+      "name": "2021-09-24.txt",
+      "sha256": "bb03422a3bf30a1dc4bcd13a311a051f82f34d6e516151772913f6c2e7a37f39",
+      "size": 1883
+    },
+    {
+      "name": "2021-10-29.txt",
+      "sha256": "359d1fc51b945c2412c0ed34bd5491f6dc85d5df043f1df3c20b8c501160c879",
+      "size": 1883
+    },
+    {
+      "name": "2021-11-26.txt",
+      "sha256": "8ed5e5694eb7f6531254f0418fd3100253962afb7b0a690064a2e4314ad42d30",
+      "size": 1883
+    },
+    {
+      "name": "2021-12-30.txt",
+      "sha256": "1c1a26cc7c52f88c14d854bc5870cd9e5c78a484f7b8d0fbaa9706bc81d7539d",
+      "size": 1883
+    },
+    {
+      "name": "2022-01-28.txt",
+      "sha256": "f3e67bb5380c6b1dc7476eb4d35e54982e4d182bc2835c54fecd0a324b90d145",
+      "size": 1883
+    },
+    {
+      "name": "2022-02-25.txt",
+      "sha256": "adada07f061d601890ef58c4da844dbde189d9761783cefdcebdc7f27f16ff51",
+      "size": 1881
+    },
+    {
+      "name": "2022-03-25.txt",
+      "sha256": "295cd98b7a4506cc7d83dbe5abebf5ffad3ac90a74339a412004d30645871a9b",
+      "size": 1883
+    },
+    {
+      "name": "2022-04-29.txt",
+      "sha256": "706ce3dfeb38dc20b55898807a92299f900ab1d76d0dcdbc1795bb8d93cb7fac",
+      "size": 1883
+    },
+    {
+      "name": "2022-05-27.txt",
+      "sha256": "f082b0949cd1a9c6d24a1ae4356dd1dabef1dd021bfb0608a9e529505cfcc265",
+      "size": 1881
+    },
+    {
+      "name": "2022-06-24.txt",
+      "sha256": "68d3bacdd1004f5ededecb57baf2b50d60453b0743598f558ebc8974f6ead1f6",
+      "size": 1883
+    },
+    {
+      "name": "FROZEN_PROTOCOL.md",
+      "sha256": "a74e25be44cc0d03991e257af49c8b8d79bc58ddd5744d708fcbf18e71866333",
+      "size": 1360
+    },
+    {
+      "name": "README.md",
+      "sha256": "c53bbc63620fd8f9f4a83fb3558f35399f9789e904c53e4ac7d3ba2024f91342",
+      "size": 5213
+    },
+    {
+      "name": "index.html",
+      "sha256": "8bff6cadca74c99bee6aa7b695b3f3a417c0b2b62f1b5557bd209b85ae60a02c",
+      "size": 44758
+    },
+    {
+      "name": "index0.html",
+      "sha256": "8bff6cadca74c99bee6aa7b695b3f3a417c0b2b62f1b5557bd209b85ae60a02c",
+      "size": 44758
+    },
+    {
+      "name": "index1.html",
+      "sha256": "b5b7c49c0be5e1ecc08c12b0bfe6a8ab163afa4b1be601a7e66b3ab7403630d6",
+      "size": 45710
+    },
+    {
+      "name": "index10.html",
+      "sha256": "3066909acc9b9b29299ecf0ac43220563cc10faa8e61b0eec63648116bfe4778",
+      "size": 45870
+    },
+    {
+      "name": "index11.html",
+      "sha256": "2577a32570ad51524c6ae9c04d5e84954aae2a6fa20f457abb8944bb0755c178",
+      "size": 45874
+    },
+    {
+      "name": "index12.html",
+      "sha256": "c90a58f0b4c13d4374014a81c7f641c1a142fdbe257eb6f2188eb36557211ed9",
+      "size": 45877
+    },
+    {
+      "name": "index13.html",
+      "sha256": "ce5fec6f14349a623916051253adec8ec88077dee872111df6dba8f587dae5aa",
+      "size": 45880
+    },
+    {
+      "name": "index2.html",
+      "sha256": "ab8ae29148849804521045c3c4490e2cb8830152d476c49ddb66e3dfeb3da8ba",
+      "size": 45710
+    },
+    {
+      "name": "index3.html",
+      "sha256": "30f8d3909e49c3b65b1ea6f37f7f2260c24c7f301140e201e4d15305d0477147",
+      "size": 45710
+    },
+    {
+      "name": "index4.html",
+      "sha256": "6773bf754af855df247648a3fc8eba3874971b52e5c7eedf39c07d591ceb4f9d",
+      "size": 45710
+    },
+    {
+      "name": "index5.html",
+      "sha256": "446bfce17506c25520927b4716fd8f5fef56ed72d664b895da958fe00330cb02",
+      "size": 45853
+    },
+    {
+      "name": "index6.html",
+      "sha256": "73ebe670233726d539ed52c56a4020c1e480e84e404efd5572a59a5caddbe19b",
+      "size": 45856
+    },
+    {
+      "name": "index7.html",
+      "sha256": "0ad03923a06eb06d44a64b9a4835bf1ce83e42969ab0374698081b7cd41a0927",
+      "size": 45859
+    },
+    {
+      "name": "index8.html",
+      "sha256": "a4c28c8f1e953d3112ce830a90dfa2adf5a3bd650359998a3dcc79072f4af71a",
+      "size": 45862
+    },
+    {
+      "name": "index9.html",
+      "sha256": "7da2808ea16a21f8d93350602436d8333141e9a9f21d30b8439e1390a03a791e",
+      "size": 45866
+    },
+    {
+      "name": "results.json",
+      "sha256": "802f918e0521ad1d0fc69654218df25a7ea07b8a672b6e937678b55db1b6d4f8",
+      "size": 17754
+    },
+    {
+      "name": "sources.tsv",
+      "sha256": "25429a756fd2d4f181d51a2a8cc8cf86e6e038fd4e76bc58a507554561bfbb3d",
+      "size": 3270
+    },
+    {
+      "name": "study.py",
+      "sha256": "a2c3b94dc6418f9e4d6bd6d5a9838093058a7fe7af4ac1791c51c9158b05185f",
+      "size": 4746
+    }
+  ]
+}

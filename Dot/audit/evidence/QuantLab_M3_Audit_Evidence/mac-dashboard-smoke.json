@@ -1,0 +1,25 @@
+[
+  {
+    "command": "status",
+    "returncode": 0,
+    "stdout": "QuantLab 1.5.0 in /Users/owner/Desktop/QuantLab-audit-20261226/mac-dashboard-smoke\n0 hypotheses, 0 experiments, 0 runs, 0 datasets, 0 reviews\nHistory intact: yes\nPython 3.14.6, Darwin arm64, code 424d755cc3a7\n",
+    "stderr": ""
+  },
+  {
+    "command": "verify",
+    "returncode": 0,
+    "stdout": "Sealed audit: metadata only; no market values or report performance fields loaded.\nEvent chain and registry: valid; 0/0 snapshot files present.\n",
+    "stderr": ""
+  },
+  {
+    "command": "dashboard --offline --no-browser --port 0",
+    "started": true,
+    "loopback_only": true,
+    "http_status": 200,
+    "body_bytes": 12358
+  },
+  {
+    "dashboard_exit_code": 0,
+    "shutdown": "Stopped.\n"
+  }
+]

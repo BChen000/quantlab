@@ -1,0 +1,41 @@
+name: Paper test
+on:
+  schedule:
+    - cron: '30 18 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paper
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python3 paper/gp_paper.py --plan
+      - name: Save the plan
+        run: |
+          git config user.name "paper-test"
+          git config user.email "paper-test@users.noreply.github.com"
+          git add paper
+          git diff --cached --quiet || git commit -m "Paper test plan"
+          git pull --rebase
+          git push
+      - name: Send paper orders
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python3 paper/gp_paper.py --send
+      - name: Save the result
+        if: always()
+        run: |
+          git add paper
+          git diff --cached --quiet || git commit -m "Paper test update"
+          git pull --rebase
+          git push

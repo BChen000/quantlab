@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/test_audit_minute_exposure.py::test_partial_fill_minute_start_weights_and_residual_inventory PASSED [ 20%]
+tests/test_audit_minute_exposure.py::test_inventory_gap_and_opening_weight_gross_return PASSED [ 40%]
+tests/test_audit_minute_exposure.py::test_session_book_replays_actual_amounts_not_final_quantity PASSED [ 60%]
+tests/test_audit_minute_exposure.py::test_comparator_rebuilds_own_costs_and_matches_realized_weight PASSED [ 80%]
+tests/test_audit_minute_exposure.py::test_shift_denominators_use_completed_positions_and_preserve_attempts PASSED [100%]
+
+============================== 5 passed in 0.14s ===============================

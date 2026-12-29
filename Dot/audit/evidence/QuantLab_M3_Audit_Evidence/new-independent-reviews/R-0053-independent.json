@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "reviewer": "dot-codex-audit",
+  "run_id": "R-0053",
+  "result_sha256": "379c490cc0fc5af25c17c01cdc5ee4fc7d182af3a7f38496e2e249515e6c9f1d",
+  "verdict": "approve",
+  "reproduced": true,
+  "reproduction_method": "R-0053-independent-panel.log, R-0053-independent-regression.json, R-0053-reproduce.log",
+  "summary": "Correction successor to R-0048. Calculation approval only. Independent industry-panel check, separately reconstructed aligned excess returns, and exact result replay. 760 wealth levels (759 return intervals); equal matched and buy-and-hold series, alpha t and p undefined. Reference-only; no trading conclusion.",
+  "findings": []
+}

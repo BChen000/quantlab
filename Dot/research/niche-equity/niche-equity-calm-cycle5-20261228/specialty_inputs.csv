@@ -1,0 +1,17 @@
+observation,lag_blended,lag_specialty,last_reported_date,last_current_special_share,last_prior_special_share,eligibility
+2019-02,1.545,1.933,2019-01-04,.235,.226,eligible_excludes_copack
+2019-05,1.694,1.941,2019-04-01,.247,.243,eligible_excludes_copack
+2019-08,1.307,1.890,2019-07-22,.233,.255,eligible_excludes_copack
+2019-11,1.311,1.958,2019-09-30,.222,.238,eligible_excludes_copack
+2020-02,1.373,1.954,2020-01-06,.223,.235,eligible_excludes_copack
+2020-05,1.062,1.917,2020-03-30,.230,.247,eligible_excludes_copack
+2020-08,0.915,1.863,2020-07-20,.244,.245,excluded_latest_share_definition_transition
+2020-11,1.160,1.878,2020-09-28,.260,.234,excluded_lag_excludes_copack_vs_current_includes
+2021-02,1.236,1.887,2021-01-05,.264,.235,excluded_lag_excludes_copack_vs_current_includes
+2021-05,1.575,1.934,2021-03-29,.274,.243,excluded_lag_specialty_price_asterisk_ambiguous
+2021-08,1.078,1.880,2021-07-19,.274,.244,eligible_includes_copack
+2021-11,1.227,1.854,2021-09-28,.289,.260,eligible_includes_copack
+2022-02,1.246,1.895,2021-12-28,.303,.264,eligible_includes_copack
+2022-05,1.324,1.885,2022-03-29,.331,.274,eligible_includes_copack
+2022-08,1.238,1.851,2022-07-19,.340,.274,eligible_includes_copack
+2022-11,1.373,1.862,2022-09-27,.347,.278,excluded_sales_definition_transition

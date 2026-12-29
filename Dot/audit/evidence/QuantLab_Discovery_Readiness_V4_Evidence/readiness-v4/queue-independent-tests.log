@@ -1,0 +1,27 @@
+test_admission_requires_unconsumed_token_review_signature_and_scope (__main__.DiscoveryTests.test_admission_requires_unconsumed_token_review_signature_and_scope) ... ok
+test_authorization_forged_tampered_expired_and_policy_mismatch (__main__.DiscoveryTests.test_authorization_forged_tampered_expired_and_policy_mismatch) ... ok
+test_default_paused_does_not_read_any_candidate_bytes (__main__.DiscoveryTests.test_default_paused_does_not_read_any_candidate_bytes) ... ok
+test_distinct_native_volume_mechanism_after_calendar_candidate (__main__.DiscoveryTests.test_distinct_native_volume_mechanism_after_calendar_candidate) ... ok
+test_distinct_source_same_family_ticker_variant_and_source_alias (__main__.DiscoveryTests.test_distinct_source_same_family_ticker_variant_and_source_alias) ... ok
+test_evidence_blob_numeric_return_and_path_injection_not_persisted (__main__.DiscoveryTests.test_evidence_blob_numeric_return_and_path_injection_not_persisted) ... ok
+test_exact_metadata_registry_ids (__main__.DiscoveryTests.test_exact_metadata_registry_ids) ... ok
+test_executable_entrypoint_fixture_roundtrip_and_production_readonly_status (__main__.DiscoveryTests.test_executable_entrypoint_fixture_roundtrip_and_production_readonly_status) ... ok
+test_expired_activation_refuses_before_input (__main__.DiscoveryTests.test_expired_activation_refuses_before_input) ... ok
+test_external_pin_detects_tail_removal_and_partial_corruption (__main__.DiscoveryTests.test_external_pin_detects_tail_removal_and_partial_corruption) ... ok
+test_filesystem_symlink_extra_state_and_hardlink_refused (__main__.DiscoveryTests.test_filesystem_symlink_extra_state_and_hardlink_refused) ... ok
+test_full_signed_roundtrip_append_and_canonical_schema (__main__.DiscoveryTests.test_full_signed_roundtrip_append_and_canonical_schema) ... ok
+test_historical_duplicate_and_alias_overlap (__main__.DiscoveryTests.test_historical_duplicate_and_alias_overlap) ... ok
+test_malformed_duplicate_nan_fraction_unicode_and_size_are_digest_only (__main__.DiscoveryTests.test_malformed_duplicate_nan_fraction_unicode_and_size_are_digest_only) ... ok
+test_old_screen_token_expires_and_cannot_cross_activation (__main__.DiscoveryTests.test_old_screen_token_expires_and_cannot_cross_activation) ... ok
+test_pause_replay_and_nonce_reuse (__main__.DiscoveryTests.test_pause_replay_and_nonce_reuse) ... ok
+test_protected_underlying_indirect_benchmarks_granularity_unknown (__main__.DiscoveryTests.test_protected_underlying_indirect_benchmarks_granularity_unknown) ... ok
+test_registry_schema_and_scope_tamper_refused (__main__.DiscoveryTests.test_registry_schema_and_scope_tamper_refused) ... ok
+test_rehashed_tamper_still_fails_signature (__main__.DiscoveryTests.test_rehashed_tamper_still_fails_signature) ... ok
+test_signature_test_key_cannot_self_authorize_production_anchor_fixture (__main__.DiscoveryTests.test_signature_test_key_cannot_self_authorize_production_anchor_fixture) ... ok
+test_source_proof_forged_expired_wrong_nonce (__main__.DiscoveryTests.test_source_proof_forged_expired_wrong_nonce) ... ok
+test_source_url_path_redirect_and_performance_slug_attacks (__main__.DiscoveryTests.test_source_url_path_redirect_and_performance_slug_attacks) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 3.756s
+
+OK

@@ -1,0 +1,14 @@
+import zipfile, glob, polars as pl, datetime as dt, re
+S='/home/claude/sec/'; P=[]; Q=[]
+W='(?i)private placement|privately|placement|offering|underwrit|subscription|subscrib|purchase agreement|directed share|rights offer|convers|convert|merger|reinvest|from the issuer|from the company|from issuer|by the issuer|by the company|initial public|\\bIPO\\b|PIPE\\b'
+for f in sorted(glob.glob(S+'ins0609/*.zip'))+sorted(glob.glob(S+'ins/*.zip')):
+    q=zipfile.ZipFile(f); N={x.upper().split('/')[-1]:x for x in q.namelist()}
+    rd=lambda k,c:pl.read_csv(q.read(N[k]),separator='\t',quote_char=None,infer_schema_length=0,columns=c,truncate_ragged_lines=True,encoding='utf8-lossy')
+    t=rd('NONDERIV_TRANS.TSV',['ACCESSION_NUMBER','SECURITY_TITLE','TRANS_DATE','TRANS_CODE','TRANS_ACQUIRED_DISP_CD','TRANS_SHARES','TRANS_PRICEPERSHARE','DIRECT_INDIRECT_OWNERSHIP']).filter((pl.col('TRANS_CODE')=='P')&(pl.col('TRANS_ACQUIRED_DISP_CD')=='A')).with_columns(pl.col('TRANS_SHARES').cast(pl.Float64,strict=False).alias('s'),pl.col('TRANS_PRICEPERSHARE').cast(pl.Float64,strict=False).alias('p')).filter((pl.col('s')>0)&(pl.col('p')>0)&~pl.col('SECURITY_TITLE').fill_null('').str.contains('(?i)pref|warrant|note|debent|unit|bond|right'))
+    s=rd('SUBMISSION.TSV',['ACCESSION_NUMBER','FILING_DATE','DOCUMENT_TYPE','ISSUERCIK','ISSUERTRADINGSYMBOL']).filter(pl.col('DOCUMENT_TYPE')=='4')
+    o=rd('REPORTINGOWNER.TSV',['ACCESSION_NUMBER','RPTOWNERCIK','RPTOWNER_RELATIONSHIP','RPTOWNER_TITLE']).with_columns(pl.col('RPTOWNER_RELATIONSHIP').fill_null('')).filter(pl.col('RPTOWNER_RELATIONSHIP').str.contains('(?i)director|officer')).group_by('ACCESSION_NUMBER',maintain_order=True).agg(pl.col('RPTOWNERCIK').first(),pl.col('RPTOWNER_RELATIONSHIP').first(),pl.col('RPTOWNER_TITLE').first())
+    a=t.join(s,on='ACCESSION_NUMBER').join(o,on='ACCESSION_NUMBER')
+    fn=rd('FOOTNOTES.TSV',['ACCESSION_NUMBER','FOOTNOTE_TXT']).join(a.select('ACCESSION_NUMBER').unique(),on='ACCESSION_NUMBER',how='semi').group_by('ACCESSION_NUMBER',maintain_order=True).agg(pl.col('FOOTNOTE_TXT').str.join(' | ').alias('fn'))
+    a=a.join(fn,on='ACCESSION_NUMBER',how='left').with_columns(pl.col('fn').fill_null('').str.contains(W).alias('foot'),pl.col('TRANS_DATE').str.to_date('%d-%b-%Y',strict=False).alias('td'),pl.col('FILING_DATE').str.to_date('%d-%b-%Y',strict=False).alias('fd'),pl.col('ISSUERCIK').cast(pl.Int64).alias('cik'))
+    P.append(a.select(pl.col('ACCESSION_NUMBER').alias('acc'),'cik',pl.col('ISSUERTRADINGSYMBOL').alias('sym'),'fd','td','s','p','foot',pl.col('fn').str.slice(0,400),pl.col('RPTOWNERCIK').cast(pl.Int64,strict=False).cast(pl.String).alias('own'),pl.col('RPTOWNER_RELATIONSHIP').alias('rel'),pl.col('RPTOWNER_TITLE').alias('title')))
+x=pl.concat(P); x.write_parquet(S+'buys.parquet'); print(x.height,x['fd'].min(),x['fd'].max(),x['foot'].mean())

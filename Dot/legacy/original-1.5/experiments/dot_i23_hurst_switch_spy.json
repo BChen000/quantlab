@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "name": "DOT-I2.3: Hurst switch between trend and reversal, SPY 1998 to 2021",
+  "hypothesis": "H-0016",
+  "stage": "exploratory",
+  "strategy": {
+    "key": "persistence_switch",
+    "params": {
+      "filter": "hurst",
+      "window_days": 256,
+      "horizon_months": 1
+    }
+  },
+  "data": {
+    "market": "us_equities",
+    "asset": {
+      "provider": "lean",
+      "symbol": "SPY"
+    },
+    "cash": {
+      "provider": "french_pinned",
+      "symbol": "US"
+    }
+  },
+  "window": {
+    "start": null,
+    "end": null
+  },
+  "execution": {
+    "fill": "next_open",
+    "half_spread_bps": 2,
+    "slippage_bps": 3,
+    "initial_capital": 100000
+  },
+  "liquidity": {
+    "fee_tiers": [
+      [
+        0,
+        0
+      ]
+    ],
+    "half_spread_bps": 5,
+    "impact_coefficient": 0.9,
+    "max_participation": 0.01,
+    "latency_bars": 0,
+    "max_wait_bars": 1,
+    "trailing_days": 30,
+    "fill_price": "open",
+    "idle_cash": "bills",
+    "capital_mode": "compounding"
+  },
+  "inference": {
+    "primary_metric": "sharpe_difference_vs_first_rival",
+    "alpha": 0.05,
+    "reps": 10000,
+    "seed": 20261226,
+    "minimum_block_months": 6
+  },
+  "rivals": [
+    {
+      "name": "Same switch with autocorrelation",
+      "key": "persistence_switch",
+      "params": {
+        "filter": "autocorrelation",
+        "window_days": 256,
+        "horizon_months": 1
+      }
+    },
+    {
+      "name": "Always follow the last month",
+      "key": "persistence_switch",
+      "params": {
+        "filter": "always_momentum",
+        "window_days": 256,
+        "horizon_months": 1
+      }
+    },
+    {
+      "name": "Always bet against the last month",
+      "key": "persistence_switch",
+      "params": {
+        "filter": "always_reversal",
+        "window_days": 256,
+        "horizon_months": 1
+      }
+    }
+  ],
+  "capacity": [
+    100000,
+    1000000,
+    10000000,
+    100000000,
+    1000000000
+  ],
+  "sensitivity": {
+    "rule_params": {
+      "window_days": [
+        128,
+        256,
+        512
+      ]
+    },
+    "liquidity": {
+      "impact_coefficient": [
+        0,
+        0.9,
+        1.8
+      ],
+      "half_spread_bps": [
+        0,
+        1,
+        5,
+        10
+      ],
+      "idle_cash": [
+        "none",
+        "bills"
+      ]
+    },
+    "blocks_months": [
+      1,
+      3,
+      6,
+      12,
+      24
+    ],
+    "split_dates": [
+      "2006-04-30",
+      "2009-12-31"
+    ]
+  },
+  "notes": [
+    "At each month end the Hurst exponent of the last 256 daily returns is estimated. Above 0.5 the rule follows the last month: invested after a rising month, in cash after a falling one. Below 0.5 it does the opposite.",
+    "The main test compares it with the same switch driven by the first autocorrelation of the same 256 returns, corrected for its bias in short samples. That is the baseline the idea names.",
+    "The estimator is the rescaled range on blocks of 8, 16, 32, 64 and 128 days, minus its expected value for pure chance (Anis and Lloyd, 1976). On random numbers it averages 0.50 with a wide spread, so on a market without memory the switch is close to a coin toss.",
+    "The idea asks for equal exposure. Both switches hold everything or nothing, their average exposure is shown, and the Sharpe ratio does not change with the size of a position.",
+    "The idea names no market, window or horizon. 256 days and one month were fixed before any return was seen. Windows of 128 and 512 days are reported and counted as variations. Neighbouring estimates share most of their data, which the block bootstrap on monthly returns allows for.",
+    "The idea speaks of minutes. Free minute history exists only for Bitcoin, so this is a daily version. Orders fill at the next open, at most 1% of the 30-day average volume.",
+    "The free SPY file runs from January 1998 to 31 March 2021. Prices after that were not looked at.",
+    "SPY and Bitcoin are two separate tests of one idea and both count in the correction for luck."
+  ]
+}

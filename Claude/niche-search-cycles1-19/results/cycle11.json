@@ -1,0 +1,404 @@
+{
+ "dropped": {
+  "stock deal": 30,
+  "not for all shares": 22,
+  "not common stock": 2
+ },
+ "skipped": {
+  "price at or above the offer": 123,
+  "no entry price": 41,
+  "already held": 3,
+  "too small, too cheap or price mismatch": 53
+ },
+ "trades": {
+  "n": 169,
+  "mean_net": 0.0005,
+  "t": 0.13,
+  "median_net": 0.0007,
+  "wins": 0.568,
+  "avg_days": 27.8,
+  "avg_cost": 0.0036,
+  "avg_discount": 0.0116,
+  "without_best1pct": -0.0026,
+  "still_listed_after_126": 8
+ },
+ "main": {
+  "alpha_year": -0.0003,
+  "t": -0.03,
+  "p": 0.50999,
+  "beta": 0.027,
+  "return_year": 0.0096,
+  "tbill_year": 0.0075,
+  "vol_year": 0.0341,
+  "sharpe": 0.08,
+  "worst_drop": -0.0773,
+  "basket_year": 0.093,
+  "basket_worst_drop": -0.4866,
+  "avg_invested": 0.177,
+  "avg_open": 1.8,
+  "max_open": 8
+ },
+ "2012-2017": {
+  "alpha_year": 0.0002,
+  "t": 0.03,
+  "p": 0.48904,
+  "beta": 0.019,
+  "return_year": 0.0055,
+  "tbill_year": 0.0026,
+  "vol_year": 0.0171,
+  "sharpe": 0.17,
+  "worst_drop": -0.0407,
+  "basket_year": 0.1498,
+  "basket_worst_drop": -0.2845,
+  "avg_invested": 0.171,
+  "avg_open": 1.7,
+  "max_open": 8
+ },
+ "2018-2022": {
+  "alpha_year": 0.0005,
+  "t": 0.02,
+  "p": 0.49075,
+  "beta": 0.03,
+  "return_year": 0.0141,
+  "tbill_year": 0.0129,
+  "vol_year": 0.0461,
+  "sharpe": 0.05,
+  "worst_drop": -0.0773,
+  "basket_year": 0.0335,
+  "basket_worst_drop": -0.4866,
+  "avg_invested": 0.183,
+  "avg_open": 1.8,
+  "max_open": 6
+ },
+ "without_best_1pct": {
+  "alpha_year": -0.0048,
+  "t": -0.48,
+  "p": 0.68312,
+  "beta": 0.024,
+  "return_year": 0.0047,
+  "tbill_year": 0.0075,
+  "vol_year": 0.0323,
+  "sharpe": -0.07,
+  "worst_drop": -0.0773,
+  "basket_year": 0.093,
+  "basket_worst_drop": -0.4866,
+  "avg_invested": 0.168,
+  "avg_open": 1.7,
+  "max_open": 8
+ },
+ "without_best_5pct": {
+  "alpha_year": -0.0074,
+  "t": -0.78,
+  "p": 0.78244,
+  "beta": 0.017,
+  "return_year": 0.0015,
+  "tbill_year": 0.0075,
+  "vol_year": 0.0298,
+  "sharpe": -0.19,
+  "worst_drop": -0.0679,
+  "basket_year": 0.093,
+  "basket_worst_drop": -0.4866,
+  "avg_invested": 0.154,
+  "avg_open": 1.5,
+  "max_open": 8
+ },
+ "one_day_late": {
+  "alpha_year": 0.0013,
+  "t": 0.12,
+  "p": 0.45324,
+  "beta": 0.026,
+  "return_year": 0.0109,
+  "tbill_year": 0.0075,
+  "vol_year": 0.0342,
+  "sharpe": 0.12,
+  "worst_drop": -0.078,
+  "basket_year": 0.093,
+  "basket_worst_drop": -0.4866,
+  "avg_invested": 0.167,
+  "avg_open": 1.7,
+  "max_open": 8,
+  "mean_net": 0.001,
+  "n": 170
+ },
+ "three_days_late": {
+  "alpha_year": 0.0069,
+  "t": 0.63,
+  "p": 0.26586,
+  "beta": 0.024,
+  "return_year": 0.0164,
+  "tbill_year": 0.0075,
+  "vol_year": 0.0352,
+  "sharpe": 0.27,
+  "worst_drop": -0.0772,
+  "basket_year": 0.093,
+  "basket_worst_drop": -0.4866,
+  "avg_invested": 0.151,
+  "avg_open": 1.5,
+  "max_open": 7,
+  "mean_net": 0.0041,
+  "n": 175
+ },
+ "double_cost": {
+  "alpha_year": -0.006,
+  "t": -0.57,
+  "p": 0.71573,
+  "beta": 0.028,
+  "return_year": 0.0038,
+  "tbill_year": 0.0075,
+  "vol_year": 0.0342,
+  "sharpe": -0.09,
+  "worst_drop": -0.0774,
+  "basket_year": 0.093,
+  "basket_worst_drop": -0.4866,
+  "avg_invested": 0.177,
+  "avg_open": 1.8,
+  "max_open": 8,
+  "mean_net": -0.0031,
+  "n": 169
+ },
+ "gap_under_1pct": {
+  "n": 138,
+  "mean_net": -0.0045,
+  "t": -1.29,
+  "median_net": -0.0001,
+  "wins": 0.486,
+  "avg_days": 23.4,
+  "avg_cost": 0.0039,
+  "avg_discount": 0.004,
+  "without_best1pct": -0.0048,
+  "still_listed_after_126": 2
+ },
+ "gap_1_to_5pct": {
+  "n": 27,
+  "mean_net": 0.0111,
+  "t": 1.33,
+  "median_net": 0.0115,
+  "wins": 0.963,
+  "avg_days": 35.3,
+  "avg_cost": 0.0021,
+  "avg_discount": 0.0212,
+  "without_best1pct": 0.0077,
+  "still_listed_after_126": 2
+ },
+ "gap_over_5pct": {
+  "n": 4
+ },
+ "volume_under_5M": {
+  "n": 74,
+  "mean_net": -0.011,
+  "t": -1.66,
+  "median_net": -0.0023,
+  "wins": 0.297,
+  "avg_days": 25.1,
+  "avg_cost": 0.0063,
+  "avg_discount": 0.005,
+  "without_best1pct": -0.0114,
+  "still_listed_after_126": 2
+ },
+ "volume_over_5M": {
+  "n": 95,
+  "mean_net": 0.0095,
+  "t": 2.08,
+  "median_net": 0.003,
+  "wins": 0.779,
+  "avg_days": 29.9,
+  "avg_cost": 0.0015,
+  "avg_discount": 0.0167,
+  "without_best1pct": 0.0064,
+  "still_listed_after_126": 6
+ },
+ "worst": [
+  [
+   "TXMD",
+   "2022-06-07",
+   -0.462,
+   10.0,
+   9.93,
+   5.4
+  ],
+  [
+   "CARB",
+   "2014-12-26",
+   -0.186,
+   15.0,
+   14.35,
+   11.78
+  ],
+  [
+   "SJW",
+   "2018-06-08",
+   -0.158,
+   68.25,
+   64.8,
+   54.21
+  ],
+  [
+   "ONCE",
+   "2019-03-08",
+   -0.114,
+   114.5,
+   113.79,
+   101.07
+  ],
+  [
+   "ROX",
+   "2019-09-12",
+   -0.017,
+   1.27,
+   1.27,
+   1.26
+  ],
+  [
+   "MAG",
+   "2015-08-07",
+   -0.017,
+   50.0,
+   49.95,
+   50.06
+  ],
+  [
+   "ICEL",
+   "2015-04-08",
+   -0.014,
+   16.5,
+   16.48,
+   16.55
+  ],
+  [
+   "ADEP",
+   "2015-09-25",
+   -0.012,
+   13.0,
+   12.95,
+   12.98
+  ],
+  [
+   "GFN",
+   "2021-04-27",
+   -0.012,
+   19.0,
+   18.97,
+   19.01
+  ],
+  [
+   "TBIO",
+   "2021-08-17",
+   -0.01,
+   38.0,
+   37.69,
+   37.36
+  ]
+ ],
+ "best": [
+  [
+   "SWX",
+   "2021-10-28",
+   0.303,
+   75.0,
+   68.75,
+   88.11
+  ],
+  [
+   "OSK",
+   "2012-10-18",
+   0.212,
+   32.5,
+   29.93,
+   36.3
+  ],
+  [
+   "JOSB",
+   "2014-01-07",
+   0.099,
+   57.5,
+   55.7,
+   61.24
+  ],
+  [
+   "SAVE",
+   "2022-05-17",
+   0.048,
+   33.0,
+   20.64,
+   21.64
+  ],
+  [
+   "AVXS",
+   "2018-04-19",
+   0.042,
+   218.0,
+   208.72,
+   217.94
+  ],
+  [
+   "CERN",
+   "2022-01-20",
+   0.04,
+   95.0,
+   91.49,
+   94.92
+  ],
+  [
+   "XLRN",
+   "2021-10-13",
+   0.035,
+   180.0,
+   172.59,
+   178.75
+  ],
+  [
+   "ARRY",
+   "2019-07-01",
+   0.034,
+   48.0,
+   46.24,
+   47.85
+  ]
+ ],
+ "by_year": {
+  "2012": [
+   10,
+   0.0218
+  ],
+  "2013": [
+   10,
+   0.0015
+  ],
+  "2014": [
+   21,
+   -0.0028
+  ],
+  "2015": [
+   22,
+   -0.001
+  ],
+  "2016": [
+   19,
+   -0.0
+  ],
+  "2017": [
+   13,
+   -0.0003
+  ],
+  "2018": [
+   15,
+   -0.0038
+  ],
+  "2019": [
+   11,
+   -0.0081
+  ],
+  "2020": [
+   18,
+   0.0037
+  ],
+  "2021": [
+   16,
+   0.0217
+  ],
+  "2022": [
+   14,
+   -0.0237
+  ]
+ }
+}

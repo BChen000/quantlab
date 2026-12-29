@@ -1,0 +1,42 @@
+{
+ "I1 open-market buys": {
+  "days": 2621,
+  "avg_held": 39.4,
+  "extra_per_63_days": 0.0053,
+  "alpha_per_63_days": 0.0031,
+  "beta": 1.07,
+  "t": 0.4
+ },
+ "I1 all code P": {
+  "days": 2623,
+  "avg_held": 48.7,
+  "extra_per_63_days": 0.0068,
+  "alpha_per_63_days": 0.0051,
+  "beta": 1.06,
+  "t": 0.73
+ },
+ "I1 open-market buys, 5 days late": {
+  "days": 2621,
+  "avg_held": 39.4,
+  "extra_per_63_days": -0.0063,
+  "alpha_per_63_days": -0.0086,
+  "beta": 1.08,
+  "t": -1.09
+ },
+ "Earnings surprise": {
+  "days": 2594,
+  "avg_held": 52.1,
+  "extra_per_63_days": 0.0242,
+  "alpha_per_63_days": 0.0234,
+  "beta": 1.03,
+  "t": 2.71
+ },
+ "Cash earners": {
+  "days": 2094,
+  "avg_held": 37.9,
+  "extra_per_63_days": 0.0103,
+  "alpha_per_63_days": 0.0131,
+  "beta": 0.93,
+  "t": 1.36
+ }
+}

@@ -1,0 +1,22 @@
+test_arrival_depth_no_touch (__main__.Cases.test_arrival_depth_no_touch) ... ok
+test_cancel_pre_entry_and_cross_race (__main__.Cases.test_cancel_pre_entry_and_cross_race) ... ok
+test_cancel_race_before_effective_and_tie (__main__.Cases.test_cancel_race_before_effective_and_tie) ... ok
+test_duplicate_trade (__main__.Cases.test_duplicate_trade) ... ok
+test_exchange_clock_entry_tie (__main__.Cases.test_exchange_clock_entry_tie) ... ok
+test_gap_and_snapshot_reset_no_cross (__main__.Cases.test_gap_and_snapshot_reset_no_cross) ... ok
+test_partial_timeout_exact_account (__main__.Cases.test_partial_timeout_exact_account) ... ok
+test_post_only_arrival_changed_bid (__main__.Cases.test_post_only_arrival_changed_bid) ... ok
+test_price_removed_and_stale (__main__.Cases.test_price_removed_and_stale) ... ok
+test_priority_increases_and_wrong_prints (__main__.Cases.test_priority_increases_and_wrong_prints) ... ok
+test_reserve_and_terminal (__main__.Cases.test_reserve_and_terminal) ... ok
+test_single_parent_and_response_mask (__main__.Cases.test_single_parent_and_response_mask) ... ok
+test_snapshot_during_cross (__main__.Cases.test_snapshot_during_cross) ... ok
+test_taker_shared_overlay (__main__.Cases.test_taker_shared_overlay) ... ok
+test_terminal_rejects_corrupted_aggregate (__main__.Cases.test_terminal_rejects_corrupted_aggregate) ... ok
+test_timeout_band (__main__.Cases.test_timeout_band) ... ok
+test_timeout_guard_trade_only (__main__.Cases.test_timeout_guard_trade_only) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.002s
+
+OK

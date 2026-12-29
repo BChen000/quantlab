@@ -1,0 +1,10 @@
+test_calendar_independent (__main__.ReadinessTests.test_calendar_independent) ... ok
+test_each_required_proof_fails_closed (__main__.ReadinessTests.test_each_required_proof_fails_closed) ... ok
+test_false_legacy_never_manipulated (__main__.ReadinessTests.test_false_legacy_never_manipulated) ... ok
+test_never_authorizes (__main__.ReadinessTests.test_never_authorizes) ... ok
+test_pass_even_spy_blocked (__main__.ReadinessTests.test_pass_even_spy_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

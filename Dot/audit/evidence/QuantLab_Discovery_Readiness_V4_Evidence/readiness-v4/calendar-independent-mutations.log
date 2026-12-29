@@ -1,0 +1,16 @@
+false UTC year-round winter offset CAUGHT exit=1
+allow same-day registration CAUGHT exit=1
+ignore earlier amended close clock CAUGHT exit=1
+accept late objective closure CAUGHT exit=1
+ignore entire affected pair before decision CAUGHT exit=1
+extend original allocation cutoff after move CAUGHT exit=1
+permit late annual certification CAUGHT exit=1
+accept partial annual coverage CAUGHT exit=1
+accept conflicting predecessor CAUGHT exit=1
+allow future publication evidence CAUGHT exit=1
+backdate allocation log past cutoff CAUGHT exit=1
+allow late core event CAUGHT exit=1
+accept duplicated event CAUGHT exit=1
+permit missing final evidence CAUGHT exit=1
+accept tampered state with valid head string CAUGHT exit=1
+ALL_PLANTED_DEFECTS_CAUGHT True count 15

@@ -1,0 +1,63 @@
+Filter active, no opens, sockets, process creation or exec permitted.
+3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+test_bad_p_cannot_hide_behind_max (test_audit_contracts.Contracts.test_bad_p_cannot_hide_behind_max) ... 
+  test_bad_p_cannot_hide_behind_max (test_audit_contracts.Contracts.test_bad_p_cannot_hide_behind_max) (p=nan) ... FAIL
+  test_bad_p_cannot_hide_behind_max (test_audit_contracts.Contracts.test_bad_p_cannot_hide_behind_max) (p=-0.5) ... FAIL
+test_exact_quote_atoms (test_audit_contracts.Contracts.test_exact_quote_atoms) ... ok
+test_integer_units_only (test_audit_contracts.Contracts.test_integer_units_only) ... 
+  test_integer_units_only (test_audit_contracts.Contracts.test_integer_units_only) (value=1.0) ... FAIL
+  test_integer_units_only (test_audit_contracts.Contracts.test_integer_units_only) (value=True) ... FAIL
+test_missing_qh_endpoint_cannot_pass (test_audit_contracts.Contracts.test_missing_qh_endpoint_cannot_pass) ... FAIL
+test_signed_flow (test_audit_contracts.Contracts.test_signed_flow) ... ok
+test_tie_event_before_arrival (test_audit_contracts.Contracts.test_tie_event_before_arrival) ... 
+  test_tie_event_before_arrival (test_audit_contracts.Contracts.test_tie_event_before_arrival) (advance_first=True) ... FAIL
+test_valid_endpoint_helper_controls (test_audit_contracts.Contracts.test_valid_endpoint_helper_controls) ... ok
+
+======================================================================
+FAIL: test_bad_p_cannot_hide_behind_max (test_audit_contracts.Contracts.test_bad_p_cannot_hide_behind_max) (p=nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_audit_contracts.py", line 73, in test_bad_p_cannot_hide_behind_max
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_bad_p_cannot_hide_behind_max (test_audit_contracts.Contracts.test_bad_p_cannot_hide_behind_max) (p=-0.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_audit_contracts.py", line 73, in test_bad_p_cannot_hide_behind_max
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_integer_units_only (test_audit_contracts.Contracts.test_integer_units_only) (value=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_audit_contracts.py", line 53, in test_integer_units_only
+AssertionError: (<class 'ValueError'>, <class 'TypeError'>) not raised
+
+======================================================================
+FAIL: test_integer_units_only (test_audit_contracts.Contracts.test_integer_units_only) (value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_audit_contracts.py", line 53, in test_integer_units_only
+AssertionError: (<class 'ValueError'>, <class 'TypeError'>) not raised
+
+======================================================================
+FAIL: test_missing_qh_endpoint_cannot_pass (test_audit_contracts.Contracts.test_missing_qh_endpoint_cannot_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_audit_contracts.py", line 67, in test_missing_qh_endpoint_cannot_pass
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_tie_event_before_arrival (test_audit_contracts.Contracts.test_tie_event_before_arrival) (advance_first=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_audit_contracts.py", line 37, in test_tie_event_before_arrival
+AssertionError: 10 != 0 : old ask filled in a supposedly valid run
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+FAILED (failures=6)
+
+Failed test methods ['test_bad_p_cannot_hide_behind_max', 'test_integer_units_only', 'test_missing_qh_endpoint_cannot_pass', 'test_tie_event_before_arrival']

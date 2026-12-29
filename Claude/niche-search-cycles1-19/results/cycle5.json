@@ -1,0 +1,233 @@
+{
+ "I1": {
+  "count": {
+   "events": 4538,
+   "no_ticker": 0,
+   "no_price": 374,
+   "not_tradable": 1988,
+   "used": 2176
+  },
+  "primary": {
+   "n": 2149,
+   "months": 175,
+   "mean_by_month": 0.0261,
+   "mean_event": 0.031,
+   "median_event": 0.0079,
+   "t_nw": 4.27,
+   "p_one": 1e-05,
+   "hit": 0.519,
+   "top_month_share": 0.077
+  },
+  "basket": {
+   "n": 2149,
+   "months": 175,
+   "mean_by_month": 0.023,
+   "mean_event": 0.0318,
+   "median_event": 0.0015,
+   "t_nw": 3.29,
+   "p_one": 0.00049,
+   "hit": 0.503,
+   "top_month_share": 0.119
+  },
+  "h1_2006_2014": {
+   "n": 901,
+   "months": 94,
+   "mean_by_month": 0.024,
+   "mean_event": 0.0375,
+   "median_event": 0.0107,
+   "t_nw": 3.08,
+   "p_one": 0.00105,
+   "hit": 0.528,
+   "top_month_share": 0.114
+  },
+  "h2_2015_2022": {
+   "n": 1248,
+   "months": 81,
+   "mean_by_month": 0.0285,
+   "mean_event": 0.0264,
+   "median_event": 0.0056,
+   "t_nw": 2.99,
+   "p_one": 0.0014,
+   "hit": 0.513,
+   "top_month_share": 0.152
+  },
+  "y2020_2022": {
+   "n": 592,
+   "months": 30,
+   "mean_by_month": 0.0212,
+   "mean_event": 0.0142,
+   "median_event": -0.0146,
+   "t_nw": 1.53,
+   "p_one": 0.06301,
+   "hit": 0.468,
+   "top_month_share": 0.247
+  },
+  "hold21": {
+   "n": 2176,
+   "months": 177,
+   "mean_by_month": 0.0179,
+   "mean_event": 0.0165,
+   "median_event": 0.0079,
+   "t_nw": 5.45,
+   "p_one": 0.0,
+   "hit": 0.539,
+   "top_month_share": 0.061
+  },
+  "hold126": {
+   "n": 2099,
+   "months": 172,
+   "mean_by_month": 0.0369,
+   "mean_event": 0.0442,
+   "median_event": 0.0092,
+   "t_nw": 3.21,
+   "p_one": 0.00067,
+   "hit": 0.519,
+   "top_month_share": 0.195
+  },
+  "raw63": {
+   "n": 2149,
+   "months": 175,
+   "mean_by_month": 0.0518,
+   "mean_event": 0.0803,
+   "median_event": 0.0376,
+   "t_nw": 3.53,
+   "p_one": 0.00021,
+   "hit": 0.591,
+   "top_month_share": 0.104
+  },
+  "by_year": {
+   "2006": -0.015,
+   "2007": 0.01,
+   "2008": 0.055,
+   "2009": 0.076,
+   "2010": 0.022,
+   "2011": 0.041,
+   "2012": 0.045,
+   "2013": 0.03,
+   "2014": 0.043,
+   "2015": 0.043,
+   "2016": 0.05,
+   "2017": 0.041,
+   "2018": 0.044,
+   "2019": 0.013,
+   "2020": -0.006,
+   "2021": 0.018,
+   "2022": 0.04
+  }
+ },
+ "I2": {
+  "count": {
+   "events": 2672,
+   "no_ticker": 0,
+   "no_price": 236,
+   "not_tradable": 1334,
+   "used": 1102
+  },
+  "primary": {
+   "n": 1085,
+   "months": 138,
+   "mean_by_month": 0.0245,
+   "mean_event": 0.0192,
+   "median_event": 0.0032,
+   "t_nw": 2.45,
+   "p_one": 0.00706,
+   "hit": 0.52,
+   "top_month_share": 0.169
+  },
+  "basket": {
+   "n": 1085,
+   "months": 138,
+   "mean_by_month": 0.0234,
+   "mean_event": 0.0196,
+   "median_event": 0.0014,
+   "t_nw": 2.02,
+   "p_one": 0.02193,
+   "hit": 0.504,
+   "top_month_share": 0.277
+  },
+  "h1_2006_2014": {
+   "n": 378,
+   "months": 65,
+   "mean_by_month": 0.0399,
+   "mean_event": 0.0444,
+   "median_event": 0.0084,
+   "t_nw": 2.48,
+   "p_one": 0.00654,
+   "hit": 0.529,
+   "top_month_share": 0.22
+  },
+  "h2_2015_2022": {
+   "n": 707,
+   "months": 73,
+   "mean_by_month": 0.0108,
+   "mean_event": 0.0057,
+   "median_event": 0.002,
+   "t_nw": 0.97,
+   "p_one": 0.16697,
+   "hit": 0.515,
+   "top_month_share": 0.454
+  },
+  "y2020_2022": {
+   "n": 314,
+   "months": 28,
+   "mean_by_month": 0.0036,
+   "mean_event": -0.006,
+   "median_event": 0.0005,
+   "t_nw": 0.18,
+   "p_one": 0.42773,
+   "hit": 0.503,
+   "top_month_share": 3.514
+  },
+  "hold21": {
+   "n": 1102,
+   "months": 140,
+   "mean_by_month": 0.0216,
+   "mean_event": 0.0182,
+   "median_event": 0.0112,
+   "t_nw": 4.05,
+   "p_one": 3e-05,
+   "hit": 0.552,
+   "top_month_share": 0.11
+  },
+  "hold126": {
+   "n": 1059,
+   "months": 135,
+   "mean_by_month": 0.0322,
+   "mean_event": 0.0202,
+   "median_event": 0.0024,
+   "t_nw": 1.99,
+   "p_one": 0.02349,
+   "hit": 0.502,
+   "top_month_share": 0.14
+  },
+  "raw63": {
+   "n": 1085,
+   "months": 138,
+   "mean_by_month": 0.0505,
+   "mean_event": 0.0477,
+   "median_event": 0.0258,
+   "t_nw": 2.86,
+   "p_one": 0.00211,
+   "hit": 0.551,
+   "top_month_share": 0.194
+  },
+  "by_year": {
+   "2007": 0.002,
+   "2008": 0.043,
+   "2009": 0.137,
+   "2010": 0.126,
+   "2011": 0.016,
+   "2012": 0.044,
+   "2013": 0.026,
+   "2014": 0.03,
+   "2015": 0.004,
+   "2016": 0.008,
+   "2017": 0.01,
+   "2018": 0.029,
+   "2019": 0.018,
+   "2020": -0.031,
+   "2021": -0.011,
+   "2022": 0.025
+  }
+ }
+}

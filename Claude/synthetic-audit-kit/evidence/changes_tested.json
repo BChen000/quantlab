@@ -1,0 +1,120 @@
+{
+  "mutations.py": [
+    [
+      "invert Coinbase side",
+      "{\"buy\":-1,\"sell\":1} if venue==\"coinbase\"",
+      "{\"buy\":1,\"sell\":-1} if venue==\"coinbase\"",
+      "test_sides_and_zero"
+    ],
+    [
+      "ignore sequence gap",
+      "e.prev!=self.seq or e.seq!=self.seq+1 or not self.valid",
+      "not self.valid",
+      "test_book_sequence_and_recovery"
+    ],
+    [
+      "refresh stale exchange event at receipt",
+      "self.last_book=e.exchange_ns-e.uncertainty_ns",
+      "self.last_book=self.now",
+      "test_late_exchange_book_not_fresh_at_receipt"
+    ],
+    [
+      "consume same liquidity twice",
+      "book[p]-=q",
+      "book[p]-=0",
+      "test_depth_disappears_and_shared_liquidity"
+    ],
+    [
+      "omit fees",
+      "return (notional*self.instrument.fee_ppm+999999)//1000000",
+      "return 0",
+      "test_self_financing_exact_reference"
+    ],
+    [
+      "premature order",
+      "self.now+self.latency)",
+      "self.now+1)",
+      "test_stale_and_latency"
+    ],
+    [
+      "allow passive touched order",
+      "elif kind!=\"market\":",
+      "elif False:",
+      "test_passive_cancel_response"
+    ],
+    [
+      "hide terminal residual",
+      "\"residual_lots\":self.held",
+      "\"residual_lots\":0",
+      "test_residual_terminal"
+    ],
+    [
+      "permit overdraw",
+      "if n+self._fee(n)<=self.cash:lo=m",
+      "if n<=self.cash+100000:lo=m",
+      "test_cash_insufficient_and_no_short"
+    ],
+    [
+      "allow incomplete post-gap flow window",
+      "if self.coverage_start is None or self.now-window_ns<self.coverage_start:",
+      "if False:",
+      "test_gap_resets_feature_coverage"
+    ],
+    [
+      "fill quote after trade without book update",
+      "return self.valid and not self.needs_book_update and",
+      "return self.valid and",
+      "test_trade_without_book_delta_blocks_arrival"
+    ],
+    [
+      "remove decision price band",
+      "if (o.side==\"buy\" and p*10_000>o.decision_price_ticks*(10_000+o.band_bps)) or (o.side==\"sell\" and p*10_000<o.decision_price_ticks*(10_000-o.band_bps)):",
+      "if False:",
+      "test_decision_band_and_level_cap"
+    ],
+    [
+      "ignore displayed-level cap",
+      "cap=q*self.level_ppm//1_000_000",
+      "cap=q",
+      "test_decision_band_and_level_cap"
+    ],
+    [
+      "unobserved account response",
+      "if any(o.response_ns is not None and o.response_ns>self.now for o in self.orders):",
+      "if False:",
+      "test_passive_cancel_response"
+    ]
+  ],
+  "synthetic_statistical_mutations.py": [
+    [
+      "permit split-crossing end",
+      "span.end<hi",
+      "span.end<=hi"
+    ],
+    [
+      "ignore Holm adjustment",
+      "(m-rank)*p",
+      "p"
+    ],
+    [
+      "drop missing-schedule guard",
+      "if set(out)!=ids:raise ValueError(\"missing scheduled attempt\")",
+      "if False:raise ValueError(\"missing scheduled attempt\")"
+    ],
+    [
+      "allow missing-net on unfilled",
+      "state in (\"cash\",\"miss\") and net!=0",
+      "False"
+    ],
+    [
+      "allow failed net endpoint",
+      "all(x is not None and x[\"lower\"]>margin for x,margin in endpoints)",
+      "any(x is not None and x[\"lower\"]>margin for x,margin in endpoints)"
+    ],
+    [
+      "ignore family count",
+      "if len(families)!=expected:raise ValueError(\"family count changed\")",
+      "if False:raise ValueError(\"family count changed\")"
+    ]
+  ]
+}

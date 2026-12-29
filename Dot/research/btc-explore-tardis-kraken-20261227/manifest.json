@@ -1,0 +1,113 @@
+{
+  "brokers_or_live_trades": false,
+  "dataset_id": "EXP-KRAKEN-XBTUSD-TARDIS-2024-M01-FIRST-01",
+  "file_count": 25,
+  "files": {
+    "README.md": {
+      "bytes": 3966,
+      "sha256": "00a8442e6ec3d9c4ffc75848596ae50c8bf22c661228a3898092e805a8cb0407"
+    },
+    "acquire.py": {
+      "bytes": 2374,
+      "sha256": "ced81a286ef8d125024d55de65e6a4ef34dceab8399ce7062c34f1e476b7982a"
+    },
+    "acquisition.jsonl": {
+      "bytes": 3551,
+      "sha256": "62ffff02b45042729eee35b5db8cc223db4f744cd9a353c4e86f21558f4e7022"
+    },
+    "aggregates.json": {
+      "bytes": 4451,
+      "sha256": "6ca96815520f0dd2dca45e829b3c80764222a379a33105069870e9e81db33206"
+    },
+    "analysis.py": {
+      "bytes": 5377,
+      "sha256": "e872acab8d363e2be1d47aca35a504116828dbf0c714724b980bdeb736ef051a"
+    },
+    "data/2024-01-01.csv.gz": {
+      "bytes": 248570,
+      "sha256": "e3b87b34031e2bd1a7685cc4f0699373caddfe425c40bb3df07bfc9b127bb547"
+    },
+    "data/2024-02-01.csv.gz": {
+      "bytes": 249487,
+      "sha256": "3eac32a99169b203be449c2e32b33b501d0631d4e17a2e1628b8a0f8b7471a6b"
+    },
+    "data/2024-03-01.csv.gz": {
+      "bytes": 455117,
+      "sha256": "7cdd459dd47d5f81f495aa0da63e275f29bad7f1ed44fd2dc5c077d1a0adfcbb"
+    },
+    "data/2024-04-01.csv.gz": {
+      "bytes": 377245,
+      "sha256": "4cef8b22fda2fc68550743b3a102342741fc6cf866008576fbeaa82c093322da"
+    },
+    "data/2024-05-01.csv.gz": {
+      "bytes": 702462,
+      "sha256": "8b43076b4c5d7a345cd9681c5c3c58f6789248b100089abff1afd9579b577b7f"
+    },
+    "data/2024-06-01.csv.gz": {
+      "bytes": 134370,
+      "sha256": "50f2e3bf5c1217da5d55ea0a2eeb2b825e3210a764ab173d0b3f159aeda3c44a"
+    },
+    "data/2024-07-01.csv.gz": {
+      "bytes": 266636,
+      "sha256": "18b94c40a21976ca54df8e08f1aec8c0bd1cb07c04b24c5ded7608f0773cc4dd"
+    },
+    "data/2024-08-01.csv.gz": {
+      "bytes": 485427,
+      "sha256": "3b8ae28f27754f3da9f01bee08e35f055d013a384fa70bd078ada73e7ba8bd3c"
+    },
+    "data/2024-09-01.csv.gz": {
+      "bytes": 297718,
+      "sha256": "71f6b70f075bf2db3b46816f8804a8197714a3b46ce35ac46dba9eb87641a150"
+    },
+    "data/2024-10-01.csv.gz": {
+      "bytes": 407451,
+      "sha256": "a92793e18750f0c60a600da82994e2254db896c591bf48a9cf33fe7bc2b5ac82"
+    },
+    "data/2024-11-01.csv.gz": {
+      "bytes": 446883,
+      "sha256": "2d112c97145bad81ee0d75d05c00eb4bfe0d1f53e56dec5cc390d7b42c92e8fb"
+    },
+    "data/2024-12-01.csv.gz": {
+      "bytes": 277453,
+      "sha256": "17053b188996db329269ba82d701a80b04493f23fdc2dc88f368d394a9967799"
+    },
+    "fence.sb": {
+      "bytes": 720,
+      "sha256": "02b9cc8e693e35394cc6ef3e37c926a6e63aa2116526ef8c40f5a1c995347977"
+    },
+    "independent.log": {
+      "bytes": 338,
+      "sha256": "2e08760d1adac3b7c6166770b5df824f8c3ddd6e6cc8d83d2c423f47aab802ff"
+    },
+    "independent_check.py": {
+      "bytes": 1730,
+      "sha256": "cc46678d69febf151b7564b529a43616bf4a079ffe635a6a9669eca2f2649fb7"
+    },
+    "paired_status.json": {
+      "bytes": 449,
+      "sha256": "134ffa42a0c55b4a363ffa2378bafafe03ddd6191e797c8e44df0ea7b73f6afa"
+    },
+    "protocol.sha256": {
+      "bytes": 79,
+      "sha256": "694f649c69087a9d3430f09cf078384eba1556c7e5fb8070914880ceee1525f7"
+    },
+    "protocol.txt": {
+      "bytes": 3200,
+      "sha256": "fb063945845cc46d69e69f3c1e195466d3ac0f8697bdeade8f2358bbac9aca04"
+    },
+    "redirect-addendum.txt": {
+      "bytes": 474,
+      "sha256": "39ab64ffa88d868cf0ce2c5ded1291137c20de0c0e6d3e4d0539fffb484f7550"
+    },
+    "supplemental.py": {
+      "bytes": 554,
+      "sha256": "c5f62337728a5784518376d438d44107efef2f01241102f45bf24af4007a86b8"
+    }
+  },
+  "holdout_access": false,
+  "old_quarantines_preserved": 25,
+  "owner_authorized_exploration": true,
+  "sample_days": 12,
+  "seen_exploratory": true,
+  "trade_rows": 370291
+}

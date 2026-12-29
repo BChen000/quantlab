@@ -1,0 +1,172 @@
+{
+  "archive_bytes": 82699697,
+  "archive_sha256": "0295dd43f754f651e480242f828c1e7469cb6c6a1af0bbb9ef0821ec21cce5c5",
+  "archive_unsafe_paths": [],
+  "archive_crc_bad": null,
+  "archive_member_count": 547,
+  "original_absent_archive_paths": [],
+  "original_different_archive_paths": [],
+  "original_extra_paths": [],
+  "original_vs_working_immutable_identical": true,
+  "original_db_sha256": "ae9ad4d6b4db16914822859fe61be0d468a526e82859b48a6c6d10a595e4fe52",
+  "archive_db_sha256": "ae9ad4d6b4db16914822859fe61be0d468a526e82859b48a6c6d10a595e4fe52",
+  "working_db_sha256": "ae9ad4d6b4db16914822859fe61be0d468a526e82859b48a6c6d10a595e4fe52",
+  "ledger_integrity_problems": [],
+  "report_hash_errors": [
+    [
+      "R-0002",
+      "protected dates; not read"
+    ],
+    [
+      "R-0004",
+      "protected dates; not read"
+    ],
+    [
+      "R-0006",
+      "protected dates; not read"
+    ],
+    [
+      "R-0008",
+      "protected dates; not read"
+    ],
+    [
+      "R-0010",
+      "protected dates; not read"
+    ],
+    [
+      "R-0016",
+      "protected dates; not read"
+    ]
+  ],
+  "hypotheses": 39,
+  "intake_unique_ids": 38,
+  "intake_matches_ledger": true,
+  "source_count": 16,
+  "experiments": 27,
+  "runs": 52,
+  "coverage": {
+    "executable": 12,
+    "deferred": 24,
+    "covered as variant of DOT-Y2.1": 1,
+    "reference-only": 2
+  },
+  "hypothesis_coverage": {
+    "H-0001": "executable",
+    "H-0002": "deferred",
+    "H-0003": "deferred",
+    "H-0004": "executable",
+    "H-0005": "covered as variant of DOT-Y2.1",
+    "H-0006": "executable",
+    "H-0007": "executable",
+    "H-0008": "executable",
+    "H-0009": "executable",
+    "H-0010": "executable",
+    "H-0011": "executable",
+    "H-0012": "deferred",
+    "H-0013": "deferred",
+    "H-0014": "executable",
+    "H-0015": "reference-only",
+    "H-0016": "executable",
+    "H-0017": "executable",
+    "H-0018": "deferred",
+    "H-0019": "deferred",
+    "H-0020": "deferred",
+    "H-0021": "deferred",
+    "H-0022": "deferred",
+    "H-0023": "reference-only",
+    "H-0024": "deferred",
+    "H-0025": "executable",
+    "H-0026": "deferred",
+    "H-0027": "deferred",
+    "H-0028": "deferred",
+    "H-0029": "deferred",
+    "H-0030": "deferred",
+    "H-0031": "deferred",
+    "H-0032": "deferred",
+    "H-0033": "deferred",
+    "H-0034": "deferred",
+    "H-0035": "deferred",
+    "H-0036": "deferred",
+    "H-0037": "deferred",
+    "H-0038": "deferred",
+    "H-0039": "deferred"
+  },
+  "run_track_counts": {
+    "executable": 28,
+    "reference": 24
+  },
+  "protected_spy_window_overlap": [
+    {
+      "first_date": "1927-05-31",
+      "last_date": "2026-10-31",
+      "opened_at": "2026-12-23T05:18:55Z",
+      "market": "us_equities"
+    },
+    {
+      "first_date": "1927-05-31",
+      "last_date": "2026-10-31",
+      "opened_at": "2026-12-23T05:26:40Z",
+      "market": "us_equities"
+    },
+    {
+      "first_date": "1926-07-31",
+      "last_date": "2026-10-31",
+      "opened_at": "2026-12-25T17:01:08Z",
+      "market": "us_equities"
+    }
+  ],
+  "prospective_decisions_rows": 0,
+  "missing_snapshots": [
+    {
+      "dataset_sha256": "e9247ca4f9f7ac6d4ecc2273b9e37065335bceb5f8e1666e287461b75a94eb7d",
+      "symbol": "BTCUSD",
+      "kind": "minutes",
+      "first": "2013-04-01",
+      "last": "2026-12-24",
+      "rows": 7223040,
+      "snapshot_exists": false,
+      "snapshot_file_sha256": "",
+      "raw_expected_content_sha256": "018eaf8ea342b6d43ba784e23e01ce62ea0c564460ec899cfbdcc00f6e22cfc0",
+      "raw_exists": true,
+      "raw_compressed_file_sha256": "6a8dd208e9341fee063004b987673c2ed7ff8e383e4980a730324ce7b63812a2",
+      "affected_runs": [
+        "R-0021",
+        "R-0024",
+        "R-0025",
+        "R-0026",
+        "R-0027",
+        "R-0028",
+        "R-0029",
+        "R-0030",
+        "R-0033",
+        "R-0034",
+        "R-0035",
+        "R-0036",
+        "R-0037",
+        "R-0038",
+        "R-0039",
+        "R-0041",
+        "R-0042",
+        "R-0043",
+        "R-0044",
+        "R-0045",
+        "R-0046",
+        "R-0047",
+        "R-0050",
+        "R-0051",
+        "R-0052"
+      ]
+    }
+  ],
+  "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:30:20) [Clang 20.1.8 ]",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.18.0",
+    "pyarrow": "23.0.1",
+    "jsonschema": "4.25.1",
+    "requests": "2.34.2",
+    "pytest": "9.0.3"
+  }
+}

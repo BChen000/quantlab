@@ -1,0 +1,5 @@
+{"type": "collection", "ids": ["tests/test_event_freshness_audit.py::test_event_endpoint_freshness_counts_union_and_never_imputes_missing_coverage"]}
+{"type": "phase", "id": "tests/test_event_freshness_audit.py::test_event_endpoint_freshness_counts_union_and_never_imputes_missing_coverage", "phase": "setup", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_event_freshness_audit.py::test_event_endpoint_freshness_counts_union_and_never_imputes_missing_coverage", "phase": "call", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "phase", "id": "tests/test_event_freshness_audit.py::test_event_endpoint_freshness_counts_union_and_never_imputes_missing_coverage", "phase": "teardown", "outcome": "passed", "xfail": null, "reason": null}
+{"type": "finish", "exit": 0}

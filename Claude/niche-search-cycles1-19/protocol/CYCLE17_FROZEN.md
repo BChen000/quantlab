@@ -1,0 +1,4 @@
+# Cycle 17 frozen protocol, 2026-12-28
+Known: among the 12 single signals of cycle 16, gross profit by assets had by far the largest gap in stocks trading $0.2M to $20M a day (top minus bottom +10.0% a year before costs, z = 5.0). It was picked after seeing 12 results. It is also a published effect (Novy-Marx, Journal of Financial Economics, 2013, data to 2010).
+Test 66: the same signal alone, unchanged, on stocks trading over $20M a day, where only the full 12-signal score has been seen (it failed there). Main figure: top fifth minus bottom fifth, before costs. p: larger of 200 fake signals and Newey-West. Confirmed if p < 0.05. 66 main tests.
+Shown only, small-stock group: after-cost top fifth, both halves, by year, late entry, double cost, by dollar volume, bottom fifth, gap without the +100% daily cap, without biotech and drug companies (SIC 2833-2836, 8731), and what is left after removing Score A.

@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests/test_data_layer.py::test_lean_prices_and_dividends PASSED          [ 10%]
+tests/test_data_layer.py::test_lean_refuses_an_archive_with_other_files PASSED [ 20%]
+tests/test_data_layer.py::test_yahoo_format_dividends_and_unfinished_day PASSED [ 30%]
+tests/test_data_layer.py::test_yahoo_error_is_reported PASSED            [ 40%]
+tests/test_data_layer.py::test_monthly_returns_and_fred_parsing PASSED   [ 50%]
+tests/test_data_layer.py::test_quality_gate_finds_missing_days_and_bad_prices PASSED [ 60%]
+tests/test_data_layer.py::test_monthly_gate_finds_a_gap PASSED           [ 70%]
+tests/test_data_layer.py::test_snapshots_are_cached_hashed_and_tamper_evident PASSED [ 80%]
+tests/test_data_layer.py::test_market_is_built_from_snapshots PASSED     [ 90%]
+tests/test_data_layer.py::test_source_comparison_annualises_monthly_dates PASSED [100%]
+
+============================== 10 passed in 0.29s ==============================

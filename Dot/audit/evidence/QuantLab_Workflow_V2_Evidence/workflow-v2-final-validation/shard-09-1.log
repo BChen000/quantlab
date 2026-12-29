@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/workflow-v2-final-validation/checkout
+configfile: pyproject.toml
+collecting ... collected 13 items
+
+tests/test_experiments.py::test_full_run_is_recorded_and_reproducible PASSED [  7%]
+tests/test_experiments.py::test_planted_trend_is_found PASSED            [ 15%]
+tests/test_experiments.py::test_benchmarks_are_matched PASSED            [ 23%]
+tests/test_experiments.py::test_registering_twice_changes_nothing PASSED [ 30%]
+tests/test_experiments.py::test_seen_history_cannot_be_called_confirmatory PASSED [ 38%]
+tests/test_experiments.py::test_picking_the_winner_of_a_search_is_graded_down PASSED [ 46%]
+tests/test_experiments.py::test_failed_runs_stay_in_the_history PASSED   [ 53%]
+tests/test_experiments.py::test_blocked_and_unknown_ideas_cannot_run PASSED [ 61%]
+tests/test_experiments.py::test_untested_ideas_count_against_the_tested_one PASSED [ 69%]
+tests/test_experiments.py::test_codex_review_is_attached_to_the_exact_result PASSED [ 76%]
+tests/test_experiments.py::test_report_page_cannot_be_injected PASSED    [ 84%]
+tests/test_experiments.py::test_cash_haircut_lowers_the_strategy_sharpe PASSED [ 92%]
+tests/test_experiments.py::test_reproduction_notices_changed_code PASSED [100%]
+
+============================= 13 passed in 11.35s ==============================

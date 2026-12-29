@@ -1,0 +1,40 @@
+Filter active, no opens, sockets, process creation or exec permitted.
+3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+invert Coinbase side (1, 1, 0)
+ignore sequence gap (1, 1, 0)
+refresh stale exchange event at receipt (1, 1, 0)
+consume same liquidity twice (1, 1, 0)
+omit fees (1, 1, 0)
+premature order (1, 1, 0)
+allow passive touched order (1, 1, 0)
+hide terminal residual (1, 1, 0)
+permit overdraw (1, 1, 0)
+allow incomplete post-gap flow window (1, 1, 0)
+fill quote after trade without book update (1, 1, 0)
+remove decision price band (1, 1, 0)
+ignore displayed-level cap (1, 1, 0)
+unobserved account response (1, 1, 0)
+permit split-crossing end (5, 1, 0)
+ignore Holm adjustment (5, 1, 0)
+drop missing-schedule guard (5, 0, 1)
+E....
+======================================================================
+ERROR: test_attempt_denominator_and_pair (synthetic_statistical_gate.Tests.test_attempt_denominator_and_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "synthetic_statistical_gate.py", line 97, in test_attempt_denominator_and_pair
+  File "synthetic_statistical_gate.py", line 51, in paired_days
+  File "synthetic_statistical_gate.py", line 50, in read
+  File "/usr/lib/python3.13/statistics.py", line 488, in mean
+  File "/usr/lib/python3.13/statistics.py", line 197, in _sum
+  File "synthetic_statistical_gate.py", line 50, in <genexpr>
+KeyError: (1, 1)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.338s
+
+FAILED (errors=1)
+
+allow missing-net on unfilled (5, 1, 0)
+allow failed net endpoint (5, 1, 0)
+ignore family count (5, 1, 0)

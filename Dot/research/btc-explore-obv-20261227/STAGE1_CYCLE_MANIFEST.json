@@ -1,0 +1,119 @@
+{
+  "scope": "Stage1 exploratory only; no raw market data bundled, canonical ledger/holdouts untouched",
+  "own": {
+    "explore_obv.py": {
+      "bytes": 6641,
+      "sha256": "5fc4467759c232fd04a8854d9092b909ee36d200c78860850d67011b1bd3faf7"
+    },
+    "ma_transfer_result.json": {
+      "bytes": 146770,
+      "sha256": "7141fcbaea5e077351ab3e8f1fc58eb53f78f0429de2de8d99546f12d764850f"
+    },
+    "CLAUDE_STAGE1_INDEPENDENT_REVIEW.md": {
+      "bytes": 3792,
+      "sha256": "27c01e45e02fb7e0514e9c9403522d2ce38c615c153a08628332048da35ecc01"
+    },
+    "result.json": {
+      "bytes": 53439,
+      "sha256": "4313f627ed21d655e2e0a685aef66629d5fae3db5bc4da7a3d2a54e78613d3ae"
+    },
+    "turnover_result.json": {
+      "bytes": 86842,
+      "sha256": "7d3cf8f3e54ec21acc35531582d9eec1ca1a55c085c8c758cfa1c4a38df01c6a"
+    },
+    "quote_result.json": {
+      "bytes": 145945,
+      "sha256": "2bb43da74793fd7e5a48738dcadc5db6776401a5b1d148cc3eed0c1b49b21b70"
+    },
+    "FROZEN_EXPLORATORY_PROTOCOL.md": {
+      "bytes": 2510,
+      "sha256": "439f79f6ae5fd904a89df0e89ec19140b1f5c3146aab3c2733b877c872e72092"
+    },
+    "TOP_REBUILD_05_FROZEN.md": {
+      "bytes": 1798,
+      "sha256": "97158e014bb1acdb3d9001c3a3c9a50641b8cbb206bd133132cc5801d12cfbfd"
+    },
+    "QUOTE_COST_03_FROZEN.md": {
+      "bytes": 1379,
+      "sha256": "3c64fb33abc6794789538bce63d7b505d546fa48cd6d3c1d866a495f35fe5588"
+    },
+    "explore_quote.py": {
+      "bytes": 5077,
+      "sha256": "ee8fbf2c8d3a9288336c0eeaf9d3919655ebfe522e431f1acf9e4a90398696c9"
+    },
+    "ma_transfer.py": {
+      "bytes": 8024,
+      "sha256": "f7bd734c143d530be4703c6129f8b6c238e4daba85321f571d3020e70db03a0a"
+    },
+    "STAGE1_CYCLE_REPORT.md": {
+      "bytes": 31509,
+      "sha256": "4edf07b48a5ba4bf3379fc97612de03b172729927aed34d2682f638a2bdc1f82"
+    },
+    "dedup_sensitivity_result.json": {
+      "bytes": 54169,
+      "sha256": "6c206131e8e14cfa7b5a71374ad583dc8e1d1e88706ff6646618d98120857a79"
+    },
+    "SCHEMA_ADDENDUM.md": {
+      "bytes": 241,
+      "sha256": "ae0ae44acc6db16bfe25fde0a05866e12b5eded67ee6c92030359933843fb536"
+    },
+    "explore_obv_dedup_sensitivity.py": {
+      "bytes": 6872,
+      "sha256": "0ee1fbac2ec6b04adb38497b1f6ee3e9f54f666308365ea7854dda4b0b7f25b7"
+    },
+    "TURNOVER_02_FROZEN.md": {
+      "bytes": 1130,
+      "sha256": "15fa147ff423a64fcc2e38015e216e21d85a9a284b3b3903b2b6c270bdd998d9"
+    },
+    "explore_turnover.py": {
+      "bytes": 2447,
+      "sha256": "6bbd81838588f67d9cfa6effc29608856ad17536f2f779e468880fa8ab055239"
+    },
+    "MA_TRANSFER_04_FROZEN.md": {
+      "bytes": 1061,
+      "sha256": "0b0b53d75482617cdae5742d7c868b828e310c58d419fb3b08a89b82218c80fd"
+    },
+    "explore_top_rebuild.py": {
+      "bytes": 6078,
+      "sha256": "accf49b85ecdaadc056129e3b9d595d6bcaa03d2f3aedf8a027b54c3e1869356"
+    },
+    "independent_obv_oracle.py": {
+      "bytes": 2218,
+      "sha256": "a88cad8d8aa73400b72c407711f5fe7a11ca59383b2c47c662163830e735ceb9"
+    },
+    "top_rebuild_result.json": {
+      "bytes": 18403,
+      "sha256": "e24156313ffbe7344ce2bbd3fa0e146d1e2185afcc2116f4410ed0f282236a00"
+    }
+  },
+  "linked": {
+    "btc-explore-tardis-kraken-20261227/manifest.json": {
+      "bytes": 3804,
+      "sha256": "8f3402fcb7e15d64a893d2afe1b297e1c3e36b6258cf474a37f2337587c25f4c"
+    },
+    "btc-explore-tardis-kraken-2020-2023-20261227/manifest.json": {
+      "bytes": 9132,
+      "sha256": "808109f11281e30b63f89e7bf5bbcdd62399b29c58183038e6ffd96970021a57"
+    },
+    "btc-explore-aflow-20261227/quote-acquisition.jsonl": {
+      "bytes": 3196,
+      "sha256": "a30af2ebf97117919aeda93938edcd2afc1433c177849c18e696675db45f5dd3"
+    },
+    "btc-explore-aflow-20261227/aggregates.json": {
+      "bytes": 4703,
+      "sha256": "e0eb1f45cc3b80aa136ffbcb4302fac0fd55a016a0d7922eab807d3fc5ef5f4a"
+    },
+    "btc-explore-tardis-binanceus-btcusd-2026-20261227/manifest.json": {
+      "bytes": 4521,
+      "sha256": "b85c35bf60a62b16818297a250986d076cca3c0c17c8894d50f60c7bd304f972"
+    },
+    "btc-intraday-v2-passive/manifest.json": {
+      "bytes": 1787,
+      "sha256": "f4c41ca6706dd4383fa423836b4ca9a4c51f34c20b50e65701119ba2e1f5965d"
+    },
+    "btc-intraday-v2-aflow/manifest.json": {
+      "bytes": 1516,
+      "sha256": "07473374e52ce8fb4fc164dbc8127893a2460d8adc71ef187ff0c6f0a7195b57"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+ignore missing tests caught True exit 1
+permit stale commit caught True exit 1
+count-only quarantine caught True exit 1
+skip evidence tamper hash caught True exit 1
+accept study without proof files caught True exit 1
+allow archived data in synthetic test checkout caught True exit 1
+All six planted workflow gate defects caught.

@@ -1,0 +1,14 @@
+planted 5-min effect -> gate status (seeds 11,29,47)
+  +0 bp [('ungradable', 0, -0.0), ('ungradable', 0, -0.0), ('ungradable', 0, -0.0)]
+  +25 bp [('ungradable', 0, 0.015), ('ungradable', 0, 0.016), ('ungradable', 0, 0.014)]
+  +50 bp [('ungradable', 0, 0.057), ('ungradable', 0, 0.06), ('ungradable', 0, 0.053)]
+  +100 bp [('ungradable', 0, 0.191), ('ungradable', 0, 0.199), ('ungradable', 0, 0.183)]
+  +150 bp [('ungradable', 0, 0.343), ('ungradable', 0, 0.354), ('ungradable', 0, 0.33)]
+  +170 bp [('synthetic_fail', 91, 0.399), ('ungradable', 0, 0.411), ('ungradable', 0, 0.384)]
+  +180 bp [('synthetic_fail', 91, 0.426), ('synthetic_fail', 105, 0.437), ('synthetic_fail', 93, 0.41)]
+  +200 bp [('synthetic_fail', 91, 0.476), ('synthetic_fail', 105, 0.487), ('synthetic_fail', 93, 0.458)]
+  +250 bp [('synthetic_fail', 91, 0.579), ('synthetic_fail', 105, 0.591), ('synthetic_fail', 93, 0.559)]
+  +300 bp [('synthetic_positive_control_pass', 91, 0.657), ('synthetic_positive_control_pass', 105, 0.668), ('synthetic_positive_control_pass', 93, 0.634)]
+  +650 bp [('synthetic_positive_control_pass', 91, 0.865), ('synthetic_positive_control_pass', 105, 0.872), ('synthetic_positive_control_pass', 93, 0.836)]
+feature window coded (s): 300 | protocol says 60
+one OFI value of 73,707 in the test set: baseline MSE 142.1 -> 429.0

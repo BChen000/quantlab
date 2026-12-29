@@ -1,0 +1,7 @@
+test_full_signed_fixture_flow (__main__.SyntheticEndToEnd.test_full_signed_fixture_flow) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.008s
+
+OK
+SYNTHETIC CLI flow: separate signature, activation, two pre-screens, two admissions, projection, two hash-only quarantines, pause; rollback detected; actual queue untouched

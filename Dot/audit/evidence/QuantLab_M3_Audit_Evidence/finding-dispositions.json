@@ -1,0 +1,99 @@
+{
+  "review_imports": [
+    {
+      "file": "R-0053-independent.json",
+      "accepted": true,
+      "run": "R-0053",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 0
+    },
+    {
+      "file": "R-0054-independent.json",
+      "accepted": true,
+      "run": "R-0054",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 0
+    },
+    {
+      "file": "R-0055-independent.json",
+      "accepted": true,
+      "run": "R-0055",
+      "verdict": "approve",
+      "changes": [],
+      "new": true,
+      "findings": 0
+    }
+  ],
+  "dispositions": {
+    "F-0046": {
+      "decision": "accepted",
+      "response": "Preserve exploratory BTCUSD long/cash proxy and overlapping evidence; no new inference or short claim. Missing pinned minute snapshot blocks a fresh replay."
+    },
+    "F-0047": {
+      "decision": "accepted",
+      "response": "Original next-open restriction retained. R-0054 independently checked the same development window and primary result; no intraday extrapolation."
+    },
+    "F-0052": {
+      "decision": "fixed",
+      "response": "New report fields and current dashboard separate reproduction, multiplicity-adjusted evidence and net performance. R-0047 current calculation remains selected within 39 ideas: raw p 0.0102989701, Holm 0.4016598339; does not survive. Original standalone report immutable."
+    },
+    "F-0053": {
+      "decision": "deferred",
+      "response": "Corrected event output now calls 00:05 prices minute-open marks, counts union/start/end carried endpoints, and reports source age/unknown freshness; synthetic fixture passed. Original review's 52 of 355 is prior evidence only. Actual recount requires missing exact minute snapshot and stays quarantined."
+    },
+    "F-0054": {
+      "decision": "accepted",
+      "response": "R-0053 independently verifies non-investable industry portfolios through 2017; Sharpe comparison is not common-risk allocation or live execution."
+    },
+    "F-0055": {
+      "decision": "fixed",
+      "response": "R-0053 is the new immutable successor. Exact 760 wealth rows, 759 paired returns, zero excess-return difference; explicit null t/p and reason; primary and economic fields within 1e-7; independent panel and exact replay passed."
+    },
+    "F-0056": {
+      "decision": "fixed",
+      "response": "R-0055 is the independently verified development successor; report distinguishes Sharpe risk-adjusted observed exposures from a matched-exposure or common-risk primary. Original report preserved."
+    },
+    "F-0057": {
+      "decision": "accepted",
+      "response": "The current comparison labels distinguish risk-adjusted Sharpe at observed exposures from matched exposure. Original BTC report remains historical and cannot be rerun without the missing exact minute snapshot."
+    },
+    "F-0048": {
+      "decision": "deferred",
+      "response": "Minute-opening exposure from chronological actual signed fills, separate closing marks and cost-bearing matched comparator implemented; synthetic independent fixture and planted-defect tests passed. Historical minute replay requires frozen missing BTCUSD snapshot e9247ca4f9f7ac6d4ecc2273b9e37065335bceb5f8e1666e287461b75a94eb7d. Primary stored result and archived report preserved; quarantine persists."
+    },
+    "F-0049": {
+      "decision": "deferred",
+      "response": "Minute-opening exposure from chronological actual signed fills, separate closing marks and cost-bearing matched comparator implemented; synthetic independent fixture and planted-defect tests passed. Historical minute replay requires frozen missing BTCUSD snapshot e9247ca4f9f7ac6d4ecc2273b9e37065335bceb5f8e1666e287461b75a94eb7d. Primary stored result and archived report preserved; quarantine persists."
+    },
+    "F-0050": {
+      "decision": "deferred",
+      "response": "Minute-opening exposure from chronological actual signed fills, separate closing marks and cost-bearing matched comparator implemented; synthetic independent fixture and planted-defect tests passed. Historical minute replay requires frozen missing BTCUSD snapshot e9247ca4f9f7ac6d4ecc2273b9e37065335bceb5f8e1666e287461b75a94eb7d. Primary stored result and archived report preserved; quarantine persists."
+    },
+    "F-0051": {
+      "decision": "deferred",
+      "response": "Minute-opening exposure from chronological actual signed fills, separate closing marks and cost-bearing matched comparator implemented; synthetic independent fixture and planted-defect tests passed. Historical minute replay requires frozen missing BTCUSD snapshot e9247ca4f9f7ac6d4ecc2273b9e37065335bceb5f8e1666e287461b75a94eb7d. Primary stored result and archived report preserved; quarantine persists."
+    },
+    "F-0058": {
+      "decision": "deferred",
+      "response": "Minute-opening exposure from chronological actual signed fills, separate closing marks and cost-bearing matched comparator implemented; synthetic independent fixture and planted-defect tests passed. Historical minute replay requires frozen missing BTCUSD snapshot e9247ca4f9f7ac6d4ecc2273b9e37065335bceb5f8e1666e287461b75a94eb7d. Primary stored result and archived report preserved; quarantine persists."
+    },
+    "F-0060": {
+      "decision": "deferred",
+      "response": "Minute-opening exposure from chronological actual signed fills, separate closing marks and cost-bearing matched comparator implemented; synthetic independent fixture and planted-defect tests passed. Historical minute replay requires frozen missing BTCUSD snapshot e9247ca4f9f7ac6d4ecc2273b9e37065335bceb5f8e1666e287461b75a94eb7d. Primary stored result and archived report preserved; quarantine persists."
+    },
+    "F-0059": {
+      "decision": "deferred",
+      "response": "Shift diagnostic records eligible/scheduled sessions, attempts, missed entries, residual inventory and genuinely completed paired trades, with explicit conditional denominators; synthetic and mutation tests passed. Historical minute control rerun requires missing frozen BTCUSD snapshot. No newly declared executable per-session strategy test performed."
+    },
+    "F-0061": {
+      "decision": "deferred",
+      "response": "Shift diagnostic records eligible/scheduled sessions, attempts, missed entries, residual inventory and genuinely completed paired trades, with explicit conditional denominators; synthetic and mutation tests passed. Historical minute control rerun requires missing frozen BTCUSD snapshot. No newly declared executable per-session strategy test performed."
+    }
+  },
+  "commit": "b6cb0cf77bd5e56d7d7fa7ceb3ef6dac9f087c9b",
+  "event_chain_valid": true
+}

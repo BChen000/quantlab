@@ -1,0 +1,14 @@
+{
+  "paired_status_cross_tab": {
+    "closed__closed": 820,
+    "closed__no_entry": 85,
+    "closed__unresolved": 63,
+    "no_entry__closed": 53,
+    "no_entry__no_entry": 7,
+    "no_entry__unresolved": 13,
+    "unresolved__closed": 81,
+    "unresolved__no_entry": 15,
+    "unresolved__unresolved": 15
+  },
+  "note": "965 paired known outcomes include cash no-entry; original paired summary closed label means paired known, not both legs closed."
+}

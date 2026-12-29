@@ -1,0 +1,114 @@
+{
+ "offset0": {
+  "pairs": 3697551,
+  "same_to_a_cent": 0.0691,
+  "within_1pct": 0.4038,
+  "off_over_20pct": 0.008
+ },
+ "offset1": {
+  "pairs": 3688497,
+  "same_to_a_cent": 0.9662,
+  "within_1pct": 0.9754,
+  "off_over_20pct": 0.0034
+ },
+ "offset2": {
+  "pairs": 3688249,
+  "same_to_a_cent": 0.0711,
+  "within_1pct": 0.4036,
+  "off_over_20pct": 0.0082
+ },
+ "offset3": {
+  "pairs": 3685620,
+  "same_to_a_cent": 0.0484,
+  "within_1pct": 0.2996,
+  "off_over_20pct": 0.0153
+ },
+ "by_year": {
+  "2012": {
+   "listed": 4020,
+   "missing_in_dolthub": 2045,
+   "of_those_with_sec_prices": 2015,
+   "within1pct": 0.9631,
+   "off20": 0.0109
+  },
+  "2013": {
+   "listed": 3952,
+   "missing_in_dolthub": 1859,
+   "of_those_with_sec_prices": 1844,
+   "within1pct": 0.9597,
+   "off20": 0.0085
+  },
+  "2014": {
+   "listed": 4043,
+   "missing_in_dolthub": 1677,
+   "of_those_with_sec_prices": 1660,
+   "within1pct": 0.9717,
+   "off20": 0.0064
+  },
+  "2015": {
+   "listed": 4074,
+   "missing_in_dolthub": 1603,
+   "of_those_with_sec_prices": 1584,
+   "within1pct": 0.9775,
+   "off20": 0.006
+  },
+  "2016": {
+   "listed": 3988,
+   "missing_in_dolthub": 1374,
+   "of_those_with_sec_prices": 1355,
+   "within1pct": 0.9758,
+   "off20": 0.0043
+  },
+  "2017": {
+   "listed": 3924,
+   "missing_in_dolthub": 1089,
+   "of_those_with_sec_prices": 1067,
+   "within1pct": 0.9761,
+   "off20": 0.0041
+  },
+  "2018": {
+   "listed": 3928,
+   "missing_in_dolthub": 176,
+   "of_those_with_sec_prices": 156,
+   "within1pct": 0.9764,
+   "off20": 0.0009
+  },
+  "2019": {
+   "listed": 3930,
+   "missing_in_dolthub": 4,
+   "of_those_with_sec_prices": 1,
+   "within1pct": 0.9775,
+   "off20": 0.0001
+  },
+  "2020": {
+   "listed": 4053,
+   "missing_in_dolthub": 9,
+   "of_those_with_sec_prices": 0,
+   "within1pct": 0.9773,
+   "off20": 0.0001
+  },
+  "2021": {
+   "listed": 4750,
+   "missing_in_dolthub": 19,
+   "of_those_with_sec_prices": 2,
+   "within1pct": 0.993,
+   "off20": 0.0001
+  },
+  "2022": {
+   "listed": 4731,
+   "missing_in_dolthub": 2,
+   "of_those_with_sec_prices": 0,
+   "within1pct": 0.9726,
+   "off20": 0.0001
+  }
+ },
+ "tickers_often_different": [
+  39,
+  5633
+ ],
+ "coverage": {
+  "stock_days": 10465376,
+  "dolthub_close": 0.7767,
+  "close_or_sec_within5days": 0.9729
+ }
+}

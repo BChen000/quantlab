@@ -1,0 +1,634 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "quantlab/experiment/1.0",
+  "title": "Experiment specification, frozen when registered",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "hypothesis",
+    "stage",
+    "strategy",
+    "data",
+    "window",
+    "execution",
+    "inference",
+    "sensitivity",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120
+    },
+    "hypothesis": {
+      "type": "string",
+      "pattern": "^H-\\d{4,}$"
+    },
+    "stage": {
+      "enum": [
+        "exploratory",
+        "confirmatory"
+      ]
+    },
+    "strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "params"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object"
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "market",
+        "asset",
+        "cash"
+      ],
+      "properties": {
+        "market": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]{2,40}$"
+        },
+        "asset": {
+          "$ref": "#/$defs/series"
+        },
+        "cash": {
+          "$ref": "#/$defs/series"
+        },
+        "minutes": {
+          "$ref": "#/$defs/series"
+        }
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fill",
+        "half_spread_bps",
+        "slippage_bps"
+      ],
+      "properties": {
+        "fill": {
+          "enum": [
+            "next_open",
+            "next_close",
+            "same_close"
+          ]
+        },
+        "half_spread_bps": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "slippage_bps": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "initial_capital": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hold": {
+          "enum": [
+            "until_changed",
+            "overnight"
+          ]
+        }
+      }
+    },
+    "account_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "commission_per_share": {
+          "type": "number",
+          "minimum": 0
+        },
+        "whole_shares": {
+          "type": "boolean"
+        },
+        "reinvest_dividends": {
+          "type": "boolean"
+        },
+        "max_participation": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "inference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_metric",
+        "alpha",
+        "reps",
+        "seed",
+        "minimum_block_months"
+      ],
+      "properties": {
+        "primary_metric": {
+          "enum": [
+            "sharpe_difference_vs_buy_and_hold",
+            "sharpe_difference_vs_first_rival",
+            "event_return_difference"
+          ]
+        },
+        "alpha": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 0.5
+        },
+        "reps": {
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 100000
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minimum_block_months": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        }
+      }
+    },
+    "sensitivity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rule_params": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 60
+          }
+        },
+        "cost_bps": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "fills": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "next_open",
+              "next_close",
+              "same_close"
+            ]
+          }
+        },
+        "cash_haircuts": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.1
+          }
+        },
+        "blocks_months": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "split_dates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "liquidity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "impact_coefficient": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              }
+            },
+            "max_participation": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            },
+            "latency_bars": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1440
+              }
+            },
+            "half_spread_bps": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 500
+              }
+            },
+            "fee_multiplier": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              }
+            },
+            "idle_cash": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "enum": [
+                  "none",
+                  "bills"
+                ]
+              }
+            },
+            "initial_capital": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "max_wait_bars": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1440
+              }
+            }
+          }
+        }
+      }
+    },
+    "rivals": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "key",
+          "params"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "key": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "walk_forward": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "param",
+        "values",
+        "train_months",
+        "step_months"
+      ],
+      "properties": {
+        "param": {
+          "type": "string"
+        },
+        "values": {
+          "type": "array",
+          "minItems": 2
+        },
+        "train_months": {
+          "type": "integer",
+          "minimum": 24
+        },
+        "step_months": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "accept_survivorship_bias": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "liquidity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fee_tiers",
+        "half_spread_bps",
+        "impact_coefficient",
+        "max_participation",
+        "latency_bars",
+        "max_wait_bars",
+        "idle_cash",
+        "capital_mode"
+      ],
+      "properties": {
+        "fee_tiers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000000000.0
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "half_spread_bps": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "impact_coefficient": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "max_participation": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "latency_bars": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1440
+        },
+        "max_wait_bars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440
+        },
+        "flow_bars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10080
+        },
+        "trailing_days": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 365
+        },
+        "fill_price": {
+          "enum": [
+            "average",
+            "open"
+          ]
+        },
+        "minimum_order": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000.0
+        },
+        "rebalance_band": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "idle_cash": {
+          "enum": [
+            "none",
+            "bills"
+          ]
+        },
+        "capital_mode": {
+          "enum": [
+            "compounding",
+            "constant"
+          ]
+        },
+        "volume_budget": {
+          "enum": [
+            "per_account"
+          ]
+        }
+      }
+    },
+    "capacity": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "placebo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "key",
+        "param",
+        "values"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "key": {
+          "type": "string"
+        },
+        "param": {
+          "type": "string"
+        },
+        "values": {
+          "type": "array",
+          "minItems": 19,
+          "maxItems": 1000
+        }
+      }
+    },
+    "clock_control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shifts"
+      ],
+      "properties": {
+        "shifts": {
+          "type": "integer",
+          "minimum": 19,
+          "maximum": 1000
+        }
+      }
+    },
+    "events": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "horizon_days",
+        "block_days"
+      ],
+      "properties": {
+        "horizon_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "block_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "other_horizons": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90
+          }
+        },
+        "other_blocks": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 400
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "series": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "symbol"
+      ],
+      "properties": {
+        "provider": {
+          "enum": [
+            "lean",
+            "yahoo",
+            "french_pinned",
+            "french_latest",
+            "bitstamp_pinned",
+            "bitstamp_latest",
+            "bitstamp_minutes_pinned",
+            "bitstamp_minutes_latest",
+            "industries_pinned"
+          ]
+        },
+        "symbol": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9.^=/_-]{1,20}$"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,258 @@
+[
+  {
+    "observation": "2019-02",
+    "cutoff": "2019-02-28",
+    "attempts": [
+      {
+        "date": "2019-02-28",
+        "status": 200
+      }
+    ],
+    "chosen": "2019-02-28",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2019-02-28",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/3n204539j/qn59qb13j/PYDSEINDEX.PDF",
+    "sha256": "f5c429deb3211816c197cd7adabf26163e8298b978727e679731e44b0a46a331",
+    "bytes": 132425,
+    "file": "wholesale/2019-02-28.pdf"
+  },
+  {
+    "observation": "2019-05",
+    "cutoff": "2019-05-31",
+    "attempts": [
+      {
+        "date": "2019-05-31",
+        "status": 200
+      }
+    ],
+    "chosen": "2019-05-31",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2019-05-31",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/c247f276w/9019sc07t/PYDSEINDEX.PDF",
+    "sha256": "643db7727351415e455184e2eb6d68a50494aca299f368d6fc403a7a8458926e",
+    "bytes": 133402,
+    "file": "wholesale/2019-05-31.pdf"
+  },
+  {
+    "observation": "2019-08",
+    "cutoff": "2019-08-30",
+    "attempts": [
+      {
+        "date": "2019-08-30",
+        "status": 200
+      }
+    ],
+    "chosen": "2019-08-30",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2019-08-30",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/fj236f11d/fn107960c/PYDSEINDEX.PDF",
+    "sha256": "fefaf46b1c6e49aa5f50ceafe59b26a937c6f9248268ac4222c4fc88eb361d5f",
+    "bytes": 136917,
+    "file": "wholesale/2019-08-30.pdf"
+  },
+  {
+    "observation": "2019-11",
+    "cutoff": "2019-11-27",
+    "attempts": [
+      {
+        "date": "2019-11-27",
+        "status": 200
+      }
+    ],
+    "chosen": "2019-11-27",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2019-11-27",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/mk61rx69v/tq57p622g/PYDSEINDEX.PDF",
+    "sha256": "71a7a05485c1ede24e97d83a357141e48189ab57d1527c185c2558afac6e9086",
+    "bytes": 142878,
+    "file": "wholesale/2019-11-27.pdf"
+  },
+  {
+    "observation": "2020-02",
+    "cutoff": "2020-02-28",
+    "attempts": [
+      {
+        "date": "2020-02-28",
+        "status": 200
+      }
+    ],
+    "chosen": "2020-02-28",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2020-02-28",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/47429s75p/kk91g3901/PYDSEINDEX.PDF",
+    "sha256": "da72b4d741f5b5579ea62e6e68a0965f44bddcf7e5dabc4a93b79a64f228e14f",
+    "bytes": 130490,
+    "file": "wholesale/2020-02-28.pdf"
+  },
+  {
+    "observation": "2020-05",
+    "cutoff": "2020-05-29",
+    "attempts": [
+      {
+        "date": "2020-05-29",
+        "status": 200
+      }
+    ],
+    "chosen": "2020-05-29",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2020-05-29",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/8049gs046/f4753363j/PYDSEINDEX.PDF",
+    "sha256": "bfdc94f6c49a64ebd2737b00b43e4f845f50b26e74113b45c509e7c460ea572f",
+    "bytes": 133445,
+    "file": "wholesale/2020-05-29.pdf"
+  },
+  {
+    "observation": "2020-08",
+    "cutoff": "2020-08-28",
+    "attempts": [
+      {
+        "date": "2020-08-28",
+        "status": 200
+      }
+    ],
+    "chosen": "2020-08-28",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2020-08-28",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/j9602q374/4j03dn22p/PYDSEINDEX.PDF",
+    "sha256": "cce935b52883e5de4e08034c224056e5490c0b8a82a6ae138383cf46746d2fa7",
+    "bytes": 132225,
+    "file": "wholesale/2020-08-28.pdf"
+  },
+  {
+    "observation": "2020-11",
+    "cutoff": "2020-11-30",
+    "attempts": [
+      {
+        "date": "2020-11-30",
+        "status": 200
+      }
+    ],
+    "chosen": "2020-11-30",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2020-11-30",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/9p291262q/k3569w134/PYDSEINDEX.PDF",
+    "sha256": "9eb98113d947f79f45b2e25781061a129ec17d1c676661bcf8e60876c0cbfafe",
+    "bytes": 134190,
+    "file": "wholesale/2020-11-30.pdf"
+  },
+  {
+    "observation": "2021-02",
+    "cutoff": "2021-02-26",
+    "attempts": [
+      {
+        "date": "2021-02-26",
+        "status": 200
+      }
+    ],
+    "chosen": "2021-02-26",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2021-02-26",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/pn89f105w/zs25z368j/PYDSEINDEX.PDF",
+    "sha256": "955d54375a2ce2260f142daa1565dab7de8b36d06bcf8db17055e1503120bf03",
+    "bytes": 131236,
+    "file": "wholesale/2021-02-26.pdf"
+  },
+  {
+    "observation": "2021-05",
+    "cutoff": "2021-05-28",
+    "attempts": [
+      {
+        "date": "2021-05-28",
+        "status": 200
+      }
+    ],
+    "chosen": "2021-05-28",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2021-05-28",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/5712n296j/76537x435/PYDSEINDEX.PDF",
+    "sha256": "a2ce2ae0f2054a52c0b04f722bc5edc7782201a23f271bec83335d3057fb0aa3",
+    "bytes": 130525,
+    "file": "wholesale/2021-05-28.pdf"
+  },
+  {
+    "observation": "2021-08",
+    "cutoff": "2021-08-31",
+    "attempts": [
+      {
+        "date": "2021-08-31",
+        "status": 200
+      }
+    ],
+    "chosen": "2021-08-31",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2021-08-31",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/3197zk436/8623jx07k/PYDSEINDEX.PDF",
+    "sha256": "0db365848886c3798ff31fdc7143412f25e3a98489befd2b540b45a6253ac95c",
+    "bytes": 131888,
+    "file": "wholesale/2021-08-31.pdf"
+  },
+  {
+    "observation": "2021-11",
+    "cutoff": "2021-11-30",
+    "attempts": [
+      {
+        "date": "2021-11-30",
+        "status": 200
+      }
+    ],
+    "chosen": "2021-11-30",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2021-11-30",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/kk91gm68m/1c18fg54f/PYDSEINDEX.PDF",
+    "sha256": "5c760698019490cb74bee50049afe50fefb64c69e75dfc9e8ded4bef02f230c1",
+    "bytes": 134239,
+    "file": "wholesale/2021-11-30.pdf"
+  },
+  {
+    "observation": "2022-02",
+    "cutoff": "2022-02-28",
+    "attempts": [
+      {
+        "date": "2022-02-28",
+        "status": 200
+      }
+    ],
+    "chosen": "2022-02-28",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2022-02-28",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/1j92hb68n/2b88rh23w/PYDSEINDEX.PDF",
+    "sha256": "4d75c16d392e99f088d7be1f28d2ccb026dce2d8ac93350af996c1c87363342e",
+    "bytes": 127901,
+    "file": "wholesale/2022-02-28.pdf"
+  },
+  {
+    "observation": "2022-05",
+    "cutoff": "2022-05-31",
+    "attempts": [
+      {
+        "date": "2022-05-31",
+        "status": 200
+      }
+    ],
+    "chosen": "2022-05-31",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2022-05-31",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/dj52x996n/qz20tz17z/PYDSEINDEX.PDF",
+    "sha256": "12efca08c4a2287fc4a865a945fc0d7bd46b17a49540dc7da7244e5b0f5da7c9",
+    "bytes": 130752,
+    "file": "wholesale/2022-05-31.pdf"
+  },
+  {
+    "observation": "2022-08",
+    "cutoff": "2022-08-31",
+    "attempts": [
+      {
+        "date": "2022-08-31",
+        "status": 200
+      }
+    ],
+    "chosen": "2022-08-31",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2022-08-31",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/ng452r17s/kp78hr34r/PYDSEINDEX.PDF",
+    "sha256": "8f5370d805ec83bf71654c0fadc3c24996c704d84836435ec064e25d1c549606",
+    "bytes": 129443,
+    "file": "wholesale/2022-08-31.pdf"
+  },
+  {
+    "observation": "2022-11",
+    "cutoff": "2022-11-30",
+    "attempts": [
+      {
+        "date": "2022-11-30",
+        "status": 200
+      }
+    ],
+    "chosen": "2022-11-30",
+    "landing": "https://esmis.nal.usda.gov/publication/shell-eggs-national-shell-egg-index-price-report-pdf/2022-11-30",
+    "pdfurl": "https://esmis.nal.usda.gov/sites/default/release-files/h128nd72w/x346fd72b/jh345360c/PYDSEINDEX.PDF",
+    "sha256": "355d146dd84efa69e190338dfa30ea7a0eb1d3702497994323036d6f39098295",
+    "bytes": 131151,
+    "file": "wholesale/2022-11-30.pdf"
+  }
+]

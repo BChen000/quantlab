@@ -1,0 +1,2039 @@
+From 4aa2a3cbb03ce68f36b2d7a81668a51fbe553458 Mon Sep 17 00:00:00 2001
+From: QuantLab Engineering Audit <quantlab-audit@local.invalid>
+Date: Sat, 26 Dec 2026 03:55:34 -0500
+Subject: [PATCH 1/3] Strengthen offline release gates and implement inactive
+ synthetic SPY protocol
+
+---
+ .quantlab-audit-sealed                    |  11 +-
+ docs/OFFLINE_RELEASE_WORKFLOW.md          |  22 ++
+ src/quantlab/audit_safety.py              |  39 ++-
+ src/quantlab/cli.py                       |   7 +
+ src/quantlab/data/store.py                |  14 +-
+ src/quantlab/experiment.py                |   2 +
+ src/quantlab/spy_risk_protocol.py         | 404 ++++++++++++++++++++++
+ src/quantlab/sync.py                      |   4 +-
+ tests/test_release_guard.py               |  46 +++
+ tests/test_release_workflow.py            | 118 +++++++
+ tests/test_sealed_audit.py                |  35 +-
+ tests/test_spy_risk_protocol_synthetic.py | 210 +++++++++++
+ tools/offline_test_runner.py              | 324 +++++++++++++++++
+ tools/pytest_audit_plugin.py              |  28 ++
+ tools/release_guard.py                    | 283 +++++++++++++++
+ 15 files changed, 1533 insertions(+), 14 deletions(-)
+ create mode 100644 docs/OFFLINE_RELEASE_WORKFLOW.md
+ create mode 100644 src/quantlab/spy_risk_protocol.py
+ create mode 100644 tests/test_release_guard.py
+ create mode 100644 tests/test_release_workflow.py
+ create mode 100644 tests/test_spy_risk_protocol_synthetic.py
+ create mode 100644 tools/offline_test_runner.py
+ create mode 100644 tools/pytest_audit_plugin.py
+ create mode 100644 tools/release_guard.py
+
+diff --git a/.quantlab-audit-sealed b/.quantlab-audit-sealed
+index 494d5f4..da77c2a 100644
+--- a/.quantlab-audit-sealed
++++ b/.quantlab-audit-sealed
+@@ -6,5 +6,14 @@
+     "2fdd056806a5f9974d0355282789fba83326a7ad0d551321f8847eb0f7e46f77": "153afad0ee0e64462271ed08bc2656ccf99c918e6be72206932792e92ed451cd",
+     "e917a1c5ee5c7777ce3626cef544c2f3a523a1e6a6f82efb7773f95b2d982660": "43fd7020347e3e55599aac9453d2526003712f6a229f95eb73488bcae16f0f59",
+     "aa2e9bd407bff75694a2d4d53e712a21c6290a0fc690b3f012f8dc671005cfac": "2d232111640443e40f8f31af15e1d8da32ef7eade8f5f123a90991f82c9d36fb"
+-  }
++  },
++  "cash_only_snapshot_sha256": [
++    "2fdd056806a5f9974d0355282789fba83326a7ad0d551321f8847eb0f7e46f77"
++  ],
++  "allowed_asset_snapshot_sha256": [
++    "106fa454a9d10e290656b341e6ff0385004c2217401d0deb167d13d71be220f3",
++    "aa2e9bd407bff75694a2d4d53e712a21c6290a0fc690b3f012f8dc671005cfac",
++    "e917a1c5ee5c7777ce3626cef544c2f3a523a1e6a6f82efb7773f95b2d982660"
++  ],
++  "new_registry_entries_permitted": false
+ }
+diff --git a/docs/OFFLINE_RELEASE_WORKFLOW.md b/docs/OFFLINE_RELEASE_WORKFLOW.md
+new file mode 100644
+index 0000000..9fb8e07
+--- /dev/null
++++ b/docs/OFFLINE_RELEASE_WORKFLOW.md
+@@ -0,0 +1,22 @@
++# Offline audit release workflow (M3)
++
++This separate audit branch is not a trading system or a prospective activation. Keep the original project and the previous audit evidence immutable. Use only the reviewed checkout; do not fetch market data, run a new study, scout, or initiate trading.
++
++## Validate a frozen code revision
++
++1. Review and commit code/tests first. From this working copy, run `/opt/anaconda3/bin/python3 tools/offline_test_runner.py --repo . --output ../validation-NEW`. Choose a fresh outside-repository output directory.
++2. The runner uses a git archive of only source, tests, tools, docs and packaging files. No real datasets, reports, ledger, database, archive Git objects, or holdout assets are copied. A Python socket/DNS guard rejects external connections and binds; loopback-only smoke tests remain possible. This is a Python guard for the reviewed tests, not a general OS sandbox. No dependency installs occur.
++3. Collection and every setup/call/teardown status are journaled to disk. Shards run serially with JIT disabled and numerical thread counts fixed. Only unfinished IDs after a native crash or timeout may be retried once. A completed failed assertion stays failed. An unexpected skip, missing/duplicate ID, bad collection, incomplete journal, altered tested source or unrecovered process blocks the test gate. Six explicitly named archival data tests may skip in the code-only checkout; actual historical data is not injected.
++4. Use `result.json`, `inventory.json`, `source-manifest.json`, collection/shard `.events.jsonl` and logs to inspect outcomes. Rerun with a *new* output path after fixing a defect; never overwrite failed evidence.
++
++## Evidence-only release decision
++
++Run `/opt/anaconda3/bin/python3 tools/release_guard.py --repo . --evidence .. --tests ../validation-NEW --output ../release-gate-NEW.json`. Exit 2 means the gate is closed; it is not a strategy rejection or a brokerage decision. The guard re-derives test outcomes from journals, compares source/commit/archive hashes, verifies prior evidence bytes and current immutable report/data/review hashes, reconciles the 55 known run hashes and event chain via a read-only database connection, and checks the missing 24-run BTC-minute quarantine and zero prospective decisions. It never decodes market price frames. A pristine Git archive must equal the tested source; a dirty seal or stale commit fails.
++
++The sealed marker partitions four available exact byte-pinned snapshots into three allowed assets and one cash-only US market proxy. Cash access reads the date/bill columns only. Whole-frame proxy decoding, unpinned/modified snapshots, provider refresh/fetch, new experiment registration, new inbox intake, and prospective activation are refused. Review imports and registered development replay remain possible. Never remove the marker merely to make a gate pass.
++
++## SPY-RISK-01 prospective kernel (inactive)
++
++The pure `quantlab.spy_risk_protocol` kernel operates on explicitly passed, prevalidated synthetic fixture arrays, not on a file or provider. Tests cover twelve split-only closes, strict ties, 60 completed paired shadow returns and the information clock, self-financing open rebalance, dividend entitlement/receivables/payments, terminal liquidation, positive drawdown, CAGR, volatility matching, and paired fixed-seed circular bootstrap with entry/terminal costs once. A separate numerical bisection check verifies the cash-account path. Six deliberate planted defects are caught. Synthetic 10,000-draw runs each at 12-, 6- and 24-month blocks are engineering checks only. There is no realized SPY strategy result.
++
++The prospective registry remains inactive. Required prerequisites still include a verified free updating source and as-of/vintage policy, complete independently validated provider adapter (calendar, official opens/closes, split-known timestamps, dividend ex-date and payment date), validated Treasury availability for the secondary sensitivity, immutable future date/source/commit registration, and authorization from the owner. A locked-inactive study manifest may be supplied explicitly via `--study-manifest` after those prerequisites pass; preserve earlier draft snapshots. The release gate cannot itself authorize scouting, prospective activation, or live trading.
+diff --git a/src/quantlab/audit_safety.py b/src/quantlab/audit_safety.py
+index f52e77f..1821310 100644
+--- a/src/quantlab/audit_safety.py
++++ b/src/quantlab/audit_safety.py
+@@ -1,15 +1,52 @@
+ from __future__ import annotations
+ 
++import hashlib
++import json
++import re
+ from typing import Any
+ 
+ from .paths import Paths
+ from .instruments import market_of
+ 
+ 
++class AuditSealError(RuntimeError):
++    pass
++
++
+ def sealed(paths: Paths) -> bool:
+     return (paths.root / ".quantlab-audit-sealed").is_file()
+ 
+ 
+ def check_asset_window(paths: Paths, dataset: dict[str, Any]) -> None:
+     if sealed(paths) and market_of(dataset["symbol"]) == "us_equities" and dataset["last_date"] > "2021-03-31":
+-        raise RuntimeError("Sealed audit: US equity price/return snapshot overlaps quarantined dates after March 2021.")
++        raise AuditSealError("Sealed audit: US equity price/return snapshot overlaps quarantined dates after March 2021.")
++
++
++def check_snapshot_access(paths: Paths, digest: str, role: str) -> None:
++    """Fail closed before decoding any snapshot in a sealed audit workspace."""
++    if not sealed(paths):
++        return
++    try:
++        manifest = json.loads((paths.root / ".quantlab-audit-sealed").read_text())
++        pins = manifest["snapshot_file_sha256"]
++        asset = set(manifest["allowed_asset_snapshot_sha256"])
++        cash = set(manifest["cash_only_snapshot_sha256"])
++        if (asset & cash or set(pins) != asset | cash or
++            any(not re.fullmatch(r"[0-9a-f]{64}",k) or not re.fullmatch(r"[0-9a-f]{64}",v)
++                for k,v in pins.items())):
++            raise ValueError("roles must partition exact valid byte pins")
++    except (OSError, ValueError, KeyError, TypeError) as error:
++        raise AuditSealError("Sealed audit: malformed or incomplete snapshot role manifest.") from error
++    if role not in ("asset", "cash"):
++        raise AuditSealError("Sealed audit: unrecognized snapshot access role.")
++    if digest not in (asset if role == "asset" else cash):
++        raise AuditSealError(f"Sealed audit: {digest[:12]} is not permitted for {role} decoding.")
++    target = paths.snapshots / f"{digest}.parquet"
++    if not target.is_file() or target.is_symlink():
++        raise AuditSealError(f"Sealed audit: snapshot {digest[:12]} missing or not a regular file.")
++    h = hashlib.sha256()
++    with target.open("rb") as f:
++        for chunk in iter(lambda: f.read(1 << 20), b""):
++            h.update(chunk)
++    if h.hexdigest() != pins[digest]:
++        raise AuditSealError(f"Sealed audit: snapshot {digest[:12]} differs from its pinned bytes.")
+diff --git a/src/quantlab/cli.py b/src/quantlab/cli.py
+index 4f0cd2b..f5b80e2 100644
+--- a/src/quantlab/cli.py
++++ b/src/quantlab/cli.py
+@@ -31,7 +31,11 @@ from .report import render
+ from .reviews import ingest_reviews, list_findings, respond, respond_from_file
+ from .sync import single_writer, sync
+ 
++from .audit_safety import AuditSealError
++
++
+ KNOWN_ERRORS = (
++    AuditSealError,
+     DataError,
+     ExperimentError,
+     HistoryError,
+@@ -133,6 +137,9 @@ def command_verify(con, paths, args) -> int:
+ 
+ 
+ def command_ingest(con, paths, args) -> int:
++    from .audit_safety import sealed
++    if sealed(paths):
++        raise ExperimentError("Sealed audit: research intake is paused. Review imports remain available.")
+     outcomes = ingest_inbox(con, paths)
+     if not outcomes:
+         print(f"No idea files in {paths.inbox}")
+diff --git a/src/quantlab/data/store.py b/src/quantlab/data/store.py
+index 6e9d48a..e09ed10 100644
+--- a/src/quantlab/data/store.py
++++ b/src/quantlab/data/store.py
+@@ -12,7 +12,7 @@ import pandas as pd
+ from ..canon import canonical_json, sha256_bytes, utc_now
+ from ..db import log_event
+ from ..paths import Paths
+-from ..audit_safety import sealed
++from ..audit_safety import sealed, check_snapshot_access
+ from .cash import growth_from_monthly_bill, haircut
+ from .market import MarketData
+ from .minutes import MinuteData
+@@ -103,6 +103,8 @@ def save(con: sqlite3.Connection, paths: Paths, provider: str, symbol: str, item
+ def fetch(
+     con: sqlite3.Connection, paths: Paths, provider: str, symbol: str, refresh: bool = False
+ ) -> str:
++    if sealed(paths):
++        raise DataError("Sealed audit: external data fetch is disabled; use an existing registered development experiment.")
+     if provider not in PROVIDERS:
+         raise DataError(f"Unknown data provider {provider}. Choose from {sorted(PROVIDERS)}.")
+     if not refresh:
+@@ -113,12 +115,11 @@ def fetch(
+         ).fetchone()
+         if row and (paths.snapshots / f"{row['sha256']}.parquet").exists():
+             return row["sha256"]
+-    if sealed(paths):
+-        raise DataError("Sealed audit: external data fetch is disabled; supply the exact frozen snapshot locally.")
+     return save(con, paths, provider, symbol, PROVIDERS[provider](symbol))
+ 
+ 
+ def load(paths: Paths, digest: str) -> pd.DataFrame:
++    check_snapshot_access(paths, digest, "asset")
+     target = paths.snapshots / f"{digest}.parquet"
+     if not target.exists():
+         raise DataError(f"Snapshot {digest[:12]} is not on this computer.")
+@@ -206,12 +207,7 @@ def build_market(
+         # Verify exact frozen file bytes, then read ONLY the cash columns. The US
+         # market-proxy return column extends into quarantine and must not be loaded.
+         target = paths.snapshots / f"{cash_sha}.parquet"
+-        try:
+-            pins = json.loads((paths.root / ".quantlab-audit-sealed").read_text())["snapshot_file_sha256"]
+-        except (ValueError, KeyError):
+-            raise DataError("Sealed audit: cash-file byte hash is not pinned.") from None
+-        if pins.get(cash_sha) != sha256_bytes(target.read_bytes()):
+-            raise DataError("Sealed audit: cash-file bytes do not match pinned audit manifest.")
++        check_snapshot_access(paths, cash_sha, "cash")
+         bills = pd.read_parquet(target, columns=["date", "bill"])
+         bills = bills[bills["date"].to_numpy().astype("datetime64[M]") <= dates[-1].astype("datetime64[M]")]
+     else:
+diff --git a/src/quantlab/experiment.py b/src/quantlab/experiment.py
+index cfa71ff..6a9c78d 100644
+--- a/src/quantlab/experiment.py
++++ b/src/quantlab/experiment.py
+@@ -178,6 +178,8 @@ def execution_track(spec: dict[str, Any], meta: dict[str, Any] | None) -> tuple[
+ def register(
+     con: sqlite3.Connection, paths: Paths, spec: dict[str, Any], today: str | None = None
+ ) -> dict[str, Any]:
++    if sealed(paths):
++        raise ExperimentError("Sealed audit: new experiment registration is disabled. Existing development replays only.")
+     problems = schema_problems("experiment", spec)
+     if problems:
+         raise ExperimentError("; ".join(problems))
+diff --git a/src/quantlab/spy_risk_protocol.py b/src/quantlab/spy_risk_protocol.py
+new file mode 100644
+index 0000000..65143bf
+--- /dev/null
++++ b/src/quantlab/spy_risk_protocol.py
+@@ -0,0 +1,404 @@
++"""SPY-RISK-01 calculation kernel; inputs are explicit, prevalidated arrays only."""
++from __future__ import annotations
++
++from dataclasses import dataclass
++from math import fsum
++from typing import Any, Mapping
++
++import numpy as np
++
++
++MONTHS = 120
++WARMUP = 60
++SIGNAL_MONTHS = 12
++INITIAL = 100_000.0
++COST = .0005
++SEED = 26122026
++REPS = 10_000
++
++
++class Ungradable(ValueError):
++    pass
++
++
++@dataclass(frozen=True)
++class Dividend:
++    id: str
++    ex_date: np.datetime64
++    amount_per_share: float
++    announced_at: np.datetime64
++    paid_at: np.datetime64
++
++
++@dataclass(frozen=True)
++class Tape:
++    date: np.ndarray
++    expected_sessions: np.ndarray
++    open: np.ndarray
++    close: np.ndarray
++    split: np.ndarray
++    opens_at: np.ndarray
++    closes_at: np.ndarray
++    open_available_at: np.ndarray
++    close_available_at: np.ndarray
++    split_known_at: np.ndarray
++    auction_cutoff: np.ndarray
++    dividends: tuple[Dividend, ...] = ()
++
++    def validate(self) -> None:
++        dates = np.asarray(self.date, dtype="datetime64[D]")
++        expected = np.asarray(self.expected_sessions, dtype="datetime64[D]")
++        if dates.ndim != 1 or len(dates) < 2 or np.isnat(dates).any() or not np.array_equal(dates, expected):
++            raise Ungradable("Missing or misaligned frozen exchange sessions.")
++        if (np.diff(dates).astype(int) <= 0).any():
++            raise Ungradable("Exchange sessions are not strictly increasing.")
++        for name in ("open", "close", "split"):
++            x = np.asarray(getattr(self, name), dtype=float)
++            if x.shape != dates.shape or not np.isfinite(x).all() or (x <= 0).any():
++                raise Ungradable(f"Missing or invalid {name} observations.")
++        names = ("opens_at", "closes_at", "open_available_at", "close_available_at", "split_known_at", "auction_cutoff")
++        t = {n: np.asarray(getattr(self, n), dtype="datetime64[ns]") for n in names}
++        if any(v.shape != dates.shape or np.isnat(v).any() for v in t.values()):
++            raise Ungradable("Missing session or price availability timestamps.")
++        if ((t["opens_at"].astype("datetime64[D]") != dates).any()
++            or (t["closes_at"].astype("datetime64[D]") != dates).any()
++            or (t["opens_at"] >= t["closes_at"]).any()
++            or (t["closes_at"][:-1] >= t["auction_cutoff"][1:]).any()
++            or (t["auction_cutoff"] > t["opens_at"]).any()
++            or (t["open_available_at"] < t["opens_at"]).any()
++            or (t["close_available_at"] < t["closes_at"]).any()
++            or (t["split_known_at"] > t["opens_at"]).any()):
++            raise Ungradable("Invalid market clock, availability or split timestamps.")
++        ids: set[str] = set()
++        for event in self.dividends:
++            ex = np.datetime64(event.ex_date, "D")
++            i = int(np.searchsorted(dates, ex))
++            known = np.datetime64(event.announced_at, "ns")
++            paid = np.datetime64(event.paid_at, "ns")
++            if (not event.id or event.id in ids or np.isnat(ex) or i == len(dates) or dates[i] != ex
++                or np.isnat(known) or np.isnat(paid) or known > t["opens_at"][i] or paid < t["opens_at"][i]
++                or not np.isfinite(event.amount_per_share) or event.amount_per_share < 0):
++                raise Ungradable("Missing, revised, duplicated or invalid dividend record.")
++            ids.add(event.id)
++
++    def month_ends(self) -> np.ndarray:
++        months = np.asarray(self.date, dtype="datetime64[M]")
++        boundaries = np.flatnonzero(months[1:] != months[:-1])
++        if (np.diff(months.astype(int)) > 1).any():
++            raise Ungradable("A full calendar month is missing.")
++        return boundaries
++
++
++@dataclass(frozen=True)
++class OpenPath:
++    dates: np.ndarray
++    pre_nav: np.ndarray
++    post_nav: np.ndarray
++    cash: np.ndarray
++    shares: np.ndarray
++    receivables: np.ndarray
++    traded: np.ndarray
++    fees: np.ndarray
++    exposure: np.ndarray
++    requested: np.ndarray
++    initial: float
++
++    @property
++    def marks(self) -> np.ndarray:
++        return np.column_stack((self.pre_nav, self.post_nav)).ravel()
++
++    @property
++    def daily(self) -> np.ndarray:
++        denominator = self.post_nav[:-1].copy()
++        denominator[0] = self.initial
++        return self.post_nav[1:] / denominator - 1
++
++    @property
++    def internal_factors(self) -> np.ndarray:
++        before = self.pre_nav[1:] / self.post_nav[:-1]
++        after = self.post_nav[1:] / self.pre_nav[1:]
++        after[-1] = 1.0
++        return np.column_stack((before, after))
++
++    @property
++    def entry_factor(self) -> float:
++        return float(self.post_nav[0] / self.initial)
++
++    @property
++    def terminal_factor(self) -> float:
++        return float(self.post_nav[-1] / self.pre_nav[-1])
++
++
++def value_rebalance(investable: float, current: float, target_weight: float, rate: float = COST) -> tuple[float, float, float]:
++    if not all(np.isfinite(x) for x in (investable, current, target_weight, rate)):
++        raise Ungradable("Non-finite investable balance or allocation.")
++    tolerance = 1e-10 * max(1., investable)
++    if investable <= 0 or current < -tolerance or current > investable + tolerance or not 0 <= target_weight <= 1 or not 0 <= rate < 1:
++        raise Ungradable("Invalid long-only investable balance, allocation or cost.")
++    desired = target_weight * investable
++    if abs(desired - current) <= tolerance:
++        return current, 0.0, 0.0
++    if desired > current:
++        target = target_weight * (investable + rate * current) / (1 + rate * target_weight)
++    else:
++        target = target_weight * (investable - rate * current) / (1 - rate * target_weight)
++    traded = abs(target - current)
++    fee = rate * traded
++    if abs(target - target_weight * (investable - fee)) > tolerance:
++        raise Ungradable("Opening rebalance does not reconcile.")
++    return target, traded, fee
++
++
++def _signals(tape: Tape, month_ends: np.ndarray, recorded: np.ndarray, stop: int | None = None) -> np.ndarray:
++    decisions = np.asarray(recorded, dtype="datetime64[ns]")
++    if decisions.shape != month_ends.shape:
++        raise Ungradable("Decision timestamps do not align with month-end sessions.")
++    outcomes = np.full(len(month_ends), np.nan)
++    split = np.asarray(tape.split, dtype=float)
++    closes = np.asarray(tape.close, dtype=float)
++    for k in range(SIGNAL_MONTHS - 1, len(month_ends) if stop is None else stop):
++        day = int(month_ends[k])
++        at = decisions[k]
++        past = month_ends[k - SIGNAL_MONTHS + 1 : k + 1]
++        if (np.isnat(at) or (np.asarray(tape.close_available_at)[past] > at).any()
++            or at < np.asarray(tape.closes_at)[day] or at >= np.asarray(tape.auction_cutoff)[day + 1]):
++            raise Ungradable(f"Missing or late signal data or decision at {tape.date[day]}.")
++        common = np.array([closes[i] / float(np.prod(split[i + 1 : day + 1])) for i in past])
++        outcomes[k] = float(fsum(float(closes[day] - x) for x in common) > 0.0)
++    return outcomes
++
++
++def timing_signals(tape: Tape, recorded: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
++    tape.validate()
++    ends = tape.month_ends()
++    return ends, _signals(tape, ends, recorded)
++
++
++def simulate(tape: Tape, start: int, end: int, allocations: Mapping[int, float], *,
++             initial: float = INITIAL, rate: float = COST, validate: bool = True) -> OpenPath:
++    if validate:
++        tape.validate()
++    if not 0 <= start < end < len(tape.date) or start not in allocations or any(not start <= k < end for k in allocations):
++        raise Ungradable("Allocation window must include initial opening and exclude forced liquidation.")
++    if not np.isfinite(initial) or initial <= 0 or not 0 <= rate < 1:
++        raise Ungradable("Invalid initial wealth or execution cost.")
++    n = end - start + 1
++    pre, post, cash_path, held_path, receivable_path, traded, fees, exposure = (np.zeros(n) for _ in range(8))
++    requested = np.full(n, np.nan)
++    cash, shares = float(initial), 0.0
++    pending: dict[str, float] = {}
++    entitlements: dict[int, list[Dividend]] = {}
++    payments: dict[int, list[str]] = {}
++    for event in tape.dividends:
++        ex = int(np.searchsorted(tape.date, np.datetime64(event.ex_date, "D")))
++        paid = int(np.searchsorted(tape.opens_at, np.datetime64(event.paid_at, "ns")))
++        entitlements.setdefault(ex, []).append(event)
++        payments.setdefault(paid, []).append(event.id)
++    for i in range(start, end + 1):
++        pos = i - start
++        price = float(tape.open[i])
++        shares *= float(tape.split[i])
++        for event in entitlements.get(i, ()):
++            pending[event.id] = shares * event.amount_per_share
++        for identity in payments.get(i, ()):
++            cash += pending.pop(identity, 0.0)
++        receivable = float(sum(pending.values()))
++        current = shares * price
++        investable = cash + current
++        pre[pos] = investable + receivable
++        weight = 0.0 if i == end else allocations.get(i)
++        if weight is not None:
++            requested[pos] = weight
++            target, traded[pos], fees[pos] = value_rebalance(investable, current, float(weight), rate)
++            shares = target / price
++            cash = investable - target - fees[pos]
++            if cash < -1e-10 * max(1., investable):
++                raise Ungradable("Portfolio borrowed cash.")
++            cash = max(cash, 0.0)
++        cash_path[pos], held_path[pos], receivable_path[pos] = cash, shares, receivable
++        post[pos] = cash + shares * price + receivable
++        exposure[pos] = shares * price / post[pos]
++        if not np.isfinite(post[pos]) or post[pos] <= 0 or not np.isclose(post[pos], pre[pos] - fees[pos], rtol=1e-11, atol=1e-8):
++            raise Ungradable("Opening cash, inventory and receivables do not reconcile.")
++    return OpenPath(np.asarray(tape.date[start : end + 1], dtype="datetime64[D]"), pre, post, cash_path,
++                    held_path, receivable_path, traded, fees, exposure, requested, initial)
++
++
++def causal_weights(tape: Tape, month_ends: np.ndarray, signals: np.ndarray, recorded: np.ndarray,
++                   first: int, last: int) -> tuple[np.ndarray, np.ndarray]:
++    if first < SIGNAL_MONTHS - 1 + WARMUP + 1 or last >= len(month_ends) or last <= first:
++        raise Ungradable("Insufficient completed paired shadow months or missing locked terminal month.")
++    warm = SIGNAL_MONTHS - 1
++    opens = month_ends + 1
++    dates = np.asarray(tape.date, dtype="datetime64[D]")
++    if len(signals) != len(month_ends) or np.isnan(signals[warm : last]).any():
++        raise Ungradable("Missing required shadow timing signals.")
++    gross_timing = simulate(tape, int(opens[warm]), int(opens[last]),
++        {int(opens[k]): float(signals[k]) for k in range(warm, last)}, rate=0.0, validate=False)
++    gross_spy = simulate(tape, int(opens[warm]), int(opens[last]),
++        {int(opens[k]): 1.0 for k in range(warm, last)}, rate=0.0, validate=False)
++    if not np.array_equal(gross_timing.dates, gross_spy.dates) or not np.array_equal(gross_timing.dates, dates[opens[warm]:opens[last]+1]):
++        raise Ungradable("Shadow return dates do not align.")
++    indices = opens[warm:last+1] - opens[warm]
++    pair = np.column_stack((gross_timing.pre_nav[indices], gross_spy.pre_nav[indices]))
++    returns = pair[1:] / pair[:-1] - 1
++    weights = np.empty(last - first)
++    for k in range(first, last):
++        # End at the opening after month-end k-1; the opening after k is unknown.
++        stop = k - warm - 1
++        intervals = returns[stop - WARMUP:stop]
++        ends = opens[k-WARMUP-1:k]
++        if len(intervals) != WARMUP or not np.isfinite(intervals).all() or (np.asarray(tape.open_available_at)[ends] > recorded[k]).any():
++            raise Ungradable(f"Missing, misaligned or late paired returns at {tape.date[month_ends[k]]}.")
++        spread = np.std(intervals, axis=0, ddof=1)
++        if not np.isfinite(spread).all() or spread[1] <= 1e-14:
++            raise Ungradable("Undefined SPY shadow volatility.")
++        weights[k-first] = min(1.0, float(spread[0] / spread[1]))
++    return weights, returns
++
++
++def drawdown(marks: np.ndarray) -> float:
++    marks = np.asarray(marks, dtype=float)
++    if len(marks) == 0 or not np.isfinite(marks).all() or (marks <= 0).any():
++        raise Ungradable("Invalid wealth marks.")
++    return float(np.max(1 - marks / np.maximum.accumulate(marks)))
++
++
++def _underwater(path: OpenPath) -> dict[str, Any]:
++    peak = path.initial
++    dates = np.repeat(path.dates, 2)
++    peak_day = dates[0]
++    longest = 0
++    underwater = False
++    for day, mark in zip(dates, path.marks):
++        if mark >= peak:
++            if underwater:
++                longest = max(longest, int((day - peak_day).astype(int)))
++            peak, peak_day, underwater = mark, day, False
++        else:
++            underwater = True
++    if underwater:
++        longest = max(longest, int((dates[-1] - peak_day).astype(int)))
++    return {"calendar_days": longest, "terminal_episode_right_censored": underwater}
++
++
++def performance(path: OpenPath) -> dict[str, Any]:
++    duration = int((path.dates[-1] - path.dates[0]).astype(int))
++    if duration <= 0 or len(path.daily) < 2:
++        raise Ungradable("Insufficient scored open-to-open returns.")
++    marks = path.marks
++    loss = 1 - marks / np.maximum.accumulate(marks)
++    returns = path.daily
++    n_tail = int(np.ceil(.05 * len(returns)))
++    target = path.requested[:-1]
++    target = target[np.isfinite(target)]
++    return {
++        "drawdown": float(loss.max()),
++        "drawdown_trough": str(path.dates[int(loss.argmax()) // 2]),
++        "cagr": float((path.post_nav[-1] / path.initial) ** (365.2425 / duration) - 1),
++        "annualized_daily_volatility": float(np.std(returns, ddof=1) * np.sqrt(252)),
++        "worst_daily_return": float(returns.min()),
++        "worst_daily_return_date": str(path.dates[int(returns.argmin()) + 1]),
++        "worst_5_percent_mean": float(np.mean(np.sort(returns)[:n_tail])),
++        "tail_observations": n_tail,
++        "underwater": _underwater(path),
++        "trades": int(np.count_nonzero(path.traded > 0)),
++        "target_switches": int(np.count_nonzero(np.diff(target) != 0)),
++        "traded_dollars": float(path.traded.sum()),
++        "turnover_one_way_per_year": float(np.sum(path.traded / (path.pre_nav - path.receivables)) / (duration / 365.2425)),
++        "costs_dollars": float(path.fees.sum()),
++        "average_post_open_exposure": float(path.exposure[:-1].mean()),
++        "terminal_receivable": float(path.receivables[-1]),
++    }
++
++
++def verdict(benefit: float | None, growth: float | None, benefit_lower: float | None,
++            growth_lower: float | None, comparable: bool, reason: str | None = None) -> dict[str, Any]:
++    if not comparable:
++        return {"outcome": "Ungradable", "reason": reason or "Integrity or volatility comparability failed."}
++    if benefit is None or growth is None or not np.isfinite([benefit, growth]).all():
++        return {"outcome": "Ungradable", "reason": "Missing or invalid sample estimates."}
++    if benefit < .05 or growth < -.015:
++        return {"outcome": "Miss", "reason": "At least one sample hurdle was missed."}
++    if benefit_lower is None or growth_lower is None or not np.isfinite([benefit_lower, growth_lower]).all():
++        return {"outcome": "Ungradable", "reason": "Missing or invalid required uncertainty estimates."}
++    if benefit_lower <= .05 or growth_lower <= -.015:
++        return {"outcome": "Inconclusive", "reason": "At least one lower bound did not clear its hurdle strictly."}
++    return {"outcome": "Supports the risk objective", "reason": "Both lower bounds clear the registered hurdles."}
++
++
++def paired_bootstrap(timing: OpenPath, comparator: OpenPath, monthly_open_positions: np.ndarray, *,
++                     block: int = 12, reps: int = REPS, seed: int = SEED) -> dict[str, Any]:
++    edges = np.asarray(monthly_open_positions, dtype=int)
++    if len(edges) != MONTHS + 1 or edges[0] != 0 or edges[-1] != len(timing.dates)-1 or (np.diff(edges) <= 0).any():
++        raise Ungradable("Paired bootstrap requires exactly 120 complete monthly intervals.")
++    if not np.array_equal(timing.dates, comparator.dates) or MONTHS % block or block not in (6, 12, 24) or reps <= 0:
++        raise Ungradable("Invalid paired bootstrap dates, block size or resample count.")
++    a, b = timing.internal_factors, comparator.internal_factors
++    chunks = [np.column_stack((a[lo:hi].ravel(), b[lo:hi].ravel())) for lo, hi in zip(edges[:-1], edges[1:])]
++    rng = np.random.Generator(np.random.PCG64(seed))
++    starts = rng.integers(0, MONTHS, size=(reps, MONTHS // block))
++    sampled = (starts[:, :, None] + np.arange(block)) % MONTHS
++    entry = np.array([timing.entry_factor, comparator.entry_factor])
++    terminal = np.array([timing.terminal_factor, comparator.terminal_factor])
++    duration = int((timing.dates[-1] - timing.dates[0]).astype(int))
++    benefit, growth = np.empty(reps), np.empty(reps)
++    for row, selection in enumerate(sampled.reshape(reps, MONTHS)):
++        factors = np.vstack((np.ones(2), entry, np.concatenate([chunks[i] for i in selection]), terminal))
++        wealth = np.cumprod(factors, axis=0)
++        dd = np.max(1 - wealth / np.maximum.accumulate(wealth, axis=0), axis=0)
++        g = wealth[-1] ** (365.2425 / duration) - 1
++        benefit[row], growth[row] = dd[1] - dd[0], g[0] - g[1]
++    return {"months_per_block": block, "draws": reps, "seed": seed,
++            "benefit_lower": float(np.quantile(benefit, .025, method="linear")),
++            "growth_lower": float(np.quantile(growth, .025, method="linear")),
++            "conditional_on_realized_allocations": True,
++            "entry_and_terminal_factors_each_once": True}
++
++
++def score_synthetic(tape: Tape, recorded: np.ndarray, first_month_end: np.datetime64, *,
++                    bootstrap: bool = True, reps: int = REPS) -> dict[str, Any]:
++    """Evaluate explicit synthetic histories; this kernel cannot load data or activate a study."""
++    try:
++        tape.validate()
++        ends = tape.month_ends()
++        hits = np.flatnonzero(np.asarray(tape.date)[ends] == np.datetime64(first_month_end, "D"))
++        if len(hits) != 1:
++            raise Ungradable("Locked first signal is not a complete month-end.")
++        first = int(hits[0])
++        last = first + MONTHS
++        if last >= len(ends) or ends[last] + 1 != len(tape.date) - 1:
++            raise Ungradable("The supplied session tape must end at the locked terminal open after 120 months.")
++        signals = _signals(tape, ends, recorded, stop=last)
++        weights, _ = causal_weights(tape, ends, signals, np.asarray(recorded), first, last)
++        opens = ends[first:last+1] + 1
++        target = {"timing": signals[first:last], "matched": weights, "spy": np.ones(MONTHS), "fixed70": np.full(MONTHS, .7)}
++        paths = {name: simulate(tape, int(opens[0]), int(opens[-1]), dict(zip(opens[:-1].tolist(), w.tolist())),
++                               validate=False) for name, w in target.items()}
++        stats = {name: performance(p) for name, p in paths.items()}
++        t, c = stats["timing"], stats["matched"]
++        ratio = t["annualized_daily_volatility"] / c["annualized_daily_volatility"] if c["annualized_daily_volatility"] > 0 else None
++        comparable = ratio is not None and np.isfinite(ratio) and .85 <= ratio <= 1.15
++        b = c["drawdown"] - t["drawdown"]
++        g = t["cagr"] - c["cagr"]
++        uncertainty = {str(block): paired_bootstrap(paths["timing"], paths["matched"], opens - opens[0], block=block, reps=reps)
++                       for block in (12, 6, 24)} if bootstrap else {}
++        lower = uncertainty.get("12", {})
++        enough = bootstrap and reps == REPS
++        result = verdict(b, g, lower.get("benefit_lower"), lower.get("growth_lower"), comparable and enough,
++                         "Volatility match inadequate." if not comparable else "Required locked bootstrap was not fully executed." if not enough else None)
++        expensive = {name: performance(simulate(tape, int(opens[0]), int(opens[-1]), dict(zip(opens[:-1].tolist(), w.tolist())),
++                        rate=.001, validate=False)) for name, w in target.items()}
++        relative = {name: {"drawdown_benefit": stats[name]["drawdown"] - t["drawdown"],
++                           "growth_difference": t["cagr"] - stats[name]["cagr"]}
++                    for name in ("spy", "fixed70")}
++        return {"verdict": result, "drawdown_benefit": b, "growth_difference": g,
++                "volatility_ratio": ratio, "volatility_comparable": bool(comparable),
++                "exposure_difference": t["average_post_open_exposure"] - c["average_post_open_exposure"],
++                "performance": stats, "matched_weights": weights.tolist(), "opening_positions": opens.tolist(),
++                "relative_to_secondary_controls": relative, "missed_orders": [],
++                "uncertainty": uncertainty, "cost_sensitivity_10bps": expensive,
++                "treasury_cash_sensitivity": {"status": "missing", "reason": "No prevalidated vintage and availability inputs supplied."},
++                "entry_and_terminal_factors": {name: (path.entry_factor, path.terminal_factor) for name, path in paths.items()}}
++    except Ungradable as exc:
++        return {"verdict": verdict(None, None, None, None, False, str(exc))}
+diff --git a/src/quantlab/sync.py b/src/quantlab/sync.py
+index af13981..28d5f7f 100644
+--- a/src/quantlab/sync.py
++++ b/src/quantlab/sync.py
+@@ -38,11 +38,11 @@ def sync(
+     only_settled: bool = False,
+     now: datetime | None = None,
+ ) -> dict[str, Any]:
+-    ideas = ingest_inbox(con, paths, only_settled)
++    from .audit_safety import sealed
++    ideas = [] if sealed(paths) else ingest_inbox(con, paths, only_settled)
+     reviews = ingest_reviews(con, paths, only_settled)
+     decisions: list[dict[str, Any]] = []
+     problem = None
+-    from .audit_safety import sealed
+     if network and not sealed(paths):
+         try:
+             decisions = record_decisions(con, paths, now)
+diff --git a/tests/test_release_guard.py b/tests/test_release_guard.py
+new file mode 100644
+index 0000000..f97783b
+--- /dev/null
++++ b/tests/test_release_guard.py
+@@ -0,0 +1,46 @@
++import hashlib
++import sys
++from pathlib import Path
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
++from release_guard import archive_gate, study_gate, test_gate as gate_for_tests, verify_manifest
++
++
++def test_immutable_evidence_refuses_tampered_and_traversal(tmp_path):
++    file=tmp_path/"evidence.json"
++    file.write_bytes(b"original")
++    m={"evidence.json":{"bytes":8,"sha256":hashlib.sha256(b"original").hexdigest()}}
++    assert verify_manifest(tmp_path,m)==[]
++    file.write_bytes(b"modified")
++    assert verify_manifest(tmp_path,m)==["changed evidence: evidence.json"]
++    assert verify_manifest(tmp_path,{"../secret":m["evidence.json"]})
++
++
++def test_study_lock_cannot_pass_with_draft_or_stale_commit():
++    a,b="a"*40,"b"*64
++    draft={"protocol_sha256":b,"code_commit":a,"historical_family_size":39,
++           "prospective_joint_decision_family_size":1,"primary_horizon_complete_months":120,
++           "primary_bootstrap_seed":26122026,"primary_bootstrap_resamples":10000}
++    assert len(study_gate(draft,b,a))>=4
++    locked={**draft,"data_feed_terms_vintage_and_required_fields_verified":True,
++            "prospective_implementation_independently_verified":True,"formal_lock_status":"locked-inactive",
++            "register_time":"2026-12-26T00:00:00+00:00","first_decision":"2026-12-31",
++            "first_open":"2027-01-04","terminal_open":"2037-01-02"}
++    assert study_gate(locked,b,a)==[]
++    assert study_gate(locked,b,"c"*40)
++    assert study_gate({**locked,"data_feed_terms_vintage_and_required_fields_verified":"yes"},b,a)
++    assert study_gate({**locked,"terminal_open":"2038-01-02"},b,a)
++
++
++def test_test_result_self_attestation_cannot_hide_missing_or_stale_cases():
++    commit="a"*40
++    record={"commit":commit,"collected":2,"counts":{"passed":1},"outcomes":{"x":{"outcome":"passed"}},
++            "attempts":[{"exit":0,"inventory_matches":True,"journal_finish_matches":True}],
++            "test_gate_passed":True,"source_unchanged_before_after":True,"data_scope":"git-tracked code and synthetic fixtures only; no real project data"}
++    assert gate_for_tests(commit,["x","y"],record)
++    full={**record,"outcomes":{"x":{"outcome":"passed"},"y":{"outcome":"passed"}},"counts":{"passed":2}}
++    assert gate_for_tests(commit,["x","y"],full)==[]
++    assert gate_for_tests("c"*40,["x","y"],full)
++
++
++def test_archive_guard_rejects_absent_quarantine_or_missing_preservation():
++    assert archive_gate({}, {}, {}, [], {})
+diff --git a/tests/test_release_workflow.py b/tests/test_release_workflow.py
+new file mode 100644
+index 0000000..c67e4e5
+--- /dev/null
++++ b/tests/test_release_workflow.py
+@@ -0,0 +1,118 @@
++"""Release runner logic is checked without using old runs or market data."""
++import json
++import subprocess
++import sys
++
++import pytest
++
++from tools.offline_test_runner import (ALLOW_HISTORICAL_SKIP, NETWORK_GUARD, classifications,
++                                       collection, pending, read_events, retryable_exit, summarize)
++
++
++def phase(node, when, outcome):
++    return {"type":"phase","id":node,"phase":when,"outcome":outcome}
++
++
++def complete(node):
++    return [phase(node,"setup","passed"),phase(node,"call","passed"),phase(node,"teardown","passed")]
++
++
++def test_crash_recovers_only_incomplete_and_never_retries_failure():
++    nodes=["a","b","c","d"]
++    events=complete("a")+[phase("b","setup","passed"),phase("b","call","failed"),
++                          phase("c","setup","passed"),phase("c","call","passed")]
++    got=classifications(events,nodes)
++    assert got["a"]["outcome"]=="passed" and got["b"]["outcome"]=="failed"
++    assert pending(nodes,got)==["c","d"]
++    assert retryable_exit(-11) and retryable_exit(139) and retryable_exit(None,True)
++    assert not retryable_exit(1)
++    recovered=classifications(complete("c")+complete("d"),["c","d"])
++    summary=summarize(nodes,{**got,**recovered},[{"exit":139,"recovered":True,"inventory_matches":True}])
++    assert summary["all_collected_accounted"] and not summary["test_gate_passed"]
++
++
++def test_release_gate_requires_exact_inventory_and_known_skips():
++    skipped=next(iter(ALLOW_HISTORICAL_SKIP))
++    outcomes=classifications(complete("a")+[phase(skipped,"setup","skipped"),phase(skipped,"teardown","passed")],["a",skipped])
++    assert summarize(["a",skipped],outcomes,[{"exit":0,"inventory_matches":True,"journal_finish_matches":True}])["test_gate_passed"]
++    assert not summarize(["a",skipped],{"a":outcomes["a"]},[])["test_gate_passed"]
++    assert not summarize(["a",skipped],outcomes,[{"exit":139,"recovered":False,"inventory_matches":True}])["test_gate_passed"]
++    assert not summarize(["a",skipped],outcomes,[{"exit":0,"inventory_matches":False,"journal_finish_matches":True}])["test_gate_passed"]
++    assert not summarize(["a",skipped],outcomes,[{"exit":0,"inventory_matches":True,"journal_finish_matches":False}])["test_gate_passed"]
++    odd=classifications([phase("new","setup","skipped"),phase("new","teardown","passed")],["new"])
++    assert not summarize(["new"],odd,[])["test_gate_passed"]
++    with pytest.raises(ValueError,match="Inventory"):
++        summarize(["a","a"],outcomes,[])
++
++
++def test_collection_and_journal_reject_duplicates_and_midstream_corruption(tmp_path):
++    with pytest.raises(ValueError):
++        collection([{"type":"collection","ids":["a","a"]}])
++    with pytest.raises(ValueError):
++        classifications(complete("a")+[phase("a","call","passed")],["a"])
++    path=tmp_path/"events.jsonl"
++    path.write_text(json.dumps(phase("a","setup","passed"))+"\n{")
++    assert len(read_events(path))==1
++    path.write_text("{\n"+json.dumps(phase("a","call","passed"))+"\n")
++    with pytest.raises(ValueError,match="nonterminal"):
++        read_events(path)
++
++
++def test_network_fence_rejects_external_socket_and_dns_and_allows_loopback(tmp_path):
++    (tmp_path/"sitecustomize.py").write_text(NETWORK_GUARD)
++    code="""import socket
++s=socket.socket()
++try:
++    s.connect(('203.0.113.1', 80))
++except PermissionError:
++    pass
++else: raise AssertionError('network escaped')
++try:
++    socket.getaddrinfo('example.test', 80)
++except PermissionError:
++    pass
++else: raise AssertionError('DNS escaped')
++with socket.socket() as local:
++    local.bind(('127.0.0.1',0)); local.listen()
++    with socket.create_connection(local.getsockname(), timeout=2) as peer:
++        conn,addr=local.accept();conn.close()
++"""
++    import os
++    env={**os.environ,"PYTHONPATH":str(tmp_path)}
++    result=subprocess.run([sys.executable,"-c",code],env=env,capture_output=True,text=True)
++    assert result.returncode==0,result.stderr
++
++
++def test_runner_excludes_committed_data_and_produces_reconciled_journals(tmp_path):
++    from pathlib import Path
++    from tools.offline_test_runner import run
++    repo=tmp_path/"repo";repo.mkdir()
++    for dirname in ("src","tests","tools","docs","data"):
++        (repo/dirname).mkdir()
++    (repo/"src"/"dummy.py").write_text("VALUE = 1\n")
++    (repo/"docs"/"note.md").write_text("synthetic only\n")
++    (repo/"README.md").write_text("fixture\n")
++    (repo/"requirements.lock").write_text("fixture\n")
++    (repo/"pyproject.toml").write_text("[tool.pytest.ini_options]\ntestpaths=['tests']\n")
++    (repo/"data"/"private.csv").write_text("not copied\n")
++    plugin=Path(__file__).resolve().parents[1]/"tools"/"pytest_audit_plugin.py"
++    (repo/"tools"/plugin.name).write_bytes(plugin.read_bytes())
++    (repo/"tests"/"test_fixture.py").write_text(
++        "from pathlib import Path\ndef test_no_data():\n    assert not Path('data').exists()\n"
++    )
++    def git(*cmd):
++        subprocess.run(["git","-C",str(repo),*cmd],check=True,capture_output=True)
++    git("init","-q");git("add",".")
++    git("-c","user.name=Audit fixture","-c","user.email=audit@local.invalid","-c","core.hooksPath=/dev/null","commit","-qm","synthetic fixture")
++    out=tmp_path/"evidence"
++    result=run(repo,out)
++    assert result["test_gate_passed"] and result["collected"]==1 and result["counts"]=={"passed":1}
++    assert result["source_unchanged_before_after"] and not (out/"checkout"/"data").exists()
++    sys.path.insert(0,str(plugin.parent))
++    try:
++        from release_guard import journal_gate
++        assert journal_gate(out,["tests/test_fixture.py::test_no_data"],result)==[]
++        (out/"checkout"/"src"/"dummy.py").write_text("tampered")
++        assert any("source bytes" in why for why in journal_gate(out,["tests/test_fixture.py::test_no_data"],result))
++    finally:
++        sys.path.remove(str(plugin.parent))
+diff --git a/tests/test_sealed_audit.py b/tests/test_sealed_audit.py
+index 7d469bb..c3e2292 100644
+--- a/tests/test_sealed_audit.py
++++ b/tests/test_sealed_audit.py
+@@ -46,7 +46,10 @@ def test_sealed_market_replay_reads_cash_columns_only(lab, monkeypatch):
+     cash = fetch(con, paths, "french_pinned", "US")
+     target = paths.snapshots / f"{cash}.parquet"
+     pin = hashlib.sha256(target.read_bytes()).hexdigest()
+-    (paths.root / ".quantlab-audit-sealed").write_text(json.dumps({"snapshot_file_sha256": {cash: pin}}))
++    asset_pin = hashlib.sha256((paths.snapshots/f"{asset}.parquet").read_bytes()).hexdigest()
++    (paths.root / ".quantlab-audit-sealed").write_text(json.dumps({
++        "snapshot_file_sha256":{cash:pin,asset:asset_pin},
++        "allowed_asset_snapshot_sha256":[asset],"cash_only_snapshot_sha256":[cash]}))
+     original = pd.read_parquet
+     observed = []
+     def read(path, *args, **kwargs):
+@@ -57,3 +60,33 @@ def test_sealed_market_replay_reads_cash_columns_only(lab, monkeypatch):
+     result, _ = build_market(con, paths, asset, cash)
+     assert result.rows > 0
+     assert observed == [["date", "bill"]]
++
++
++def test_sealed_snapshot_roles_and_tamper_rejected_before_parquet_decode(lab, monkeypatch):
++    import hashlib, json
++    import pandas as pd
++    from quantlab.audit_safety import AuditSealError
++    from quantlab.data.store import load
++    from quantlab.experiment import register, ExperimentError
++    con, paths = lab["con"], lab["paths"]
++    price = fetch(con, paths, "lean", "SYN")
++    cash = fetch(con, paths, "french_pinned", "US")
++    def sha(d):
++        return hashlib.sha256((paths.snapshots/f"{d}.parquet").read_bytes()).hexdigest()
++    marker = paths.root / ".quantlab-audit-sealed"
++    marker.write_text(json.dumps({"snapshot_file_sha256":{cash:sha(cash),price:sha(price)},
++                                  "allowed_asset_snapshot_sha256":[price],"cash_only_snapshot_sha256":[cash]}))
++    called=[]
++    def unexpected(*a,**kw): called.append(a); raise AssertionError("protected decode")
++    monkeypatch.setattr(pd, "read_parquet", unexpected)
++    with pytest.raises(AuditSealError,match="not permitted for asset"):
++        load(paths,cash)
++    with pytest.raises(AuditSealError,match="not permitted for asset"):
++        load(paths,"0"*64)
++    target=paths.snapshots/f"{price}.parquet"
++    with target.open("ab") as f:f.write(b"tamper")
++    with pytest.raises(AuditSealError,match="differs from its pinned bytes"):
++        load(paths,price)
++    with pytest.raises(ExperimentError,match="registration is disabled"):
++        register(con,paths,{})
++    assert not called
+diff --git a/tests/test_spy_risk_protocol_synthetic.py b/tests/test_spy_risk_protocol_synthetic.py
+new file mode 100644
+index 0000000..a482b1f
+--- /dev/null
++++ b/tests/test_spy_risk_protocol_synthetic.py
+@@ -0,0 +1,210 @@
++from dataclasses import replace
++
++import numpy as np
++import pytest
++
++from quantlab.spy_risk_protocol import (
++    COST, Dividend, Tape, Ungradable, causal_weights, paired_bootstrap, performance,
++    score_synthetic, simulate, timing_signals, value_rebalance, verdict,
++)
++
++
++def synthetic_tape(dates, price=None, close=None, splits=None, dividends=()):
++    dates = np.asarray(dates, dtype="datetime64[D]")
++    n = len(dates)
++    price = np.full(n, 100.) if price is None else np.array(price, dtype=float)
++    close = price.copy() if close is None else np.array(close, dtype=float)
++    splits = np.ones(n) if splits is None else np.array(splits, dtype=float)
++    starts = dates.astype("datetime64[m]") + np.timedelta64(14, "h")
++    ends = dates.astype("datetime64[m]") + np.timedelta64(21, "h")
++    known = starts - np.timedelta64(1, "h")
++    return Tape(dates, dates.copy(), price, close, splits, starts, ends, starts.copy(),
++                ends.copy(), known, starts - np.timedelta64(1, "m"), tuple(dividends))
++
++
++def monthly_tape(n_boundaries=193):
++    months = np.arange(np.datetime64("2000-01"), np.datetime64("2000-01") + np.timedelta64(n_boundaries, "M"))
++    anchors = months.astype("datetime64[D]")
++    dates = np.column_stack((anchors, anchors + np.timedelta64(14, "D"), anchors + np.timedelta64(27, "D"))).ravel()
++    dates = np.r_[dates, (months[-1] + np.timedelta64(1, "M")).astype("datetime64[D]")]
++    t = np.arange(len(dates))
++    price = 100 * np.exp(.0008 * t + .15 * np.sin(t / 9.5) + .021 * np.cos(t / 2.7))
++    return synthetic_tape(dates, price)
++
++
++def recordings(tape):
++    return tape.closes_at[tape.month_ends()] + np.timedelta64(1, "m")
++
++
++def test_signal_strict_tie_and_split_only_common_basis():
++    tape = monthly_tape(13)
++    closes = np.full(len(tape.date), 100.)
++    ends = tape.month_ends()
++    splits = np.ones(len(tape.date))
++    split_date = ends[10] + 1
++    splits[split_date] = 2.
++    closes[split_date:] = 50.
++    t = replace(tape, close=closes, split=splits)
++    got_ends, actual = timing_signals(t, recordings(t))
++    assert np.array_equal(ends, got_ends)
++    assert np.isnan(actual[:11]).all() and actual[11] == 0.
++    thirds = replace(tape, close=np.full(len(tape.date), .3))
++    assert timing_signals(thirds, recordings(thirds))[1][11] == 0.
++    closes[ends[11]] = 60.
++    assert timing_signals(replace(t, close=closes), recordings(t))[1][11] == 1.
++    # A split later in the series cannot adjust an already-recorded signal.
++    splits[ends[11] + 1] = 7.
++    assert timing_signals(replace(t, close=closes, split=splits), recordings(t))[1][11] == 1.
++
++
++def test_self_financing_open_rebalance_and_terminal_liquidation():
++    target, traded, fee = value_rebalance(100., 0., 1., COST)
++    assert target == pytest.approx(100 / (1 + COST))
++    assert traded == pytest.approx(target)
++    assert target + fee == pytest.approx(100.)
++    half, traded, fee = value_rebalance(100., 100., .5, COST)
++    assert half == pytest.approx(.5 * (100 - fee))
++    assert traded == pytest.approx(100 - half)
++    assert value_rebalance(100., 50., .5, COST) == (50., 0., 0.)
++
++    tape = synthetic_tape(["2000-01-03", "2000-01-04", "2000-01-05"], [100., 110., 110.])
++    path = simulate(tape, 0, 2, {0: 1.}, initial=100., rate=COST)
++    assert path.pre_nav[0] == 100.
++    assert path.post_nav[0] == pytest.approx(100 / (1 + COST))
++    assert path.shares[-1] == 0.
++    assert path.post_nav[-1] == pytest.approx(100 * 1.1 * (1 - COST) / (1 + COST))
++    assert path.entry_factor == pytest.approx(1 / (1 + COST))
++    assert path.terminal_factor == pytest.approx(1 - COST)
++    assert np.prod(1 + path.daily) == pytest.approx(path.post_nav[-1] / 100.)
++    assert path.fees[1] == 0.
++
++
++def test_dividend_entitlement_split_receivable_payment_and_final_open():
++    dates = ["2000-01-03", "2000-01-04", "2000-01-05", "2000-01-06", "2000-01-07"]
++    div = Dividend("one", np.datetime64(dates[1]), 1., np.datetime64("2000-01-02T12:00"), np.datetime64("2000-01-05T18:00"))
++    tape = synthetic_tape(dates, [100., 50., 50., 50., 50.], splits=[1, 2, 1, 1, 1], dividends=[div])
++    path = simulate(tape, 0, 4, {0: 1., 1: 1.}, initial=100., rate=0.)
++    assert path.shares.tolist() == pytest.approx([1., 2., 2., 2., 0.])
++    assert path.receivables.tolist() == pytest.approx([0., 2., 2., 0., 0.])
++    assert path.cash.tolist() == pytest.approx([0., 0., 0., 2., 102.])
++    assert path.post_nav.tolist() == pytest.approx([100., 102., 102., 102., 102.])
++    # The cash-only portfolio that buys at the ex-date is not entitled.
++    bought_on_ex = simulate(tape, 1, 4, {1: 1.}, initial=100., rate=0.)
++    assert bought_on_ex.receivables.tolist() == [0., 0., 0., 0.]
++    assert bought_on_ex.post_nav[-1] == pytest.approx(100.)
++    # A terminal receivable remains an asset, not borrowed investable cash.
++    outstanding = replace(tape, dividends=(replace(div, paid_at=np.datetime64("2000-01-10T18:00")),))
++    path = simulate(outstanding, 0, 4, {0: 1., 1: 1.}, initial=100., rate=0.)
++    assert path.cash[-1] == pytest.approx(100.) and path.receivables[-1] == pytest.approx(2.)
++    assert path.post_nav[-1] == pytest.approx(102.)
++
++
++def test_independent_bisection_portfolio_replay_with_gaps_and_costs():
++    tape = synthetic_tape(["2000-01-03", "2000-01-04", "2000-01-05", "2000-01-06", "2000-01-07"],
++                          [10., 11., 5., 4., 9.], splits=[1, 1, 2, 1, 1])
++    plan = {0: .2, 2: .7, 3: .1}
++    actual = simulate(tape, 0, 4, plan, initial=100., rate=COST)
++    cash, shares, marks, gross, fee_values = 100., 0., [], [], []
++    for i, p in enumerate(tape.open):
++        shares *= tape.split[i]
++        prev = shares * p
++        total = cash + prev
++        if i == 4 or i in plan:
++            weight = 0. if i == 4 else plan[i]
++            low, high = 0., total
++            for _ in range(100):
++                x = (low + high) / 2
++                if x > weight * (total - COST * abs(x-prev)):
++                    high = x
++                else:
++                    low = x
++            target = (low + high) / 2
++            fee = COST * abs(target-prev)
++            shares, cash = target / p, total - target - fee
++        else:
++            fee = 0.
++        gross.append(total)
++        marks.append(cash+shares*p)
++        fee_values.append(fee)
++    assert np.allclose(actual.pre_nav, gross, rtol=1e-12, atol=1e-10)
++    assert np.allclose(actual.post_nav, marks, rtol=1e-12, atol=1e-10)
++    assert np.allclose(actual.fees, fee_values, rtol=1e-12, atol=1e-10)
++
++
++def test_60_completed_return_cutoff_matches_independent_shadow_slices():
++    tape = monthly_tape()
++    record = recordings(tape)
++    ends, signals = timing_signals(tape, record)
++    first = 72
++    weight, paired = causal_weights(tape, ends, signals, record, first, first+3)
++    # First decision uses warmup intervals 0:60; next decision uses 1:61.
++    independent = [min(1., np.std(paired[i:i+60,0], ddof=1) / np.std(paired[i:i+60,1], ddof=1)) for i in range(3)]
++    assert weight == pytest.approx(independent)
++    # Vary the next open, all later closes, and the future split. The first
++    # already-recorded decision and comparator weight remain bit-identical.
++    next_open = ends[first]+1
++    prices, closes, splits = tape.open.copy(), tape.close.copy(), tape.split.copy()
++    prices[next_open:] *= 1.2
++    closes[next_open:] *= .83
++    splits[next_open+4] = 3.
++    future = replace(tape, open=prices, close=closes, split=splits)
++    _, signal_new = timing_signals(future, record)
++    weight_new, _ = causal_weights(future, ends, signal_new, record, first, first+3)
++    assert np.array_equal(signals[:first+1], signal_new[:first+1], equal_nan=True)
++    assert weight[0] == weight_new[0]
++
++
++def test_invalid_or_late_inputs_ungradable_not_missing_metrics_exception():
++    tape = monthly_tape()
++    ends = tape.month_ends()
++    record = recordings(tape)
++    first = 72
++    late = record.copy()
++    late[first] = tape.auction_cutoff[ends[first]+1]
++    result = score_synthetic(tape, late, tape.date[ends[first]], bootstrap=False)
++    assert result["verdict"]["outcome"] == "Ungradable"
++    assert "late" in result["verdict"]["reason"]
++    bad_avail = tape.open_available_at.copy()
++    bad_avail[ends[first-1]+1] = record[first]+np.timedelta64(1,"m")
++    t = replace(tape, open_available_at=bad_avail)
++    signals = timing_signals(t, record)[1]
++    with pytest.raises(Ungradable, match="late paired returns"):
++        causal_weights(t, ends, signals, record, first, first+2)
++    missing = tape.open.copy(); missing[20] = np.nan
++    result = score_synthetic(replace(tape, open=missing), record, tape.date[ends[first]], bootstrap=False)
++    assert result["verdict"]["outcome"] == "Ungradable"
++    assert "invalid open" in result["verdict"]["reason"]
++    assert verdict(None, None, None, None, False, "locked integrity reason") == {
++        "outcome": "Ungradable", "reason": "locked integrity reason"}
++    assert verdict(.049, .02, .1, .1, True)["outcome"] == "Miss"
++    assert verdict(.055, -.01, .05, -.01, True)["outcome"] == "Inconclusive"
++    assert verdict(.055, -.01, .050001, -.014999, True)["outcome"] == "Supports the risk objective"
++
++
++def test_paired_bootstrap_keeps_entry_and_exit_cost_once_and_seed_is_stable():
++    dates = np.arange(np.datetime64("2000-01"), np.datetime64("2000-01")+np.timedelta64(121,"M")).astype("datetime64[D]")
++    tape = synthetic_tape(dates)
++    a = simulate(tape, 0, 120, {0: 0.}, initial=100., rate=COST)
++    b = simulate(tape, 0, 120, {0: 1.}, initial=100., rate=COST)
++    exact = performance(b)["drawdown"] - performance(a)["drawdown"]
++    annualized = performance(a)["cagr"] - performance(b)["cagr"]
++    for block in (6,12,24):
++        result = paired_bootstrap(a,b,np.arange(121),block=block,reps=20)
++        assert result == paired_bootstrap(a,b,np.arange(121),block=block,reps=20)
++        assert result["benefit_lower"] == pytest.approx(exact)
++        assert result["growth_lower"] == pytest.approx(annualized)
++
++
++def test_full_lock_runs_only_synthetic_120_month_intervals():
++    tape = monthly_tape()
++    ends = tape.month_ends()
++    times = recordings(tape)
++    times[-1] = np.datetime64("NaT")  # predetermined liquidation requires no new target
++    result = score_synthetic(tape, times, tape.date[ends[72]], bootstrap=True, reps=8)
++    assert result["verdict"]["outcome"] == "Ungradable"  # synthetic reduced bootstrap, no claim
++    assert len(result["matched_weights"]) == 120
++    assert len(result["opening_positions"]) == 121
++    assert set(result["performance"]) == {"timing","matched","spy","fixed70"}
++    assert set(result["uncertainty"]) == {"6","12","24"}
++    assert result["treasury_cash_sensitivity"]["status"] == "missing"
++    assert result["cost_sensitivity_10bps"]["spy"]["costs_dollars"] > result["performance"]["spy"]["costs_dollars"]
+diff --git a/tools/offline_test_runner.py b/tools/offline_test_runner.py
+new file mode 100644
+index 0000000..a921b3e
+--- /dev/null
++++ b/tools/offline_test_runner.py
+@@ -0,0 +1,324 @@
++"""Run a frozen QuantLab test suite in a code-only, network-fenced checkout.
++
++No datasets, ledger, reports, credentials, or archived Git objects are copied.
++Each shard has a durable event journal. Native termination can retry only pending
++test IDs, once; a completed failure is never rerun to manufacture a pass.
++"""
++from __future__ import annotations
++
++import argparse
++import collections
++import hashlib
++import io
++import json
++import os
++from pathlib import Path
++import signal
++import subprocess
++import sys
++import tarfile
++import time
++
++
++ARCHIVE_ROOTS = ("src", "tests", "tools", "docs", "pyproject.toml", "README.md", "requirements.lock")
++ALLOW_HISTORICAL_SKIP = frozenset({
++    "tests/test_codex_audit.py::test_f0006_old_results_replay_with_their_original_code[R-0001]",
++    "tests/test_codex_audit.py::test_f0006_old_results_replay_with_their_original_code[R-0004]",
++    "tests/test_codex_audit.py::test_f0006_old_results_replay_with_their_original_code[R-0005]",
++    "tests/test_codex_audit.py::test_f0006_original_code_replay_notices_a_wrong_result",
++    "tests/test_codex_audit.py::test_f0014_matches_the_figure_in_the_audit",
++    "tests/test_codex_audit.py::test_the_real_audit_is_in_the_history_and_every_finding_is_answered",
++})
++_NATIVE_SIGNALS = {int(signal.SIGSEGV), int(signal.SIGBUS), int(signal.SIGABRT), int(signal.SIGILL)}
++NETWORK_GUARD = '''import socket
++import ipaddress
++QUANTLAB_OFFLINE_GUARD_ACTIVE = True
++
++def _local(host):
++    if host is None or host in ("localhost", b"localhost", ""):
++        return True
++    if isinstance(host, bytes):
++        host = host.decode("ascii")
++    try:
++        return ipaddress.ip_address(host.split("%", 1)[0]).is_loopback
++    except (TypeError, ValueError):
++        return False
++
++def _allowed(sock, address):
++    if sock.family in (socket.AF_INET, socket.AF_INET6):
++        if not isinstance(address, tuple) or not _local(address[0]):
++            raise PermissionError("QuantLab offline test fence: external connection refused")
++
++_connect = socket.socket.connect
++_connect_ex = socket.socket.connect_ex
++_sendto = socket.socket.sendto
++_bind = socket.socket.bind
++_gethostbyaddr = socket.gethostbyaddr
++_getaddr = socket.getaddrinfo
++_gethost = socket.gethostbyname
++_gethost_ex = socket.gethostbyname_ex
++
++def connect(self, address):
++    _allowed(self, address)
++    return _connect(self, address)
++def connect_ex(self, address):
++    _allowed(self, address)
++    return _connect_ex(self, address)
++def sendto(self, data, *args):
++    if args:
++        _allowed(self, args[-1])
++    return _sendto(self, data, *args)
++def bind(self, address):
++    _allowed(self, address)
++    return _bind(self, address)
++def gethostbyaddr(host):
++    if not _local(host):
++        raise PermissionError("QuantLab offline test fence: external reverse DNS refused")
++    return _gethostbyaddr(host)
++def getaddrinfo(host, *args, **kwargs):
++    if not _local(host):
++        raise PermissionError("QuantLab offline test fence: external DNS refused")
++    return _getaddr(host, *args, **kwargs)
++def gethostbyname(host):
++    if not _local(host):
++        raise PermissionError("QuantLab offline test fence: external DNS refused")
++    return _gethost(host)
++def gethostbyname_ex(host):
++    if not _local(host):
++        raise PermissionError("QuantLab offline test fence: external DNS refused")
++    return _gethost_ex(host)
++socket.socket.connect = connect
++socket.socket.connect_ex = connect_ex
++socket.socket.sendto = sendto
++socket.socket.bind = bind
++socket.gethostbyaddr = gethostbyaddr
++socket.getaddrinfo = getaddrinfo
++socket.gethostbyname = gethostbyname
++socket.gethostbyname_ex = gethostbyname_ex
++'''
++
++
++def digest(data: bytes) -> str:
++    return hashlib.sha256(data).hexdigest()
++
++
++def _git(repo: Path, *args: str) -> bytes:
++    return subprocess.check_output(["git", "-C", str(repo), *args], stderr=subprocess.STDOUT)
++
++
++def frozen_checkout(repo: Path, dest: Path) -> tuple[str, str]:
++    commit = _git(repo, "rev-parse", "HEAD").decode().strip()
++    dirty = _git(repo, "status", "--porcelain", "--", *ARCHIVE_ROOTS)
++    if dirty.strip():
++        raise ValueError("Commit the reviewed code before validation; tracked/untracked code is dirty.")
++    raw = _git(repo, "archive", "--format=tar", commit, "--", *ARCHIVE_ROOTS)
++    dest.mkdir()
++    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:") as archive:
++        for member in archive.getmembers():
++            parts = Path(member.name).parts
++            if not parts or parts[0] not in ARCHIVE_ROOTS or ".." in parts or Path(member.name).is_absolute():
++                raise ValueError(f"Non-code archive entry: {member.name}")
++            if not (member.isfile() or member.isdir()):
++                raise ValueError(f"Non-regular archive entry: {member.name}")
++        archive.extractall(dest, filter="data")
++    for forbidden in ("data", "reports", "ledger", "quantlab.db", ".git", ".quantlab-audit-sealed"):
++        if (dest / forbidden).exists():
++            raise ValueError(f"Unexpected project data in test checkout: {forbidden}")
++    return commit, digest(raw)
++
++
++def checkout_digest(checkout: Path) -> dict[str,str]:
++    return {str(p.relative_to(checkout)): digest(p.read_bytes()) for name in ARCHIVE_ROOTS
++            for p in ([checkout/name] if (checkout/name).is_file() else (checkout/name).rglob('*'))
++            if p.is_file() and '__pycache__' not in p.parts and not p.name.endswith('.pyc')}
++
++
++def read_events(path: Path) -> list[dict]:
++    if not path.exists():
++        return []
++    lines = path.read_text(encoding="utf-8").splitlines()
++    events = []
++    for i, line in enumerate(lines):
++        try:
++            events.append(json.loads(line))
++        except json.JSONDecodeError:
++            if i != len(lines) - 1:
++                raise ValueError("Corrupt nonterminal audit event")
++            # A kernel/native crash may leave a final partial line.
++    return events
++
++
++def collection(events: list[dict]) -> list[str]:
++    found = [event["ids"] for event in events if event.get("type") == "collection"]
++    if len(found) != 1 or not found[0] or len(found[0]) != len(set(found[0])):
++        raise ValueError("Missing, empty, or duplicate collected test IDs")
++    return found[0]
++
++
++def classifications(events: list[dict], requested: list[str]) -> dict[str, dict]:
++    groups = collections.defaultdict(dict)
++    selected = set(requested)
++    for e in events:
++        if e.get("type") != "phase":
++            continue
++        node, phase = e["id"], e["phase"]
++        if node not in selected or phase not in ("setup", "call", "teardown") or phase in groups[node]:
++            raise ValueError(f"Unexpected or duplicate test phase: {node} {phase}")
++        if e["outcome"] not in ("passed", "failed", "skipped"):
++            raise ValueError("Invalid pytest outcome")
++        groups[node][phase] = e
++    result = {}
++    for node, phases in groups.items():
++        # A recorded assertion, setup, or teardown failure is terminal even if
++        # the process subsequently crashes. Never retry it into a pass.
++        failed = [r for r in phases.values() if r["outcome"] == "failed"]
++        if failed:
++            result[node] = {"outcome": "failed", "phases": phases}
++            continue
++        if "setup" not in phases or "teardown" not in phases:
++            continue
++        setup, teardown = phases["setup"], phases["teardown"]
++        if teardown["outcome"] != "passed":
++            result[node] = {"outcome": "skipped", "phases": phases}
++        elif setup["outcome"] == "skipped":
++            result[node] = {"outcome": "skipped", "phases": phases}
++        elif "call" in phases:
++            call = phases["call"]
++            result[node] = {"outcome": call["outcome"], "phases": phases}
++    return result
++
++
++def retryable_exit(code: int | None, timeout: bool = False) -> bool:
++    return timeout or code in {-s for s in _NATIVE_SIGNALS} | {128+s for s in _NATIVE_SIGNALS}
++
++
++def pending(requested: list[str], outcomes: dict[str, dict]) -> list[str]:
++    return [node for node in requested if node not in outcomes]
++
++
++def summarize(ids: list[str], outcomes: dict[str, dict], attempts: list[dict]) -> dict:
++    if len(ids) != len(set(ids)) or not set(outcomes) <= set(ids):
++        raise ValueError("Inventory mismatch")
++    counts = dict(collections.Counter(row["outcome"] for row in outcomes.values()))
++    unknown = pending(ids, outcomes)
++    unexpected = sorted(node for node, row in outcomes.items()
++                        if row["outcome"] == "skipped" and node not in ALLOW_HISTORICAL_SKIP)
++    abnormal = [a for a in attempts if (a["exit"] not in (0, 1) and not a.get("recovered", False))
++                or (a["exit"] in (0, 1) and not a.get("journal_finish_matches", False))]
++    gate = (not unknown and counts.get("failed", 0) == 0 and not unexpected and not abnormal
++            and all(a.get("inventory_matches", False) for a in attempts))
++    return {"collected": len(ids), "counts": counts, "pending": unknown,
++            "unexpected_skips": unexpected, "unrecovered_attempts": abnormal,
++            "all_collected_accounted": not unknown, "test_gate_passed": gate}
++
++
++def run(repo: Path, output: Path, timeout: float = 900) -> dict:
++    repo, output = repo.resolve(), output.resolve()
++    if output == repo or repo in output.parents:
++        raise ValueError("Evidence directory must be outside the source repository.")
++    output.mkdir(parents=True, exist_ok=False)
++    start = time.monotonic()
++    checkout = output / "checkout"
++    commit, archive_hash = frozen_checkout(repo, checkout)
++    source_manifest = checkout_digest(checkout)
++    (output / 'source-manifest.json').write_text(json.dumps(source_manifest,indent=2) + '\n')
++    guard = output / "offline_guard"
++    guard.mkdir()
++    (guard / "sitecustomize.py").write_text(NETWORK_GUARD, encoding="utf-8")
++    env = dict(os.environ)
++    # Do not inherit a real-lab root, pytest addopts, external Python paths, or Python startup.
++    for key in ("QUANTLAB_ROOT", "PYTEST_ADDOPTS", "PYTHONSTARTUP", "PYTHONHOME", "PYTHONPATH", "PYTEST_PLUGINS"):
++        env.pop(key, None)
++    env.update(PYTHONPATH=os.pathsep.join(str(p) for p in (guard, checkout/"src", checkout/"tools")),
++               PYTHONDONTWRITEBYTECODE="1", PYTHON_JIT="0", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
++               OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1",
++               NUMEXPR_NUM_THREADS="1", TZ="UTC")
++
++    preflight = subprocess.run([sys.executable, "-c",
++        "import sitecustomize; assert sitecustomize.QUANTLAB_OFFLINE_GUARD_ACTIVE; "
++        "from pathlib import Path; assert Path(sitecustomize.__file__).parent == Path(__import__('os').environ['QUANTLAB_GUARD_PATH'])"],
++        cwd=checkout, env={**env, "QUANTLAB_GUARD_PATH": str(guard)}, capture_output=True, text=True, timeout=20)
++    if preflight.returncode:
++        raise RuntimeError("Offline Python network fence did not load: " + preflight.stderr[-1000:])
++
++    def invoke(label, options):
++        path = output / f"{label}.events.jsonl"
++        env["QUANTLAB_PYTEST_EVENTS"] = str(path)
++        command = [sys.executable, "-m", "pytest", "-o", "addopts=", "-p", "pytest_audit_plugin", *options]
++        timed = False
++        with (output / f"{label}.log").open("w", encoding="utf-8") as log:
++            try:
++                rc = subprocess.run(command, cwd=checkout, env=env, stdout=log, stderr=subprocess.STDOUT,
++                                    timeout=timeout).returncode
++            except subprocess.TimeoutExpired:
++                timed, rc = True, None
++        events = read_events(path)
++        return rc, timed, events
++
++    rc, timed, events = invoke("collection", ["--collect-only", "-q", "tests"])
++    if rc != 0 or timed or [e["exit"] for e in events if e.get("type")=="finish"] != [0]:
++        raise RuntimeError("Collection or audit journal failed; see collection.log")
++    ids = collection(events)
++    (output / "inventory.json").write_text(json.dumps(ids, indent=2) + "\n")
++    modules = collections.defaultdict(list)
++    for node in ids:
++        modules[node.split("::", 1)[0]].append(node)
++    all_outcomes, attempts = {}, []
++    for i, (module, nodes) in enumerate(modules.items(), 1):
++        work = nodes
++        first_attempt = None
++        for attempt in range(2):
++            if not work:
++                break
++            label = f"shard-{i:02d}-{attempt+1}"
++            rc, timed, events = invoke(label, ["-vv", *work])
++            classified = classifications(events, work)
++            if set(all_outcomes) & set(classified):
++                raise ValueError("Attempt replayed a completed test")
++            all_outcomes.update(classified)
++            rest = pending(work, classified)
++            try:
++                collected = collection(events)
++                agree = len(collected) == len(work) and set(collected) == set(work)
++            except ValueError:
++                agree = False
++            finish_matches = [e["exit"] for e in events if e.get("type")=="finish"] == [rc]
++            record = {"module": module, "attempt": attempt+1, "label": label, "exit": rc,
++                      "journal_finish_matches": finish_matches,
++                      "timeout": timed, "requested": len(work), "finished": len(classified),
++                      "remaining": rest, "inventory_matches": agree, "recovered": False}
++            attempts.append(record)
++            if attempt == 1 and first_attempt is not None:
++                first_attempt["recovered"] = rc == 0 and not rest and agree and finish_matches
++            if not rest or not retryable_exit(rc, timed) or attempt == 1 or not agree:
++                break
++            first_attempt = record
++            work = rest
++        (output / "partial-result.json").write_text(json.dumps(
++            {"commit": commit, "outcomes": all_outcomes, "attempts": attempts}, indent=2) + "\n")
++        print(f"{i}/{len(modules)} {module}: {len(all_outcomes)}/{len(ids)} accounted", flush=True)
++    report = {"commit": commit, "code_archive_sha256": archive_hash, "python": sys.version,
++              "environment": {k: env[k] for k in ("PYTHON_JIT","PYTEST_DISABLE_PLUGIN_AUTOLOAD","OPENBLAS_NUM_THREADS",
++                  "OMP_NUM_THREADS","VECLIB_MAXIMUM_THREADS","NUMEXPR_NUM_THREADS","TZ")},
++              "elapsed_seconds": round(time.monotonic()-start, 2),
++              "data_scope": "git-tracked code and synthetic fixtures only; no real project data",
++              "attempts": attempts, "outcomes": all_outcomes,
++              **summarize(ids, all_outcomes, attempts)}
++    report["source_unchanged_before_after"] = checkout_digest(checkout) == source_manifest
++    report["test_gate_passed"] = report["test_gate_passed"] and report["source_unchanged_before_after"]
++    (output / "result.json").write_text(json.dumps(report, indent=2) + "\n")
++    return report
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--repo", required=True, type=Path)
++    parser.add_argument("--output", required=True, type=Path)
++    args = parser.parse_args()
++    report = run(args.repo, args.output)
++    print(json.dumps({k: report[k] for k in ("commit","collected","counts","pending","unexpected_skips","test_gate_passed")}))
++    return 0 if report["test_gate_passed"] else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/tools/pytest_audit_plugin.py b/tools/pytest_audit_plugin.py
+new file mode 100644
+index 0000000..4243426
+--- /dev/null
++++ b/tools/pytest_audit_plugin.py
+@@ -0,0 +1,28 @@
++"""Append-only pytest audit events; no project data access."""
++from __future__ import annotations
++
++import json
++import os
++from pathlib import Path
++
++
++def _emit(event):
++    target = Path(os.environ["QUANTLAB_PYTEST_EVENTS"])
++    with target.open("a", encoding="utf-8") as out:
++        out.write(json.dumps(event, ensure_ascii=False, allow_nan=False) + "\n")
++        out.flush()
++        os.fsync(out.fileno())
++
++
++def pytest_collection_finish(session):
++    _emit({"type": "collection", "ids": [item.nodeid for item in session.items]})
++
++
++def pytest_runtest_logreport(report):
++    _emit({"type": "phase", "id": report.nodeid, "phase": report.when,
++           "outcome": report.outcome, "xfail": getattr(report, "wasxfail", None),
++           "reason": str(report.longrepr)[:1000] if report.skipped else None})
++
++
++def pytest_sessionfinish(session, exitstatus):
++    _emit({"type": "finish", "exit": int(exitstatus)})
+diff --git a/tools/release_guard.py b/tools/release_guard.py
+new file mode 100644
+index 0000000..fea813e
+--- /dev/null
++++ b/tools/release_guard.py
+@@ -0,0 +1,283 @@
++"""Evidence-only release gate. No price files, market access, imports, or activation.
++
++A true engineering gate is not an authorization to scout, register, simulate,
++or trade. A formal inactive study lock is checked separately and fail-closed.
++"""
++from __future__ import annotations
++import argparse
++import csv
++import hashlib
++import json
++from pathlib import Path
++from datetime import datetime, date, timezone
++import re
++import sqlite3
++import subprocess
++
++from offline_test_runner import summarize, read_events, collection, classifications, pending, checkout_digest, ARCHIVE_ROOTS
++
++HEX64 = re.compile(r"^[0-9a-f]{64}$")
++HEX40 = re.compile(r"^[0-9a-f]{40}$")
++PROTECTED_CUTOFF = "2021-03-31"
++HISTORIC_REVIEW_ARCHIVE = "0295dd43f754f651e480242f828c1e7469cb6c6a1af0bbb9ef0821ec21cce5c5"
++MISSING_MINUTE_SHA = "e9247ca4f9f7ac6d4ecc2273b9e37065335bceb5f8e1666e287461b75a94eb7d"
++
++
++def sha(path: Path):
++    h = hashlib.sha256()
++    with path.open("rb") as f:
++        for block in iter(lambda: f.read(1 << 20), b""):
++            h.update(block)
++    return h.hexdigest()
++
++
++def load(path: Path):
++    return json.loads(path.read_text(encoding="utf-8"))
++
++
++def verify_manifest(root: Path, manifest: dict) -> list[str]:
++    errors = []
++    for name, entry in manifest.items():
++        path = (root / name).resolve()
++        if root.resolve() not in path.parents or not HEX64.fullmatch(str(entry.get("sha256", ""))):
++            errors.append(f"invalid evidence path or hash: {name}")
++            continue
++        if not path.is_file():
++            errors.append(f"missing evidence: {name}")
++        elif path.stat().st_size != entry.get("bytes") or sha(path) != entry["sha256"]:
++            errors.append(f"changed evidence: {name}")
++    return errors
++
++
++def test_gate(commit: str, inventory: list[str], report: dict) -> list[str]:
++    errors = []
++    if not HEX40.fullmatch(commit) or report.get("commit") != commit:
++        errors.append("test evidence is stale for this source commit")
++    if not isinstance(inventory, list) or not inventory or len(inventory) != len(set(inventory)):
++        return errors + ["test inventory empty or duplicated"]
++    try:
++        check = summarize(inventory, report["outcomes"], report["attempts"])
++    except (KeyError, TypeError, ValueError):
++        return errors + ["test journal or inventory malformed"]
++    if report.get("collected") != len(inventory) or report.get("counts") != check["counts"]:
++        errors.append("test summary does not reconcile to the inventory")
++    if report.get('source_unchanged_before_after') is not True:
++        errors.append('tested source checkout not proven unchanged')
++    if report.get("test_gate_passed") is not True or check["test_gate_passed"] is not True:
++        errors.append("test gate did not pass: failed, pending, unexpected skip, or unrecovered process")
++    # Require explicit checkout-scope declaration, not a truthy generic flag.
++    if report.get("data_scope") != "git-tracked code and synthetic fixtures only; no real project data":
++        errors.append("code-only test scope not established")
++    return errors
++
++
++def journal_gate(directory: Path, inventory: list[str], report: dict) -> list[str]:
++    errors, outcomes = [], {}
++    if collection(read_events(directory/"collection.events.jsonl")) != inventory:
++        errors.append("collection journal and inventory differ")
++    for a in report.get("attempts", []):
++        label=a["label"]
++        if not re.fullmatch(r"shard-\d+-\d+", label):
++            errors.append("invalid shard journal label")
++            continue
++        events=read_events(directory/(label+".events.jsonl"))
++        ids=collection(events)
++        if (len(ids)!=a["requested"] or not set(ids)<=set(inventory)
++                or set(ids)&set(outcomes)
++                or any(node.split("::",1)[0]!=a["module"] for node in ids)):
++            errors.append(f"shard inventory does not match requested unique tests: {label}")
++        actual=classifications(events,ids)
++        if len(actual)!=a["finished"] or pending(ids,actual)!=a["remaining"]:
++            errors.append(f"shard result does not match event journal: {label}")
++        if set(outcomes)&set(actual):
++            errors.append(f"duplicate completed test IDs: {label}")
++        outcomes.update(actual)
++    if outcomes != report["outcomes"]:
++        errors.append("aggregate outcomes do not match append-only journals")
++    if checkout_digest(directory/"checkout") != load(directory/"source-manifest.json"):
++        errors.append("code-only test checkout no longer matches recorded source bytes")
++    return errors
++
++
++def archive_gate(metadata: dict, history: dict, review: dict, datasets: list[dict], findings: dict) -> list[str]:
++    errors = []
++    if metadata.get("archive_sha256") != HISTORIC_REVIEW_ARCHIVE or history.get("archive_hash") != HISTORIC_REVIEW_ARCHIVE:
++        errors.append("baseline archive does not match independently reviewed archive")
++    if metadata.get("archive_unsafe_paths") != [] or metadata.get("archive_crc_bad") is not None:
++        errors.append("baseline archive path/CRC safety not verified")
++    coverage = metadata.get("coverage", {})
++    if (metadata.get("hypotheses"), metadata.get("experiments"), metadata.get("runs")) != (39, 27, 52):
++        errors.append("baseline registry counts do not reconcile")
++    if coverage != {"executable": 12, "reference-only": 2, "deferred": 24, "covered as variant of DOT-Y2.1": 1}:
++        errors.append("baseline hypothesis dispositions do not reconcile")
++    if metadata.get("intake_matches_ledger") is not True:
++        errors.append("DOT intake crosswalk not verified")
++    for field in ("original_desktop_files_unchanged", "original_db_unchanged", "old_report_data_review_files_unchanged", "event_chain_valid"):
++        if history.get(field) is not True:
++            errors.append(f"history preservation missing: {field}")
++    if history.get("prospective_decisions") != 0:
++        errors.append("prospective decision records unexpectedly exist")
++    if review.get("prior_records_preserved") is not True or review.get("second_import_identical_database_rows") is not True:
++        errors.append("review import not proven idempotent/preserving history")
++    hashes = review.get("verified_run_hashes", [])
++    if len(hashes) != 12 or len({r.get("run") for r in hashes}) != 12 or any(not HEX64.fullmatch(str(r.get("result_sha256",""))) for r in hashes):
++        errors.append("latest archive review hashes do not reconcile")
++    missing = [d for d in datasets if d.get("snapshot_exists") is not True]
++    if len(datasets) != 5 or len(missing) != 1 or missing[0].get("dataset_sha256") != MISSING_MINUTE_SHA:
++        errors.append("expected frozen dataset/quarantine manifest not reconciled")
++    elif len(set(missing[0].get("affected_runs", []))) != 24:
++        errors.append("missing minute-data quarantine must name all 24 dependent runs")
++    dispositions = findings.get("dispositions", {})
++    for fid in ("F-0048","F-0049","F-0050","F-0051","F-0053","F-0058","F-0059","F-0060","F-0061"):
++        if dispositions.get(fid, {}).get("decision") != "deferred":
++            errors.append(f"quarantined historical finding not explicitly deferred: {fid}")
++    return errors
++
++
++def live_history_gate(evidence: Path, repo: Path) -> list[str]:
++    """Opaque hashes and metadata only: no report JSON results or price frames."""
++    errors=[]
++    manifest=load(evidence/"immutable-manifests.json")
++    original=evidence.parent/"quantlab-1.5"
++    original_archive=evidence.parent/"quantlab-1.5.zip"
++    if not original_archive.is_file() or sha(original_archive)!=HISTORIC_REVIEW_ARCHIVE:
++        errors.append("original archive bytes no longer match")
++    for folder, recorded in ((original,manifest["original"]),(repo,manifest["archive"])):
++        for name, expected in recorded.items():
++            if folder==repo and not name.startswith(("reports/","data/","reviews/")):
++                continue
++            path=(folder/name).resolve()
++            if folder.resolve() not in path.parents or not path.is_file() or sha(path)!=expected:
++                errors.append(f"immutable file missing/changed: {folder.name}/{name}")
++    summary=load(evidence/"audit-metadata-summary.json")
++    if not (original/"quantlab.db").is_file() or sha(original/"quantlab.db")!=summary["original_db_sha256"]:
++        errors.append("original database bytes changed")
++    with (evidence/"metadata-crosswalk.csv").open(newline="") as f:
++        expected_runs={r["run"]:r["run_sha256"] for r in csv.DictReader(f) if r["run"]}
++    for r in load(evidence/"final-history-integrity.json")["new_runs"]:
++        expected_runs[r["id"]]=r["result_sha256"]
++    if len(expected_runs)!=55:
++        errors.append("expected 52 preserved run hashes plus three verified successors")
++    db=repo/"quantlab.db"
++    if not db.is_file() or db.is_symlink():
++        return errors+["sealed database missing or linked"]
++    con=sqlite3.connect(db.as_uri()+"?mode=ro&immutable=1",uri=True)
++    con.row_factory=sqlite3.Row
++    try:
++        if {r["id"]:r["result_sha256"] for r in con.execute("SELECT id,result_sha256 FROM runs WHERE status='completed'")}!=expected_runs:
++            errors.append("immutable archived/successor run hashes no longer reconcile")
++        if con.execute("SELECT COUNT(*) FROM prospective_decisions").fetchone()[0]!=0:
++            errors.append("unexpected prospective decision records")
++        prev="0"*64
++        for seq,r in enumerate(con.execute("SELECT seq,at,kind,ref,payload_json,prev_sha256,sha256 FROM events ORDER BY seq"),1):
++            digest=hashlib.sha256("\n".join((str(r["seq"]),r["at"],r["kind"],r["ref"],r["payload_json"],prev)).encode()).hexdigest()
++            if r["seq"]!=seq or r["prev_sha256"]!=prev or r["sha256"]!=digest:
++                errors.append("current event chain invalid")
++                break
++            prev=digest
++    finally:
++        con.close()
++    seal=load(repo/".quantlab-audit-sealed")
++    asset=set(seal.get("allowed_asset_snapshot_sha256",[]))
++    cash=set(seal.get("cash_only_snapshot_sha256",[]))
++    pins=seal.get("snapshot_file_sha256",{})
++    expected_assets={d["dataset_sha256"] for d in load(evidence/"dataset-manifest.json")
++                     if d["snapshot_exists"] is True and d["kind"]!="monthly_returns"}
++    expected_cash={d["dataset_sha256"] for d in load(evidence/"dataset-manifest.json")
++                   if d["snapshot_exists"] is True and d["kind"]=="monthly_returns"}
++    if asset!=expected_assets or cash!=expected_cash or asset&cash or set(pins)!=asset|cash:
++        errors.append("sealed snapshot roles do not partition four exact available files with proxy cash-only")
++    if MISSING_MINUTE_SHA in pins:
++        errors.append("quarantined minute snapshot appears in permitted roles")
++    for digest, bytehash in pins.items():
++        path=repo/"data"/"snapshots"/(digest+".parquet")
++        if not HEX64.fullmatch(digest) or not HEX64.fullmatch(bytehash) or not path.is_file() or path.is_symlink() or sha(path)!=bytehash:
++            errors.append(f"sealed snapshot byte hash mismatch: {digest}")
++    return errors
++
++
++def study_gate(study: dict, protocol_hash: str, commit: str) -> list[str]:
++    errors = []
++    if not HEX64.fullmatch(protocol_hash) or study.get("protocol_sha256") != protocol_hash:
++        errors.append("prospective protocol text hash missing/mismatched")
++    if study.get("code_commit") != commit:
++        errors.append("study manifest does not pin the current reviewed source")
++    if study.get("data_feed_terms_vintage_and_required_fields_verified") is not True:
++        errors.append("free updating source terms, vintage, availability, opens/closes, splits and dividend payment/ex-date verification missing")
++    if study.get("prospective_implementation_independently_verified") is not True:
++        errors.append("complete independent prospective implementation not certified")
++    if study.get("formal_lock_status") != "locked-inactive":
++        errors.append("formal immutable inactive study lock not recorded")
++    required = {"historical_family_size": 39, "prospective_joint_decision_family_size": 1,
++                "primary_horizon_complete_months": 120, "primary_bootstrap_seed": 26122026,
++                "primary_bootstrap_resamples": 10000}
++    for k,v in required.items():
++        if study.get(k) != v:
++            errors.append(f"locked study parameter differs: {k}")
++    try:
++        registered = datetime.fromisoformat(study["register_time"])
++        if registered.tzinfo is None:
++            raise ValueError
++        decision, opening, terminal = (date.fromisoformat(study[k]) for k in ("first_decision","first_open","terminal_open"))
++        if not registered.astimezone(timezone.utc).date() < decision < opening < terminal:
++            raise ValueError
++        if (terminal.year-opening.year)*12+terminal.month-opening.month != 120:
++            raise ValueError
++    except (KeyError, TypeError, ValueError):
++        errors.append("actual future registration and 120-month scoring chronology not frozen")
++    return errors
++
++
++def evaluate(evidence: Path, repo: Path, tests: Path, study_manifest: Path | None = None) -> dict:
++    evidence, repo, tests = evidence.resolve(), repo.resolve(), tests.resolve()
++    commit=subprocess.check_output(["git","-C",str(repo),"rev-parse","HEAD"],text=True).strip()
++    errors=[]
++    if subprocess.check_output(["git","-C",str(repo),"status","--porcelain","--","src","tests","tools","docs","pyproject.toml",".quantlab-audit-sealed"],text=True).strip():
++        errors.append("source is not a frozen clean commit")
++    manifest=load(evidence/"evidence-files-manifest.json")
++    errors+=verify_manifest(evidence,manifest)
++    inventory, report=load(tests/"inventory.json"), load(tests/"result.json")
++    errors+=test_gate(commit,inventory,report)
++    errors+=journal_gate(tests,inventory,report)
++    archive_bytes=subprocess.check_output(["git","-C",str(repo),"archive","--format=tar",commit,"--",*ARCHIVE_ROOTS])
++    if hashlib.sha256(archive_bytes).hexdigest()!=report.get("code_archive_sha256"):
++        errors.append("frozen source archive hash does not match current commit")
++    errors+=archive_gate(load(evidence/"audit-metadata-summary.json"), load(evidence/"final-history-integrity.json"),
++                          load(evidence/"review-import-evidence.json"), load(evidence/"dataset-manifest.json"),
++                          load(evidence/"finding-dispositions.json"))
++    if not (repo/".quantlab-audit-sealed").is_file():
++        errors.append("audit holdout marker absent")
++    else:
++        errors+=live_history_gate(evidence,repo)
++    study=study_gate(load(study_manifest or evidence/"SPY-RISK-01-inactive-manifest.json"),
++                     sha(evidence/"SPY-RISK-01-protocol-snapshot.md"),commit)
++    return {"current_commit":commit,"engineering_evidence_valid":not errors,
++            "study_lock_valid":not study,"scouting_prerequisites_met":not(errors or study),
++            "engineering_blockers":errors,"study_blockers":study,
++            "minute_data_quarantine":"24 historical BTCUSD-minute paths remain blocked until exact snapshot recovered",
++            "automatic_scouting":False,"prospective_activation_authorized":False,"live_trading_authorized":False}
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--repo",type=Path,required=True)
++    parser.add_argument("--evidence",type=Path,required=True)
++    parser.add_argument("--tests",type=Path,required=True)
++    parser.add_argument("--output",type=Path)
++    parser.add_argument("--study-manifest",type=Path)
++    args=parser.parse_args()
++    try:
++        result=evaluate(args.evidence,args.repo,args.tests,args.study_manifest)
++    except (OSError,KeyError,ValueError,TypeError,subprocess.SubprocessError) as exc:
++        result={"engineering_evidence_valid":False,"study_lock_valid":False,"scouting_prerequisites_met":False,
++                "engineering_blockers":[f"evidence unreadable or invalid: {type(exc).__name__}: {exc}"],
++                "automatic_scouting":False,"prospective_activation_authorized":False,"live_trading_authorized":False}
++    text=json.dumps(result,indent=2)+"\n"
++    if args.output:
++        with args.output.open("x",encoding="utf-8") as f:f.write(text)
++    print(text,end="")
++    return 0 if result.get("scouting_prerequisites_met") is True else 2
++
++
++if __name__=="__main__":
++    raise SystemExit(main())
+-- 
+2.50.1 (Apple Git-155)
+
+
+From cc6406a32808ebfb94fe25ec86ce9f76a78dd1b5 Mon Sep 17 00:00:00 2001
+From: QuantLab Engineering Audit <quantlab-audit@local.invalid>
+Date: Sat, 26 Dec 2026 04:01:40 -0500
+Subject: [PATCH 2/3] Derive quarantine scope from frozen crosswalk rather than
+ a manual count
+
+---
+ docs/OFFLINE_RELEASE_WORKFLOW.md |  2 +-
+ tests/test_release_guard.py      | 18 ++++++++++++-
+ tools/release_guard.py           | 45 +++++++++++++++++++++++++++-----
+ 3 files changed, 57 insertions(+), 8 deletions(-)
+
+diff --git a/docs/OFFLINE_RELEASE_WORKFLOW.md b/docs/OFFLINE_RELEASE_WORKFLOW.md
+index 9fb8e07..66bada4 100644
+--- a/docs/OFFLINE_RELEASE_WORKFLOW.md
++++ b/docs/OFFLINE_RELEASE_WORKFLOW.md
+@@ -11,7 +11,7 @@ This separate audit branch is not a trading system or a prospective activation.
+ 
+ ## Evidence-only release decision
+ 
+-Run `/opt/anaconda3/bin/python3 tools/release_guard.py --repo . --evidence .. --tests ../validation-NEW --output ../release-gate-NEW.json`. Exit 2 means the gate is closed; it is not a strategy rejection or a brokerage decision. The guard re-derives test outcomes from journals, compares source/commit/archive hashes, verifies prior evidence bytes and current immutable report/data/review hashes, reconciles the 55 known run hashes and event chain via a read-only database connection, and checks the missing 24-run BTC-minute quarantine and zero prospective decisions. It never decodes market price frames. A pristine Git archive must equal the tested source; a dirty seal or stale commit fails.
++Run `/opt/anaconda3/bin/python3 tools/release_guard.py --repo . --evidence .. --tests ../validation-NEW --output ../release-gate-NEW.json`. Exit 2 means the gate is closed; it is not a strategy rejection or a brokerage decision. The guard re-derives test outcomes from journals, compares source/commit/archive hashes, verifies prior evidence bytes and current immutable report/data/review hashes, reconciles the 55 known run hashes and event chain via a read-only database connection, and checks the exact missing BTC-minute run-ID quarantine derived from the frozen crosswalk (25 runs at the current checkpoint) and zero prospective decisions. It never decodes market price frames. A pristine Git archive must equal the tested source; a dirty seal or stale commit fails.
+ 
+ The sealed marker partitions four available exact byte-pinned snapshots into three allowed assets and one cash-only US market proxy. Cash access reads the date/bill columns only. Whole-frame proxy decoding, unpinned/modified snapshots, provider refresh/fetch, new experiment registration, new inbox intake, and prospective activation are refused. Review imports and registered development replay remain possible. Never remove the marker merely to make a gate pass.
+ 
+diff --git a/tests/test_release_guard.py b/tests/test_release_guard.py
+index f97783b..e662f43 100644
+--- a/tests/test_release_guard.py
++++ b/tests/test_release_guard.py
+@@ -2,7 +2,7 @@ import hashlib
+ import sys
+ from pathlib import Path
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
+-from release_guard import archive_gate, study_gate, test_gate as gate_for_tests, verify_manifest
++from release_guard import archive_gate, study_gate, test_gate as gate_for_tests, verify_manifest, quarantine_dependencies
+ 
+ 
+ def test_immutable_evidence_refuses_tampered_and_traversal(tmp_path):
+@@ -44,3 +44,19 @@ def test_test_result_self_attestation_cannot_hide_missing_or_stale_cases():
+ 
+ def test_archive_guard_rejects_absent_quarantine_or_missing_preservation():
+     assert archive_gate({}, {}, {}, [], {})
++
++
++def test_quarantine_reconciles_exact_dependencies_not_a_hardcoded_count():
++    snapshot="a"*64
++    crosswalk=[
++        {"run":"R-1","data_refs":[{"sha256":snapshot}]},
++        {"run":"R-2","data_refs":[{"sha256":"b"*64}]},
++        {"run":"R-3","data_refs":[{"sha256":snapshot}]},
++        {"run":"R-4","data_refs":[{"sha256":snapshot}]},
++    ]
++    record={"dataset_sha256":snapshot,"affected_runs":["R-4","R-1","R-3"]}
++    expected,err=quarantine_dependencies(record,crosswalk)
++    assert expected=={"R-1","R-3","R-4"} and not err
++    assert quarantine_dependencies({**record,"affected_runs":["R-1","R-2","R-3"]},crosswalk)[1]
++    assert quarantine_dependencies({**record,"affected_runs":["R-1","R-1","R-3"]},crosswalk)[1]
++    assert quarantine_dependencies(record,crosswalk+[crosswalk[0]])[1]
+diff --git a/tools/release_guard.py b/tools/release_guard.py
+index fea813e..de85309 100644
+--- a/tools/release_guard.py
++++ b/tools/release_guard.py
+@@ -99,7 +99,31 @@ def journal_gate(directory: Path, inventory: list[str], report: dict) -> list[st
+     return errors
+ 
+ 
+-def archive_gate(metadata: dict, history: dict, review: dict, datasets: list[dict], findings: dict) -> list[str]:
++def quarantine_dependencies(missing: dict, crosswalk: list[dict]) -> tuple[set[str], list[str]]:
++    expected=set()
++    seen=set()
++    errors=[]
++    for row in crosswalk:
++        rid=row.get("run")
++        if not rid:
++            continue
++        if rid in seen:
++            errors.append(f"duplicate run in crosswalk: {rid}")
++        seen.add(rid)
++        refs=json.loads(row["data_refs"]) if isinstance(row["data_refs"],str) else row["data_refs"]
++        if not isinstance(refs,list) or any(not isinstance(ref,dict) or "sha256" not in ref for ref in refs):
++            errors.append(f"invalid frozen data refs for {rid}")
++            continue
++        if any(ref["sha256"]==missing["dataset_sha256"] for ref in refs):
++            expected.add(rid)
++    actual=missing.get("affected_runs",[])
++    if not expected or len(actual)!=len(set(actual)) or set(actual)!=expected:
++        errors.append("quarantine run IDs do not exactly match frozen crosswalk dependencies")
++    return expected,errors
++
++
++def archive_gate(metadata: dict, history: dict, review: dict, datasets: list[dict], findings: dict,
++                 crosswalk: list[dict] | None = None) -> list[str]:
+     errors = []
+     if metadata.get("archive_sha256") != HISTORIC_REVIEW_ARCHIVE or history.get("archive_hash") != HISTORIC_REVIEW_ARCHIVE:
+         errors.append("baseline archive does not match independently reviewed archive")
+@@ -125,8 +149,11 @@ def archive_gate(metadata: dict, history: dict, review: dict, datasets: list[dic
+     missing = [d for d in datasets if d.get("snapshot_exists") is not True]
+     if len(datasets) != 5 or len(missing) != 1 or missing[0].get("dataset_sha256") != MISSING_MINUTE_SHA:
+         errors.append("expected frozen dataset/quarantine manifest not reconciled")
+-    elif len(set(missing[0].get("affected_runs", []))) != 24:
+-        errors.append("missing minute-data quarantine must name all 24 dependent runs")
++    else:
++        expected, quarantine_errors = quarantine_dependencies(missing[0], crosswalk or [])
++        errors.extend(quarantine_errors)
++        if len({r.get("run") for r in (crosswalk or []) if r.get("run")}) != metadata.get("runs"):
++            errors.append("crosswalk does not cover every archived run")
+     dispositions = findings.get("dispositions", {})
+     for fid in ("F-0048","F-0049","F-0050","F-0051","F-0053","F-0058","F-0059","F-0060","F-0061"):
+         if dispositions.get(fid, {}).get("decision") != "deferred":
+@@ -242,9 +269,14 @@ def evaluate(evidence: Path, repo: Path, tests: Path, study_manifest: Path | Non
+     archive_bytes=subprocess.check_output(["git","-C",str(repo),"archive","--format=tar",commit,"--",*ARCHIVE_ROOTS])
+     if hashlib.sha256(archive_bytes).hexdigest()!=report.get("code_archive_sha256"):
+         errors.append("frozen source archive hash does not match current commit")
++    datasets=load(evidence/"dataset-manifest.json")
++    with (evidence/"metadata-crosswalk.csv").open(newline="") as f:
++        crosswalk=list(csv.DictReader(f))
+     errors+=archive_gate(load(evidence/"audit-metadata-summary.json"), load(evidence/"final-history-integrity.json"),
+-                          load(evidence/"review-import-evidence.json"), load(evidence/"dataset-manifest.json"),
+-                          load(evidence/"finding-dispositions.json"))
++                          load(evidence/"review-import-evidence.json"), datasets,
++                          load(evidence/"finding-dispositions.json"),crosswalk)
++    missing=next((d for d in datasets if d.get("dataset_sha256")==MISSING_MINUTE_SHA),None)
++    dependent_ids=sorted(quarantine_dependencies(missing,crosswalk)[0]) if missing else []
+     if not (repo/".quantlab-audit-sealed").is_file():
+         errors.append("audit holdout marker absent")
+     else:
+@@ -254,7 +286,8 @@ def evaluate(evidence: Path, repo: Path, tests: Path, study_manifest: Path | Non
+     return {"current_commit":commit,"engineering_evidence_valid":not errors,
+             "study_lock_valid":not study,"scouting_prerequisites_met":not(errors or study),
+             "engineering_blockers":errors,"study_blockers":study,
+-            "minute_data_quarantine":"24 historical BTCUSD-minute paths remain blocked until exact snapshot recovered",
++            "minute_data_quarantine":{"status":"blocked until exact snapshot recovered","snapshot_sha256":MISSING_MINUTE_SHA,
++                                       "dependent_run_count":len(dependent_ids),"dependent_run_ids":dependent_ids},
+             "automatic_scouting":False,"prospective_activation_authorized":False,"live_trading_authorized":False}
+ 
+ 
+-- 
+2.50.1 (Apple Git-155)
+
+
+From bce2d126c09856c502ead7632ca033ee556d83e5 Mon Sep 17 00:00:00 2001
+From: QuantLab Engineering Audit <quantlab-audit@local.invalid>
+Date: Sat, 26 Dec 2026 04:03:43 -0500
+Subject: [PATCH 3/3] Bind release decisions to evidence bytes and distinct
+ study proof files
+
+---
+ docs/OFFLINE_RELEASE_WORKFLOW.md |  4 ++--
+ tests/test_release_guard.py      |  9 +++++++--
+ tools/release_guard.py           | 34 ++++++++++++++++++++++++++++++--
+ 3 files changed, 41 insertions(+), 6 deletions(-)
+
+diff --git a/docs/OFFLINE_RELEASE_WORKFLOW.md b/docs/OFFLINE_RELEASE_WORKFLOW.md
+index 66bada4..cf710a1 100644
+--- a/docs/OFFLINE_RELEASE_WORKFLOW.md
++++ b/docs/OFFLINE_RELEASE_WORKFLOW.md
+@@ -11,7 +11,7 @@ This separate audit branch is not a trading system or a prospective activation.
+ 
+ ## Evidence-only release decision
+ 
+-Run `/opt/anaconda3/bin/python3 tools/release_guard.py --repo . --evidence .. --tests ../validation-NEW --output ../release-gate-NEW.json`. Exit 2 means the gate is closed; it is not a strategy rejection or a brokerage decision. The guard re-derives test outcomes from journals, compares source/commit/archive hashes, verifies prior evidence bytes and current immutable report/data/review hashes, reconciles the 55 known run hashes and event chain via a read-only database connection, and checks the exact missing BTC-minute run-ID quarantine derived from the frozen crosswalk (25 runs at the current checkpoint) and zero prospective decisions. It never decodes market price frames. A pristine Git archive must equal the tested source; a dirty seal or stale commit fails.
++Run `/opt/anaconda3/bin/python3 tools/release_guard.py --repo . --evidence .. --tests ../validation-NEW --output ../release-gate-NEW.json`. Exit 2 means the gate is closed; it is not a strategy rejection or a brokerage decision. The guard re-derives test outcomes from journals, compares source/commit/archive hashes, verifies the previous pinned audit evidence ZIP and its manifest, and prior evidence bytes and current immutable report/data/review hashes, reconciles the 55 known run hashes and event chain via a read-only database connection, and checks the exact missing BTC-minute run-ID quarantine derived from the frozen crosswalk (25 runs at the current checkpoint) and zero prospective decisions. It never decodes market price frames. A pristine Git archive must equal the tested source; a dirty seal or stale commit fails.
+ 
+ The sealed marker partitions four available exact byte-pinned snapshots into three allowed assets and one cash-only US market proxy. Cash access reads the date/bill columns only. Whole-frame proxy decoding, unpinned/modified snapshots, provider refresh/fetch, new experiment registration, new inbox intake, and prospective activation are refused. Review imports and registered development replay remain possible. Never remove the marker merely to make a gate pass.
+ 
+@@ -19,4 +19,4 @@ The sealed marker partitions four available exact byte-pinned snapshots into thr
+ 
+ The pure `quantlab.spy_risk_protocol` kernel operates on explicitly passed, prevalidated synthetic fixture arrays, not on a file or provider. Tests cover twelve split-only closes, strict ties, 60 completed paired shadow returns and the information clock, self-financing open rebalance, dividend entitlement/receivables/payments, terminal liquidation, positive drawdown, CAGR, volatility matching, and paired fixed-seed circular bootstrap with entry/terminal costs once. A separate numerical bisection check verifies the cash-account path. Six deliberate planted defects are caught. Synthetic 10,000-draw runs each at 12-, 6- and 24-month blocks are engineering checks only. There is no realized SPY strategy result.
+ 
+-The prospective registry remains inactive. Required prerequisites still include a verified free updating source and as-of/vintage policy, complete independently validated provider adapter (calendar, official opens/closes, split-known timestamps, dividend ex-date and payment date), validated Treasury availability for the secondary sensitivity, immutable future date/source/commit registration, and authorization from the owner. A locked-inactive study manifest may be supplied explicitly via `--study-manifest` after those prerequisites pass; preserve earlier draft snapshots. The release gate cannot itself authorize scouting, prospective activation, or live trading.
++The prospective registry remains inactive. Required prerequisites still include a verified free updating source and as-of/vintage policy, complete independently validated provider adapter (calendar, official opens/closes, split-known timestamps, dividend ex-date and payment date), validated Treasury availability for the secondary sensitivity, immutable future date/source/commit registration, and authorization from the owner. A locked-inactive study manifest may be supplied explicitly via `--study-manifest` after those prerequisites pass; it must pin distinct evidence files for the entitlement, auctions/vintage, corporate-action timing, independent adapter, calendar and formal registration, not just booleans. Preserve earlier draft snapshots. The release gate cannot itself authorize scouting, prospective activation, or live trading.
+diff --git a/tests/test_release_guard.py b/tests/test_release_guard.py
+index e662f43..01e536d 100644
+--- a/tests/test_release_guard.py
++++ b/tests/test_release_guard.py
+@@ -2,7 +2,7 @@ import hashlib
+ import sys
+ from pathlib import Path
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
+-from release_guard import archive_gate, study_gate, test_gate as gate_for_tests, verify_manifest, quarantine_dependencies
++from release_guard import archive_gate, study_gate, test_gate as gate_for_tests, verify_manifest, quarantine_dependencies, STUDY_PROOF_KEYS, study_proof_files
+ 
+ 
+ def test_immutable_evidence_refuses_tampered_and_traversal(tmp_path):
+@@ -24,11 +24,16 @@ def test_study_lock_cannot_pass_with_draft_or_stale_commit():
+     locked={**draft,"data_feed_terms_vintage_and_required_fields_verified":True,
+             "prospective_implementation_independently_verified":True,"formal_lock_status":"locked-inactive",
+             "register_time":"2026-12-26T00:00:00+00:00","first_decision":"2026-12-31",
+-            "first_open":"2027-01-04","terminal_open":"2037-01-02"}
++            "first_open":"2027-01-04","terminal_open":"2037-01-02",
++            "prospective_activation":False,"scouting_started":False,
++            "study_lock_evidence":{k:{"file":k+".json","sha256":"d"*64,"bytes":1} for k in STUDY_PROOF_KEYS}}
+     assert study_gate(locked,b,a)==[]
+     assert study_gate(locked,b,"c"*40)
+     assert study_gate({**locked,"data_feed_terms_vintage_and_required_fields_verified":"yes"},b,a)
+     assert study_gate({**locked,"terminal_open":"2038-01-02"},b,a)
++    assert study_gate({**locked,"study_lock_evidence":{}},b,a)
++    assert study_gate({**locked,"prospective_activation":True},b,a)
++    assert len(study_proof_files(locked))==len(STUDY_PROOF_KEYS)
+ 
+ 
+ def test_test_result_self_attestation_cannot_hide_missing_or_stale_cases():
+diff --git a/tools/release_guard.py b/tools/release_guard.py
+index de85309..443a862 100644
+--- a/tools/release_guard.py
++++ b/tools/release_guard.py
+@@ -13,6 +13,7 @@ from datetime import datetime, date, timezone
+ import re
+ import sqlite3
+ import subprocess
++import zipfile
+ 
+ from offline_test_runner import summarize, read_events, collection, classifications, pending, checkout_digest, ARCHIVE_ROOTS
+ 
+@@ -20,6 +21,10 @@ HEX64 = re.compile(r"^[0-9a-f]{64}$")
+ HEX40 = re.compile(r"^[0-9a-f]{40}$")
+ PROTECTED_CUTOFF = "2021-03-31"
+ HISTORIC_REVIEW_ARCHIVE = "0295dd43f754f651e480242f828c1e7469cb6c6a1af0bbb9ef0821ec21cce5c5"
++PRIOR_EVIDENCE_ZIP = "a6a906d6ec367e97c24272648bc92125eb6e0a02184d1807edecb4fb3be7ceea"
++STUDY_PROOF_KEYS = frozenset({"provider_entitlement","auction_and_vintage_qualification",
++    "corporate_action_availability_qualification","independent_adapter_validation",
++    "frozen_exchange_calendar","immutable_registration_manifest"})
+ MISSING_MINUTE_SHA = "e9247ca4f9f7ac6d4ecc2273b9e37065335bceb5f8e1666e287461b75a94eb7d"
+ 
+ 
+@@ -223,6 +228,14 @@ def live_history_gate(evidence: Path, repo: Path) -> list[str]:
+     return errors
+ 
+ 
++def study_proof_files(study: dict) -> dict:
++    records=study.get("study_lock_evidence",{})
++    if not isinstance(records,dict):
++        return {}
++    return {record.get("file"):{"sha256":record.get("sha256"),"bytes":record.get("bytes")}
++            for record in records.values() if isinstance(record,dict) and isinstance(record.get("file"),str)}
++
++
+ def study_gate(study: dict, protocol_hash: str, commit: str) -> list[str]:
+     errors = []
+     if not HEX64.fullmatch(protocol_hash) or study.get("protocol_sha256") != protocol_hash:
+@@ -235,6 +248,14 @@ def study_gate(study: dict, protocol_hash: str, commit: str) -> list[str]:
+         errors.append("complete independent prospective implementation not certified")
+     if study.get("formal_lock_status") != "locked-inactive":
+         errors.append("formal immutable inactive study lock not recorded")
++    records=study.get("study_lock_evidence",{})
++    proof_files=study_proof_files(study)
++    if (not isinstance(records,dict) or set(records)!=STUDY_PROOF_KEYS or len(proof_files)!=len(STUDY_PROOF_KEYS)
++            or any(not HEX64.fullmatch(str(v.get("sha256",""))) or not isinstance(v.get("bytes"),int)
++                   or isinstance(v.get("bytes"),bool) or v["bytes"]<=0 for v in proof_files.values())):
++        errors.append("formal study evidence must pin distinct provider, adapter, vintage, calendar and registration proof files")
++    if study.get("prospective_activation") is not False or study.get("scouting_started") is not False:
++        errors.append("formal study lock must remain inactive; no automatic scouting")
+     required = {"historical_family_size": 39, "prospective_joint_decision_family_size": 1,
+                 "primary_horizon_complete_months": 120, "primary_bootstrap_seed": 26122026,
+                 "primary_bootstrap_resamples": 10000}
+@@ -262,6 +283,13 @@ def evaluate(evidence: Path, repo: Path, tests: Path, study_manifest: Path | Non
+     if subprocess.check_output(["git","-C",str(repo),"status","--porcelain","--","src","tests","tools","docs","pyproject.toml",".quantlab-audit-sealed"],text=True).strip():
+         errors.append("source is not a frozen clean commit")
+     manifest=load(evidence/"evidence-files-manifest.json")
++    prior_bundle=evidence/"QuantLab_M3_Audit_Evidence.zip"
++    if not prior_bundle.is_file() or sha(prior_bundle)!=PRIOR_EVIDENCE_ZIP:
++        errors.append("previous audit evidence ZIP is missing or no longer matches its checkpoint hash")
++    else:
++        with zipfile.ZipFile(prior_bundle) as archive:
++            if archive.read("evidence-files-manifest.json")!=(evidence/"evidence-files-manifest.json").read_bytes():
++                errors.append("prior manifest not identical to the pinned evidence ZIP")
+     errors+=verify_manifest(evidence,manifest)
+     inventory, report=load(tests/"inventory.json"), load(tests/"result.json")
+     errors+=test_gate(commit,inventory,report)
+@@ -281,8 +309,10 @@ def evaluate(evidence: Path, repo: Path, tests: Path, study_manifest: Path | Non
+         errors.append("audit holdout marker absent")
+     else:
+         errors+=live_history_gate(evidence,repo)
+-    study=study_gate(load(study_manifest or evidence/"SPY-RISK-01-inactive-manifest.json"),
+-                     sha(evidence/"SPY-RISK-01-protocol-snapshot.md"),commit)
++    study_path=(study_manifest or evidence/"SPY-RISK-01-inactive-manifest.json").resolve()
++    study_doc=load(study_path)
++    study=study_gate(study_doc,sha(evidence/"SPY-RISK-01-protocol-snapshot.md"),commit)
++    study+=verify_manifest(study_path.parent,study_proof_files(study_doc))
+     return {"current_commit":commit,"engineering_evidence_valid":not errors,
+             "study_lock_valid":not study,"scouting_prerequisites_met":not(errors or study),
+             "engineering_blockers":errors,"study_blockers":study,
+-- 
+2.50.1 (Apple Git-155)
+

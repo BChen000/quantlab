@@ -1,0 +1,138 @@
+{
+  "missing": [],
+  "scope": "STAGE 1 sensitivity only: ambiguous exact rows with null IDs removed; not certified deduplication",
+  "summary": {
+    "cvd_10": {
+      "all_available_days": 12,
+      "entries": 30,
+      "gradable_days": 11,
+      "gross_proxy_usd": 37.455258296991005,
+      "missed": 17,
+      "net_usd": -34.58968052211276,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 60037.44776724533
+    },
+    "cvd_38": {
+      "all_available_days": 12,
+      "entries": 30,
+      "gradable_days": 11,
+      "gross_proxy_usd": 37.455258296991005,
+      "missed": 17,
+      "net_usd": -202.6945342700492,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 60037.44776724533
+    },
+    "cvd_80": {
+      "all_available_days": 12,
+      "entries": 30,
+      "gradable_days": 11,
+      "gross_proxy_usd": 37.455258296991005,
+      "missed": 17,
+      "net_usd": -454.8518148926669,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 60037.44776724533
+    },
+    "long_10": {
+      "all_available_days": 12,
+      "entries": 10,
+      "gradable_days": 10,
+      "gross_proxy_usd": 30.435753833877165,
+      "missed": 0,
+      "net_usd": 6.39923701636144,
+      "opportunities": 1200,
+      "requested_days": 12,
+      "turnover_usd": 20030.42966668311
+    },
+    "long_38": {
+      "all_available_days": 12,
+      "entries": 10,
+      "gradable_days": 10,
+      "gross_proxy_usd": 30.435753833877165,
+      "missed": 0,
+      "net_usd": -49.68596605025232,
+      "opportunities": 1200,
+      "requested_days": 12,
+      "turnover_usd": 20030.42966668311
+    },
+    "long_80": {
+      "all_available_days": 12,
+      "entries": 10,
+      "gradable_days": 10,
+      "gross_proxy_usd": 30.435753833877165,
+      "missed": 0,
+      "net_usd": -133.81377065036213,
+      "opportunities": 1200,
+      "requested_days": 12,
+      "turnover_usd": 20030.42966668311
+    },
+    "obv_10": {
+      "all_available_days": 12,
+      "entries": 32,
+      "gradable_days": 11,
+      "gross_proxy_usd": 46.46176956908132,
+      "missed": 12,
+      "net_usd": -30.393975262268214,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 64046.45247721516
+    },
+    "obv_38": {
+      "all_available_days": 12,
+      "entries": 32,
+      "gradable_days": 11,
+      "gross_proxy_usd": 46.46176956908132,
+      "missed": 12,
+      "net_usd": -209.72404219808232,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 64046.45247721516
+    },
+    "obv_80": {
+      "all_available_days": 12,
+      "entries": 32,
+      "gradable_days": 11,
+      "gross_proxy_usd": 46.46176956908132,
+      "missed": 12,
+      "net_usd": -478.7191426025529,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 64046.45247721516
+    },
+    "price_ma_10": {
+      "all_available_days": 12,
+      "entries": 32,
+      "gradable_days": 11,
+      "gross_proxy_usd": 80.1221042969349,
+      "missed": 21,
+      "net_usd": 3.225973795968457,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 64080.10607987607
+    },
+    "price_ma_38": {
+      "all_available_days": 12,
+      "entries": 32,
+      "gradable_days": 11,
+      "gross_proxy_usd": 80.1221042969349,
+      "missed": 21,
+      "net_usd": -176.19832322729053,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 64080.10607987607
+    },
+    "price_ma_80": {
+      "all_available_days": 12,
+      "entries": 32,
+      "gradable_days": 11,
+      "gross_proxy_usd": 80.1221042969349,
+      "missed": 21,
+      "net_usd": -445.334768762943,
+      "opportunities": 1320,
+      "requested_days": 12,
+      "turnover_usd": 64080.10607987607
+    }
+  }
+}

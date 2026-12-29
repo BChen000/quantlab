@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.0.3, pluggy-1.6.0 -- /opt/anaconda3/bin/python3
+rootdir: /Users/owner/Desktop/QuantLab-audit-20261226/working-copy
+configfile: pyproject.toml
+plugins: anyio-4.12.1
+collecting ... collected 22 items
+
+tests/test_release_workflow.py::test_crash_recovers_only_incomplete_and_never_retries_failure PASSED [  4%]
+tests/test_release_workflow.py::test_release_gate_requires_exact_inventory_and_known_skips PASSED [  9%]
+tests/test_release_workflow.py::test_collection_and_journal_reject_duplicates_and_midstream_corruption PASSED [ 13%]
+tests/test_release_workflow.py::test_network_fence_rejects_external_socket_and_dns_and_allows_loopback PASSED [ 18%]
+tests/test_release_workflow.py::test_runner_excludes_committed_data_and_produces_reconciled_journals PASSED [ 22%]
+tests/test_release_guard.py::test_immutable_evidence_refuses_tampered_and_traversal PASSED [ 27%]
+tests/test_release_guard.py::test_study_lock_cannot_pass_with_draft_or_stale_commit PASSED [ 31%]
+tests/test_release_guard.py::test_test_result_self_attestation_cannot_hide_missing_or_stale_cases PASSED [ 36%]
+tests/test_release_guard.py::test_archive_guard_rejects_absent_quarantine_or_missing_preservation PASSED [ 40%]
+tests/test_sealed_audit.py::test_seal_blocks_missing_download_and_quarantined_asset PASSED [ 45%]
+tests/test_sealed_audit.py::test_risk_protocol_invalid_before_estimates_and_strict_bounds PASSED [ 50%]
+tests/test_sealed_audit.py::test_unverifiable_daily_bitstamp_is_reference_only PASSED [ 54%]
+tests/test_sealed_audit.py::test_sealed_market_replay_reads_cash_columns_only PASSED [ 59%]
+tests/test_sealed_audit.py::test_sealed_snapshot_roles_and_tamper_rejected_before_parquet_decode PASSED [ 63%]
+tests/test_spy_risk_protocol_synthetic.py::test_signal_strict_tie_and_split_only_common_basis PASSED [ 68%]
+tests/test_spy_risk_protocol_synthetic.py::test_self_financing_open_rebalance_and_terminal_liquidation PASSED [ 72%]
+tests/test_spy_risk_protocol_synthetic.py::test_dividend_entitlement_split_receivable_payment_and_final_open PASSED [ 77%]
+tests/test_spy_risk_protocol_synthetic.py::test_independent_bisection_portfolio_replay_with_gaps_and_costs PASSED [ 81%]
+tests/test_spy_risk_protocol_synthetic.py::test_60_completed_return_cutoff_matches_independent_shadow_slices PASSED [ 86%]
+tests/test_spy_risk_protocol_synthetic.py::test_invalid_or_late_inputs_ungradable_not_missing_metrics_exception PASSED [ 90%]
+tests/test_spy_risk_protocol_synthetic.py::test_paired_bootstrap_keeps_entry_and_exit_cost_once_and_seed_is_stable PASSED [ 95%]
+tests/test_spy_risk_protocol_synthetic.py::test_full_lock_runs_only_synthetic_120_month_intervals PASSED [100%]
+
+============================== 22 passed in 0.95s ==============================

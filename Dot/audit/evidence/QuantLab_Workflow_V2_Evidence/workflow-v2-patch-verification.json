@@ -1,0 +1,25 @@
+{
+  "base": "b6cb0cf77bd5e56d7d7fa7ceb3ef6dac9f087c9b",
+  "head": "bce2d126c09856c502ead7632ca033ee556d83e5",
+  "patch_sha256": "2738e3fcc13bd1f3d4b8e6fe90a4d568ca28c233cffe3beed88e5b5f3369afbd",
+  "applied_commits": [
+    {
+      "patch": "0001",
+      "check": "passed",
+      "apply": "passed"
+    },
+    {
+      "patch": "0002",
+      "check": "passed",
+      "apply": "passed"
+    },
+    {
+      "patch": "0003",
+      "check": "passed",
+      "apply": "passed"
+    }
+  ],
+  "files_compared": 119,
+  "exact_source_bytes_match": true,
+  "data_scope": "code only"
+}

@@ -1,0 +1,287 @@
+[
+  {
+    "month": "2020-01",
+    "date": "2020-01-31",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2020-01-31",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/2j62sn19p/w0892t55v/NW_LS902.TXT",
+    "sha256": "a8ec0a4fa5282efaa7b6dd48c5fbb6db6a005abee72b59fc1464a7c27d7566f7",
+    "bytes": 1500,
+    "attempts": []
+  },
+  {
+    "month": "2020-02",
+    "date": "2020-02-28",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2020-02-28",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/gh93hg44d/w9505h884/NW_LS902.TXT",
+    "sha256": "f5f4e16e0b2e7ee2e3cb94534c169e3d6a348de58f59aa9a7a8ff8141167e53a",
+    "bytes": 1447,
+    "attempts": []
+  },
+  {
+    "month": "2020-03",
+    "date": "2020-03-31",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2020-03-31",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/rv043b57r/9880w956w/NW_LS902.TXT",
+    "sha256": "0703ce8025e6db29d5fb30db5f08846430d3b306e4b2c1ff9c493a99f4a10a8b",
+    "bytes": 1459,
+    "attempts": []
+  },
+  {
+    "month": "2020-04",
+    "date": "2020-04-29",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2020-04-29",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/z603rh515/hd76sk26h/NW_LS902.TXT",
+    "sha256": "3f1c82789add1c61b97a11e65b74c46099bce88a8bb430c167822456b29a5526",
+    "bytes": 1455,
+    "attempts": [
+      [
+        "2020-04-30",
+        ""
+      ]
+    ]
+  },
+  {
+    "month": "2020-05",
+    "date": "2020-05-29",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2020-05-29",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/vm40zc07j/w6634q08k/NW_LS902.TXT",
+    "sha256": "50a6b2a3d24c41ca236869dadba17f0962682f68082a425086cf08c650a538cb",
+    "bytes": 1461,
+    "attempts": []
+  },
+  {
+    "month": "2020-06",
+    "date": "2020-06-30",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2020-06-30",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/ms35tx483/1c18f278j/NW_LS902.TXT",
+    "sha256": "c2a15f711495d754d8ef067eaba718358a5e376a3d24407152a99a0648b4f2c4",
+    "bytes": 1437,
+    "attempts": []
+  },
+  {
+    "month": "2020-07",
+    "date": "2020-07-31",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2020-07-31",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/pg15c2720/hq37w9776/NW_LS902.TXT",
+    "sha256": "42e0d62df441047c8e7e210419df00e8d618dd771f2219dab31850224425c24b",
+    "bytes": 1453,
+    "attempts": []
+  },
+  {
+    "month": "2020-08",
+    "date": "2020-08-31",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2020-08-31",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/qb98n426p/td96kr44z/NW_LS902.TXT",
+    "sha256": "23a8ea2d749cf02ac374703e44917346c2f8c27efcaf7cee7e3c02eae1395252",
+    "bytes": 1433,
+    "attempts": []
+  },
+  {
+    "month": "2020-09",
+    "date": "2020-09-30",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2020-09-30",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/q524kc28q/m039kv79f/NW_LS902.TXT",
+    "sha256": "2cfb93eaf73521a6d109d544a05967a3b3efd879aaa24f0e7f8fd7803b25eb5c",
+    "bytes": 1504,
+    "attempts": []
+  },
+  {
+    "month": "2020-10",
+    "date": "2020-10-30",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2020-10-30",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/2z10xd873/zp38x3265/NW_LS902.TXT",
+    "sha256": "8449b0826cde818518d378e94386e04b72f0a8bd7021ab12cb343a352e8cfdd0",
+    "bytes": 1471,
+    "attempts": []
+  },
+  {
+    "month": "2020-11",
+    "date": "2020-11-30",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2020-11-30",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/4t64hc44w/n296xp97f/NW_LS902.TXT",
+    "sha256": "6bf211414c60c7c9d188beb0724295d79535fb5e3ac05ee676b4a319090c20f9",
+    "bytes": 1472,
+    "attempts": []
+  },
+  {
+    "month": "2020-12",
+    "date": "2020-12-31",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2020-12-31",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/0c484938r/v118s650j/NW_LS902.TXT",
+    "sha256": "7cf2248291be85ee4e281fb8921091578405c56f3e399743f1cb84fd2ed17fa1",
+    "bytes": 1496,
+    "attempts": []
+  },
+  {
+    "month": "2021-01",
+    "date": "2021-01-29",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2021-01-29",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/4f16cv532/1j92h2213/NW_LS902.TXT",
+    "sha256": "7bc409fb1785a522646c35c8b9f07cc86cfa2904acc8396d9bc49a3e9262fbaf",
+    "bytes": 1513,
+    "attempts": []
+  },
+  {
+    "month": "2021-02",
+    "date": "2021-02-26",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2021-02-26",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/0g355810q/td96kw46b/NW_LS902.TXT",
+    "sha256": "e9fcdba5b4a9829a1c49bcda4ef50a298740bd5fb4c1d132418fb617a09030ef",
+    "bytes": 1511,
+    "attempts": []
+  },
+  {
+    "month": "2021-03",
+    "date": "2021-03-31",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2021-03-31",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/3t946j491/db78v706b/NW_LS902.TXT",
+    "sha256": "bd21ae4df5b07713b7d68ec5006f13d138f440af99cea081d397e8985920c662",
+    "bytes": 1494,
+    "attempts": []
+  },
+  {
+    "month": "2021-04",
+    "date": "2021-04-30",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2021-04-30",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/2n49tx339/rv043p10x/NW_LS902.TXT",
+    "sha256": "05ed055e7a4a1c7943ea212ebee3656163fad4f397c0893503300618a0f61b8d",
+    "bytes": 1499,
+    "attempts": []
+  },
+  {
+    "month": "2021-05",
+    "date": "2021-05-28",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2021-05-28",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/jw828790f/rb68z807k/NW_LS902.TXT",
+    "sha256": "ad88b1878b554b968d5ba4d55faf71d70e8d74568f6325a6c9e0756b450747ae",
+    "bytes": 1458,
+    "attempts": [
+      [
+        "2021-05-31",
+        "HTTP Error 404: Not Found"
+      ]
+    ]
+  },
+  {
+    "month": "2021-06",
+    "date": "2021-06-30",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2021-06-30",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/5t34tg62q/dz011m82v/NW_LS902.TXT",
+    "sha256": "a3bb252d08ee9d4e59771c729d43c48c947d3bc58e41e0583511d846b0798cab",
+    "bytes": 1463,
+    "attempts": []
+  },
+  {
+    "month": "2021-07",
+    "date": "2021-07-30",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2021-07-30",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/jw828932z/gm80jt386/NW_LS902.TXT",
+    "sha256": "3cf9862f53df3e2c95e62c6772bf9308fff4bf2ba3e5342882ef8ac715f9be27",
+    "bytes": 1491,
+    "attempts": []
+  },
+  {
+    "month": "2021-08",
+    "date": "2021-08-31",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2021-08-31",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/k930cv63v/s1785k58g/NW_LS902.TXT",
+    "sha256": "df5773f9aa970479f70e7081be99d9753d3606c85e6afb167b79b81b4466d688",
+    "bytes": 1494,
+    "attempts": []
+  },
+  {
+    "month": "2021-09",
+    "date": "2021-09-30",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2021-09-30",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/v979w2591/qz20tr72s/NW_LS902.TXT",
+    "sha256": "b265e55c21efe5b7236a58085c3abe282773105481f9d8d816512155c1d7bf95",
+    "bytes": 1458,
+    "attempts": []
+  },
+  {
+    "month": "2021-10",
+    "date": "2021-10-29",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2021-10-29",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/mg74rm656/x633g091x/NW_LS902.TXT",
+    "sha256": "1f56847acf5aa90882ead3ca0dcb05babb05fd602e9d8089c3aa003eb9980555",
+    "bytes": 1481,
+    "attempts": []
+  },
+  {
+    "month": "2021-11",
+    "date": "2021-11-30",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2021-11-30",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/gm80jx28k/2z10xq801/NW_LS902.TXT",
+    "sha256": "b670dffaa4f7911aec01d452a53ee857ea7e8bd168593412fad92c75fbf8b34d",
+    "bytes": 1464,
+    "attempts": []
+  },
+  {
+    "month": "2021-12",
+    "date": "2021-12-30",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2021-12-30",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/dv140v263/n583zx361/NW_LS902.TXT",
+    "sha256": "6fb060939c8e4c55911f47e27e76846362d012654b28098b70ec5e56133d9b9c",
+    "bytes": 1489,
+    "attempts": [
+      [
+        "2021-12-31",
+        "HTTP Error 404: Not Found"
+      ]
+    ]
+  },
+  {
+    "month": "2022-01",
+    "date": "2022-01-31",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2022-01-31",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/z890sx29z/4q77gs93f/NW_LS902.TXT",
+    "sha256": "25be7e54e895e63f1c3554c92288e81ae7e75328fbda085030096d9634c2004e",
+    "bytes": 1453,
+    "attempts": []
+  },
+  {
+    "month": "2022-02",
+    "date": "2022-02-28",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2022-02-28",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/44559h79f/3b592d33x/NW_LS902.TXT",
+    "sha256": "fc1549c8b509e7bcacac559fd61281dcc1de8995fc6805b2bb25ce8726f8f4ce",
+    "bytes": 1484,
+    "attempts": []
+  },
+  {
+    "month": "2022-03",
+    "date": "2022-03-31",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2022-03-31",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/j0990g94w/zk51wm884/NW_LS902.TXT",
+    "sha256": "ee550ae8d98e00239102d113201b80742469d25ce8f71a03162e08f3cd2a10ef",
+    "bytes": 1458,
+    "attempts": []
+  },
+  {
+    "month": "2022-04",
+    "date": "2022-04-29",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2022-04-29",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/rr173198f/sx61fr669/NW_LS902.TXT",
+    "sha256": "aad6b5caf0683f3b0d1ce637f2f17d8e0f18f2d5cb9d2358f4f7e27b42759534",
+    "bytes": 1475,
+    "attempts": []
+  },
+  {
+    "month": "2022-05",
+    "date": "2022-05-31",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2022-05-31",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/j96036643/m326n704p/NW_LS902.TXT",
+    "sha256": "676ee96a07923f8fe3646475960f0f5aaf96404a8ab5930efe82d5888c4375a1",
+    "bytes": 1515,
+    "attempts": []
+  },
+  {
+    "month": "2022-06",
+    "date": "2022-06-30",
+    "index": "https://esmis.nal.usda.gov/publication/tallow-protein-report/2022-06-30",
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/8s45q882q/vm40zz43x/h702rd14w/NW_LS902.TXT",
+    "sha256": "b5072996d2634b036e77c59215e737bce87e076da1537c08f7cbf9bdb098be20",
+    "bytes": 1483,
+    "attempts": []
+  }
+]

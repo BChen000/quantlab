@@ -1,0 +1,203 @@
+{
+  "quarter_coverage": {
+    "2020Q1": {
+      "n": 11,
+      "yes": 2
+    },
+    "2020Q2": {
+      "n": 10,
+      "yes": 1
+    },
+    "2020Q3": {
+      "n": 12,
+      "yes": 6
+    },
+    "2020Q4": {
+      "n": 14,
+      "yes": 4
+    },
+    "2021Q1": {
+      "n": 12,
+      "yes": 5
+    },
+    "2021Q2": {
+      "n": 13,
+      "yes": 2
+    },
+    "2021Q3": {
+      "n": 14,
+      "yes": 3
+    },
+    "2021Q4": {
+      "n": 13,
+      "yes": 1
+    },
+    "2022Q1": {
+      "n": 13,
+      "yes": 3
+    },
+    "2022Q2": {
+      "n": 13,
+      "yes": 1
+    },
+    "2022Q3": {
+      "n": 13,
+      "yes": 2
+    }
+  },
+  "excluded": [],
+  "rows": [
+    {
+      "quarter": "2021Q1",
+      "n": 12,
+      "n_prev": 11,
+      "yes": 5,
+      "yes_prev": 2,
+      "predicted": 5544.469696969697,
+      "actual": 2854,
+      "baseline": 4490,
+      "model_error": 2690.469696969697,
+      "baseline_error": 1636,
+      "dir_correct": false,
+      "source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2021-first-quarter-results",
+      "baseline_original_source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2020-second-quarter-results (H1 7305 less Q2 2815)",
+      "announcement": "2021-04-29",
+      "feature_latest_issue": "2021-03-25",
+      "report_lead_days": 35
+    },
+    {
+      "quarter": "2021Q2",
+      "n": 13,
+      "n_prev": 10,
+      "yes": 2,
+      "yes_prev": 1,
+      "predicted": 2966.576923076923,
+      "actual": 2922,
+      "baseline": 2815,
+      "model_error": 44.57692307692308,
+      "baseline_error": 107,
+      "dir_correct": true,
+      "source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2021-second-quarter-results",
+      "baseline_original_source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2020-second-quarter-results",
+      "announcement": "2021-07-29",
+      "feature_latest_issue": "2021-06-24",
+      "report_lead_days": 35
+    },
+    {
+      "quarter": "2021Q3",
+      "n": 14,
+      "n_prev": 12,
+      "yes": 3,
+      "yes_prev": 6,
+      "predicted": 953.5714285714286,
+      "actual": 1499,
+      "baseline": 1335,
+      "model_error": 545.4285714285714,
+      "baseline_error": 164,
+      "dir_correct": false,
+      "source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2021-third-quarter-results",
+      "baseline_original_source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2020-third-quarter-results",
+      "announcement": "2021-10-28",
+      "feature_latest_issue": "2021-09-30",
+      "report_lead_days": 28
+    },
+    {
+      "quarter": "2021Q4",
+      "n": 13,
+      "n_prev": 14,
+      "yes": 1,
+      "yes_prev": 4,
+      "predicted": 1398.857142857143,
+      "actual": 2330,
+      "baseline": 1768,
+      "model_error": 931.1428571428571,
+      "baseline_error": 562,
+      "dir_correct": false,
+      "source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2021-fourth-quarter-and-full-year/",
+      "baseline_original_source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2020-fourth-quarter-and-full-year",
+      "announcement": "2022-01-27",
+      "feature_latest_issue": "2021-12-30",
+      "report_lead_days": 28
+    },
+    {
+      "quarter": "2022Q1",
+      "n": 13,
+      "n_prev": 12,
+      "yes": 3,
+      "yes_prev": 5,
+      "predicted": 2323.448717948718,
+      "actual": 3137,
+      "baseline": 2854,
+      "model_error": 813.5512820512821,
+      "baseline_error": 283,
+      "dir_correct": false,
+      "source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2022-first-quarter-results",
+      "baseline_original_source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2021-first-quarter-results",
+      "announcement": "2022-04-28",
+      "feature_latest_issue": "2022-03-31",
+      "report_lead_days": 28
+    },
+    {
+      "quarter": "2022Q2",
+      "n": 13,
+      "n_prev": 13,
+      "yes": 1,
+      "yes_prev": 2,
+      "predicted": 2697.230769230769,
+      "actual": 2762,
+      "baseline": 2922,
+      "model_error": 64.76923076923077,
+      "baseline_error": 160,
+      "dir_correct": true,
+      "source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2022-second-quarter-results",
+      "baseline_original_source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2021-second-quarter-results",
+      "announcement": "2022-07-28",
+      "feature_latest_issue": "2022-06-30",
+      "report_lead_days": 28
+    },
+    {
+      "quarter": "2022Q3",
+      "n": 13,
+      "n_prev": 14,
+      "yes": 2,
+      "yes_prev": 3,
+      "predicted": 1408.401098901099,
+      "actual": 1253,
+      "baseline": 1499,
+      "model_error": 155.4010989010989,
+      "baseline_error": 246,
+      "dir_correct": true,
+      "source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2022-third-quarter-results",
+      "baseline_original_source": "https://investors.kirbycorp.com/news-releases/news-release-details/kirby-corporation-announces-2021-third-quarter-results",
+      "announcement": "2022-10-24",
+      "feature_latest_issue": "2022-09-29",
+      "report_lead_days": 25
+    }
+  ],
+  "metrics": {
+    "dev": {
+      "n": 4,
+      "model_mae": 1052.904512154512,
+      "seasonal_mae": 617.25,
+      "direction": 1,
+      "model_wins": 1,
+      "iid_sign_p_diagnostic": 0.9375
+    },
+    "eval": {
+      "n": 3,
+      "model_mae": 344.5738705738706,
+      "seasonal_mae": 229.66666666666666,
+      "direction": 2,
+      "model_wins": 2,
+      "iid_sign_p_diagnostic": 0.5
+    },
+    "all": {
+      "n": 7,
+      "model_mae": 749.3342371913801,
+      "seasonal_mae": 451.14285714285717,
+      "direction": 3,
+      "model_wins": 3,
+      "iid_sign_p_diagnostic": 0.7734375
+    }
+  }
+}

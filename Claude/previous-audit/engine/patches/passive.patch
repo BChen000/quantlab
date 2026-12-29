@@ -1,0 +1,63 @@
+--- original/passive.py
++++ proposed/passive.py
+@@ -22,6 +22,7 @@
+         super().__init__(cash_atoms, **kwargs)
+         if not integer(timeout_ns,True) or not integer(maker_fee_ppm) or maker_fee_ppm>=1_000_000:
+             raise ValueError("invalid synthetic timeout/fee")
++        if self.settle:raise ValueError("delayed settlement not supported for passive orders")
+         self.timeout=timeout_ns; self.maker_fee=maker_fee_ppm
+     def _active(self):
+         return next((o for o in self.orders if o.status in ("pending","resting","cross_pending")),None)
+@@ -100,13 +101,19 @@
+         if o and o.status=="cross_pending" and e.kind=="snapshot":
+             self._stop(o,"snapshot reset during timeout cross")
+         if o and o.status=="resting":
+-            if e.kind=="snapshot" or o.limit_ticks not in self.native["buy"]:
+-                self._stop(o,"snapshot reset/price removed; no inferred fills")
++            if e.kind=="snapshot":
++                self._stop(o,"snapshot reset; no inferred fills")
++            elif min(self.native["sell"])<=o.limit_ticks:
++                # Sellers now quote at or below our bid: a resting order there was hit first.
++                if e.exchange_ns-e.uncertainty_ns<=o.rested_ns:self._stop(o,"book had moved before arrival")
++                else:self._maker(o,o.requested-o.filled,e.event_id)
++            elif o.limit_ticks not in self.native["buy"]:
++                # Others left. Our order does not vanish with them: it is now first in line
++                # until its own cancellation takes effect.
++                o.queue_ahead=0
+             else:
+-                new=self.native["buy"][o.limit_ticks]
+-                # Unknown cancellation/priority: never reduce queue on a book delta;
+-                # pessimistically place newly visible displayed size ahead.
+-                o.queue_ahead+=max(0,new-old)
++                # Unknown priority: newly visible displayed size is placed ahead of us.
++                o.queue_ahead+=max(0,self.native["buy"][o.limit_ticks]-old)
+     def receive(self,e):
+         # Only a newly accepted native trade may advance queue. Duplicate trades
+         # are idempotent even when they arrive under a later receipt timestamp.
+@@ -121,18 +128,21 @@
+         # Exchange-clock lower bound must be strictly after order arrival.
+         if (self.integrity_faults or self.now>=o.cancel_ns or e.exchange_ns-e.uncertainty_ns<=o.rested_ns
+             or self.last_book is None or self.now-self.last_book>self.stale):return
+-        if aggressor(e.venue,e.native_side)!=-1 or e.trade_price_ticks!=o.limit_ticks:return
+-        q=e.trade_lots
++        if aggressor(e.venue,e.native_side)!=-1 or e.trade_price_ticks>o.limit_ticks:return
++        # A sell printing BELOW our bid had to clear our price first: we were filled, at our limit.
++        through=e.trade_price_ticks<o.limit_ticks
++        q=o.queue_ahead+o.requested if through else e.trade_lots
+         advance=min(q,o.queue_ahead);o.queue_ahead-=advance;q-=advance
+         self._log("queue_trade",oid=o.oid,event_id=e.event_id,advanced=advance,queue_ahead=o.queue_ahead,excess=q)
+-        q=min(q,o.requested-o.filled)
+-        if not q:return
++        self._maker(o,min(q,o.requested-o.filled),e.event_id)
++    def _maker(self,o,q,event_id):
++        if q<=0:return
+         n=q*o.limit_ticks;fee=(n*self.maker_fee+999999)//1000000
+         if n+fee>self.cash:raise RuntimeError("passive reserve violated")
+         self.cash-=n+fee;self.held+=q;self.net_bought+=n;self.lots_bought+=q
+         self.total_fees+=fee;o.filled+=q;o.notional+=n;o.fees+=fee;o.maker_lots+=q
+         row={"at":self.now,"price_ticks":o.limit_ticks,"lots":q,"notional_atoms":n,
+-            "fee_atoms":fee,"classification":"maker","snapshot":self.snapshot,"seq":self.seq,"trade_id":e.event_id}
++            "fee_atoms":fee,"classification":"maker","snapshot":self.snapshot,"seq":self.seq,"trade_id":event_id}
+         o.fills.append(row);self._log("fill",oid=o.oid,**row)
+         if o.filled==o.requested:self._finish(o,"filled")
+     def decision_view(self,window_ns):

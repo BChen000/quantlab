@@ -1,0 +1,12 @@
+[
+  {
+    "name": "mcri-2017.csv",
+    "url": "https://raw.githubusercontent.com/shikha-aggarwal/machine_learning/8604d4911b896fb90f4d8fba039551558b19f3b9/datasets/stock_data/Stocks/mcri.us.txt",
+    "sha256": "b7b2f8c9ab3209f56ced70aef28cf352d4914485c1b82b8e818e6b2d546395a6",
+    "bytes": 136982
+  },
+  {
+    "name": "co-gaming-factbook-2018.pdf",
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
+  }
+]
