@@ -220,7 +220,12 @@
    "filings": [],
    "held": [],
    "name": "MEDIFAST INC",
-   "news": [],
+   "news": [
+    {
+     "time": "2026-12-29T14:04:17Z",
+     "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical"
+    }
+   ],
    "rank_in_industry": 0.9
   },
   "MKTW": {
@@ -302,7 +307,12 @@
    "filings": [],
    "held": [],
    "name": "ONE STOP SYSTEMS INC.",
-   "news": [],
+   "news": [
+    {
+     "time": "2026-12-29T14:04:13Z",
+     "url": "https://www.globenewswire.com/news-release/2026/12/28/3427685/0/en/one-stop-systems-receives-2-8-million-order-for-next-generation-expansion-systems-from-tier-1-global-computing-platform-provider.html"
+    }
+   ],
    "rank_in_industry": 0.93
   },
   "PNRG": {
@@ -372,7 +382,12 @@
    "filings": [],
    "held": [],
    "name": "TRAVELZOO",
-   "news": [],
+   "news": [
+    {
+     "time": "2026-12-29T14:04:29Z",
+     "url": "https://www.prnewswire.com/news-releases/travelzoo-announces-share-repurchase-program-302975083.html"
+    }
+   ],
    "rank_in_industry": 0.96
   },
   "USNA": {
