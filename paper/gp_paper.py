@@ -4,10 +4,11 @@ from collections import Counter, defaultdict
 TRADE = 'https://paper-api.alpaca.markets/v2'
 DATA = 'https://data.alpaca.markets/v2'
 HERE = os.path.dirname(os.path.abspath(__file__))
-START_CASH, SLOTS, PER_GROUP, SESSIONS = 10000.0, 40, 4, 63
+START_CASH, SLOTS, PER_GROUP, SESSIONS = 10000.0, 40, 4, 1
 BUY_AT, KEEP_AT, MIN_GROUP = 0.8, 0.6, 5
 MIN_PRICE, MIN_DV, MAX_DV = 2.0, 2e5, 2e7
 MAX_LIST_AGE = 100
+MAX_SELLS, BASKET_SESSIONS = 15, 21
 NOT_COMMON = re.compile(r'warrant|right|unit|preferred|depositary|\bADR\b|\bADS\b|\bETF\b|\bETN\b|\bfund\b|notes? due|debenture|trust preferred', re.I)
 
 
@@ -185,7 +186,7 @@ def status(state, value, level, today):
     gain, other = value / START_CASH - 1, level - 1
     n = len(state['history'])
     rows = '\n'.join(f"| {s} | {q:g} | {state['names'].get(s, '')} |" for s, q in sorted(state['held'].items()))
-    bad = [f"{o['symbol']} ({o['side']}): {o['note'] or 'waiting'}" for o in state['orders'].values() if o['asked'] - o['filled'] > 1e-6]
+    bad = [f"{o['symbol']} ({o['side']}): {o['note'] or 'waiting'}" for c, o in state['orders'].items() if o['asked'] - o['filled'] > 1e-6 and c[3:13] >= state['history'][-5:][0][0]]
     text = f"""# Paper test: gross profit in small stocks
 
 Simulated money only. Updated {today}.
@@ -197,7 +198,7 @@ Simulated money only. Updated {today}.
 | Difference | | {gain - other:+.1%} |
 
 - Days recorded: {n}. A few months cannot prove or disprove the rule. This checks that orders fill and what they cost.
-- Next change of stocks: {state['next']}.
+- It checks for changes every trading day. Next check: {state['next']}.
 - Stocks held: {len(state['held'])} of {SLOTS}. Cash: ${state['cash']:,.0f}.
 - Orders not fully filled: {', '.join(bad[-12:]) if bad else 'none'}.
 
@@ -267,6 +268,8 @@ def main():
         need = sum(q * price[t] for t, q in buys) - sum(held[s] * price.get(s, 0) for s in sells)
         if need > float(acct.get('buying_power') or 0):
             sys.exit('Stopped: the paper account does not have enough buying power. No orders sent.')
+        if len(sells) > MAX_SELLS:
+            sys.exit(f'Stopped: {len(sells)} sells at once looks like a data problem. No orders sent.')
         print('SELL', sells)
         print('BUY', [f'{q} {t}' for t, q in buys])
         if not live:
@@ -276,7 +279,11 @@ def main():
         if state is None:
             state = dict(started=today, cash=START_CASH, held={}, orders={}, history=[], names={}, basket=dict(symbols=sorted(score), **{'from': days[-1]}, level=1.0))
         else:
-            state['basket'] = dict(symbols=sorted(score), **{'from': days[-1]}, level=basket(state, days))
+            if len([x for x in days if x > state['basket']['from']]) >= BASKET_SESSIONS:
+                state['basket'] = dict(symbols=sorted(score), **{'from': days[-1]}, level=basket(state, days))
+            old = [c for c, o in state['orders'].items() if o['done']]
+            for c in sorted(old, key=lambda c: c[3:13])[:-200]:
+                del state['orders'][c]
         state['next'] = ahead[SESSIONS - 1]
         state['names'].update({t: names[t] for t, _ in buys})
         save('state.json', state)
@@ -301,7 +308,7 @@ def main():
     state['history'] = [h for h in state['history'] if h[0] != today] + [[today, round(value, 2), round(level, 5)]]
     save('state.json', state)
     status(state, value, level, today)
-    print(f"Value ${value:,.2f}, {len(state['held'])} stocks held, next change {state['next']}")
+    print(f"Value ${value:,.2f}, {len(state['held'])} stocks held, next check {state['next']}")
 
 
 if __name__ == '__main__':

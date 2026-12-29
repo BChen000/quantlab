@@ -1,0 +1,66 @@
+{
+ "40_1": {
+  "growth": 0.1628,
+  "growth_sd": 0.0055,
+  "trades_year": 96,
+  "cost_year": 0.0047,
+  "before_cost": 0.1675,
+  "worst_fall": -0.473
+ },
+ "40_5": {
+  "growth": 0.1515,
+  "growth_sd": 0.0085,
+  "trades_year": 75,
+  "cost_year": 0.0037,
+  "before_cost": 0.1552,
+  "worst_fall": -0.515
+ },
+ "40_21": {
+  "growth": 0.1509,
+  "growth_sd": 0.0082,
+  "trades_year": 56,
+  "cost_year": 0.0028,
+  "before_cost": 0.1537,
+  "worst_fall": -0.455
+ },
+ "40_63": {
+  "growth": 0.1384,
+  "growth_sd": 0.0141,
+  "trades_year": 43,
+  "cost_year": 0.0022,
+  "before_cost": 0.1406,
+  "worst_fall": -0.503
+ },
+ "300_1": {
+  "growth": 0.1143,
+  "growth_sd": 0.0013,
+  "trades_year": 1125,
+  "cost_year": 0.0083,
+  "before_cost": 0.1226,
+  "worst_fall": -0.359
+ },
+ "300_5": {
+  "growth": 0.1086,
+  "growth_sd": 0.0032,
+  "trades_year": 723,
+  "cost_year": 0.0053,
+  "before_cost": 0.114,
+  "worst_fall": -0.373
+ },
+ "300_21": {
+  "growth": 0.1001,
+  "growth_sd": 0.0032,
+  "trades_year": 459,
+  "cost_year": 0.0032,
+  "before_cost": 0.1032,
+  "worst_fall": -0.389
+ },
+ "300_63": {
+  "growth": 0.1008,
+  "growth_sd": 0.0036,
+  "trades_year": 316,
+  "cost_year": 0.0022,
+  "before_cost": 0.1029,
+  "worst_fall": -0.386
+ }
+}

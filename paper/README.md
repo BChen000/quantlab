@@ -12,12 +12,12 @@ After that it runs by itself each weekday. Results are in `STATUS.md`.
 ## Stop it
 Add an empty file called `STOP` in this folder. No new orders are sent while it is there.
 
-## The rule (fixed 2026-12-28, do not tune)
+## The rule (fixed 2026-12-29 before the first order, do not tune)
 - Stocks: US common stocks at $2 or more, trading $0.2M to $20M a day (60-day median), with about six months of history.
 - Score: gross profit divided by total assets, from the latest quarterly or annual report.
 - Rank inside each industry group (first two digits of the SEC industry code, at least 5 stocks).
 - $10,000 of paper money, 40 stocks, equal size, at most 4 per industry group. Buy from the top fifth. Sell when a stock leaves the top 40% or can no longer be ranked.
-- Change stocks every 63 trading days. Otherwise it only records the value.
+- Check every trading day and swap only what needs swapping. In the tests this meant about 70 to 100 trades a year, or one or two a week.
 - Market orders during the day. Market-on-close is avoided because Alpaca's paper version often fills those only partly.
 
 ## What this can and cannot show
@@ -27,8 +27,19 @@ Add an empty file called `STOP` in this folder. No new orders are sent while it 
 - Dividends are left out of both lines in `STATUS.md`.
 - It does not test 2023 to 2026. It reads recent prices only to check price, volume and trading history, and never works out how the rule did before the start day.
 
-The bot rebuilds `companies.csv` from SEC company reports every three weeks or so. SEC only answers scripts that give a contact email, so add one more secret, `SEC_CONTACT`, with an email address. It is sent only to SEC. If SEC can't be reached it keeps the old list, and it refuses to pick stocks from a list older than 100 days.
+The bot rebuilds `companies.csv` from SEC company reports every trading day. SEC only answers scripts that give a contact email, so add one more secret, `SEC_CONTACT`, with an email address. It is sent only to SEC. If SEC can't be reached it keeps the old list, and it refuses to pick stocks from a list older than 100 days.
 
 It ignores anything else in the account, such as crypto. It stops if the account is short of buying power.
+
+It first checked every three months. The owner questioned that, so the same rule was run on 2012 to 2022 at four speeds (`Claude/niche-search/protocol/SPEED_CHECK.md`, decision fixed beforehand). Daily did best after costs. Growth a year, average of nine start days, only trades that were possible:
+
+| Checked | 40 stocks | 300 stocks |
+|---|---|---|
+| Daily | 16.2% | 11.2% |
+| Weekly | 14.9% | 10.8% |
+| Monthly | 13.1% | 10.0% |
+| Every three months | 13.1% | 9.8% |
+
+The market rose a lot in those years, so most of that growth is not from the rule. Buying a day late cuts the 40-stock daily figure to 14.9%.
 
 Research, not financial advice.
