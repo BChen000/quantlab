@@ -11,6 +11,16 @@
    "cost": 219.14999999999998,
    "got": 0.0
   },
+  "BKTI": {
+   "bought": "2026-12-29",
+   "cost": 244.0,
+   "got": 0.0
+  },
+  "BRCC": {
+   "bought": "2026-12-29",
+   "cost": 252.96,
+   "got": 0.0
+  },
   "BSET": {
    "bought": "2026-12-29",
    "cost": 240.36999999999998,
@@ -96,6 +106,11 @@
    "cost": 250.24,
    "got": 0.0
   },
+  "MKTW": {
+   "bought": "2026-12-29",
+   "cost": 243.75,
+   "got": 0.0
+  },
   "MYGN": {
    "bought": "2026-12-29",
    "cost": 249.48,
@@ -131,6 +146,11 @@
    "cost": 246.84,
    "got": 0.0
   },
+  "OFLX": {
+   "bought": "2026-12-29",
+   "cost": 252.95999999999998,
+   "got": 0.0
+  },
   "OSS": {
    "bought": "2026-12-29",
    "cost": 254.4,
@@ -159,6 +179,11 @@
   "SMP": {
    "bought": "2026-12-29",
    "cost": 248.57999999999998,
+   "got": 0.0
+  },
+  "TREE": {
+   "bought": "2026-12-29",
+   "cost": 247.86999999999998,
    "got": 0.0
   },
   "TZOO": {
@@ -727,7 +752,7 @@
    "ZUMZ"
   ]
  },
- "cash": 1714.510000000001,
+ "cash": 472.9700000000008,
  "controls": {
   "2026-12-29": "AADX ABEO ABM ABTC ACCO ACFN ACNT ACOG ACRS AD ADNT ADTN ADUS AEBI AEVA AEYE AGEN AGNT AHCO AIP AIRO ALCO ALIT ALMR ALMU ALNT ALTG ALTO AMCX AMPH AMPY AMRC AMRN AMSC ANGI ANGO ANIK AORT AOSL AOUT APOG APT APUS AQST ARAY ARDX ASLE ASPI ASPN ASTE ASUR ASYS ATLC ATOM ATRA AUPH AVNW AVR AWR BARK BBCP BBNX BBSI BBW BELFA BESS BGDE BGS BKTI BLKB BLNK BLZE BMBL BNAI BNC BNED BOC BOOM BRCC BSET BVS BW BWEN BXC BYND BYRN CARL CASK CBLL CCSI CD CDRE CDZI CENT CEVA CHCI CHPT CHRN CIX CLAR CLB CLFD CLMB CLNN CLPT CLRO CLVT CLW CMCO CMPR CMRC CMT CNMD CNXN CODA CODI COLL COOK COSM CPS CPSH CRCT CRMD CRNC CRON CRSR CRTO CSTL CTKB CTOS CTS CV CVGI CVU CWCO CXM CYRX DAKT DBD DBI DCTH DERM DGXX DHX DIBS DLTH DLX DMRC DNA DSP DUOT EAF EBF EBS ECOR ECVT EGAN ELA ELMD ELMT EMBC EML ENTX EOLS EPAC EPC EPM ERII ESCA ESP ETD EVC EVER EVH EVLV FAC FC FEIM FET FF FIRY FIZZ FLGT FLOC FLXS FOR FORR FOSL FOXF FRMM FRNM FSTR FTK FWDI GBX GCO GENC GEOS GHM GIC GIII GLP GNE GOLD GPGI GPRE GRC GRDX GRPN GSIT GTM GYRE HBB HCKT HCSG HDSN HELE HLIT HLLY HNST HOFT HROW HUCK HURC HWKN HY HYLN IA IART IBTA ICFI IDT III IIIN INFU INGN INNV INSG INTT INVA INVE INVX IOSP IRMD JAGX JAKK JBI JBSS JILL JJSF JOE JOUT JRSH JSPR JVA KE KELYA KFRC KIDS KMTS KODK KPLT KRMD KRO KRT KURA LAKE LAW LCUT LE LENZ LFCR LFMD LFVN LIME LMB LNN LNSR LQDT LTRX LUNG LWAY LWLG LXU LYTS LZ LZB MAGN MAMA MASS MATV MATW MAX MBC MBUU MCFT MDXG MEC MED MEI MFP MG MH MIND MKTW MLAB MLKN MLR MNKD MNTN MOBI MOV MPAA MQ MRAM MRDN MRVI MTRX MTUS MTW MTX MX MYE MYGN NABL NATR NAUT NFE NGL NGVT NMAD NMAX NPCE NPK NPKI NRDS NRGV NRXP NRXS NSP NSSC NTCT NTGR NTWK NUS NVCR NVEC NWPX NX NXDR OBIO OCC OCUL ODC OEC OESX OFIX OFLX OFRM OI OIS OM OMCL OMDA OMER ONT OOMA OPRX OPTX OSPN OSS OSUR OWLT OXM PACK PAHC PAR PARA PARK PAY PAYS PBYI PCYO PDEX PDYN PESI PHAT PKE PKOH PLOW PLSE PLX PMI PMTS PNRG POWW PPHC PPIH PRGS PRLB PROF PRPO PSIX PTHS PUBM QNST QTRX QUAD RAIL RCEL RCMT RDNW REAX RELL REX RFIL RGP RGR RHLD RIGL RMIX RMNI ROCK RPAY RUM RXST RYAM RYZ SBC SCHL SCL SCSC SENS SERV SFIX SGC SGHT SHOE SI SIBN SIF SIGA SKIN SLN SMC SMID SMP SMXT SNFCA SOTK SPAI SPH SPIR SPOK SPT SPWH SRI SSTK STAA STGW STI STRT SUJA SUPA SVCO SWBI SWIM SWMR TAYD TBCH TBI TCMD TCX TDAY TGLS TIC TITN TKNO TLS TLSI TLYS TMCI TMS TNC TNXP TR TRC TREE TRLN TRLV TRN TRNS TRS TRT TSSI TTI TWI TWIN TZOO UAN UEIC UIS ULBI USDE USNA USPH UTMD UVV VATE VEEA VELO VIR VITL VMD VNCE VPG VREX WATT WBI WBTN WEST WEYS WGO WHWK WKHS WLDN WLKP WLTH WLY WNC WOR WS WYFI WYY XFOR XGN XHLD XLAB XMAX XPEL XTND XZO YEXT YSS ZDGE ZIP ZONE ZSQR ZUMZ"
  },
@@ -758,6 +783,8 @@
  "held": {
   "AGNT": 102.0,
   "ATLC": 3.0,
+  "BKTI": 4.0,
+  "BRCC": 34.0,
   "BSET": 13.0,
   "BYRN": 99.0,
   "CMPR": 4.0,
@@ -775,6 +802,7 @@
   "KRMD": 67.0,
   "LFMD": 116.0,
   "LFVN": 68.0,
+  "MKTW": 13.0,
   "MYGN": 44.0,
   "NATR": 24.0,
   "NRDS": 32.0,
@@ -782,12 +810,14 @@
   "NSSC": 8.0,
   "NUS": 48.0,
   "OCC": 22.0,
+  "OFLX": 12.0,
   "OSS": 40.0,
   "PNRG": 1.0,
   "PSIX": 6.0,
   "RCEL": 12.0,
   "SFIX": 68.0,
   "SMP": 6.0,
+  "TREE": 7.0,
   "TZOO": 35.0,
   "USNA": 13.0
  },
@@ -867,22 +897,22 @@
   },
   "AI-2026-12-29-buy-BKTI": {
    "asked": 4,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 4.0,
    "limit": 62.22,
    "note": "",
-   "price": null,
+   "price": 61.0,
    "sent": true,
    "side": "buy",
    "symbol": "BKTI"
   },
   "AI-2026-12-29-buy-BRCC": {
    "asked": 34,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 34.0,
    "limit": 7.4358,
    "note": "",
-   "price": null,
+   "price": 7.44,
    "sent": true,
    "side": "buy",
    "symbol": "BRCC"
@@ -1076,11 +1106,11 @@
   },
   "AI-2026-12-29-buy-MKTW": {
    "asked": 13,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 13.0,
    "limit": 18.87,
    "note": "",
-   "price": null,
+   "price": 18.75,
    "sent": true,
    "side": "buy",
    "symbol": "MKTW"
@@ -1164,11 +1194,11 @@
   },
   "AI-2026-12-29-buy-OFLX": {
    "asked": 12,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 12.0,
    "limit": 21.1191,
    "note": "",
-   "price": null,
+   "price": 21.08,
    "sent": true,
    "side": "buy",
    "symbol": "OFLX"
@@ -1252,11 +1282,11 @@
   },
   "AI-2026-12-29-buy-TREE": {
    "asked": 7,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 7.0,
    "limit": 35.7102,
    "note": "",
-   "price": null,
+   "price": 35.41,
    "sent": true,
    "side": "buy",
    "symbol": "TREE"
