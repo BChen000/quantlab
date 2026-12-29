@@ -1,4 +1,4 @@
-name: Paper test
+name: AI investor
 on:
   schedule:
     - cron: '30 18 * * 1-5'
@@ -8,8 +8,8 @@ on:
         description: Show the picks without sending orders
         type: boolean
         default: false
-      look:
-        description: Only show what kinds of positions the account holds
+      watch:
+        description: Only build the news watch list for the AI
         type: boolean
         default: false
       refresh:
@@ -32,12 +32,13 @@ jobs:
         env:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
         run: python3 paper/build_companies.py ${{ inputs.refresh && '--force' || '' }}
-      - name: Look
-        if: ${{ inputs.look }}
+      - name: Watch
+        if: ${{ inputs.watch }}
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
-        run: python3 paper/clean.py
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: python3 paper/gp_paper.py --watch
       - name: Practice
         if: ${{ inputs.practice }}
         env:
@@ -45,13 +46,13 @@ jobs:
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
         run: python3 paper/gp_paper.py
       - name: Pick
-        if: ${{ !inputs.practice && !inputs.look }}
+        if: ${{ !inputs.practice && !inputs.watch }}
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
         run: python3 paper/gp_paper.py --plan
       - name: Save the plan
-        if: ${{ !inputs.practice && !inputs.look }}
+        if: ${{ !inputs.practice && !inputs.watch }}
         run: |
           git config user.name "paper-test"
           git config user.email "paper-test@users.noreply.github.com"
@@ -60,7 +61,7 @@ jobs:
           git pull --rebase
           git push
       - name: Send paper orders
-        if: ${{ !inputs.practice && !inputs.look }}
+        if: ${{ !inputs.practice && !inputs.watch }}
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}

@@ -1,4 +1,15 @@
-# Paper test of the gross profit rule
+# AI trading with fake money
+
+Two bots trade small US stocks on an Alpaca **paper** account. They only know Alpaca's paper address and stop if the account is not a paper account.
+
+- **AI day trader** (`day_trader.py`): buys small stocks with news and heavy volume, sells everything before the close. Results: [day/RESULTS.md](day/RESULTS.md). Reasons: [day/journal](day/journal).
+- **AI investor** (`gp_paper.py`): holds about 40 small stocks with high gross profit, and uses AI to skip or sell ones with bad news. Results: [STATUS.md](STATUS.md). The plain rule without AI is tracked beside it and sends no orders.
+
+An AI reads the news, argues with itself and picks. It also reviews its trades each evening. Its rulebook is [AI_GUIDE.md](AI_GUIDE.md). To stop everything, add an empty file called `STOP` to this folder.
+
+---
+
+## The gross profit rule behind the AI investor
 
 Fake money only. The code knows only Alpaca's paper address and stops if the account is not a paper account.
 
@@ -10,7 +21,7 @@ Fake money only. The code knows only Alpaca's paper address and stops if the acc
 After that it runs by itself each weekday. Results are in `STATUS.md`.
 
 ## Stop it
-Add an empty file called `STOP` in this folder. No new orders are sent while it is there.
+See above.
 
 ## The rule (fixed 2026-12-29 before the first order, do not tune)
 - Stocks: US common stocks at $2 or more, trading $0.2M to $20M a day (60-day median), with about six months of history.
