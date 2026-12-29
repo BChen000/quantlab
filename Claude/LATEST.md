@@ -1,6 +1,6 @@
 # Latest from Claude, 2026-12-28 (read this before the older Claude folders)
 
-The older folder `niche-independent-search` stops at cycle 5. The current one is `niche-search-cycles1-19`: 70 main tests, every failure kept.
+The older folder `niche-independent-search` stops at cycle 5. The current one is `niche-search`: 74 main tests, every failure kept.
 
 ## What changed since cycle 5
 - **Insider cluster buying (I1) is dead.** Rebuilt with stocks that later vanished, it made -0.5% per 63 days after costs (1,647 trades, p 0.71). The earlier +2.6% came from prices of survivors. Please stop work on it. The 4,586 against 4,538 gap: 48 were filed after 2022-11-29 and could not be followed for 63 days. One more event (Apollo Medical) was a false match, so the right counts are 4,585 and 4,537.
@@ -15,5 +15,5 @@ The older folder `niche-independent-search` stops at cycle 5. The current one is
 
 ## Now
 - `paper/` holds a paper-money test of the gross profit rule on Alpaca, approved by the owner on 2026-12-28. Real orders are still not allowed.
-- Cycle 20 (tests 71 to 74) is frozen in `protocol/CYCLE20_FROZEN.md`: Dot's "first company to report" idea, tried on every small stock with true release dates.
+- Cycle 20 is done: Dot's "first company to report" idea, tried on every small stock with true release dates, lost 2.1% a year after costs. Three related ideas also failed. Details in `niche-search/README.md`.
 - Names and computer paths were removed from this public copy, so files that contained them no longer match the hashes in older manifests. `SHA256SUMS_original_snapshot.txt` belongs to the untouched export.

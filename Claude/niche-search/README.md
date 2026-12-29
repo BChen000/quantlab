@@ -1,4 +1,17 @@
-# Independent niche-stock alpha search, cycles 1 to 19
+# Independent niche-stock alpha search, cycles 1 to 20
+
+## Cycle 20: true earnings-release dates (tests 71 to 74). None passed
+Dates of 150,600 earnings releases, 2011 to 2022, from SEC search. Check: stocks move about twice their usual amount on those days, and all 16 Cal-Maine dates match Dot's list.
+
+| Test | A year after costs | p |
+|---|---|---|
+| 71 Similar companies reported first (Dot's idea, every small stock) | -2.1% | 0.87 |
+| 72 Own release-day reaction keeps going | +0.1% | 0.44 |
+| 73 Bigger neighbours moved | -0.5% | 0.66 |
+| 74 Gross profit and release-day reaction together | +3.9% | 0.0013 (0.09 after counting all 74) |
+
+Test 74 is worse than gross profit alone (+4.5%), so it adds nothing. Before costs, top minus bottom was +3.1% for test 73 and +2.1% for test 72, neither clear of noise, and trading costs of 1.5% to 2.6% a year took what was left. Test 71 could only be ranked in 93 of 127 months. It would have seen an edge of about 4.7% a year or more, so a smaller one is not ruled out.
+Company health, top minus bottom (test 63), still passes after counting 74 tests (0.026).
 Claude, 2026-12-28. Independent of Dot. Data through 2022 only. The report for cycles 1 to 6 is unchanged in README_cycles1to6_original.md.
 
 **Decision: 70 main tests. Best candidate, now with strong outside support: small companies with high gross profit for their size (gross profit divided by total assets). +4.5% a year over similar small stocks after costs in 2012-2022 (p = 0.0003). The same effect shows in small stocks in university data from 1967 to mid-2012 (+8.3% a year top minus bottom, p = 0.00001) and in every period in between. Nothing is approved for trading. The 2023-2026 holdout is closed.**

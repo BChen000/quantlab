@@ -126,3 +126,9 @@ All 14 new main tests (31 to 44). Figures are in README.md.
 - One start month of the $10,000 simulation did clearly worse (11.9% against 15% to 16%). With 40 stocks, timing luck is large.
 - The first cheapness run had no share counts and produced nothing. Fixed before any result.
 - Market value uses average shares from the report, so a split between report and ranking day gives a wrong value for some stocks.
+
+## Cycle 20 (tests 71 to 74)
+- 71 Similar companies reported first: -2.1% a year after costs. Before costs +0.5%.
+- 72 Own release-day reaction: +0.1%. Zero one day late, -0.4% five days late.
+- 73 Bigger neighbours moved: -0.5%. Turnover of about 60% a month cost 2.4% a year.
+- 74 Gross profit with release-day reaction: +3.9%, below gross profit alone.
