@@ -24,6 +24,11 @@ def main():
             now = {q['symbol']: float(q['current_price']) for q in p}.get(s)
             cost = x['paid'] / x['bought'] if x['bought'] else None
             print('Day trade', s, 'shares open', x['open'], 'bought at', cost, 'price now', now, 'sold for', round(x['got'], 2), 'stop %', x['stop'], 'target %', x['target'], 'stop order live', x['guarded'], 'buy order waiting', x['buying'])
+        gap = sorted((float(x['avg_entry_price']) / float(x['lastday_price']) - 1, x['symbol']) for x in p if x['asset_class'] == 'us_equity' and float(x.get('lastday_price') or 0) > 0)
+        if gap:
+            print(f'Bought against the previous close: middle {gap[len(gap) // 2][0]:+.2%}, lowest {gap[0][1]} {gap[0][0]:+.2%}, highest {gap[-1][1]} {gap[-1][0]:+.2%}')
+        double = [k for k, v in Counter((x['symbol'], x['side']) for x in sent if x['client_order_id'][:3] == 'AI-').items() if v > 1]
+        print('Investor orders sent today:', sum(x['client_order_id'][:3] == 'AI-' for x in sent), 'sent twice:', double)
         return
     if not g.must(g.req('GET', g.TRADE + '/clock'), 'market clock')['is_open']:
         print('Market is closed, nothing sold.')
