@@ -1,4 +1,176 @@
 {
+ "basis": {
+  "AGNT": {
+   "bought": "2026-12-29",
+   "cost": 249.9,
+   "got": 0.0
+  },
+  "ATLC": {
+   "bought": "2026-12-29",
+   "cost": 219.14999999999998,
+   "got": 0.0
+  },
+  "BSET": {
+   "bought": "2026-12-29",
+   "cost": 240.36999999999998,
+   "got": 0.0
+  },
+  "BYRN": {
+   "bought": "2026-12-29",
+   "cost": 248.48999999999998,
+   "got": 0.0
+  },
+  "CMPR": {
+   "bought": "2026-12-29",
+   "cost": 203.84,
+   "got": 0.0
+  },
+  "CRCT": {
+   "bought": "2026-12-29",
+   "cost": 248.16,
+   "got": 0.0
+  },
+  "ECOR": {
+   "bought": "2026-12-29",
+   "cost": 253.44,
+   "got": 0.0
+  },
+  "EVC": {
+   "bought": "2026-12-29",
+   "cost": 251.75,
+   "got": 0.0
+  },
+  "EVER": {
+   "bought": "2026-12-29",
+   "cost": 242.73,
+   "got": 0.0
+  },
+  "FC": {
+   "bought": "2026-12-29",
+   "cost": 249.04000000000002,
+   "got": 0.0
+  },
+  "FOXF": {
+   "bought": "2026-12-29",
+   "cost": 245.55,
+   "got": 0.0
+  },
+  "GCO": {
+   "bought": "2026-12-29",
+   "cost": 240.48,
+   "got": 0.0
+  },
+  "GIC": {
+   "bought": "2026-12-29",
+   "cost": 229.75,
+   "got": 0.0
+  },
+  "GNE": {
+   "bought": "2026-12-29",
+   "cost": 230.76,
+   "got": 0.0
+  },
+  "HLIT": {
+   "bought": "2026-12-29",
+   "cost": 249.26,
+   "got": 0.0
+  },
+  "JAKK": {
+   "bought": "2026-12-29",
+   "cost": 250.64,
+   "got": 0.0
+  },
+  "KRMD": {
+   "bought": "2026-12-29",
+   "cost": 251.25,
+   "got": 0.0
+  },
+  "LFMD": {
+   "bought": "2026-12-29",
+   "cost": 245.92000000000002,
+   "got": 0.0
+  },
+  "LFVN": {
+   "bought": "2026-12-29",
+   "cost": 250.24,
+   "got": 0.0
+  },
+  "MYGN": {
+   "bought": "2026-12-29",
+   "cost": 249.48,
+   "got": 0.0
+  },
+  "NATR": {
+   "bought": "2026-12-29",
+   "cost": 251.04000000000002,
+   "got": 0.0
+  },
+  "NRDS": {
+   "bought": "2026-12-29",
+   "cost": 246.72,
+   "got": 0.0
+  },
+  "NRXS": {
+   "bought": "2026-12-29",
+   "cost": 248.56,
+   "got": 0.0
+  },
+  "NSSC": {
+   "bought": "2026-12-29",
+   "cost": 250.08,
+   "got": 0.0
+  },
+  "NUS": {
+   "bought": "2026-12-29",
+   "cost": 249.12,
+   "got": 0.0
+  },
+  "OCC": {
+   "bought": "2026-12-29",
+   "cost": 246.84,
+   "got": 0.0
+  },
+  "OSS": {
+   "bought": "2026-12-29",
+   "cost": 254.4,
+   "got": 0.0
+  },
+  "PNRG": {
+   "bought": "2026-12-29",
+   "cost": 248.24,
+   "got": 0.0
+  },
+  "PSIX": {
+   "bought": "2026-12-29",
+   "cost": 221.16,
+   "got": 0.0
+  },
+  "RCEL": {
+   "bought": "2026-12-29",
+   "cost": 233.39999999999998,
+   "got": 0.0
+  },
+  "SFIX": {
+   "bought": "2026-12-29",
+   "cost": 247.52,
+   "got": 0.0
+  },
+  "SMP": {
+   "bought": "2026-12-29",
+   "cost": 248.57999999999998,
+   "got": 0.0
+  },
+  "TZOO": {
+   "bought": "2026-12-29",
+   "cost": 250.95,
+   "got": 0.0
+  },
+  "USNA": {
+   "bought": "2026-12-29",
+   "cost": 238.68,
+   "got": 0.0
+  }
+ },
  "basket": {
   "from": "2026-12-28",
   "level": 1.0,
@@ -554,9 +726,51 @@
    "ZUMZ"
   ]
  },
- "cash": 10000.0,
- "held": {},
- "history": [],
+ "cash": 1714.5099999999993,
+ "held": {
+  "AGNT": 102.0,
+  "ATLC": 3.0,
+  "BSET": 13.0,
+  "BYRN": 99.0,
+  "CMPR": 4.0,
+  "CRCT": 24.0,
+  "ECOR": 44.0,
+  "EVC": 25.0,
+  "EVER": 9.0,
+  "FC": 22.0,
+  "FOXF": 15.0,
+  "GCO": 8.0,
+  "GIC": 5.0,
+  "GNE": 12.0,
+  "HLIT": 22.0,
+  "JAKK": 8.0,
+  "KRMD": 67.0,
+  "LFMD": 116.0,
+  "LFVN": 68.0,
+  "MYGN": 44.0,
+  "NATR": 24.0,
+  "NRDS": 32.0,
+  "NRXS": 52.0,
+  "NSSC": 8.0,
+  "NUS": 48.0,
+  "OCC": 22.0,
+  "OSS": 40.0,
+  "PNRG": 1.0,
+  "PSIX": 6.0,
+  "RCEL": 12.0,
+  "SFIX": 68.0,
+  "SMP": 6.0,
+  "TZOO": 35.0,
+  "USNA": 13.0
+ },
+ "history": [
+  [
+   "2026-12-29",
+   9943.99,
+   1.0
+  ]
+ ],
+ "last_price": {},
  "names": {
   "AGNT": "AGNT Inc.",
   "ATLC": "Atlanticus Holdings Corp",
@@ -603,444 +817,445 @@
  "orders": {
   "GP-2026-12-29-buy-AGNT": {
    "asked": 102,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 102.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 2.45,
+   "sent": true,
    "side": "buy",
    "symbol": "AGNT"
   },
   "GP-2026-12-29-buy-ATLC": {
    "asked": 3,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 3.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 73.05,
+   "sent": true,
    "side": "buy",
    "symbol": "ATLC"
   },
   "GP-2026-12-29-buy-BKTI": {
    "asked": 4,
-   "done": false,
+   "done": true,
    "filled": 0.0,
    "limit": null,
-   "note": "",
+   "note": "the real order did not fill",
    "price": null,
-   "sent": false,
+   "sent": true,
    "side": "buy",
    "symbol": "BKTI"
   },
   "GP-2026-12-29-buy-BRCC": {
    "asked": 34,
-   "done": false,
+   "done": true,
    "filled": 0.0,
    "limit": null,
-   "note": "",
+   "note": "the real order did not fill",
    "price": null,
-   "sent": false,
+   "sent": true,
    "side": "buy",
    "symbol": "BRCC"
   },
   "GP-2026-12-29-buy-BSET": {
    "asked": 13,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 13.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 18.49,
+   "sent": true,
    "side": "buy",
    "symbol": "BSET"
   },
   "GP-2026-12-29-buy-BYRN": {
    "asked": 99,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 99.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 2.51,
+   "sent": true,
    "side": "buy",
    "symbol": "BYRN"
   },
   "GP-2026-12-29-buy-CMPR": {
    "asked": 4,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 4.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 50.96,
+   "sent": true,
    "side": "buy",
    "symbol": "CMPR"
   },
   "GP-2026-12-29-buy-CRCT": {
    "asked": 24,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 24.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 10.34,
+   "sent": true,
    "side": "buy",
    "symbol": "CRCT"
   },
   "GP-2026-12-29-buy-ECOR": {
    "asked": 44,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 44.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 5.76,
+   "sent": true,
    "side": "buy",
    "symbol": "ECOR"
   },
   "GP-2026-12-29-buy-EVC": {
    "asked": 25,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 25.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 10.07,
+   "sent": true,
    "side": "buy",
    "symbol": "EVC"
   },
   "GP-2026-12-29-buy-EVER": {
    "asked": 9,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 9.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 26.97,
+   "sent": true,
    "side": "buy",
    "symbol": "EVER"
   },
   "GP-2026-12-29-buy-FC": {
    "asked": 22,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 22.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 11.32,
+   "sent": true,
    "side": "buy",
    "symbol": "FC"
   },
   "GP-2026-12-29-buy-FOXF": {
    "asked": 15,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 15.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 16.37,
+   "sent": true,
    "side": "buy",
    "symbol": "FOXF"
   },
   "GP-2026-12-29-buy-GCO": {
    "asked": 8,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 8.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 30.06,
+   "sent": true,
    "side": "buy",
    "symbol": "GCO"
   },
   "GP-2026-12-29-buy-GIC": {
    "asked": 5,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 5.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 45.95,
+   "sent": true,
    "side": "buy",
    "symbol": "GIC"
   },
   "GP-2026-12-29-buy-GNE": {
    "asked": 12,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 12.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 19.23,
+   "sent": true,
    "side": "buy",
    "symbol": "GNE"
   },
   "GP-2026-12-29-buy-HLIT": {
    "asked": 22,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 22.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 11.33,
+   "sent": true,
    "side": "buy",
    "symbol": "HLIT"
   },
   "GP-2026-12-29-buy-JAKK": {
    "asked": 8,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 8.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 31.33,
+   "sent": true,
    "side": "buy",
    "symbol": "JAKK"
   },
   "GP-2026-12-29-buy-KRMD": {
    "asked": 67,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 67.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 3.75,
+   "sent": true,
    "side": "buy",
    "symbol": "KRMD"
   },
   "GP-2026-12-29-buy-LFMD": {
    "asked": 116,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 116.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 2.12,
+   "sent": true,
    "side": "buy",
    "symbol": "LFMD"
   },
   "GP-2026-12-29-buy-LFVN": {
    "asked": 68,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 68.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 3.68,
+   "sent": true,
    "side": "buy",
    "symbol": "LFVN"
   },
   "GP-2026-12-29-buy-MKTW": {
    "asked": 13,
-   "done": false,
+   "done": true,
    "filled": 0.0,
    "limit": null,
-   "note": "",
+   "note": "the real order did not fill",
    "price": null,
-   "sent": false,
+   "sent": true,
    "side": "buy",
    "symbol": "MKTW"
   },
   "GP-2026-12-29-buy-MYGN": {
    "asked": 44,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 44.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 5.67,
+   "sent": true,
    "side": "buy",
    "symbol": "MYGN"
   },
   "GP-2026-12-29-buy-NATR": {
    "asked": 24,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 24.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 10.46,
+   "sent": true,
    "side": "buy",
    "symbol": "NATR"
   },
   "GP-2026-12-29-buy-NRDS": {
    "asked": 32,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 32.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 7.71,
+   "sent": true,
    "side": "buy",
    "symbol": "NRDS"
   },
   "GP-2026-12-29-buy-NRXS": {
    "asked": 52,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 52.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 4.78,
+   "sent": true,
    "side": "buy",
    "symbol": "NRXS"
   },
   "GP-2026-12-29-buy-NSSC": {
    "asked": 8,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 8.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 31.26,
+   "sent": true,
    "side": "buy",
    "symbol": "NSSC"
   },
   "GP-2026-12-29-buy-NUS": {
    "asked": 48,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 48.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 5.19,
+   "sent": true,
    "side": "buy",
    "symbol": "NUS"
   },
   "GP-2026-12-29-buy-OCC": {
    "asked": 22,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 22.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 11.22,
+   "sent": true,
    "side": "buy",
    "symbol": "OCC"
   },
   "GP-2026-12-29-buy-OFLX": {
    "asked": 12,
-   "done": false,
+   "done": true,
    "filled": 0.0,
    "limit": null,
-   "note": "",
+   "note": "the real order did not fill",
    "price": null,
-   "sent": false,
+   "sent": true,
    "side": "buy",
    "symbol": "OFLX"
   },
   "GP-2026-12-29-buy-OSS": {
    "asked": 40,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 40.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 6.36,
+   "sent": true,
    "side": "buy",
    "symbol": "OSS"
   },
   "GP-2026-12-29-buy-PNRG": {
    "asked": 1,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 1.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 248.24,
+   "sent": true,
    "side": "buy",
    "symbol": "PNRG"
   },
   "GP-2026-12-29-buy-PSIX": {
    "asked": 6,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 6.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 36.86,
+   "sent": true,
    "side": "buy",
    "symbol": "PSIX"
   },
   "GP-2026-12-29-buy-RCEL": {
    "asked": 12,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 12.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 19.45,
+   "sent": true,
    "side": "buy",
    "symbol": "RCEL"
   },
   "GP-2026-12-29-buy-SFIX": {
    "asked": 68,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 68.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 3.64,
+   "sent": true,
    "side": "buy",
    "symbol": "SFIX"
   },
   "GP-2026-12-29-buy-SMID": {
    "asked": 7,
-   "done": false,
+   "done": true,
    "filled": 0.0,
    "limit": null,
-   "note": "",
+   "note": "the real order did not fill",
    "price": null,
-   "sent": false,
+   "sent": true,
    "side": "buy",
    "symbol": "SMID"
   },
   "GP-2026-12-29-buy-SMP": {
    "asked": 6,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 6.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 41.43,
+   "sent": true,
    "side": "buy",
    "symbol": "SMP"
   },
   "GP-2026-12-29-buy-TREE": {
    "asked": 7,
-   "done": false,
+   "done": true,
    "filled": 0.0,
    "limit": null,
-   "note": "",
+   "note": "the real order did not fill",
    "price": null,
-   "sent": false,
+   "sent": true,
    "side": "buy",
    "symbol": "TREE"
   },
   "GP-2026-12-29-buy-TZOO": {
    "asked": 35,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 35.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 7.17,
+   "sent": true,
    "side": "buy",
    "symbol": "TZOO"
   },
   "GP-2026-12-29-buy-USNA": {
    "asked": 13,
-   "done": false,
-   "filled": 0.0,
+   "done": true,
+   "filled": 13.0,
    "limit": null,
    "note": "",
-   "price": null,
-   "sent": false,
+   "price": 18.36,
+   "sent": true,
    "side": "buy",
    "symbol": "USNA"
   }
  },
+ "splits": [],
  "started": "2026-12-29"
 }

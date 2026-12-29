@@ -1,0 +1,95 @@
+# AI investor: small stocks with high gross profit
+
+Fake money only. Updated 2026-12-29. Started 2026-12-29 with $10,000 each.
+
+| Portfolio | Now | Gain | Stocks | Cash |
+|---|---|---|---|---|
+| Plain rule (tracked, no orders) | $9,944 | -0.6% | 34 | $1,715 |
+| AI investor | $9,950 | -0.5% | 34 | $1,715 |
+| Average small stock it could have picked | | +0.0% | | |
+
+- Days recorded: 1. A few months cannot prove or disprove either one.
+- The plain rule sends no orders. It is only tracked, to see if the AI adds anything.
+- Both check every trading day. The AI's reasons are in `ai/today.md`, its grades in `ai/scorecard.json`.
+
+## Plain rule (tracked, no orders)
+
+Orders not fully filled lately: BKTI (buy): the real order did not fill, BRCC (buy): the real order did not fill, MKTW (buy): the real order did not fill, OFLX (buy): the real order did not fill, SMID (buy): the real order did not fill, TREE (buy): the real order did not fill.
+
+| Stock | Shares | Company |
+|---|---|---|
+| AGNT | 102 | AGNT Inc. |
+| ATLC | 3 | Atlanticus Holdings Corp |
+| BSET | 13 | BASSETT FURNITURE INDUSTRIES INC |
+| BYRN | 99 | Byrna Technologies Inc. |
+| CMPR | 4 | CIMPRESS plc |
+| CRCT | 24 | Cricut Inc. |
+| ECOR | 44 | electroCore Inc. |
+| EVC | 25 | ENTRAVISION COMMUNICATIONS CORP |
+| EVER | 9 | EverQuote Inc. |
+| FC | 22 | FRANKLIN COVEY CO |
+| FOXF | 15 | FOX FACTORY HOLDING CORP |
+| GCO | 8 | GENESCO INC |
+| GIC | 5 | GLOBAL INDUSTRIAL Co |
+| GNE | 12 | Genie Energy Ltd. |
+| HLIT | 22 | HARMONIC INC. |
+| JAKK | 8 | JAKKS PACIFIC INC |
+| KRMD | 67 | KORU Medical Systems Inc. |
+| LFMD | 116 | LifeMD Inc. |
+| LFVN | 68 | Lifevantage Corp |
+| MYGN | 44 | MYRIAD GENETICS INC |
+| NATR | 24 | NATURES SUNSHINE PRODUCTS INC |
+| NRDS | 32 | NERDWALLET INC. |
+| NRXS | 52 | Neuraxis INC |
+| NSSC | 8 | NAPCO SECURITY TECHNOLOGIES INC |
+| NUS | 48 | NU SKIN ENTERPRISES INC. |
+| OCC | 22 | OPTICAL CABLE CORP |
+| OSS | 40 | ONE STOP SYSTEMS INC. |
+| PNRG | 1 | PRIMEENERGY RESOURCES CORP |
+| PSIX | 6 | POWER SOLUTIONS INTERNATIONAL INC. |
+| RCEL | 12 | AVITA Medical Inc. |
+| SFIX | 68 | Stitch Fix Inc. |
+| SMP | 6 | STANDARD MOTOR PRODUCTS INC. |
+| TZOO | 35 | TRAVELZOO |
+| USNA | 13 | USANA HEALTH SCIENCES INC |
+
+## AI investor
+
+Orders not fully filled lately: BKTI (buy): waiting, BRCC (buy): waiting, MKTW (buy): waiting, OFLX (buy): waiting, SMID (buy): waiting, TREE (buy): waiting.
+
+| Stock | Shares | Company |
+|---|---|---|
+| AGNT | 102 | AGNT Inc. |
+| ATLC | 3 | Atlanticus Holdings Corp |
+| BSET | 13 | BASSETT FURNITURE INDUSTRIES INC |
+| BYRN | 99 | Byrna Technologies Inc. |
+| CMPR | 4 | CIMPRESS plc |
+| CRCT | 24 | Cricut Inc. |
+| ECOR | 44 | electroCore Inc. |
+| EVC | 25 | ENTRAVISION COMMUNICATIONS CORP |
+| EVER | 9 | EverQuote Inc. |
+| FC | 22 | FRANKLIN COVEY CO |
+| FOXF | 15 | FOX FACTORY HOLDING CORP |
+| GCO | 8 | GENESCO INC |
+| GIC | 5 | GLOBAL INDUSTRIAL Co |
+| GNE | 12 | Genie Energy Ltd. |
+| HLIT | 22 | HARMONIC INC. |
+| JAKK | 8 | JAKKS PACIFIC INC |
+| KRMD | 67 | KORU Medical Systems Inc. |
+| LFMD | 116 | LifeMD Inc. |
+| LFVN | 68 | Lifevantage Corp |
+| MYGN | 44 | MYRIAD GENETICS INC |
+| NATR | 24 | NATURES SUNSHINE PRODUCTS INC |
+| NRDS | 32 | NERDWALLET INC. |
+| NRXS | 52 | Neuraxis INC |
+| NSSC | 8 | NAPCO SECURITY TECHNOLOGIES INC |
+| NUS | 48 | NU SKIN ENTERPRISES INC. |
+| OCC | 22 | OPTICAL CABLE CORP |
+| OSS | 40 | ONE STOP SYSTEMS INC. |
+| PNRG | 1 | PRIMEENERGY RESOURCES CORP |
+| PSIX | 6 | POWER SOLUTIONS INTERNATIONAL INC. |
+| RCEL | 12 | AVITA Medical Inc. |
+| SFIX | 68 | Stitch Fix Inc. |
+| SMP | 6 | STANDARD MOTOR PRODUCTS INC. |
+| TZOO | 35 | TRAVELZOO |
+| USNA | 13 | USANA HEALTH SCIENCES INC |
