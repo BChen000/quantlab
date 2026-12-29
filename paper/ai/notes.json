@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-29",
+ "notes": {
+  "TZOO": {
+   "label": "ok",
+   "kind": "buyback",
+   "why": "May buy back up to 1M shares, about 10% of the company. But it lost money last quarter and had only about $8M in cash, so it may not be able to afford it all.",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/travelzoo-announces-share-repurchase-program-140000614.html"
+  },
+  "OSS": {
+   "label": "ok",
+   "kind": "big_contract",
+   "why": "$2.8M order for 100 pre-production units. Good sign, but small next to a $151M company, and no change to its forecast.",
+   "source": "https://www.stocktitan.net/news/OSS/one-stop-systems-receives-2-8-million-order-for-next-generation-vusehxveck4k.html"
+  }
+ }
+}
