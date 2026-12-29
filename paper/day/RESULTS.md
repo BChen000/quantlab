@@ -1,8 +1,8 @@
 # AI day trader
 
-Fake money only. Started not yet with $10,000. Every trade is sold before the close.
+Fake money only. Started 2026-12-29 with $10,000. Every trade is sold before the close.
 
-**Now $10,000.00 (+0.0%)** after 0 days and 0 trades.
+**Now $9,943.30 (-0.6%)** after 1 days and 1 trades.
 
 ## Strategies
 
@@ -10,13 +10,13 @@ Fake money only. Started not yet with $10,000. Every trade is sold before the cl
 
 | Strategy | Status | Trades | Average gain | Against scan |
 |---|---|---|---|---|
-| news_breakout | testing | 0 | - | - |
-| good_news_drift | testing | 0 | - | - |
-| no_news_bounce | testing | 0 | - | - |
 | filing_first | testing | 0 | - | - |
+| good_news_drift | testing | 0 | - | - |
+| news_breakout | testing | 1 | -5.83% | -2.50% |
+| no_news_bounce | testing | 0 | - | - |
 
 ## Latest trades
 
 | Date | Stock | Strategy | Gain | Dollars |
 |---|---|---|---|---|
-
+| 2026-12-29 | SES | news_breakout | -5.70% | $-56.70 |

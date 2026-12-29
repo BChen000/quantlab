@@ -38,11 +38,11 @@
    "idea": "Company news plus unusually heavy trading today. Buy only if the price climbs above the high of its first five minutes.",
    "known_problem": "Written by people who teach day trading. It used faster prices than our 15-minute-late ones.",
    "record": {
-    "against_scan": null,
-    "average_gain": null,
-    "average_paper_gain": null,
+    "against_scan": -0.02504,
+    "average_gain": -0.05833,
+    "average_paper_gain": -0.05703,
     "luck": null,
-    "trades": 0,
+    "trades": 1,
     "wins": 0
    },
    "source": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4729284",

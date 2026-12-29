@@ -1,5 +1,21 @@
 {
- "days": {},
- "started": null,
- "trades": []
+ "days": {
+  "2026-12-29": {
+   "made": -56.7,
+   "scan_average": -0.03329,
+   "trades": 1
+  }
+ },
+ "started": "2026-12-29",
+ "trades": [
+  {
+   "against_scan": -0.02504,
+   "date": "2026-12-29",
+   "dollars": -56.7,
+   "gain": -0.05703,
+   "gain_after_extra_costs": -0.05833,
+   "strategy": "news_breakout",
+   "ticker": "SES"
+  }
+ ]
 }
