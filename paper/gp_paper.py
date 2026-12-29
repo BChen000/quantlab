@@ -75,13 +75,25 @@ def bars(symbols, start, end, adjustment):
 def rank(companies, history, days):
     last60, first = set(days[-60:]), set(days[-132:-122])
     recent = set(days[-5:])
-    price, groups = {}, defaultdict(list)
+    price, groups, why = {}, defaultdict(list), Counter()
     for c in companies:
         b = history.get(c['ticker'])
-        if not b or b[-1][0] not in recent or not any(x[0] in first for x in b):
+        if not b or b[-1][0] not in recent:
+            why['no recent price'] += 1
+            continue
+        if not any(x[0] in first for x in b):
+            why['too new'] += 1
             continue
         v = [x[1] * x[2] for x in b if x[0] in last60]
-        if len(v) < 50 or b[-1][1] < MIN_PRICE or not MIN_DV <= st.median(v) <= MAX_DV:
+        if len(v) < 50:
+            why['trades too rarely'] += 1
+            continue
+        if b[-1][1] < MIN_PRICE:
+            why[f'under ${MIN_PRICE:g} a share'] += 1
+            continue
+        m = st.median(v)
+        if not MIN_DV <= m <= MAX_DV:
+            why['trades too little' if m < MIN_DV else 'trades too much'] += 1
             continue
         price[c['ticker']] = b[-1][1]
         groups[c['group']].append((float(c['gp_to_assets']), c['ticker']))
@@ -90,6 +102,8 @@ def rank(companies, history, days):
         if len(x) >= MIN_GROUP:
             for k, (v, t) in enumerate(sorted(x)):
                 score[t] = ((k + 0.5) / len(x), v, g)
+    why['industry group too small'] = len(price) - len(score)
+    print('Left out:', dict(why))
     return score, price
 
 
