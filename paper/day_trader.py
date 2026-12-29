@@ -399,8 +399,8 @@ def finish():
     is_open, now, close, *_ = clock()
     today = now.strftime('%Y-%m-%d')
     left = (close - now).total_seconds() / 60
-    if is_open and left > 75:
-        print('Nothing to close now.')
+    if is_open and left > 75 and all(not x['open'] and not x['working'] for x in book(today).values()):
+        print('No day trades are open, nothing to close.')
         return
     while is_open and left > WATCHDOG_BEFORE:
         time.sleep(min(30, (left - WATCHDOG_BEFORE) * 60 + 1))

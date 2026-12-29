@@ -20,7 +20,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 358
+    timeout-minutes: 340
     env:
       MODE: ${{ inputs.mode || 'close' }}
     steps:
@@ -45,3 +45,15 @@ jobs:
           git diff --cached --quiet || git commit -m "Day trader $MODE"
           git pull --rebase
           git push
+  closing-check:
+    needs: run
+    if: ${{ always() && inputs.mode == 'trade' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sell anything still open before the close
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: python3 -u paper/day_trader.py --close
