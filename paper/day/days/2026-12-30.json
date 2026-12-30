@@ -1,8 +1,8 @@
 {
  "date": "2026-12-30",
- "final": false,
+ "final": true,
  "picks": [],
  "strategy_choice": "No trades today. The one stock that fits news_breakout (PBT) would have to be bought almost 8% up for a small buyback that starts next week, and nothing else met its strategy's own rules.",
  "trades": [],
- "updated": "2026-12-30T16:21:44Z"
+ "updated": "2026-12-30T22:42:00Z"
 }

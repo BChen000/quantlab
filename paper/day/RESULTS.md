@@ -2,7 +2,7 @@
 
 Fake money only. Started 2026-12-29 with $10,000. Every trade is sold before the close.
 
-**Now $9,943.30 (-0.6%)** after 1 days and 1 trades.
+**Now $9,943.30 (-0.6%)** after 2 days and 1 trades.
 
 ## Strategies
 
