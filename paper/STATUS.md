@@ -1,14 +1,14 @@
 # AI investor: small stocks with high gross profit
 
-Fake money only. Updated 2026-12-29. Started 2026-12-29 with $10,000 each.
+Fake money only. Updated 2026-12-30. Started 2026-12-29 with $10,000 each.
 
 | Portfolio | Now | Gain | Stocks | Cash |
 |---|---|---|---|---|
-| Plain rule (tracked, no orders) | $9,938 | -0.6% | 40 | $246 |
-| AI investor | $9,938 | -0.6% | 40 | $246 |
-| Average small stock it could have picked | | +0.0% | | |
+| Plain rule (tracked, no orders) | $9,915 | -0.9% | 40 | $246 |
+| AI investor | $9,915 | -0.9% | 40 | $246 |
+| Average small stock it could have picked | | -0.2% | | |
 
-- Days recorded: 1. A few months cannot prove or disprove either one.
+- Days recorded: 2. A few months cannot prove or disprove either one.
 - The plain rule sends no orders. It is only tracked, to see if the AI adds anything.
 - Both check every trading day. The AI's reasons are in `ai/today.md`, its grades in `ai/scorecard.json`.
 
