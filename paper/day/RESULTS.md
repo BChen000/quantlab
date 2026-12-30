@@ -12,6 +12,7 @@ Fake money only. Started 2026-12-29 with $10,000. Every trade is sold before the
 |---|---|---|---|---|
 | filing_first | testing | 0 | - | - |
 | good_news_drift | testing | 0 | - | - |
+| insider_buy_follow | testing | 0 | - | - |
 | news_breakout | testing | 1 | -5.83% | -2.50% |
 | no_news_bounce | testing | 0 | - | - |
 

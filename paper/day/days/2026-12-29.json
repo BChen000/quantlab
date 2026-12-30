@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "final": false,
+ "final": true,
  "picks": [
   {
    "against": "The letter does not bind the buyer and no dollar value is given. The 1-for-20 reverse split starts today, done to keep the NYSE listing, and that often comes with more selling. It had already bounced about 16% from its low by 9:35, so we may be buying from people taking a quick profit.",
@@ -24,9 +24,34 @@
  "strategy_choice": "Only news_breakout today, because it waits for buyers to prove themselves before spending anything. Good_news_drift, filing_first and no_news_bounce are skipped: no story was both fresh and clearly underpriced, and no sharp fall was clean enough.",
  "trades": [
   {
-   "name": null,
-   "ticker": "SES"
+   "against": "The letter does not bind the buyer and no dollar value is given. The 1-for-20 reverse split starts today, done to keep the NYSE listing, and that often comes with more selling. It had already bounced about 16% from its low by 9:35, so we may be buying from people taking a quick profit.",
+   "bought_at": 7.89,
+   "bought_time": "2026-12-29T15:39:56.150198Z",
+   "dollars": -56.7,
+   "entry": {
+    "price": 7.84,
+    "type": "above"
+   },
+   "exit": "stop",
+   "for": "News from this morning: a firm order for 20,000 US-compliant drone battery cells and a non-binding letter for up to 250,000. About 6 times normal volume, and the first five minutes ran from 6.76 to 7.85. About $137M of liquidity and no debt at the last report, so no urgent need to sell shares. Cost about 0.26%, against a usual daily move near 12%.",
+   "gain": -0.05703,
+   "name": "SES AI Corporation",
+   "price_now": null,
+   "shares": 126.0,
+   "sold_at": 7.44,
+   "sold_time": "2026-12-29T16:49:34.421172Z",
+   "sources": [
+    "https://investing.com/news/company-news/ses-ai-signs-loi-for-up-to-250000-drone-battery-cells-93CH-5106026",
+    "https://kalkine.com/news/announcements/ses-ai-executes-1-for-20-reverse-stock-split-dec-28",
+    "https://finance.yahoo.com/markets/stocks/articles/ses-ai-reports-third-quarter-131500262.html"
+   ],
+   "status": "sold",
+   "stop_pct": 5.0,
+   "strategy": "news_breakout",
+   "target_pct": 20.0,
+   "ticker": "SES",
+   "verdict": "Small yes. Buy only above the first five-minute high of 7.84. The bot skips it if it is already more than 2% past that. The 5% stop is tight for a stock that moves this much, so a loss of about $50 is quite likely."
   }
  ],
- "updated": null
+ "updated": "2026-12-30T16:17:15Z"
 }

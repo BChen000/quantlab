@@ -37,6 +37,14 @@
    "exit": "wide stop of 10, target of 20, or the close",
    "idea": "An SEC Form 4 filed after the last close shows an officer or director buying at least $50,000 of their own company's stock on the open market (code P, not an offering, plan or option), and the stock is at least 65% below its 52-week high. Insider buys go here, not under filing_first.",
    "known_problem": "About two thirds of that day's gain came overnight, before we can buy, and we also miss the first half hour. The paper gives averages only, so a few big winners may carry it. Its typical buy-sell gap was 1.3% or more, far above ours. It counts purchase records, not separate days, and stocks that later vanished are partly missing. The $50,000, 5% and 0.5 limits are our own choices, untested. Good cases may be rare.",
+   "record": {
+    "against_scan": null,
+    "average_gain": null,
+    "average_paper_gain": null,
+    "luck": null,
+    "trades": 0,
+    "wins": 0
+   },
    "source": "https://arxiv.org/abs/2602.06198",
    "status": "testing",
    "why_it_could_beat_costs": "For purchases filed after the close in the fifth of small stocks furthest below their high (65% or more), the paper reports an average gain of 1.68% from the open to the close of the next day (1,904 purchase records, 2018 to 2024, before costs). Our cost is about 0.3%, so there is room even if we miss a good part of it."
