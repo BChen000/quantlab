@@ -1,5 +1,7 @@
 # AI trading with fake money
 
+**See it all on one page:** download [dashboard.html](dashboard.html) and open it in a browser. It reads the newest results and reasons from this repo.
+
 Two bots trade small US stocks on an Alpaca **paper** account. They only know Alpaca's paper address and stop if the account is not a paper account.
 
 - **AI day trader** (`day_trader.py`): buys small stocks with news and heavy volume, sells everything before the close. Results: [day/RESULTS.md](day/RESULTS.md). Reasons: [day/journal](day/journal).

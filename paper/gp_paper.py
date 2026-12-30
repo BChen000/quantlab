@@ -634,6 +634,11 @@ def main():
         save(BOOKS[k][0], x)
         print(f"[{BOOKS[k][2]}] value ${value[k]:,.2f}, {len(x['held'])} stocks held, next check {x['next']}")
     status(states, value, today)
+    if os.path.exists(path('ai/today.md')):
+        text = open(path('ai/today.md')).read()
+        if today in text.split('\n')[0]:
+            os.makedirs(path('ai/journal'), exist_ok=True)
+            open(path(f'ai/journal/{today}.md'), 'w').write(text)
 
 
 if __name__ == '__main__':
