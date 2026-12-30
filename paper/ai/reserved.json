@@ -1,5 +1,5 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "note": "Stocks the AI investor may buy or holds. The day trader leaves these alone, so the two never meet.",
  "tickers": [
   "AEYE",
@@ -20,6 +20,7 @@
   "CMRC",
   "CNXN",
   "CRCT",
+  "CVGI",
   "CVU",
   "DBI",
   "DCTH",
@@ -44,8 +45,10 @@
   "GNE",
   "GRPN",
   "GYRE",
+  "HELE",
   "HLIT",
   "HROW",
+  "III",
   "INFU",
   "INSG",
   "JAKK",

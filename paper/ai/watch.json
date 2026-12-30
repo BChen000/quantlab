@@ -1,9 +1,19 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "stocks": {
-  "AGNT": {
+  "AEYE": {
    "filings": [],
    "held": [],
+   "name": "AUDIOEYE INC",
+   "news": [],
+   "rank_in_industry": 0.93
+  },
+  "AGNT": {
+   "filings": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "AGNT Inc.",
    "news": [],
    "rank_in_industry": 0.94
@@ -17,56 +27,80 @@
   },
   "ATLC": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "Atlanticus Holdings Corp",
    "news": [],
    "rank_in_industry": 0.91
   },
   "BKTI": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "BK Technologies Corp",
    "news": [],
-   "rank_in_industry": 0.96
+   "rank_in_industry": 0.97
   },
   "BRCC": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "BRC Inc.",
    "news": [],
    "rank_in_industry": 0.97
   },
   "BSET": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "BASSETT FURNITURE INDUSTRIES INC",
    "news": [],
    "rank_in_industry": 0.94
   },
   "BYRN": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "Byrna Technologies Inc.",
    "news": [],
    "rank_in_industry": 0.99
   },
   "CMPR": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "CIMPRESS plc",
    "news": [],
    "rank_in_industry": 0.95
   },
   "CRCT": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "Cricut Inc.",
    "news": [],
    "rank_in_industry": 0.99
   },
   "ECOR": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "electroCore Inc.",
    "news": [],
    "rank_in_industry": 0.99
@@ -80,49 +114,57 @@
   },
   "EVC": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "ENTRAVISION COMMUNICATIONS CORP",
    "news": [],
    "rank_in_industry": 0.93
   },
   "EVER": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "EverQuote Inc.",
    "news": [],
    "rank_in_industry": 0.99
   },
   "FC": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "FRANKLIN COVEY CO",
    "news": [],
    "rank_in_industry": 0.96
   },
-  "FOXF": {
+  "FOSL": {
    "filings": [],
    "held": [],
+   "name": "Fossil Group Inc.",
+   "news": [],
+   "rank_in_industry": 0.91
+  },
+  "FOXF": {
+   "filings": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "FOX FACTORY HOLDING CORP",
    "news": [],
    "rank_in_industry": 0.98
   },
-  "FRNM": {
-   "filings": [],
-   "held": [],
-   "name": "Freenome Inc.",
-   "news": [],
-   "rank_in_industry": 0.89
-  },
-  "FSTR": {
-   "filings": [],
-   "held": [],
-   "name": "FOSTER L B CO",
-   "news": [],
-   "rank_in_industry": 0.88
-  },
   "GCO": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "GENESCO INC",
    "news": [
     {
@@ -134,28 +176,40 @@
   },
   "GIC": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "GLOBAL INDUSTRIAL Co",
    "news": [],
    "rank_in_industry": 0.96
   },
   "GNE": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "Genie Energy Ltd.",
    "news": [],
    "rank_in_industry": 0.95
   },
   "HLIT": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "HARMONIC INC.",
    "news": [],
    "rank_in_industry": 0.94
   },
   "JAKK": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "JAKKS PACIFIC INC",
    "news": [],
    "rank_in_industry": 0.93
@@ -167,47 +221,49 @@
    "news": [],
    "rank_in_industry": 0.9
   },
-  "KRMD": {
+  "KFRC": {
    "filings": [],
    "held": [],
+   "name": "KFORCE INC",
+   "news": [],
+   "rank_in_industry": 0.9
+  },
+  "KRMD": {
+   "filings": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "KORU Medical Systems Inc.",
    "news": [],
    "rank_in_industry": 0.95
   },
-  "KRT": {
-   "filings": [],
-   "held": [],
-   "name": "Karat Packaging Inc.",
-   "news": [],
-   "rank_in_industry": 0.9
-  },
   "LFMD": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "LifeMD Inc.",
    "news": [],
    "rank_in_industry": 0.96
   },
   "LFVN": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "Lifevantage Corp",
    "news": [],
    "rank_in_industry": 0.99
   },
-  "LMB": {
+  "LZ": {
    "filings": [],
    "held": [],
-   "name": "Limbach Holdings Inc.",
+   "name": "LEGALZOOM.COM INC.",
    "news": [],
-   "rank_in_industry": 0.9
-  },
-  "MATV": {
-   "filings": [],
-   "held": [],
-   "name": "Mativ Holdings Inc.",
-   "news": [],
-   "rank_in_industry": 0.9
+   "rank_in_industry": 0.94
   },
   "MCFT": {
    "filings": [],
@@ -216,21 +272,12 @@
    "news": [],
    "rank_in_industry": 0.91
   },
-  "MED": {
-   "filings": [],
-   "held": [],
-   "name": "MEDIFAST INC",
-   "news": [
-    {
-     "time": "2026-12-29T14:04:17Z",
-     "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical"
-    }
-   ],
-   "rank_in_industry": 0.9
-  },
   "MKTW": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "MARKETWISE INC.",
    "news": [
     {
@@ -240,72 +287,99 @@
    ],
    "rank_in_industry": 0.97
   },
-  "MYGN": {
+  "MRDN": {
    "filings": [],
    "held": [],
+   "name": "Meridian Holdings Inc./NV",
+   "news": [],
+   "rank_in_industry": 0.91
+  },
+  "MYGN": {
+   "filings": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "MYRIAD GENETICS INC",
    "news": [],
    "rank_in_industry": 0.97
   },
   "NATR": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "NATURES SUNSHINE PRODUCTS INC",
    "news": [],
    "rank_in_industry": 0.98
   },
   "NRDS": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "NERDWALLET INC.",
    "news": [],
    "rank_in_industry": 0.98
   },
   "NRXS": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "Neuraxis INC",
    "news": [],
    "rank_in_industry": 0.97
   },
   "NSSC": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "NAPCO SECURITY TECHNOLOGIES INC",
    "news": [],
-   "rank_in_industry": 0.91
+   "rank_in_industry": 0.92
   },
   "NUS": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "NU SKIN ENTERPRISES INC.",
    "news": [],
    "rank_in_industry": 0.94
   },
   "OCC": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "OPTICAL CABLE CORP",
    "news": [],
    "rank_in_industry": 0.96
   },
-  "OESX": {
-   "filings": [],
-   "held": [],
-   "name": "ORION ENERGY SYSTEMS INC.",
-   "news": [],
-   "rank_in_industry": 0.89
-  },
   "OFLX": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "Omega Flex Inc.",
    "news": [],
    "rank_in_industry": 0.97
   },
   "OSS": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "ONE STOP SYSTEMS INC.",
    "news": [
     {
@@ -315,54 +389,79 @@
    ],
    "rank_in_industry": 0.93
   },
-  "PNRG": {
+  "PBYI": {
    "filings": [],
    "held": [],
+   "name": "PUMA BIOTECHNOLOGY INC.",
+   "news": [],
+   "rank_in_industry": 0.91
+  },
+  "PNRG": {
+   "filings": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "PRIMEENERGY RESOURCES CORP",
    "news": [],
    "rank_in_industry": 0.92
   },
   "PSIX": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "POWER SOLUTIONS INTERNATIONAL INC.",
    "news": [],
    "rank_in_industry": 0.96
   },
   "RCEL": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "AVITA Medical Inc.",
    "news": [],
    "rank_in_industry": 0.98
   },
   "SFIX": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "Stitch Fix Inc.",
    "news": [],
    "rank_in_industry": 0.95
   },
   "SMID": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "SMITH MIDLAND CORP",
    "news": [],
    "rank_in_industry": 0.92
   },
   "SMP": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "STANDARD MOTOR PRODUCTS INC.",
    "news": [],
-   "rank_in_industry": 0.94
+   "rank_in_industry": 0.95
   },
-  "SOTK": {
+  "TCMD": {
    "filings": [],
    "held": [],
-   "name": "SONO TEK CORP",
+   "name": "TACTILE SYSTEMS TECHNOLOGY INC",
    "news": [],
-   "rank_in_industry": 0.88
+   "rank_in_industry": 0.92
   },
   "TNC": {
    "filings": [],
@@ -373,14 +472,20 @@
   },
   "TREE": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "LendingTree Inc.",
    "news": [],
    "rank_in_industry": 0.97
   },
   "TZOO": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "TRAVELZOO",
    "news": [
     {
@@ -392,10 +497,20 @@
   },
   "USNA": {
    "filings": [],
-   "held": [],
+   "held": [
+    "rule",
+    "ai"
+   ],
    "name": "USANA HEALTH SCIENCES INC",
    "news": [],
    "rank_in_industry": 0.95
+  },
+  "VIR": {
+   "filings": [],
+   "held": [],
+   "name": "Vir Biotechnology Inc.",
+   "news": [],
+   "rank_in_industry": 0.92
   },
   "XPEL": {
    "filings": [],
