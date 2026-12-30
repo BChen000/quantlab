@@ -1,663 +1,667 @@
 {
  "candidates": [
   {
-   "cost_to_buy_and_sell_pct": 1.29,
-   "first_5min_high": 5.243,
-   "first_5min_low": 4.51,
-   "gap_pct": 24.3,
-   "move_pct": 18.2,
-   "name": "ClearOne, Inc. Common Stock",
+   "cost_to_buy_and_sell_pct": 1.26,
+   "first_5min_high": 18.39,
+   "first_5min_low": 15.83,
+   "gap_pct": 53.5,
+   "move_pct": 46.6,
+   "name": "Julong Holding Limited Class A Ordinary Shares",
    "news": [],
-   "price": 4.575,
-   "ticker": "CLRO",
-   "times_normal_volume": 446.7,
-   "usual_daily_move_pct": 10.1,
-   "usual_dollars_a_day": 231043
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.35,
-   "first_5min_high": 4.45,
-   "first_5min_low": 4.08,
-   "gap_pct": 1.0,
-   "move_pct": 8.2,
-   "name": "Greenland Mines Ltd. Common Stock",
-   "news": [
-    {
-     "time": "2026-12-29T14:04:35Z",
-     "url": "https://www.globenewswire.com/news-release/2026/12/28/3427715/0/en/greenland-mines-calls-on-chipmakers-to-back-new-rare-earth-supply-amid-china-export-concerns.html"
-    }
-   ],
-   "price": 4.3945,
-   "ticker": "GRML",
-   "times_normal_volume": 33.6,
-   "usual_daily_move_pct": 8.1,
-   "usual_dollars_a_day": 2153414
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.57,
-   "first_5min_high": 4,
-   "first_5min_low": 3.5312,
-   "gap_pct": 3.3,
-   "move_pct": -8.0,
-   "name": "Faraday Future Intelligent Electric Inc. Class A Common Stock",
-   "news": [
-    {
-     "time": "2026-12-29T14:05:54Z",
-     "url": "https://www.barchart.com/press-releases/9452662/faraday-future-announces-ffr-is-accelerating-its-embodied-ai-ecosystem-with-ces-2027-product-debuts-landmark-education-partnership-and-u-s-factory-pilot-production-ffai-advances-strategic-discussions-with-major-companies"
-    }
-   ],
-   "price": 3.5616,
-   "ticker": "FFAI",
-   "times_normal_volume": 9.1,
-   "usual_daily_move_pct": 16.7,
-   "usual_dollars_a_day": 1372267
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.48,
-   "first_5min_high": 5.95,
-   "first_5min_low": 5.5,
-   "gap_pct": -1.1,
-   "move_pct": 5.1,
-   "name": "New Fortress Energy Inc. Class A Common Stock",
-   "news": [
-    {
-     "time": "2026-12-29T14:04:26Z",
-     "url": "https://finviz.com/news/436563/new-fortress-energys-flng-1-is-back-online-and-producing-lng-offshore-altamira"
-    }
-   ],
-   "price": 5.845,
-   "ticker": "NFE",
-   "times_normal_volume": 8.8,
-   "usual_daily_move_pct": 8.7,
-   "usual_dollars_a_day": 1446120
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.2,
-   "first_5min_high": 3.67,
-   "first_5min_low": 3.56,
-   "gap_pct": 8.4,
-   "move_pct": 6.6,
-   "name": "MiMedx Group, Inc Common Stock",
-   "news": [
-    {
-     "time": "2026-12-28T22:32:26Z",
-     "url": "https://www.globenewswire.com/news-release/2026/12/28/3427821/0/en/mimedx-completes-acquisition-of-sanara-medtech.html"
-    }
-   ],
-   "price": 3.56,
-   "ticker": "MDXG",
-   "times_normal_volume": 7.3,
-   "usual_daily_move_pct": 5.4,
-   "usual_dollars_a_day": 4238464
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.32,
-   "first_5min_high": 7.68,
-   "first_5min_low": 7.17,
-   "gap_pct": 0.8,
-   "move_pct": 6.3,
-   "name": "Swarmer, Inc Common Stock",
-   "news": [
-    {
-     "time": "2026-12-29T14:04:17Z",
-     "url": "https://www.moomoo.com/hans/news/flash/1008683599/swarmer-extends-outside-date-for-ratel-robotics-acquisition-to-february"
-    }
-   ],
-   "price": 7.56,
-   "ticker": "SWMR",
-   "times_normal_volume": 7.5,
-   "usual_daily_move_pct": 7.6,
-   "usual_dollars_a_day": 3133123
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.25,
-   "first_5min_high": 4.45,
-   "first_5min_low": 4.3518,
-   "gap_pct": 6.3,
-   "move_pct": 6.1,
-   "name": "TPG Mortgage Investment Trust, Inc.",
-   "news": [
-    {
-     "time": "2026-12-29T14:04:38Z",
-     "url": "https://de.marketscreener.com/boerse-nachrichten/insider-von-tpg-mortgage-investment-trust-kaufte-laut-aktueller-sec-meldung-aktien-im-wert-von-792-7-ce7959dbd081f723"
-    }
-   ],
-   "price": 4.37,
-   "ticker": "MITT",
-   "times_normal_volume": 7.0,
-   "usual_daily_move_pct": 5.6,
-   "usual_dollars_a_day": 3136316
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.17,
-   "first_5min_high": 9.87,
-   "first_5min_low": 9.38,
-   "gap_pct": -5.5,
-   "move_pct": -2.7,
-   "name": "Hallador Energy Company Common Stock",
-   "news": [
-    {
-     "time": "2026-12-28T22:32:38Z",
-     "url": "https://www.marketscreener.com/news/hallador-energy-cfo-todd-telesz-to-resign-ce7959dbd080f020"
-    }
-   ],
-   "price": 9.83,
-   "ticker": "HNRG",
-   "times_normal_volume": 8.9,
-   "usual_daily_move_pct": 3.9,
-   "usual_dollars_a_day": 7170463
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.21,
-   "first_5min_high": 5.9199,
-   "first_5min_low": 5.1,
-   "gap_pct": 1.8,
-   "move_pct": 15.2,
-   "name": "REalloys Inc. Common Stock",
-   "news": [],
-   "price": 5.82,
-   "ticker": "ALOY",
-   "times_normal_volume": 18.1,
-   "usual_daily_move_pct": 8.0,
-   "usual_dollars_a_day": 6416322
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.25,
-   "first_5min_high": null,
-   "first_5min_low": null,
-   "gap_pct": -1.9,
-   "move_pct": -3.3,
-   "name": "World Acceptance Corporation Common Stock",
-   "news": [
-    {
-     "time": "2026-12-29T14:03:55Z",
-     "url": "https://www.prnewswire.com/news-releases/flex-set-to-join-sp-500-ionq-to-join-sp-midcap-400-others-to-join-sp-smallcap-600-302975560.html"
-    }
-   ],
-   "price": 120.06,
-   "ticker": "WRLD",
-   "times_normal_volume": 8.2,
-   "usual_daily_move_pct": 2.9,
-   "usual_dollars_a_day": 7389332
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.48,
-   "first_5min_high": 2.85,
-   "first_5min_low": 2.82,
-   "gap_pct": 2.2,
-   "move_pct": 2.9,
-   "name": "Sportsman's Warehouse Holdings, Inc. Common Stock",
-   "news": [
-    {
-     "time": "2026-12-29T14:04:23Z",
-     "url": "https://www.prnewswire.com/news-releases/great-outdoors-group-announces-commencement-of-tender-offer-to-acquire-sportsmans-warehouse-holdings-inc-302975530.html"
-    }
-   ],
-   "price": 2.85,
-   "ticker": "SPWH",
-   "times_normal_volume": 6.9,
-   "usual_daily_move_pct": 15.8,
-   "usual_dollars_a_day": 1637772
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.76,
-   "first_5min_high": 3.445,
-   "first_5min_low": 3.35,
-   "gap_pct": -6.4,
-   "move_pct": -3.6,
-   "name": "CPS Technologies Corp. Common Stock",
-   "news": [],
-   "price": 3.45,
-   "ticker": "CPSH",
-   "times_normal_volume": 49.9,
-   "usual_daily_move_pct": 4.2,
-   "usual_dollars_a_day": 288276
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.54,
-   "first_5min_high": null,
-   "first_5min_low": null,
-   "gap_pct": -0.9,
-   "move_pct": -13.9,
-   "name": "Maase Inc. Class A Ordinary Shares",
-   "news": [],
-   "price": 17.4996,
-   "ticker": "MAAS",
-   "times_normal_volume": 11.6,
-   "usual_daily_move_pct": 9.5,
-   "usual_dollars_a_day": 1931731
-  },
-  {
-   "cost_to_buy_and_sell_pct": 1.59,
-   "first_5min_high": 4.31,
-   "first_5min_low": 4,
-   "gap_pct": 1.5,
-   "move_pct": 3.7,
-   "name": "Skillsoft Corp.",
-   "news": [],
-   "price": 4.085,
-   "ticker": "SKIL",
-   "times_normal_volume": 36.0,
-   "usual_daily_move_pct": 20.9,
-   "usual_dollars_a_day": 243505
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.25,
-   "first_5min_high": 2.1799,
-   "first_5min_low": 2.1,
-   "gap_pct": 1.4,
-   "move_pct": 2.2,
-   "name": "American Resources Corporation Class A Common Stock",
-   "news": [
-    {
-     "time": "2026-12-29T14:04:12Z",
-     "url": "https://www.morningstar.com/news/accesswire/1566092msn/american-resources-corporation-regains-compliance-with-nasdaq-listing-requirements"
-    }
-   ],
-   "price": 2.135,
-   "ticker": "AREC",
-   "times_normal_volume": 5.7,
-   "usual_daily_move_pct": 10.5,
-   "usual_dollars_a_day": 3732782
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.7,
-   "first_5min_high": 7.5225,
-   "first_5min_low": 7.03,
-   "gap_pct": 2.6,
-   "move_pct": 5.2,
-   "name": "Solarmax Technology Inc. Common Stock",
-   "news": [],
-   "price": 7.26,
-   "ticker": "SMXT",
-   "times_normal_volume": 26.7,
-   "usual_daily_move_pct": 6.3,
-   "usual_dollars_a_day": 608290
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.17,
-   "first_5min_high": 2.139,
-   "first_5min_low": 2.02,
-   "gap_pct": -2.8,
-   "move_pct": 0.0,
-   "name": "Digi Power X Inc. Subordinate Voting Shares",
-   "news": [
-    {
-     "time": "2026-12-29T14:04:08Z",
-     "url": "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/digi-power-x-receives-21.4-million-customer-deposit-for-171.6-mil-1566099"
-    }
-   ],
-   "price": 2.14,
-   "ticker": "DGXX",
-   "times_normal_volume": 6.5,
-   "usual_daily_move_pct": 6.4,
-   "usual_dollars_a_day": 5375307
+   "price": 15.83,
+   "ticker": "JLHL",
+   "times_normal_volume": 543.3,
+   "usual_daily_move_pct": 21.2,
+   "usual_dollars_a_day": 656688
   },
   {
    "cost_to_buy_and_sell_pct": 0.87,
-   "first_5min_high": 2.48,
-   "first_5min_low": 2.18,
-   "gap_pct": -5.4,
-   "move_pct": 2.5,
-   "name": "Z Squared Inc. Common Stock",
-   "news": [
-    {
-     "time": "2026-12-29T14:04:36Z",
-     "url": "https://de.marketscreener.com/boerse-nachrichten/z-squared-reicht-registrierungserklaerung-fuer-den-weiterverkauf-von-rund-2-1-mio-aktien-ein-ce7959dbd180fe24"
-    }
-   ],
-   "price": 2.47,
-   "ticker": "ZSQR",
-   "times_normal_volume": 4.9,
-   "usual_daily_move_pct": 17.3,
-   "usual_dollars_a_day": 549699
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.3,
-   "first_5min_high": 6.08,
-   "first_5min_low": 6.02,
-   "gap_pct": -0.8,
-   "move_pct": -0.6,
-   "name": "SBC Medical Group Holdings Incorporated Common Stock",
-   "news": [
-    {
-     "time": "2026-12-29T14:03:31Z",
-     "url": "https://www.businesswire.com/newsroom/industry/health"
-    }
-   ],
-   "price": 6.055,
-   "ticker": "SBC",
-   "times_normal_volume": 5.8,
-   "usual_daily_move_pct": 3.4,
-   "usual_dollars_a_day": 1778381
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.62,
-   "first_5min_high": 3.81,
-   "first_5min_low": 3.7,
-   "gap_pct": -1.6,
-   "move_pct": 2.4,
-   "name": "Quantum X Labs Inc. Common Stock",
-   "news": [
-    {
-     "time": "2026-12-29T07:01:59Z",
-     "url": "https://www.globenewswire.com/news-release/2026/12/28/3427706/0/en/quantum-x-labs-announces-a-u-s-patent-allowance-for-its-exclusively-licensed-core-ai-powered-quantum-error-correction-decoder-following-benchmark-results-on-data-from-multiple-quan.html"
-    }
-   ],
-   "price": 3.85,
-   "ticker": "QXL",
-   "times_normal_volume": 4.6,
-   "usual_daily_move_pct": 20.7,
-   "usual_dollars_a_day": 1374419
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.16,
-   "first_5min_high": 15.165,
-   "first_5min_low": 13.84,
-   "gap_pct": 0.8,
-   "move_pct": 10.9,
-   "name": "Cypherpunk Technologies Inc. Common Stock",
+   "first_5min_high": 2.9399,
+   "first_5min_low": 2.57,
+   "gap_pct": 4.9,
+   "move_pct": 19.2,
+   "name": "ATIF Holdings Limited Ordinary Shares",
    "news": [],
-   "price": 15.222,
-   "ticker": "CYPH",
-   "times_normal_volume": 11.0,
-   "usual_daily_move_pct": 11.3,
-   "usual_dollars_a_day": 18797498
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.28,
-   "first_5min_high": 3.11,
-   "first_5min_low": 3.05,
-   "gap_pct": 0.3,
-   "move_pct": 1.0,
-   "name": "VinFast Auto Ltd. Ordinary Shares",
-   "news": [
-    {
-     "time": "2026-12-29T11:01:38Z",
-     "url": "https://www.media-outreach.com/news/indonesia/2026/12/29/510183/vinfast-widens-entry-points-for-first-time-ev-buyers-in-indonesia-with-e-motorcycles-from-rp17-5-million-and-the-vf-3-from-rp156-million/"
-    }
-   ],
-   "price": 3.1,
-   "ticker": "VFS",
-   "times_normal_volume": 5.2,
-   "usual_daily_move_pct": 2.4,
-   "usual_dollars_a_day": 1173128
-  },
-  {
-   "cost_to_buy_and_sell_pct": 1.04,
-   "first_5min_high": null,
-   "first_5min_low": null,
-   "gap_pct": 0.0,
-   "move_pct": 7.0,
-   "name": "Ramaco Resources, Inc. Class B Common Stock",
-   "news": [],
-   "price": 3.8,
-   "ticker": "METCB",
-   "times_normal_volume": 14.4,
-   "usual_daily_move_pct": 8.3,
-   "usual_dollars_a_day": 276868
-  },
-  {
-   "cost_to_buy_and_sell_pct": 1.56,
-   "first_5min_high": null,
-   "first_5min_low": null,
-   "gap_pct": 2.3,
-   "move_pct": -7.9,
-   "name": "Remix Therapeutics, Inc. Common Stock",
-   "news": [],
-   "price": 31.5,
-   "ticker": "RMTX",
-   "times_normal_volume": 12.2,
-   "usual_daily_move_pct": 8.3,
-   "usual_dollars_a_day": 312206
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.78,
-   "first_5min_high": 8.59,
-   "first_5min_low": 8.23,
-   "gap_pct": 7.5,
-   "move_pct": 15.6,
-   "name": "SMX (Security Matters) Public Limited Company Ordinary Shares",
-   "news": [],
-   "price": 8.9061,
-   "ticker": "SMX",
-   "times_normal_volume": 5.8,
-   "usual_daily_move_pct": 18.6,
-   "usual_dollars_a_day": 1193488
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.81,
-   "first_5min_high": 5.93,
-   "first_5min_low": 5.66,
-   "gap_pct": 3.3,
-   "move_pct": 6.8,
-   "name": "General Fusion Group Ltd. Common Shares",
-   "news": [],
-   "price": 5.855,
-   "ticker": "GFUZ",
-   "times_normal_volume": 10.9,
-   "usual_daily_move_pct": 7.3,
-   "usual_dollars_a_day": 476146
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.51,
-   "first_5min_high": null,
-   "first_5min_low": null,
-   "gap_pct": -2.9,
-   "move_pct": -2.0,
-   "name": "Elevra Lithium Limited American Depository Shares",
-   "news": [
-    {
-     "time": "2026-12-29T06:32:41Z",
-     "url": "https://www.marketscreener.com/news/elevra-lithium-says-citigroup-raises-stake-ce7959d8d980f026"
-    }
-   ],
-   "price": 21.71,
-   "ticker": "ELVR",
-   "times_normal_volume": 3.4,
-   "usual_daily_move_pct": 5.0,
-   "usual_dollars_a_day": 1457742
-  },
-  {
-   "cost_to_buy_and_sell_pct": 1.01,
-   "first_5min_high": 8.45,
-   "first_5min_low": 7.53,
-   "gap_pct": 0.5,
-   "move_pct": -4.8,
-   "name": "First Guaranty Bancshares, Inc. Common Stock",
-   "news": [],
-   "price": 8,
-   "ticker": "FGBI",
-   "times_normal_volume": 12.4,
-   "usual_daily_move_pct": 3.8,
-   "usual_dollars_a_day": 227883
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.36,
-   "first_5min_high": 2.9,
-   "first_5min_low": 2.79,
-   "gap_pct": -1.4,
-   "move_pct": 3.5,
-   "name": "Deep Fission, Inc. Common Stock",
-   "news": [],
-   "price": 2.93,
-   "ticker": "FISN",
-   "times_normal_volume": 14.2,
-   "usual_daily_move_pct": 13.9,
-   "usual_dollars_a_day": 2616202
+   "price": 2.92,
+   "ticker": "AUC",
+   "times_normal_volume": 45.1,
+   "usual_daily_move_pct": 21.9,
+   "usual_dollars_a_day": 647333
   },
   {
    "cost_to_buy_and_sell_pct": 0.79,
-   "first_5min_high": 7.23,
-   "first_5min_low": 6.66,
-   "gap_pct": -0.7,
-   "move_pct": 7.7,
-   "name": "Robo.ai Inc. Class B Ordinary Shares",
-   "news": [],
-   "price": 7.23,
-   "ticker": "AIIO",
-   "times_normal_volume": 9.0,
-   "usual_daily_move_pct": 15.6,
-   "usual_dollars_a_day": 938420
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.15,
-   "first_5min_high": 7.9795,
-   "first_5min_low": 7.57,
-   "gap_pct": -2.1,
-   "move_pct": 3.8,
-   "name": "WhiteFiber, Inc. Ordinary Shares",
+   "first_5min_high": null,
+   "first_5min_low": null,
+   "gap_pct": -1.1,
+   "move_pct": 2.5,
+   "name": "Outset Medical, Inc. Common Stock",
    "news": [
     {
-     "time": "2026-12-28T22:32:10Z",
-     "url": "https://www.globenewswire.com/news-release/2026/12/28/3427728/0/en/whitefiber-wyfi-shareholder-alert-johnson-fistel-investigates-potential-securities-law-violations-following-stock-drop.html"
+     "time": "2026-12-30T14:02:23Z",
+     "url": "https://www.globenewswire.com/news-release/2026/12/30/3428490/0/en/osisko-metals-announces-tsx-acceptance-of-normal-course-issuer-bid.html"
     }
    ],
-   "price": 8.025,
-   "ticker": "WYFI",
-   "times_normal_volume": 2.7,
-   "usual_daily_move_pct": 8.8,
-   "usual_dollars_a_day": 13861915
+   "price": 2.675,
+   "ticker": "OM",
+   "times_normal_volume": 26.2,
+   "usual_daily_move_pct": 5.4,
+   "usual_dollars_a_day": 289329
   },
   {
-   "cost_to_buy_and_sell_pct": 1.55,
-   "first_5min_high": null,
-   "first_5min_low": null,
-   "gap_pct": -1.3,
-   "move_pct": -4.7,
-   "name": "Serapha Bio, Inc. Common Stock",
-   "news": [],
-   "price": 14,
-   "ticker": "AATD",
-   "times_normal_volume": 11.3,
-   "usual_daily_move_pct": 41.0,
-   "usual_dollars_a_day": 423467
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.89,
-   "first_5min_high": 3.03,
-   "first_5min_low": 2.85,
-   "gap_pct": -2.3,
-   "move_pct": 2.7,
-   "name": "MIRA Pharmaceuticals, Inc. Common Stock",
+   "cost_to_buy_and_sell_pct": 0.13,
+   "first_5min_high": 3.07,
+   "first_5min_low": 2.88,
+   "gap_pct": -2.7,
+   "move_pct": -5.4,
+   "name": "Arbutus Biopharma Corporation Common Stock",
    "news": [
     {
-     "time": "2026-12-29T14:06:08Z",
-     "url": "https://www.nasdaq.com/articles/mira-pharma-mira-engages-wep-clinical-ketamir-2-phase-2a-trial"
+     "time": "2026-12-29T22:32:12Z",
+     "url": "https://www.globenewswire.com/news-release/2026/12/29/3428231/14025/en/arbutus-biopharma-and-genevant-sciences-provide-update-on-federal-circuit-decision-in-moderna-litigation.html"
     }
    ],
-   "price": 2.9933,
-   "ticker": "MIRA",
-   "times_normal_volume": 2.9,
-   "usual_daily_move_pct": 12.9,
-   "usual_dollars_a_day": 463823
+   "price": 2.975,
+   "ticker": "ABUS",
+   "times_normal_volume": 14.5,
+   "usual_daily_move_pct": 4.7,
+   "usual_dollars_a_day": 7378202
   },
   {
-   "cost_to_buy_and_sell_pct": 1.16,
-   "first_5min_high": null,
-   "first_5min_low": null,
-   "gap_pct": 2.9,
-   "move_pct": 10.1,
-   "name": "Pelthos Therapeutics Inc.",
-   "news": [],
-   "price": 7.465,
-   "ticker": "PTHS",
-   "times_normal_volume": 6.6,
-   "usual_daily_move_pct": 5.7,
-   "usual_dollars_a_day": 226119
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.23,
-   "first_5min_high": null,
-   "first_5min_low": null,
-   "gap_pct": -0.8,
-   "move_pct": -1.6,
-   "name": "Cass Information Systems, Inc Common Stock",
-   "news": [
-    {
-     "time": "2026-12-28T22:33:02Z",
-     "url": "https://www.moomoo.com/hans/news/post/1008627669"
-    }
-   ],
-   "price": 46.74,
-   "ticker": "CASS",
-   "times_normal_volume": 3.1,
-   "usual_daily_move_pct": 1.2,
-   "usual_dollars_a_day": 3148056
-  },
-  {
-   "cost_to_buy_and_sell_pct": 1.77,
-   "first_5min_high": null,
-   "first_5min_low": null,
-   "gap_pct": 2.5,
-   "move_pct": 3.5,
-   "name": "DEFSEC Technologies Inc. Common Stock",
-   "news": [],
-   "price": 10.445,
-   "ticker": "DFSC",
-   "times_normal_volume": 11.5,
-   "usual_daily_move_pct": 13.4,
-   "usual_dollars_a_day": 221320
-  },
-  {
-   "cost_to_buy_and_sell_pct": 0.26,
-   "first_5min_high": 7.8354,
-   "first_5min_low": 6.76,
-   "gap_pct": -5.1,
-   "move_pct": 10.3,
+   "cost_to_buy_and_sell_pct": 0.25,
+   "first_5min_high": 7.72,
+   "first_5min_low": 7.01,
+   "gap_pct": -7.2,
+   "move_pct": -15.1,
    "name": "SES AI Corporation",
-   "news": [],
-   "price": 7.85,
+   "news": [
+    {
+     "time": "2026-12-30T14:03:07Z",
+     "url": "https://www.businesswire.com/newsroom/industry/energy"
+    }
+   ],
+   "price": 7.0396,
    "ticker": "SES",
-   "times_normal_volume": 5.9,
-   "usual_daily_move_pct": 12.2,
+   "times_normal_volume": 5.5,
+   "usual_daily_move_pct": 12.5,
    "usual_dollars_a_day": 6623495
   },
   {
-   "cost_to_buy_and_sell_pct": 0.38,
-   "first_5min_high": 3.6,
-   "first_5min_low": 3.45,
-   "gap_pct": 0.9,
-   "move_pct": 4.1,
-   "name": "Nova Minerals Corp",
+   "cost_to_buy_and_sell_pct": 1.08,
+   "first_5min_high": null,
+   "first_5min_low": null,
+   "gap_pct": -0.4,
+   "move_pct": -2.1,
+   "name": "Oncolytics Biotech, Inc. Common Stock",
+   "news": [
+    {
+     "time": "2026-12-30T14:04:06Z",
+     "url": "https://www.newswire.com/newsroom/en/biotechnology/oncolytics-biotechr-announces-two-poster-presentations-at-the-sitc-spring-scientific-meetin-1566003"
+    }
+   ],
+   "price": 7.24,
+   "ticker": "ONCY",
+   "times_normal_volume": 15.6,
+   "usual_daily_move_pct": 9.8,
+   "usual_dollars_a_day": 376191
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.36,
+   "first_5min_high": 40.75,
+   "first_5min_low": 40,
+   "gap_pct": 1.0,
+   "move_pct": 1.8,
+   "name": "Docebo Inc. Common Shares",
+   "news": [
+    {
+     "time": "2026-12-29T22:32:24Z",
+     "url": "https://ayondo.com/en/market-news/newswire?isin=IE00BDFC6Q91"
+    }
+   ],
+   "price": 40.335,
+   "ticker": "DCBO",
+   "times_normal_volume": 12.2,
+   "usual_daily_move_pct": 2.8,
+   "usual_dollars_a_day": 2445895
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.5,
+   "first_5min_high": 9.45,
+   "first_5min_low": 9.3,
+   "gap_pct": -0.9,
+   "move_pct": -2.5,
+   "name": "WidePoint Corporation",
+   "news": [
+    {
+     "time": "2026-12-30T14:03:21Z",
+     "url": "https://www.globenewswire.com/news-release/2026/12/29/3428044/0/en/widepoint-appoints-zeesuon-grace-park-as-chief-financial-officer.html"
+    }
+   ],
+   "price": 9.26,
+   "ticker": "WYY",
+   "times_normal_volume": 7.8,
+   "usual_daily_move_pct": 7.0,
+   "usual_dollars_a_day": 1388722
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.49,
+   "first_5min_high": 6.758,
+   "first_5min_low": 6.08,
+   "gap_pct": -0.6,
+   "move_pct": -9.0,
+   "name": "New Fortress Energy Inc. Class A Common Stock",
    "news": [],
-   "price": 3.56,
-   "ticker": "NVA",
-   "times_normal_volume": 10.2,
+   "price": 6.141,
+   "ticker": "NFE",
+   "times_normal_volume": 26.4,
+   "usual_daily_move_pct": 9.7,
+   "usual_dollars_a_day": 1527462
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.22,
+   "first_5min_high": 5.39,
+   "first_5min_low": 5.3,
+   "gap_pct": 1.1,
+   "move_pct": -0.9,
+   "name": "KKR Real Estate Finance Trust Inc.",
+   "news": [
+    {
+     "time": "2026-12-29T22:32:23Z",
+     "url": "https://www.streetinsider.com/SEC+Filings?before_id=27519617"
+    }
+   ],
+   "price": 5.27,
+   "ticker": "KREF",
+   "times_normal_volume": 8.9,
+   "usual_daily_move_pct": 4.4,
+   "usual_dollars_a_day": 3588007
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.8,
+   "first_5min_high": 9.9424,
+   "first_5min_low": 8.67,
+   "gap_pct": 4.8,
+   "move_pct": 16.0,
+   "name": "SMX (Security Matters) Public Limited Company Ordinary Shares",
+   "news": [],
+   "price": 9.5965,
+   "ticker": "SMX",
+   "times_normal_volume": 13.1,
+   "usual_daily_move_pct": 18.5,
+   "usual_dollars_a_day": 1168571
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.33,
+   "first_5min_high": 31.1999,
+   "first_5min_low": 29.485,
+   "gap_pct": 3.6,
+   "move_pct": 4.4,
+   "name": "PBT Land and Minerals, Inc.",
+   "news": [
+    {
+     "time": "2026-12-30T14:02:17Z",
+     "url": "https://www.businesswire.com/newsroom/industry/energy/oil-gas"
+    }
+   ],
+   "price": 30.2293,
+   "ticker": "PBT",
+   "times_normal_volume": 5.6,
+   "usual_daily_move_pct": 4.3,
+   "usual_dollars_a_day": 3405836
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.21,
+   "first_5min_high": 10.66,
+   "first_5min_low": 10.37,
+   "gap_pct": 4.5,
+   "move_pct": 5.4,
+   "name": "Allot Ltd. Ordinary Shares",
+   "news": [],
+   "price": 10.48,
+   "ticker": "ALLT",
+   "times_normal_volume": 32.7,
+   "usual_daily_move_pct": 2.2,
+   "usual_dollars_a_day": 3073086
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.29,
+   "first_5min_high": 7.6,
+   "first_5min_low": 7.43,
+   "gap_pct": 0.0,
+   "move_pct": -1.6,
+   "name": "Sutro Biopharma, Inc. Common Stock",
+   "news": [
+    {
+     "time": "2026-12-30T08:02:52Z",
+     "url": "https://www.marketscreener.com/news/strongpoint-to-roll-out-retail-display-technology-across-sprinter-stores-ce7959d8d88cf524"
+    }
+   ],
+   "price": 7.475,
+   "ticker": "STRO",
+   "times_normal_volume": 6.4,
+   "usual_daily_move_pct": 4.5,
+   "usual_dollars_a_day": 2458216
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.57,
+   "first_5min_high": 11.68,
+   "first_5min_low": 10.01,
+   "gap_pct": -5.1,
+   "move_pct": -3.2,
+   "name": "Maase Inc. Class A Ordinary Shares",
+   "news": [],
+   "price": 11.68,
+   "ticker": "MAAS",
+   "times_normal_volume": 35.7,
+   "usual_daily_move_pct": 15.4,
+   "usual_dollars_a_day": 2111897
+  },
+  {
+   "cost_to_buy_and_sell_pct": 2.22,
+   "first_5min_high": 21.7,
+   "first_5min_low": 19.5,
+   "gap_pct": -0.5,
+   "move_pct": -5.0,
+   "name": "Ryde Group Ltd.",
+   "news": [],
+   "price": 20.7,
+   "ticker": "RYDE",
+   "times_normal_volume": 19.2,
+   "usual_daily_move_pct": 14.5,
+   "usual_dollars_a_day": 203293
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.35,
+   "first_5min_high": 8.2699,
+   "first_5min_low": 7.75,
+   "gap_pct": 11.1,
+   "move_pct": 4.3,
+   "name": "Evernorth Holdings Inc. Class A Ordinary Shares",
+   "news": [],
+   "price": 7.71,
+   "ticker": "XRPN",
+   "times_normal_volume": 18.7,
+   "usual_daily_move_pct": 6.2,
+   "usual_dollars_a_day": 2283634
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.21,
+   "first_5min_high": 10.77,
+   "first_5min_low": 10.75,
+   "gap_pct": 0.0,
+   "move_pct": 0.0,
+   "name": "XPLR Infrastructure, LP",
+   "news": [
+    {
+     "time": "2026-12-29T22:32:08Z",
+     "url": "https://www.prnewswire.com/news-releases/are-xifr-glnd-cars-obtaining-fair-deals-for-their-shareholders-302975581.html"
+    }
+   ],
+   "price": 10.76,
+   "ticker": "XIFR",
+   "times_normal_volume": 4.8,
+   "usual_daily_move_pct": 15.5,
+   "usual_dollars_a_day": 12289901
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.35,
+   "first_5min_high": null,
+   "first_5min_low": null,
+   "gap_pct": -0.1,
+   "move_pct": -0.1,
+   "name": "Pure Cycle Corporation Common Stock",
+   "news": [
+    {
+     "time": "2026-12-30T14:03:01Z",
+     "url": "https://www.globenewswire.com/news-release/2026/12/30/3428517/10772/en/pure-cycle-corporation-announces-dates-for-first-quarter-fiscal-2027-earnings-release-and-presentation.html"
+    },
+    {
+     "time": "2026-12-30T14:03:01Z",
+     "url": "https://www.morningstar.com/news/accesswire/1566157msn/maran-capital-urges-pure-cycle-shareholders-to-elect-five-independent-directors-to-restore-accountability-and-unlock-shareholder-value"
+    }
+   ],
+   "price": 9.02,
+   "ticker": "PCYO",
+   "times_normal_volume": 4.7,
+   "usual_daily_move_pct": 1.4,
+   "usual_dollars_a_day": 838178
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.55,
+   "first_5min_high": 11.18,
+   "first_5min_low": 10.95,
+   "gap_pct": 2.5,
+   "move_pct": 5.1,
+   "name": "AudioCodes Ltd. Common Stock",
+   "news": [],
+   "price": 11.23,
+   "ticker": "AUDC",
+   "times_normal_volume": 15.1,
+   "usual_daily_move_pct": 2.7,
+   "usual_dollars_a_day": 623420
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.6,
+   "first_5min_high": 3.52,
+   "first_5min_low": 3.26,
+   "gap_pct": -5.1,
+   "move_pct": -7.7,
+   "name": "Quantum X Labs Inc. Common Stock",
+   "news": [],
+   "price": 3.415,
+   "ticker": "QXL",
+   "times_normal_volume": 10.0,
+   "usual_daily_move_pct": 20.4,
+   "usual_dollars_a_day": 1374419
+  },
+  {
+   "cost_to_buy_and_sell_pct": 1.42,
+   "first_5min_high": 13.41,
+   "first_5min_low": 13.08,
+   "gap_pct": 1.5,
+   "move_pct": 4.0,
+   "name": "AIFU Inc. Class A Ordinary Share",
+   "news": [],
+   "price": 13.41,
+   "ticker": "AIFU",
+   "times_normal_volume": 14.8,
+   "usual_daily_move_pct": 6.8,
+   "usual_dollars_a_day": 226730
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.2,
+   "first_5min_high": 5.22,
+   "first_5min_low": 4.94,
+   "gap_pct": -3.6,
+   "move_pct": -4.7,
+   "name": "REalloys Inc. Common Stock",
+   "news": [],
+   "price": 5.09,
+   "ticker": "ALOY",
+   "times_normal_volume": 13.3,
+   "usual_daily_move_pct": 8.0,
+   "usual_dollars_a_day": 6451768
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.28,
+   "first_5min_high": 32.57,
+   "first_5min_low": 32.3,
+   "gap_pct": 0.0,
+   "move_pct": -0.2,
+   "name": "Avidbank Holdings, Inc. Common Stock",
+   "news": [
+    {
+     "time": "2026-12-29T22:32:02Z",
+     "url": "https://www.wboc.com/online_features/press_releases/keith-jensen-joins-avidbank-holdings-inc-board-of-directors/article_af0799c9-9c03-598e-9ece-8a08009bf1e2.html"
+    }
+   ],
+   "price": 32.35,
+   "ticker": "AVBH",
+   "times_normal_volume": 3.7,
+   "usual_daily_move_pct": 1.2,
+   "usual_dollars_a_day": 1965975
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.88,
+   "first_5min_high": 3.9786,
+   "first_5min_low": 3.88,
+   "gap_pct": 2.9,
+   "move_pct": 4.8,
+   "name": "MIND Technology, Inc. Common Stock (DE)",
+   "news": [],
+   "price": 3.95,
+   "ticker": "MIND",
+   "times_normal_volume": 10.8,
+   "usual_daily_move_pct": 6.2,
+   "usual_dollars_a_day": 313565
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.26,
+   "first_5min_high": null,
+   "first_5min_low": null,
+   "gap_pct": 0.0,
+   "move_pct": -0.1,
+   "name": "Mobia Medical, Inc. Common Stock",
+   "news": [
+    {
+     "time": "2026-12-30T14:02:23Z",
+     "url": "https://www.globenewswire.com/news-release/2026/12/30/3428514/0/en/mobia-medical-to-participate-in-the-45th-annual-j-p-morgan-healthcare-conference.html"
+    }
+   ],
+   "price": 18.25,
+   "ticker": "MOBI",
+   "times_normal_volume": 3.5,
+   "usual_daily_move_pct": 5.4,
+   "usual_dollars_a_day": 5063953
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.64,
+   "first_5min_high": 3.4,
+   "first_5min_low": 3.14,
+   "gap_pct": 3.6,
+   "move_pct": 10.6,
+   "name": "Nomad Power Solutions, Inc. Common Stock",
+   "news": [],
+   "price": 3.35,
+   "ticker": "NMAD",
+   "times_normal_volume": 6.2,
+   "usual_daily_move_pct": 9.4,
+   "usual_dollars_a_day": 695570
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.2,
+   "first_5min_high": 3.17,
+   "first_5min_low": 3.09,
+   "gap_pct": -0.8,
+   "move_pct": -0.2,
+   "name": "Velo3D, Inc. Common Stock",
+   "news": [
+    {
+     "time": "2026-12-30T14:03:17Z",
+     "url": "https://www.prnewswire.com/news-releases/velo3d-appoints-shai-shahar-as-chief-financial-officer-302975444.html"
+    }
+   ],
+   "price": 3.15,
+   "ticker": "VELO",
+   "times_normal_volume": 3.3,
    "usual_daily_move_pct": 7.9,
-   "usual_dollars_a_day": 1714828
+   "usual_dollars_a_day": 5023833
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.17,
+   "first_5min_high": null,
+   "first_5min_low": null,
+   "gap_pct": -0.1,
+   "move_pct": 1.5,
+   "name": "Lumexa Imaging Holdings, Inc. Common Stock",
+   "news": [
+    {
+     "time": "2026-12-30T14:02:08Z",
+     "url": "https://pluang.com/en/news-feed/lumexa-imaging-catat-pembukaan-pusat-baru-terbanyak-2026"
+    }
+   ],
+   "price": 15.515,
+   "ticker": "LMRI",
+   "times_normal_volume": 2.9,
+   "usual_daily_move_pct": 2.1,
+   "usual_dollars_a_day": 5527372
   },
   {
    "cost_to_buy_and_sell_pct": 0.12,
-   "first_5min_high": 2.65,
-   "first_5min_low": 2.455,
-   "gap_pct": 0.0,
-   "move_pct": 5.5,
-   "name": "Red Cat Holdings, Inc. Common Stock",
-   "news": [],
-   "price": 2.595,
-   "ticker": "RCAT",
-   "times_normal_volume": 8.8,
-   "usual_daily_move_pct": 8.7,
-   "usual_dollars_a_day": 12533341
+   "first_5min_high": null,
+   "first_5min_low": null,
+   "gap_pct": 0.6,
+   "move_pct": 0.8,
+   "name": "CHUNGHWA TELECOM CO., LTD",
+   "news": [
+    {
+     "time": "2026-12-30T10:02:09Z",
+     "url": "https://world.storm.mg/articles/1196070"
+    }
+   ],
+   "price": 53.02,
+   "ticker": "CHT",
+   "times_normal_volume": 3.0,
+   "usual_daily_move_pct": 1.1,
+   "usual_dollars_a_day": 9784207
   },
   {
-   "cost_to_buy_and_sell_pct": 0.18,
-   "first_5min_high": 2.77,
-   "first_5min_low": 2.52,
-   "gap_pct": -0.4,
-   "move_pct": 8.3,
-   "name": "NioCorp Developments Ltd. Common Stock",
+   "cost_to_buy_and_sell_pct": 0.5,
+   "first_5min_high": 3.95,
+   "first_5min_low": 3.77,
+   "gap_pct": 4.8,
+   "move_pct": 4.3,
+   "name": "newcleo plc Ordinary Shares",
    "news": [],
-   "price": 2.75,
-   "ticker": "NB",
-   "times_normal_volume": 6.8,
-   "usual_daily_move_pct": 6.2,
-   "usual_dollars_a_day": 4943234
+   "price": 3.84,
+   "ticker": "NWCL",
+   "times_normal_volume": 9.6,
+   "usual_daily_move_pct": 14.1,
+   "usual_dollars_a_day": 1549792
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.46,
+   "first_5min_high": null,
+   "first_5min_low": null,
+   "gap_pct": 0.1,
+   "move_pct": 1.2,
+   "name": "Friedman Industries Inc. Common Stock",
+   "news": [
+    {
+     "time": "2026-12-30T14:03:23Z",
+     "url": "https://www.marketscreener.com/news/friedman-industries-expands-credit-facility-to-225-million-ce7959d8de8bf327"
+    }
+   ],
+   "price": 47.52,
+   "ticker": "FRD",
+   "times_normal_volume": 2.8,
+   "usual_daily_move_pct": 2.8,
+   "usual_dollars_a_day": 1662919
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.15,
+   "first_5min_high": 2.54,
+   "first_5min_low": 2.33,
+   "gap_pct": -2.3,
+   "move_pct": -8.3,
+   "name": "Xtend AI Robotics, Inc.",
+   "news": [],
+   "price": 2.385,
+   "ticker": "XTND",
+   "times_normal_volume": 6.3,
+   "usual_daily_move_pct": 11.3,
+   "usual_dollars_a_day": 10306107
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.27,
+   "first_5min_high": 4.57,
+   "first_5min_low": 4.36,
+   "gap_pct": 0.0,
+   "move_pct": -4.1,
+   "name": "Greenland Mines Ltd. Common Stock",
+   "news": [],
+   "price": 4.335,
+   "ticker": "GRML",
+   "times_normal_volume": 8.5,
+   "usual_daily_move_pct": 7.3,
+   "usual_dollars_a_day": 3151944
+  },
+  {
+   "cost_to_buy_and_sell_pct": 1.18,
+   "first_5min_high": null,
+   "first_5min_low": null,
+   "gap_pct": -1.0,
+   "move_pct": 6.7,
+   "name": "Pelthos Therapeutics Inc.",
+   "news": [],
+   "price": 6.72,
+   "ticker": "PTHS",
+   "times_normal_volume": 6.1,
+   "usual_daily_move_pct": 5.8,
+   "usual_dollars_a_day": 213280
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.1,
+   "first_5min_high": 4.2394,
+   "first_5min_low": 4.115,
+   "gap_pct": -0.7,
+   "move_pct": 0.0,
+   "name": "Under Armour, Inc. Class C Common Stock, $0.0003 1/3 par value",
+   "news": [
+    {
+     "time": "2026-12-29T22:32:44Z",
+     "url": "https://www.marketscreener.com/news/under-armour-shares-rise-after-fairfax-financial-subsidiaries-buy-stock-ce7959d8dd8df526"
+    }
+   ],
+   "price": 4.17,
+   "ticker": "UA",
+   "times_normal_volume": 2.7,
+   "usual_daily_move_pct": 4.1,
+   "usual_dollars_a_day": 15144686
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.52,
+   "first_5min_high": 12.13,
+   "first_5min_low": 11.75,
+   "gap_pct": 4.1,
+   "move_pct": 3.2,
+   "name": "Radcom Ltd. Ordinary Shares",
+   "news": [],
+   "price": 12.01,
+   "ticker": "RDCM",
+   "times_normal_volume": 7.7,
+   "usual_daily_move_pct": 2.2,
+   "usual_dollars_a_day": 621149
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.51,
+   "first_5min_high": 6.73,
+   "first_5min_low": 6.32,
+   "gap_pct": -3.8,
+   "move_pct": -7.6,
+   "name": "SunPower Inc. Common Stock",
+   "news": [],
+   "price": 6.385,
+   "ticker": "SPWR",
+   "times_normal_volume": 5.1,
+   "usual_daily_move_pct": 17.9,
+   "usual_dollars_a_day": 2196420
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.25,
+   "first_5min_high": null,
+   "first_5min_low": null,
+   "gap_pct": 0.2,
+   "move_pct": 2.0,
+   "name": "Lantronix, Inc. Common Stock",
+   "news": [
+    {
+     "time": "2026-12-30T14:03:01Z",
+     "url": "https://www.globenewswire.com/news-release/2026/12/30/3428470/0/en/lantronix-to-showcase-ndaa-compliant-edge-ai-solutions-for-drones-and-robotics-at-ces-2027.html"
+    }
+   ],
+   "price": 4.12,
+   "ticker": "LTRX",
+   "times_normal_volume": 2.1,
+   "usual_daily_move_pct": 3.7,
+   "usual_dollars_a_day": 2224881
+  },
+  {
+   "cost_to_buy_and_sell_pct": 0.13,
+   "first_5min_high": 35.57,
+   "first_5min_low": 35.12,
+   "gap_pct": 3.6,
+   "move_pct": 3.7,
+   "name": "Castle Biosciences, Inc. Common Stock",
+   "news": [],
+   "price": 35.48,
+   "ticker": "CSTL",
+   "times_normal_volume": 7.0,
+   "usual_daily_move_pct": 2.5,
+   "usual_dollars_a_day": 13278203
   }
  ],
  "close": "16:00",
- "date": "2026-12-29",
- "niche_stocks": 1649,
+ "date": "2026-12-30",
+ "niche_stocks": 1655,
  "prices_as_of": "09:35"
 }
