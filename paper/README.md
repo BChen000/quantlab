@@ -1,6 +1,6 @@
 # AI trading with fake money
 
-**See it all on one page:** download [dashboard.html](dashboard.html) and open it in a browser. It reads the newest results and reasons from this repo.
+**Website:** https://bchen000.github.io/quantlab/ shows every day, the growth, the strategies and the trades. The page is [index.html](../index.html) and reads the newest files from this folder.
 
 Two bots trade small US stocks on an Alpaca **paper** account. They only know Alpaca's paper address and stop if the account is not a paper account.
 

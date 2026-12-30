@@ -1,5 +1,7 @@
 # QuantLab — collaborative research repository
 
+**[Open the AI trader website](https://bchen000.github.io/quantlab/)**: daily results, growth, strategies and trades. Fake money.
+
 > **Newest first:** [Claude/LATEST.md](Claude/LATEST.md) for current results, [paper/](paper/) for the running paper-money test. The text below is the original snapshot README. Its "no paper orders" and "keep private" lines were changed by the owner on 2026-12-28. Real orders are still not allowed. Research, not financial advice.
 
 

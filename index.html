@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daily results, strategies and trades of two AI paper-trading bots">
+<title>AI trader</title>
+<style>
+:root{color-scheme:light;--bg:#fbfcfa;--ink:#17201b;--soft:#5b665f;--line:#dfe4de;--grid:#e9ece7;--fill:#f0f3ee;--s1:#257de0;--s2:#f47230;--s3:#00b894;--up:#006c10;--down:#b42324;--upbg:#dff1e1;--downbg:#fbe3e1;--link:#1b64be}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--bg:#131614;--ink:#edf1ee;--soft:#a1aaa4;--line:#2d332f;--grid:#262b28;--fill:#1d221f;--s1:#338ced;--s2:#e76624;--s3:#00a888;--up:#5fce6e;--down:#f39190;--upbg:#1b3321;--downbg:#3b2020;--link:#7ab5f5}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131614;--ink:#edf1ee;--soft:#a1aaa4;--line:#2d332f;--grid:#262b28;--fill:#1d221f;--s1:#338ced;--s2:#e76624;--s3:#00a888;--up:#5fce6e;--down:#f39190;--upbg:#1b3321;--downbg:#3b2020;--link:#7ab5f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 70px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding:20px 0 0}
+h1{font-size:20px;margin:0}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:-12px}
+nav a{padding:8px 12px;border-radius:8px;color:var(--soft);text-decoration:none;font-weight:550}
+nav a:hover{background:var(--fill)}
+nav a[aria-current]{color:var(--ink);background:var(--fill)}
+.fresh{color:var(--soft);font-size:14px;margin:2px 0 0}
+h2{font-size:21px;line-height:1.3;margin:44px 0 12px}
+h3{font-size:17px;margin:30px 0 8px}
+p{margin:8px 0}
+.big{font-size:52px;line-height:1.1;font-weight:680;letter-spacing:-.025em;margin:26px 0 0;font-variant-numeric:tabular-nums}
+.sub{font-size:18px;margin:4px 0 18px}
+.up{color:var(--up)}.down{color:var(--down)}.soft{color:var(--soft)}.small{font-size:14.5px}
+.key{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:15.5px;margin:0 0 10px}
+.key i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle}
+.plot{position:relative;touch-action:pan-y}
+svg{display:block;width:100%;height:auto;overflow:visible;cursor:pointer}
+svg text{fill:var(--soft);font-size:13px;font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.14);white-space:nowrap;display:none}
+.tip i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cal button,.cal div{font:inherit;color:inherit;text-align:left;border:2px solid transparent;border-radius:10px;padding:9px 11px;min-height:82px;background:var(--fill);min-width:0}
+.cal div{background:none;border:1px dashed var(--line);color:var(--soft)}
+.cal button{cursor:pointer}
+.cal button.up{background:var(--upbg);color:inherit}.cal button.down{background:var(--downbg);color:inherit}
+.cal button:hover{border-color:var(--soft)}
+.cal button[aria-pressed="true"]{border-color:var(--ink)}
+.cal span{display:block;font-size:14px;color:var(--soft)}
+.cal button span{color:var(--ink);opacity:.78}
+.cal em{font-style:normal}
+.cal b{display:block;font-size:19px;font-variant-numeric:tabular-nums;line-height:1.35}
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 6px}
+.dayhead h2{margin:0;font-size:26px}
+.step{display:flex;gap:6px}
+.btn{font:inherit;font-size:15px;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 13px;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--soft)}.btn:disabled{opacity:.35;cursor:default}
+.sums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0 4px}
+.sums div{padding:12px 14px 12px 0}
+.sums div+div{border-left:1px solid var(--line);padding-left:16px}
+.sums span{display:block;font-size:14.5px;color:var(--soft)}
+.sums b{font-size:22px;font-variant-numeric:tabular-nums}
+.trade{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.top{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.top b{font-size:19px}
+.top .r{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
+.tag{display:inline-block;background:var(--fill);border-radius:6px;padding:1px 8px;font-size:14px}
+details{border-top:1px solid var(--line);padding:11px 0}
+.trade details{padding-bottom:0;margin-top:12px}
+details+h3{margin-top:26px}
+summary{cursor:pointer}
+summary::marker{color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th{text-align:left;font-weight:550;color:var(--soft);font-size:14px;white-space:nowrap}
+th,td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n:last-child{padding-right:0}
+td .small{display:block}
+.meter{height:8px;background:var(--fill);border-radius:4px;overflow:hidden;margin:8px 0 4px;max-width:320px}
+.meter i{display:block;height:100%;background:var(--s1);border-radius:4px}
+.md{max-width:72ch;overflow-wrap:break-word;font-size:16px}
+.md h4{font-size:17px;margin:24px 0 6px}.md h5{font-size:16px;margin:18px 0 4px}
+.md ul,.md ol{padding-left:22px;margin:8px 0}.md li{margin:5px 0}.md td{min-width:130px;white-space:normal}
+.md hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.md code{background:var(--fill);border-radius:4px;padding:1px 5px;font-size:.92em}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+footer{margin-top:54px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:14.5px}
+[hidden]{display:none!important}
+@media (max-width:640px){body{font-size:16px}.wrap{padding:0 14px 50px}.big{font-size:42px}.cal{gap:4px}.cal button,.cal div{padding:7px 6px;min-height:74px}.cal b{font-size:14.5px}.cal em{display:block}.cal span{font-size:12px}.dayhead h2{font-size:21px}.sums b{font-size:16.5px}.sums div+div{padding-left:10px}.sums div{padding-right:4px}.sums span{font-size:13px}nav a{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>AI trader</h1><nav id="nav"><a href="#days">Days</a><a href="#trades">Trades</a><a href="#strategies">Strategies</a><a href="#stocks">Stocks held</a></nav></header>
+<p class="fresh" id="fresh">Loading…</p>
+<main id="days" hidden>
+<div class="big" id="total"></div><p class="sub" id="gain"></p>
+<div class="key" id="key"></div><div class="plot" id="plot"></div>
+<h2>Pick a day</h2><div class="cal" id="cal"></div><p id="older"></p>
+<div id="one"></div>
+</main>
+<main id="trades" hidden></main>
+<main id="strategies" hidden></main>
+<main id="stocks" hidden></main>
+<footer>Fake money on an Alpaca paper account, $10,000 for each bot. The Alpaca total is different because it also counts crypto and unused cash. Numbers are from each bot's last run, not live prices. Research, not financial advice. <a href="https://github.com/BChen000/quantlab/tree/main/paper">Code and raw files</a></footer>
+</div>
+<script>
+const RAW='https://raw.githubusercontent.com/BChen000/quantlab/main/paper/',START=10000;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ok=x=>x!=null&&isFinite(x);
+const pct=(x,k=2)=>!ok(x)?'–':((x*100).toFixed(k)*1>0?'+':(x*100).toFixed(k)*1<0?'−':'')+Math.abs(x*100).toFixed(k)+'%';
+const usd=x=>'$'+Math.round(x).toLocaleString('en-US');
+const cash=x=>!ok(x)?'–':(x<-.004?'−':x>.004?'+':'')+'$'+Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const price=x=>!ok(x)?'–':'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const tone=x=>x>.000001?'up':x<-.000001?'down':'';
+const at=d=>new Date(d+'T12:00:00Z');
+const short=d=>at(d).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const long=d=>at(d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'});
+const clock=t=>t?new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}):'';
+const words=s=>{const t=String(s||'').replace(/_/g,' ');return t?t[0].toUpperCase()+t.slice(1):''};
+const plain=s=>esc(s).replace(/\b[A-Za-z]+(?:_[a-z]+)+\b/g,m=>m.replace(/_/g,' '));
+const s_=(n,w)=>n+' '+w+(n===1?'':'s');
+let D=null,day=null,weeks=4,files={};
+
+function inline(s){
+  const keep=[],hold=h=>{keep.push(h);return '\u0001'+(keep.length-1)+'\u0002'};
+  s=s.replace(/[\u0001\u0002]/g,'').replace(/`([^`]+)`/g,(_,c)=>hold('<code>'+esc(c)+'</code>'));
+  s=s.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,(_,t,u)=>hold(link(u,t)));
+  s=esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,'$1<i>$2</i>');
+  return s.replace(/\u0001(\d+)\u0002/g,(_,i)=>keep[+i]);
+}
+const link=(u,t)=>/^https:\/\//.test(u||'')?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>':esc(t);
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return 'source'}};
+const cells=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+const isRule=l=>/^\s*\|[\s:|-]+\|\s*$/.test(l||'');
+function md(text){
+  const L=text.replace(/\r/g,'').split('\n'),out=[];let i=0;
+  while(i<L.length){
+    const l=L[i];if(!l.trim()){i++;continue}
+    const m=l.match(/^(#{1,4})\s+(.*)/);
+    if(m){const k=m[1].length<3?4:5;out.push(`<h${k}>${inline(m[2])}</h${k}>`);i++;continue}
+    if(/^\s*---+\s*$/.test(l)){out.push('<hr>');i++;continue}
+    if(l.trim()[0]==='|'&&isRule(L[i+1])){
+      let h='<div class="scroll"><table><tr>'+cells(l).map(c=>`<th>${inline(c)}</th>`).join('')+'</tr>';i+=2;
+      while(i<L.length&&L[i].trim()[0]==='|'){h+='<tr>'+cells(L[i]).map(c=>`<td>${inline(c)}</td>`).join('')+'</tr>';i++}
+      out.push(h+'</table></div>');continue}
+    if(/^\s*([-*]|\d+\.)\s+/.test(l)){
+      let h='';const stack=[];
+      while(i<L.length&&/^\s*([-*]|\d+\.)\s+/.test(L[i])){
+        const q=L[i].match(/^(\s*)([-*]|\d+\.)\s+(.*)/),n=q[1].length,t=/\d/.test(q[2])?'ol':'ul';
+        while(stack.length&&stack[stack.length-1][0]>n)h+='</li></'+stack.pop()[1]+'>';
+        if(!stack.length||stack[stack.length-1][0]<n){h+='<'+t+'><li>';stack.push([n,t])}else h+='</li><li>';
+        h+=inline(q[3]);i++}
+      while(stack.length)h+='</li></'+stack.pop()[1]+'>';
+      out.push(h);continue}
+    const p=[];while(i<L.length&&L[i].trim()&&!/^(#{1,4}\s|\s*[-*]\s|\s*\||\s*---)/.test(L[i]))p.push(L[i++].trim());
+    if(!p.length)p.push(L[i++].trim());
+    out.push('<p>'+inline(p.join(' '))+'</p>');
+  }
+  return out.join('');
+}
+async function grab(f,json,soft){
+  const urls=[RAW+f+'?t='+Math.floor(Date.now()/60000)];
+  if(location.protocol==='https:')urls.push('paper/'+f+'?t='+Math.floor(Date.now()/60000));
+  let bad;
+  for(const u of urls){
+    try{
+      const r=await fetch(u,{cache:'no-store'});
+      if(r.status===404&&soft)return null;
+      if(!r.ok)throw new Error(f+' '+r.status);
+      return json?await r.json():await r.text();
+    }catch(e){bad=e}
+  }
+  throw bad;
+}
+async function dayFiles(d,again){
+  if(files[d]&&!again)return files[d];
+  const [t,i,n,m]=await Promise.all([grab(`day/days/${d}.json`,1,1),grab(`ai/days/${d}.json`,1,1),grab(`day/journal/${d}.md`,0,1),grab(`ai/journal/${d}.md`,0,1)]);
+  return files[d]={t,i,n,m};
+}
+async function load(){
+  const [ds,pb,ls,pk,ai]=await Promise.all([grab('day/state.json',1),grab('day/playbook.json',1),grab('day/lessons.md',0,1),grab('day/picks.json',1,1),grab('state_ai.json',1)]);
+  const x={ds,plans:pb.strategies||{},lessons:ls||'',pk,ai};
+  x.dates=[...new Set([...ai.history.map(h=>h[0]),...Object.keys(ds.days),...(pk&&pk.date?[pk.date]:[])])].sort();
+  const last=x.dates[x.dates.length-1];
+  await dayFiles(last,true);
+  if(day&&day!==last)await dayFiles(day,x.dates.slice(-2).includes(day));
+  x.rows=rows(x,last);
+  return x;
+}
+function rows(x,last){
+  const h=Object.fromEntries(x.ai.history.map(a=>[a[0],a]));let dv=START,av=START,bv=1;
+  return x.dates.map(d=>{
+    const g=x.ds.days[d],live=!g&&d===last&&files[d]&&files[d].t,r={d,graded:!!g};
+    r.trades=g?g.trades:live?live.trades.filter(t=>t.shares).length:0;
+    r.dm=g?g.made:live?live.trades.reduce((a,t)=>a+(t.dollars||0),0):0;
+    r.dr=r.dm/dv;dv+=r.dm;r.dv=dv;
+    const a=h[d]?h[d][1]:av,nx=x.ai.history.find(q=>q[0]>d);
+    r.am=a-av;r.ar=a/av-1;av=a;r.av=a;
+    if(nx){r.br=nx[2]/bv-1;bv=nx[2];r.bv=bv}else r.br=r.bv=null;
+    r.m=r.dm+r.am;r.r=r.m/(dv+av-r.m);
+    return r});
+}
+function daysPage(){
+  const R=D.rows,z=R[R.length-1],tot=z.dv+z.av;
+  $('total').textContent=usd(tot);
+  $('gain').innerHTML=`<b class="${tone(tot/(2*START)-1)}">${pct(tot/(2*START)-1)}</b> since ${short(R[0].d)}, starting from ${usd(2*START)}`;
+  chart(R);calendar();one();
+}
+function calendar(){
+  const by=Object.fromEntries(D.rows.map(r=>[r.d,r])),mon=d=>{const t=at(d);t.setUTCDate(t.getUTCDate()-(t.getUTCDay()+6)%7);return t.toISOString().slice(0,10)};
+  const W=[...new Set(D.dates.map(mon))].reverse(),last=D.dates[D.dates.length-1];
+  let h='';
+  for(const w of W.slice(0,weeks))for(let k=0;k<5;k++){
+    const t=at(w);t.setUTCDate(t.getUTCDate()+k);const d=t.toISOString().slice(0,10),r=by[d],name=t.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'});
+    h+=r?`<button data-d="${d}" class="${tone(r.r)}" aria-pressed="${d===day}"><span><em>${name}, </em>${short(d)}</span><b>${pct(r.r)}</b><span>${r.trades?s_(r.trades,'day trade'):'No day trades'}</span></button>`:`<div><span><em>${name}, </em>${short(d)}</span></div>`;
+  }
+  $('cal').innerHTML=h;
+  $('cal').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.d));
+  $('older').innerHTML=W.length>weeks?'<button class="btn">Show older weeks</button>':'';
+  if(W.length>weeks)$('older').firstChild.onclick=()=>{weeks+=8;calendar()};
+}
+function pick(d){day=d;history.replaceState(null,'','#days/'+d);calendar();one()}
+function tradeCard(t,d){
+  const hr=t.sold_time?+new Date(t.sold_time).toLocaleString('en-US',{hour:'numeric',hour12:false,timeZone:'America/New_York'}):0;
+  const how=t.exit==='stop'?'stop loss':t.exit==='target'?'hit its target':hr>=15?'sold before the close':'sold early';
+  const line=t.status==='not bought'||t.status==='waiting to buy'?`${t.status==='not bought'?'Picked, but not bought':'Waiting to buy'}${t.entry&&t.entry.type==='above'?`: only buys above ${price(t.entry.price)}`:''}`:
+    `Bought ${t.shares} shares at ${price(t.bought_at)}, ${clock(t.bought_time)}<br>`+(t.status==='open'?`Still open, last price ${price(t.price_now)}`:`Sold at ${price(t.sold_at)}, ${clock(t.sold_time)} (${how})`);
+  const why=[['For',t.for],['Against',t.against],['Verdict',t.verdict]].filter(w=>w[1]).map(w=>`<p><b>${w[0]}:</b> ${inline(w[1])}</p>`).join('')+((t.sources||[]).length?`<p class="small">Sources: ${t.sources.map(u=>link(u,host(u))).join(', ')}</p>`:'');
+  return `<div class="trade"><div class="top"><div><b>${esc(t.ticker)}</b> <span class="soft">${esc(t.name||'')}</span></div><div class="r ${tone(t.dollars)}">${t.shares?cash(t.dollars)+' ('+pct(t.gain)+')':''}</div></div><p><span class="tag">${esc(words(t.strategy))}</span></p><p>${line}</p>${why?`<details><summary>Why it picked this</summary>${why}</details>`:''}</div>`;
+}
+function plansOf(n){
+  const L=(n||'').split('\n'),i=L.findIndex(l=>/^##\s+Strategies\s*$/.test(l)),out=[];
+  if(i<0)return out;
+  for(let k=i+1;k<L.length&&!/^##\s/.test(L[k]);k++)if(L[k].trim()[0]==='|'&&!isRule(L[k])&&!isRule(L[k+1])){const c=cells(L[k]);if(c.length===4)out.push(c)}
+  return out;
+}
+async function one(){
+  const d=day,r=D.rows.find(q=>q.d===d),i=D.dates.indexOf(d);if(!r)return;
+  const head=`<div class="dayhead"><h2>${long(d)}</h2><div class="step"><button class="btn" id="back" ${i<=0?'disabled':''} aria-label="Day before">←</button><button class="btn" id="next" ${i>=D.dates.length-1?'disabled':''} aria-label="Day after">→</button></div></div><div class="sums"><div><span>Day trader</span><b class="${tone(r.dm)}">${cash(r.dm)}</b><span>${pct(r.dr)}</span></div><div><span>AI investor</span><b class="${tone(r.am)}">${cash(r.am)}</b><span>${pct(r.ar)}</span></div><div><span>Average small stock</span><b>${pct(r.br)}</b><span>${ok(r.br)?'to compare':'known tomorrow'}</span></div></div>`;
+  const wire=()=>{$('back').onclick=()=>pick(D.dates[i-1]);$('next').onclick=()=>pick(D.dates[i+1])};
+  if(!files[d]){$('one').innerHTML=head+'<p class="soft">Loading…</p>';wire()}
+  let f;try{f=await dayFiles(d)}catch(e){if(day===d){$('one').innerHTML=head+'<p>Could not load this day. Press Refresh in a minute.</p>';wire()}return}
+  if(day!==d)return;
+  const pk=D.pk&&D.pk.date===d?D.pk:null,choice=(f.t&&f.t.strategy_choice)||(pk&&pk.strategy_choice),T=f.t?f.t.trades:pk?pk.trades.map(t=>({...t,status:'not bought'})):[],P=plansOf(f.n);
+  let h=head+'<h3>Strategy</h3>'+(choice?`<p>${plain(choice)}</p>`:'<p class="soft">Nothing written for this day.</p>');
+  h+=P.map(c=>`<details><summary><b>${esc(words(c[0]))}</b>: ${inline(c[3])}</summary><p><b>For:</b> ${inline(c[1])}</p><p><b>Against:</b> ${inline(c[2])}</p></details>`).join('');
+  h+='<h3>Day trades</h3>'+(T.length?T.map(t=>tradeCard(t,d)).join(''):'<p>None. It decided nothing was good enough.</p>');
+  const I=f.i?f.i.trades.filter(t=>t.shares||t.status==='waiting'):[],B=I.filter(t=>t.side==='buy'),S=I.filter(t=>t.side==='sell');
+  h+='<h3>AI investor trades</h3>';
+  if(!I.length)h+='<p>None. It kept the stocks it had.</p>';
+  if(S.length)h+=`<p>Sold ${s_(S.length,'stock')}</p>`+table(S,true);
+  if(B.length)h+=`<p>Bought ${s_(B.length,'stock')} for ${usd(B.reduce((a,t)=>a+t.shares*(t.price||0),0))}</p>`+table(B.slice(0,6))+(B.length>6?`<details><summary>Show the other ${B.length-6}</summary>${table(B.slice(6))}</details>`:'');
+  const cut=(f.n||'').split(/\n---\s*\n(?=\s*## Evening review)/),note=(t,x)=>x&&x.trim()?`<details><summary>${t}</summary><div class="md">${md(x.replace(/^\s*#{1,2} .*\n/,''))}</div></details>`:'';
+  const N=note('Day trader: morning notes',cut[0])+note('Day trader: evening review',cut[1])+note('AI investor notes',f.m);
+  if(N)h+='<h3>Full notes</h3>'+N;
+  const open=[...$('one').querySelectorAll('details')].map(e=>e.open),same=$('one').dataset.d===d;
+  $('one').innerHTML=h;$('one').dataset.d=d;
+  if(same)$('one').querySelectorAll('details').forEach((e,k)=>e.open=!!open[k]);
+  wire();
+}
+function table(T,sell){
+  return '<div class="scroll"><table><tr><th>Stock</th><th class="n">Shares</th><th class="n">Price</th><th class="n">'+(sell?'Gain':'Total')+'</th></tr>'+T.map(t=>`<tr><td><b>${esc(t.ticker)}</b><span class="small soft">${esc(t.name||'')}</span></td><td class="n">${t.shares||t.asked}</td><td class="n">${t.status==='waiting'&&!t.shares?'waiting':price(t.price)}</td><td class="n ${sell?tone(t.dollars):''}">${sell?(ok(t.dollars)?cash(t.dollars)+' ('+pct(t.gain)+')':'–'):price(t.shares*t.price)}</td></tr>`).join('')+'</table></div>';
+}
+function tradesPage(){
+  const live=files[D.dates[D.dates.length-1]],open=live&&live.t?live.t.trades.filter(t=>t.status==='open'||t.status==='waiting to buy'):[];
+  const A=[...D.ds.trades.map(t=>[t.date,t.ticker,words(t.strategy),t.gain,t.dollars]),...(D.ai.trades||[]).map(t=>[t.sold,t.ticker,'AI investor',t.gain,t.dollars])].sort((a,b)=>b[0].localeCompare(a[0]));
+  const win=A.filter(t=>t[4]>0).length,sum=A.reduce((a,t)=>a+t[4],0);
+  $('trades').innerHTML='<h2>Open right now</h2>'+(open.length?open.map(t=>tradeCard(t)).join(''):'<p>No day trades are open.</p>')+`<h2>Finished trades</h2>`+(A.length?`<p>${s_(A.length,'trade')}, ${win} made money. Total <b class="${tone(sum)}">${cash(sum)}</b>.</p><div class="scroll"><table><tr><th>Sold</th><th>Stock</th><th>Strategy</th><th class="n">Gain</th><th class="n">Dollars</th></tr>${A.map(t=>`<tr><td><a href="#days/${esc(t[0])}">${short(t[0])}</a></td><td><b>${esc(t[1])}</b></td><td>${esc(t[2])}</td><td class="n ${tone(t[3])}">${pct(t[3])}</td><td class="n ${tone(t[4])}">${cash(t[4])}</td></tr>`).join('')}</table></div>`:'<p>None yet.</p>')+'<p class="soft small">Stocks the AI investor still owns are under Stocks held.</p>';
+}
+function strategiesPage(){
+  const say={testing:'Testing',proven:'Proven',dropped:'Dropped'},P=Object.entries(D.plans).sort((a,b)=>((b[1].record||{}).trades||0)-((a[1].record||{}).trades||0));
+  $('strategies').innerHTML='<h2>Day trading strategies</h2><p>Each one gets 30 trades to prove itself. Losing ones get dropped.</p>'+P.map(([k,s])=>{const r=s.record||{},n=r.trades||0;
+    return `<div class="trade"><div class="top"><b>${esc(words(k))}</b><span class="tag">${esc(say[s.status]||s.status)}</span></div><p>${plain(s.idea)}</p><div class="meter"><i style="width:${Math.min(100,n/30*100)}%"></i></div><p class="small">${n} of 30 trades${n?`, ${r.wins||0} made money, average <b class="${tone(r.average_gain)}">${pct(r.average_gain)}</b> after extra costs`:''}</p><details><summary>Weak spot and source</summary><p>${plain(s.known_problem)}</p>${s.source?`<p class="small">${link(s.source,'Where the idea came from')}</p>`:''}</details></div>`}).join('')+
+  '<h2>AI investor strategy</h2><p>It holds about 40 small companies that make the most gross profit for their size, compared with others in the same industry. It checks every trading day and swaps only what fell out of the ranking. The AI can also block a stock with confirmed bad news.</p><h2>What it has learned</h2><div class="md">'+md(D.lessons.replace(/^# .*\n/,''))+'</div>';
+}
+function stocksPage(){
+  const a=D.ai,H=Object.entries(a.held).map(([s,q])=>{const b=a.basis[s]||{},v=q*a.last_price[s];return [s,a.names[s]||'',q,v,b.cost?(v+(b.got||0))/b.cost-1:null]}).sort((x,y)=>(y[4]||0)-(x[4]||0));
+  $('stocks').innerHTML=`<h2>${s_(H.length,'stock')} held by the AI investor</h2><p>Best first. ${H.filter(h=>h[4]>0).length} are up and ${H.filter(h=>h[4]<0).length} are down. Cash left: ${usd(a.cash)}.</p><div class="scroll"><table><tr><th>Stock</th><th class="n">Shares</th><th class="n">Value</th><th class="n">Gain</th></tr>${H.map(h=>`<tr><td><b>${esc(h[0])}</b><span class="small soft">${esc(h[1])}</span></td><td class="n">${h[2]}</td><td class="n">${price(h[3])}</td><td class="n ${tone(h[4])}">${pct(h[4])}</td></tr>`).join('')}</table></div>`;
+}
+function chart(R){
+  const S=[['Day trader','--s1',r=>r.dv/START-1],['AI investor','--s2',r=>r.av/START-1],['Average small stock','--s3',r=>r.bv==null?null:r.bv-1]];
+  const P=[{d:null,v:[0,0,0]},...R.map(r=>({d:r.d,v:S.map(s=>s[2](r))}))],N=P.length,end=S.map((_,k)=>P.reduce((a,p,i)=>p.v[k]==null?a:i,0));
+  $('key').innerHTML=S.map((s,i)=>`<span><i style="background:var(${s[1]})"></i>${s[0]} <b>${pct(P[end[i]].v[i])}</b></span>`).join('');
+  const W=Math.max(300,$('plot').clientWidth||860),H=W<560?210:260,l=54,r=8,t=8,b=30,all=P.flatMap(p=>p.v.filter(v=>v!=null));
+  let lo=Math.min(0,...all),hi=Math.max(0,...all);if(hi-lo<.004){hi+=.002;lo-=.002}
+  const raw=(hi-lo)/4,m=10**Math.floor(Math.log10(raw)),step=[1,2,5,10].map(k=>k*m).find(k=>k>=raw*.999);
+  lo=Math.floor(lo/step+1e-9)*step;hi=Math.ceil(hi/step-1e-9)*step;
+  const X=i=>l+i*(W-l-r)/Math.max(1,N-1),Y=v=>t+(hi-v)*(H-t-b)/(hi-lo),dec=Math.max(0,-Math.floor(Math.log10(step*100)+1e-9));
+  let g='';
+  for(let v=lo;v<=hi+step/2;v+=step){const q=Math.abs(v)<step/1e3?0:v;g+=`<line x1="${l}" x2="${W-r}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(${q===0?'--soft':'--grid'})"/><text x="${l-9}" y="${Y(q)+4}" text-anchor="end">${pct(q,dec)}</text>`}
+  const every=Math.ceil(N/(W/95));
+  P.forEach((p,i)=>{const e=i===N-1;if(e||i%every===0&&N-1-i>=every*.97)g+=`<text x="${X(i)}" y="${H-7}" text-anchor="${i===0?'start':e?'end':'middle'}">${p.d?short(p.d):'Start'}</text>`});
+  S.forEach((s,k)=>{g+=`<path d="${P.slice(0,end[k]+1).map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v[k]).toFixed(1)).join('')}" fill="none" stroke="var(${s[1]})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`});
+  S.forEach((s,k)=>{g+=`<circle cx="${X(end[k])}" cy="${Y(P[end[k]].v[k])}" r="4.5" fill="var(${s[1]})" stroke="var(--bg)" stroke-width="2"/>`});
+  $('plot').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Growth since the start: ${S.map((s,i)=>s[0]+' '+pct(P[end[i]].v[i])).join(', ')}"><g>${g}</g><line id="cross" y1="${t}" y2="${H-b}" stroke="var(--soft)" visibility="hidden"/></svg><div class="tip" id="tip"></div>`;
+  const svg=$('plot').firstChild,tip=$('tip'),cross=svg.querySelector('#cross');let on=0;
+  const move=e=>{const q=svg.getBoundingClientRect(),x=(e.clientX-q.left)*W/q.width;on=Math.max(0,Math.min(N-1,Math.round((x-l)/((W-l-r)/Math.max(1,N-1)))));
+    cross.setAttribute('x1',X(on));cross.setAttribute('x2',X(on));cross.setAttribute('visibility','visible');
+    tip.innerHTML=`<b>${P[on].d?short(P[on].d):'Start'}</b>`+S.map((s,k)=>`<div><i style="background:var(${s[1]})"></i>${s[0]} ${pct(P[on].v[k])}</div>`).join('');
+    tip.style.display='block';const px=X(on)*q.width/W;tip.style.left=Math.max(0,px+tip.offsetWidth+16>q.width?px-tip.offsetWidth-12:px+12)+'px';tip.style.top='10px'};
+  svg.onpointermove=move;svg.onpointerdown=move;svg.onclick=()=>{if(P[on].d)pick(P[on].d)};
+  svg.onpointerleave=()=>{tip.style.display='none';cross.setAttribute('visibility','hidden')};
+}
+function route(){
+  if(!D)return;
+  const [p,d]=location.hash.slice(1).split('/'),page=['days','trades','strategies','stocks'].includes(p)?p:'days';
+  if(page==='days'&&D.dates.includes(d))day=d;
+  if(!D.dates.includes(day))day=D.dates[D.dates.length-1];
+  ['days','trades','strategies','stocks'].forEach(k=>$(k).hidden=k!==page);
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  ({days:daysPage,trades:tradesPage,strategies:strategiesPage,stocks:stocksPage})[page]();
+}
+let busy=false;
+async function go(){
+  if(busy)return;busy=true;
+  try{D=await load();route();$('fresh').innerHTML='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+' <button class="btn" id="again" style="padding:1px 9px;margin-left:6px;font-size:14px">Refresh</button>'}
+  catch(e){$('fresh').innerHTML=(D?'Could not refresh.':'Could not reach GitHub.')+' <button class="btn" id="again" style="padding:1px 9px;margin-left:6px;font-size:14px">Try again</button>'}
+  $('again').onclick=go;busy=false;
+}
+addEventListener('hashchange',()=>{route();location.hash.startsWith('#days/')?$('one').scrollIntoView():scrollTo(0,0)});
+let wait;addEventListener('resize',()=>{clearTimeout(wait);wait=setTimeout(()=>D&&!$('days').hidden&&chart(D.rows),150)});
+go();setInterval(()=>document.hidden||go(),300000);
+</script>
+</body>
+</html>
