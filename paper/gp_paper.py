@@ -634,6 +634,12 @@ def main():
         save(BOOKS[k][0], x)
         print(f"[{BOOKS[k][2]}] value ${value[k]:,.2f}, {len(x['held'])} stocks held, next check {x['next']}")
     status(states, value, today)
+    x = states['ai']
+    for day in sorted({c[3:13] for c in x['orders']})[-5:]:
+        done = {t['ticker']: t for t in x.get('trades', []) if t['sold'] == day}
+        rows = [dict(ticker=o['symbol'], name=x['names'].get(o['symbol']), side=o['side'], shares=o['filled'], asked=o['asked'], price=o['price'], status='waiting' if not o['done'] else 'done' if o['filled'] else 'not filled', gain=(done.get(o['symbol']) or {}).get('gain') if o['side'] == 'sell' else None, dollars=(done.get(o['symbol']) or {}).get('dollars') if o['side'] == 'sell' else None, why=next((v['why'] for v in x['decisions'] if v['date'] == day and v['ticker'] == o['symbol']), None)) for c, o in sorted(x['orders'].items()) if c[3:13] == day]
+        if len(rows) >= len(load(f'ai/days/{day}.json', {}).get('trades', [])):
+            save(f'ai/days/{day}.json', dict(date=day, trades=rows))
     if os.path.exists(path('ai/today.md')):
         text = open(path('ai/today.md')).read()
         if today in text.split('\n')[0]:

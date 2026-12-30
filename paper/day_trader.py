@@ -147,7 +147,7 @@ def book(day, orders=None):
         c = o['client_order_id']
         if not c.startswith('DT-' + day):
             continue
-        x = out.setdefault(o['symbol'], dict(bought=0.0, paid=0.0, sold=0.0, got=0.0, working=[], buying=False, time=None, guarded=False, guards=0, asked=0.0, stop=None, target=None, strategy=None))
+        x = out.setdefault(o['symbol'], dict(bought=0.0, paid=0.0, sold=0.0, got=0.0, working=[], buying=False, time=None, guarded=False, guards=0, asked=0.0, stop=None, target=None, strategy=None, sold_time=None, exit=None))
         x['guards'] += c[14] == 'O'
         if c[14] == 'B':
             tail = c[16 + len(o['symbol']) + 1:].split('-', 2)
@@ -162,6 +162,9 @@ def book(day, orders=None):
             x['paid' if side == 'bought' else 'got'] += q * p
             if side == 'bought' and q:
                 x['time'] = x['time'] or z.get('filled_at')
+            if side == 'sold' and q and str(z.get('filled_at') or '') >= str(x['sold_time'] or ''):
+                x['sold_time'] = z.get('filled_at')
+                x['exit'] = 'bot' if c[14] != 'O' else 'target' if z is o else 'stop'
         if o['status'] not in DONE or any(z['status'] not in DONE for z in (o.get('legs') or [])):
             x['working'].append(o['id'])
             x['buying'] = x['buying'] or c[14] == 'B'
@@ -243,6 +246,37 @@ def flatten(day, symbols=None):
     return False
 
 
+def record(day, b, price=None, final=False):
+    name = f'days/{day}.json'
+    old, p = load(name, {}), load('picks.json', {})
+    if p.get('date') != day:
+        p = dict(strategy_choice=old.get('strategy_choice'), trades=old.get('picks', []))
+    said = {t['ticker']: t for t in p.get('trades', []) if isinstance(t, dict) and t.get('ticker')}
+    names, rows = {c['ticker']: c['name'] for c in load('scan.json', {}).get('candidates', [])}, []
+    names.update({t['ticker']: t['name'] for t in old.get('trades', []) if t.get('name')})
+    for s in [*said, *(s for s in b if s not in said)]:
+        t, x = said.get(s, {}), b.get(s) or {}
+        q, cost = x.get('bought', 0), x['paid'] / x['bought'] if x.get('bought') else None
+        stop, target = x.get('stop') or t.get('stop_pct'), x.get('target') or t.get('target_pct')
+        row = dict(ticker=s, name=names.get(s), strategy=x.get('strategy') or t.get('strategy'), entry=t.get('entry'), stop_pct=stop, target_pct=target, shares=q, bought_at=round(cost, 4) if cost else None, bought_time=x.get('time'), status='not bought')
+        row.update({'for': t.get('for'), 'against': t.get('against'), 'verdict': t.get('verdict'), 'sources': t.get('sources')})
+        if q:
+            still = max(x['open'], 0)
+            now = (price or {}).get(s, cost)
+            row.update(status='open' if still else 'sold', sold_at=round(x['got'] / x['sold'], 4) if x['sold'] else None, sold_time=x['sold_time'], exit=x['exit'], price_now=round(now, 4) if still else None, dollars=round(x['got'] + still * now - x['paid'], 2), gain=round((x['got'] + still * now) / x['paid'] - 1, 5))
+        elif x.get('buying') and not final:
+            row['status'] = 'waiting to buy'
+        rows.append(row)
+    save(name, dict(date=day, final=final, updated=clock()[4], strategy_choice=p.get('strategy_choice'), picks=p.get('trades', []), trades=rows))
+
+
+def note(day, b, price=None):
+    try:
+        record(day, b, price)
+    except Exception as e:
+        print('Day page not updated:', type(e).__name__)
+
+
 def leftovers(today):
     since = load('flat.json', {}).get('through', FIRST_DAY)
     orders, good = all_orders(since), True
@@ -300,6 +334,8 @@ def trade():
     today = now.strftime('%Y-%m-%d')
     picks = {p['ticker']: p for p in read_picks(today)}
     if not picks:
+        if load('picks.json', {}).get('date') == today:
+            note(today, book(today))
         return
     if not leftovers(today):
         sys.exit('Stopped: day trades from an earlier day are still open. No new trades.')
@@ -343,7 +379,7 @@ def trade():
             spent += q * top
             count += 1
     time.sleep(4)
-    limit, rounds, clean = int(os.environ.get('RUN_MINUTES', '325')), 0, True
+    limit, rounds, clean, shown = int(os.environ.get('RUN_MINUTES', '325')), 0, True, None
     while True:
         is_open, now, close, *_ = clock()
         b, rounds = book(today), rounds + 1
@@ -358,6 +394,10 @@ def trade():
             clean = flatten(today)
             break
         mark = {s: float(p['current_price']) for s, p in account().items()}
+        look = {s: (x['bought'], x['sold'], x['buying']) for s, x in b.items()}
+        if look != shown or rounds % 90 == 0:
+            shown = look
+            note(today, b, mark)
         total = sum(x['got'] - x['paid'] + x['open'] * mark.get(s, x['paid'] / x['bought'] if x['bought'] else 0) for s, x in b.items())
         if total <= -DAY_LOSS * CASH:
             print(f'Down ${-total:,.0f} today, which is the daily limit. Selling everything.')
@@ -390,6 +430,7 @@ def trade():
             break
         time.sleep(20)
     b = book(today)
+    note(today, b, {s: float(p['current_price']) for s, p in account().items()})
     print('Trades today:', {s: 'open' if x['open'] else f"{x['got'] / x['paid'] - 1:+.2%}" if x['bought'] else 'not filled' for s, x in b.items()})
     if not clean:
         sys.exit('Some day trades are still open.')
@@ -446,8 +487,12 @@ def grade():
                 state['trades'].append(dict(date=day, ticker=t, strategy=x['strategy'] or (picks.get(t) or {}).get('strategy', 'unknown'), gain=round(gain, 5), gain_after_extra_costs=round(hard, 5), against_scan=round(hard - average, 5), dollars=round(dollars, 2)))
         state['started'] = state['started'] or day
         state['days'][day] = dict(made=round(made, 2), trades=sum(1 for x in b.values() if x['bought']), scan_average=round(average, 5))
+        record(day, b, final=True)
         if name:
             os.remove(g.path('day/' + name))
+    for day in state['days']:
+        if load(f'days/{day}.json', {'final': True}).get('final') is False:
+            record(day, book(day), final=True)
     plays = load('playbook.json', {'strategies': {}})
     for name, x in plays['strategies'].items():
         z = [t for t in state['trades'] if t['strategy'] == name]
