@@ -29,16 +29,16 @@
    "against": "This is a government order, not the company's own news. The entry is 17% above the last close, the story was everywhere before the open, and New York copper had already given back about half of its overnight jump. IE sells no copper from this mine yet and needs about $1.4B to build it, so it may sell new shares into a jump like this.",
    "bought_at": 6.21,
    "bought_time": "2026-12-31T15:04:03.626537Z",
-   "dollars": 0.0,
+   "dollars": -0.79,
    "entry": {
     "price": 6.2,
     "type": "above"
    },
    "exit": null,
    "for": "The tariff was signed after yesterday's close, starts January 1 and doubles to 30% in 2028. IE plans to make refined copper in Arizona from 2029, and its own study says each $0.25 rise per pound adds about $240M of value. Its market value rose only about $137M by 9:35. Volume was 11 times normal and a round trip costs about 0.11%.",
-   "gain": 0.0,
+   "gain": -0.00081,
    "name": "Ivanhoe Electric Inc.",
-   "price_now": 6.21,
+   "price_now": 6.205,
    "shares": 159.0,
    "sold_at": null,
    "sold_time": null,
@@ -57,5 +57,5 @@
    "verdict": "A small test, not a strong conviction. The order only fills if buyers push the price to a new high, the cost is very low, and the stop sits just under this morning's low. A loss of about $55 is quite likely."
   }
  ],
- "updated": "2026-12-31T20:09:29Z"
+ "updated": "2026-12-31T20:27:35Z"
 }
