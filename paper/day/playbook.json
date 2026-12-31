@@ -20,7 +20,7 @@
    "entry": "now",
    "exit": "wide stop and target, or the close",
    "idea": "Clearly good, specific company news that small-stock investors have been slow to price in. Buy now, sell at the close.",
-   "known_problem": "The gains shrank each year from 2021 to 2024 and vanished at a cost of 0.2% per round trip. Our stocks cost about 0.3%.",
+   "known_problem": "The gains shrank each year from 2021 to 2024 and vanished at a cost of 0.2% per round trip. Our stocks cost about 0.3%. A 2026 study of S&P 500 stocks (https://arxiv.org/pdf/2611.03985, January to July 2026) found that AI news scores matched the overnight move but not the move after the open, which is the only part we can trade. Small stocks were not covered and may be slower.",
    "record": {
     "against_scan": null,
     "average_gain": null,
