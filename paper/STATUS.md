@@ -4,8 +4,8 @@ Fake money only. Updated 2026-12-31. Started 2026-12-29 with $10,000 each.
 
 | Portfolio | Now | Gain | Stocks | Cash |
 |---|---|---|---|---|
-| Plain rule (tracked, no orders) | $9,649 | -3.5% | 40 | $246 |
-| AI investor | $9,650 | -3.5% | 40 | $246 |
+| Plain rule (tracked, no orders) | $9,655 | -3.4% | 40 | $246 |
+| AI investor | $9,649 | -3.5% | 40 | $246 |
 | Average small stock it could have picked | | -1.6% | | |
 
 - Days recorded: 3. A few months cannot prove or disprove either one.
