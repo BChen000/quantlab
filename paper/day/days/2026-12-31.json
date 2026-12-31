@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "final": false,
+ "final": true,
  "picks": [
   {
    "against": "This is a government order, not the company's own news. The entry is 17% above the last close, the story was everywhere before the open, and New York copper had already given back about half of its overnight jump. IE sells no copper from this mine yet and needs about $1.4B to build it, so it may sell new shares into a jump like this.",
@@ -29,19 +29,19 @@
    "against": "This is a government order, not the company's own news. The entry is 17% above the last close, the story was everywhere before the open, and New York copper had already given back about half of its overnight jump. IE sells no copper from this mine yet and needs about $1.4B to build it, so it may sell new shares into a jump like this.",
    "bought_at": 6.21,
    "bought_time": "2026-12-31T15:04:03.626537Z",
-   "dollars": -0.79,
+   "dollars": -12.72,
    "entry": {
     "price": 6.2,
     "type": "above"
    },
-   "exit": null,
+   "exit": "bot",
    "for": "The tariff was signed after yesterday's close, starts January 1 and doubles to 30% in 2028. IE plans to make refined copper in Arizona from 2029, and its own study says each $0.25 rise per pound adds about $240M of value. Its market value rose only about $137M by 9:35. Volume was 11 times normal and a round trip costs about 0.11%.",
-   "gain": -0.00081,
+   "gain": -0.01288,
    "name": "Ivanhoe Electric Inc.",
-   "price_now": 6.205,
+   "price_now": null,
    "shares": 159.0,
-   "sold_at": null,
-   "sold_time": null,
+   "sold_at": 6.13,
+   "sold_time": "2026-12-31T20:55:41.682829Z",
    "sources": [
     "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/",
     "https://greenstocksresearch.com/ivanhoe-electric-santa-cruz-copper-pfs-2026/",
@@ -49,7 +49,7 @@
     "https://www.benzinga.com/markets/commodities/26/12/64527088/freeport-copper-miners-trump-tariff-winners-losers",
     "https://www.panabee.com/news/ivanhoe-electric-earnings-q3-2026"
    ],
-   "status": "open",
+   "status": "sold",
    "stop_pct": 5.5,
    "strategy": "news_breakout",
    "target_pct": 15.0,
@@ -57,5 +57,5 @@
    "verdict": "A small test, not a strong conviction. The order only fills if buyers push the price to a new high, the cost is very low, and the stop sits just under this morning's low. A loss of about $55 is quite likely."
   }
  ],
- "updated": "2026-12-31T20:27:35Z"
+ "updated": "2026-12-31T22:42:12Z"
 }

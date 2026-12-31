@@ -9,6 +9,11 @@
    "made": 0.0,
    "scan_average": -0.00083,
    "trades": 0
+  },
+  "2026-12-31": {
+   "made": -12.72,
+   "scan_average": -0.01208,
+   "trades": 1
   }
  },
  "started": "2026-12-29",
@@ -21,6 +26,15 @@
    "gain_after_extra_costs": -0.05833,
    "strategy": "news_breakout",
    "ticker": "SES"
+  },
+  {
+   "against_scan": -0.00135,
+   "date": "2026-12-31",
+   "dollars": -12.72,
+   "gain": -0.01288,
+   "gain_after_extra_costs": -0.01343,
+   "strategy": "news_breakout",
+   "ticker": "IE"
   }
  ]
 }

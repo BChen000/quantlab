@@ -2,7 +2,7 @@
 
 Fake money only. Started 2026-12-29 with $10,000. Every trade is sold before the close.
 
-**Now $9,943.30 (-0.6%)** after 2 days and 1 trades.
+**Now $9,930.58 (-0.7%)** after 3 days and 2 trades.
 
 ## Strategies
 
@@ -13,11 +13,12 @@ Fake money only. Started 2026-12-29 with $10,000. Every trade is sold before the
 | filing_first | testing | 0 | - | - |
 | good_news_drift | testing | 0 | - | - |
 | insider_buy_follow | testing | 0 | - | - |
-| news_breakout | testing | 1 | -5.83% | -2.50% |
+| news_breakout | testing | 2 | -3.59% | -1.32% |
 | no_news_bounce | testing | 0 | - | - |
 
 ## Latest trades
 
 | Date | Stock | Strategy | Gain | Dollars |
 |---|---|---|---|---|
+| 2026-12-31 | IE | news_breakout | -1.29% | $-12.72 |
 | 2026-12-29 | SES | news_breakout | -5.70% | $-56.70 |

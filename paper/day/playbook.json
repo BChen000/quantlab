@@ -55,11 +55,11 @@
    "idea": "Company news plus unusually heavy trading today. Buy only if the price climbs above the high of its first five minutes.",
    "known_problem": "Written by people who teach day trading. It used faster prices than our 15-minute-late ones. An independent re-test with rules set in advance (https://github.com/js3872/Pricing-the-Fill, 5,294 trades, 2020 to June 2026) lost money after realistic fills, worst from 2024 on. It used the 500 most traded stocks, long and short, without news, and its fill cost was assumed, so it is a warning and not proof for our stocks. The main cost was buying just as the price jumps through the level.",
    "record": {
-    "against_scan": -0.02504,
-    "average_gain": -0.05833,
-    "average_paper_gain": -0.05703,
-    "luck": null,
-    "trades": 1,
+    "against_scan": -0.0132,
+    "average_gain": -0.03588,
+    "average_paper_gain": -0.03495,
+    "luck": 0.02245,
+    "trades": 2,
     "wins": 0
    },
    "source": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4729284",
