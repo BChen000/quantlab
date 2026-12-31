@@ -21,11 +21,22 @@
    "source": "https://finance.yahoo.com/markets/stocks/articles/travelzoo-announces-share-repurchase-program-140000614.html",
    "ticker": "TZOO",
    "why": "May buy back up to 1M shares, about 10% of the company. But it lost money last quarter and had only about $8M in cash, so it may not be able to afford it all."
+  },
+  {
+   "close_before": "2026-12-29",
+   "date": "2026-12-30",
+   "held": true,
+   "kind": "dilution",
+   "label": "ok",
+   "result": {},
+   "source": "https://www.stocktitan.net/sec-filings/OSS/424b5-one-stop-systems-inc-prospectus-supplement-debt-securities-67e0632fa777.html",
+   "ticker": "OSS",
+   "why": "May sell up to $50M of new shares at market prices since October 28, up to about a third more shares at $5.91. No proof any were sold, and it is not new, so no avoid."
   }
  ],
  "finished_trades": [],
  "note": "Result = stock return minus the average of the small stocks that could be ranked when the call was made, after 5, 21 or 63 trading days. Luck = one standard error. Only groups with enough = true may change a guideline.",
  "stopped_trading_not_graded": [],
  "summary": {},
- "updated": "2026-12-29"
+ "updated": "2026-12-30"
 }

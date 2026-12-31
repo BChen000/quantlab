@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "stocks": {
   "AEYE": {
    "filings": [],
@@ -95,6 +95,13 @@
    "news": [],
    "rank_in_industry": 0.99
   },
+  "CURV": {
+   "filings": [],
+   "held": [],
+   "name": "Torrid Holdings Inc.",
+   "news": [],
+   "rank_in_industry": 0.94
+  },
   "ECOR": {
    "filings": [],
    "held": [
@@ -172,7 +179,7 @@
      "url": "https://ayondo.com/en/bwr/US3715321028/genesco/genesco-inc-to-present-at-2027-icr-conference-on-january-11-2027-20261227820200r1"
     }
    ],
-   "rank_in_industry": 0.94
+   "rank_in_industry": 0.83
   },
   "GIC": {
    "filings": [],
@@ -214,19 +221,12 @@
    "news": [],
    "rank_in_industry": 0.93
   },
-  "JILL": {
-   "filings": [],
-   "held": [],
-   "name": "J.Jill Inc.",
-   "news": [],
-   "rank_in_industry": 0.9
-  },
   "KFRC": {
    "filings": [],
    "held": [],
    "name": "KFORCE INC",
    "news": [],
-   "rank_in_industry": 0.9
+   "rank_in_industry": 0.91
   },
   "KRMD": {
    "filings": [],
@@ -279,12 +279,7 @@
     "ai"
    ],
    "name": "MARKETWISE INC.",
-   "news": [
-    {
-     "time": "2026-12-27T14:03:34Z",
-     "url": "https://www.streetinsider.com/Press+Releases?before_id=27237842"
-    }
-   ],
+   "news": [],
    "rank_in_industry": 0.97
   },
   "MRDN": {
@@ -292,7 +287,7 @@
    "held": [],
    "name": "Meridian Holdings Inc./NV",
    "news": [],
-   "rank_in_industry": 0.91
+   "rank_in_industry": 0.92
   },
   "MYGN": {
    "filings": [],
@@ -387,7 +382,7 @@
      "url": "https://www.globenewswire.com/news-release/2026/12/28/3427685/0/en/one-stop-systems-receives-2-8-million-order-for-next-generation-expansion-systems-from-tier-1-global-computing-platform-provider.html"
     }
    ],
-   "rank_in_industry": 0.93
+   "rank_in_industry": 0.94
   },
   "PBYI": {
    "filings": [],
@@ -433,7 +428,12 @@
     "ai"
    ],
    "name": "Stitch Fix Inc.",
-   "news": [],
+   "news": [
+    {
+     "time": "2026-12-30T22:32:06Z",
+     "url": "https://www.businesswire.com/newsroom/industry/retail/online-retail"
+    }
+   ],
    "rank_in_industry": 0.95
   },
   "SMID": {
@@ -454,7 +454,7 @@
    ],
    "name": "STANDARD MOTOR PRODUCTS INC.",
    "news": [],
-   "rank_in_industry": 0.95
+   "rank_in_industry": 0.94
   },
   "TCMD": {
    "filings": [],

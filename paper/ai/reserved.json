@@ -1,5 +1,5 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "note": "Stocks the AI investor may buy or holds. The day trader leaves these alone, so the two never meet.",
  "tickers": [
   "AEYE",
@@ -10,7 +10,6 @@
   "ARDX",
   "ATLC",
   "BARK",
-  "BGDE",
   "BKTI",
   "BOOM",
   "BRCC",
@@ -20,9 +19,8 @@
   "CMRC",
   "CNXN",
   "CRCT",
-  "CVGI",
+  "CURV",
   "CVU",
-  "DBI",
   "DCTH",
   "DERM",
   "ECOR",
@@ -97,6 +95,7 @@
   "SGHT",
   "SMID",
   "SMP",
+  "SNFCA",
   "SOTK",
   "SPT",
   "STRT",
@@ -112,6 +111,7 @@
   "VMD",
   "WEYS",
   "XPEL",
+  "YEXT",
   "ZDGE",
   "ZIP"
  ]
