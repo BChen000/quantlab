@@ -15,7 +15,7 @@ Fake money only, on Alpaca's paper account. The AI decides, the bots in this fol
 ## Morning (from 9:51 New York time, because free prices are 15 minutes late)
 1. Start workflow `day.yml` with `mode=scan` and workflow `paper.yml` with `watch=true`. Wait for both, then pull.
 2. Read `day/RESULTS.md`, `day/playbook.json`, `day/lessons.md`, the last three files in `day/journal/`, and `day/scan.json`.
-3. Look up the best 10 to 15 candidates. Open the company's own release or SEC filing where you can. Check the date: old news does not count.
+3. Look up the best 10 to 15 candidates. Each one in `day/scan.json` lists its new SEC filings since the last close under `filings` (empty means none, `null` means it could not be checked). Open the company's own release or SEC filing where you can. Watch for 424B and S-1 forms, which often mean new shares are being sold. Check the date: old news does not count.
 4. Argue about strategies. For each one not `dropped`: the strongest case for using it today, the strongest case against it, then a verdict. Use its record, not a feeling.
 5. Argue about stocks. For each possible trade: the best case for, the best case against, then a verdict as a judge who has to be talked into it. Ask: is this already in the price? Who is selling to me and why? Is the likely move at least three times `cost_to_buy_and_sell_pct`? Is the company about to sell new shares?
 6. Write `day/picks.json`, 0 to 8 trades, and `day/journal/DATE.md` with both arguments. Push. Then start `day.yml` with `mode=trade`. Aim to finish by 10:45, and send no trades after 14:00.

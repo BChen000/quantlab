@@ -1,4 +1,4 @@
-import datetime as dt, json, math, os, re, statistics as st, subprocess, sys, time
+import datetime as dt, json, math, os, re, statistics as st, subprocess, sys, time, urllib.request
 from collections import defaultdict
 
 import gp_paper as g
@@ -6,6 +6,7 @@ import gp_paper as g
 CASH, SMALL, FULL, MAX_TRADES = 10000.0, 1000.0, 2000.0, 8
 DAY_LOSS, FLAT_BEFORE, ENTRY_LIMIT = 0.04, 10, 120
 STOP, TARGET = (1.0, 10.0), (1.0, 30.0)
+DAY_FORMS = g.FORMS | {'4', '6-K', 'SC 13D', 'SCHEDULE 13D'}
 ENOUGH, SCAN_SIZE, DELAY = 30, 40, 16
 CAP, FRESH, LAST_ENTRY, QUICK = 0.01, 120, 14, 10
 FIRST_DAY, WATCHDOG_BEFORE, EXTRA_COST = '2026-12-28', 5, 0.5
@@ -52,6 +53,37 @@ def trading_cost(price, dollars, vol):
 
 
 SPREAD = json.load(open(g.path('day/spread_model.json')))['b']
+
+
+def sec(url, contact):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': f'quantlab paper test {contact}'}), timeout=15) as f:
+        return json.loads(f.read())
+
+
+def add_filings(rows, start, end):
+    contact = os.environ.get('SEC_CONTACT', '').strip()
+    for x in rows:
+        x['filings'] = None
+    if '@' not in contact:
+        print('No SEC_CONTACT, so filings were not checked.')
+        return
+    began, read = time.time(), 0
+    try:
+        ciks = {t: c for c, _, t, _ in sec('https://www.sec.gov/files/company_tickers_exchange.json', contact)['data']}
+    except Exception as e:
+        print('SEC did not answer:', type(e).__name__)
+        return
+    for x in rows:
+        if x['ticker'] not in ciks or time.time() - began > 90:
+            continue
+        time.sleep(0.15)
+        try:
+            z = sec(f"https://data.sec.gov/submissions/CIK{int(ciks[x['ticker']]):010d}.json", contact)['filings']['recent']
+            new = [dict(form=form, time=when[:19] + 'Z', items=items, url=f"https://www.sec.gov/Archives/edgar/data/{int(ciks[x['ticker']])}/{acc.replace('-', '')}/{doc}") for form, when, items, acc, doc in zip(z['form'], z['acceptanceDateTime'], z['items'], z['accessionNumber'], z['primaryDocument']) if start <= when[:19] + 'Z' <= end and form in DAY_FORMS]
+        except Exception:
+            continue
+        x['filings'], read = new[:6], read + 1
+    print(f"SEC filings checked for {read} of {len(rows)} stocks, {sum(bool(x['filings']) for x in rows)} have a new one")
 
 
 def scan(rehearse=False):
@@ -116,10 +148,11 @@ def scan(rehearse=False):
             continue
         rows.append(dict(ticker=s, name=assets[s], price=b[-1][4], gap_pct=round(gap * 100, 1), move_pct=round(move * 100, 1), times_normal_volume=round(busy, 1), first_5min_high=max(v[2] for v in first) if whole else None, first_5min_low=min(v[3] for v in first) if whole else None, usual_dollars_a_day=round(x['dollars']), usual_daily_move_pct=round(x['vol'] * 100, 1), cost_to_buy_and_sell_pct=round(trading_cost(b[-1][4], x['dollars'], x['vol']) * 100, 2), news=news.get(s, [])))
     rows.sort(key=lambda r: -(math.log1p(r['times_normal_volume']) * (2 if r['news'] else 1) * (1 + min(abs(r['move_pct']), 20) / 20)))
+    add_filings(rows[:SCAN_SIZE], utc(closed, zone), utc(now, zone))
     if rehearse:
         print('Rehearsal for', now, 'nothing saved')
         for x in rows[:12]:
-            print({k: v for k, v in x.items() if k not in ('name', 'news')}, 'news:', len(x['news']))
+            print({k: v for k, v in x.items() if k not in ('name', 'news', 'filings')}, 'news:', len(x['news']), 'filings:', [(f['form'], f['time'], f['items']) for f in x['filings'] or []])
     else:
         old, done = load('scan.json', {}), load('state.json', {}).get('days', {})
         if old.get('date') and old['date'] != today and old['date'] not in done:
