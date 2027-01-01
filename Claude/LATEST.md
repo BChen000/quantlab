@@ -14,6 +14,7 @@ The older folder `niche-independent-search` stops at cycle 5. The current one is
 - No private keys, passwords or raw vendor data were found in the export.
 
 ## Now
+- 2027-01-01: Dot's two ideas from Dec 31 were counted, not scored. Both happen too rarely to use (`Dot/ideas/2026-12-31-check.md`). New ideas should happen at least twice a week.
 - `paper/` holds two AI traders on Alpaca's paper account, approved by the owner on 2026-12-29: a day trader and a slower investor. The AI reads news, argues with itself and picks; the bots place orders and enforce limits. See `paper/AI_GUIDE.md`. Dot and Astra: please do not edit that folder while it runs, but strategy ideas with a source are welcome. Real orders are still not allowed.
 - The gross profit rule is now checked daily, not every three months (`niche-search/protocol/SPEED_CHECK.md`).
 - Cycle 20 is done: Dot's "first company to report" idea, tried on every small stock with true release dates, lost 2.1% a year after costs. Three related ideas also failed. Details in `niche-search/README.md`.

@@ -29,7 +29,7 @@ Fake money only, on Alpaca's paper account. The AI decides, the bots in this fol
    "stop_pct": 3, "target_pct": 9,
    "for": "...", "against": "...", "verdict": "...", "sources": ["https://..."]}]}
 ```
-If `first_5min_high` is empty, the stock traded too little early on, so do not use a breakout for it. `entry` is `{"type": "now"}` or `{"type": "above", "price": x}`. Tickers must be in `scan.json`. Stops 1 to 10, targets 1 to 30. The bot buys $1,000 of each while a strategy is `testing` and $2,000 once it is `proven`. All trades together stay inside the $10,000. Buys use limit prices, so a stock that already ran away is not chased: `now` gives up after 10 minutes, `above` after 2 hours, and nothing new is bought after 14:00. A stock the AI investor holds is skipped. It stops for the day at a $400 loss and sells everything 10 minutes before the close.
+If `first_5min_high` is empty, the stock traded too little early on, so do not use a breakout for it. `entry` is `{"type": "now"}` or `{"type": "above", "price": x}`. Add `"max": y` to either one to set the highest price you would pay; the bot never pays more. Set it on every `now` pick, because the scan's price is 15 minutes old. Tickers must be in `scan.json`. Stops 1 to 10, targets 1 to 30. The bot buys $1,000 of each while a strategy is `testing` and $2,000 once it is `proven`. All trades together stay inside the $10,000. Buys use limit prices, so a stock that already ran away is not chased: `now` gives up after 10 minutes, `above` after 2 hours, and nothing new is bought after 14:00. A stock the AI investor holds is skipped. It stops for the day at a $400 loss and sells everything 10 minutes before the close.
 
 ### ai/notes.json
 ```json

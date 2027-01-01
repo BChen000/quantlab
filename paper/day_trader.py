@@ -310,11 +310,12 @@ def read_picks(today):
             stop, target = float(t['stop_pct']), float(t['target_pct'])
             kind = t['entry']['type']
             level = float(t['entry']['price']) if kind == 'above' else None
-            ok = name in seen and plan and plan['status'] in ('testing', 'proven') and STOP[0] <= stop <= STOP[1] and TARGET[0] <= target <= TARGET[1] and kind in ('now', 'above') and (level is None or abs(level / seen[name]['price'] - 1) < 0.15) and name not in [x['ticker'] for x in out]
+            cap = float(t['entry']['max']) if t['entry'].get('max') is not None else None
+            ok = (cap is None or cap >= (level or 0.01)) and name in seen and plan and plan['status'] in ('testing', 'proven') and STOP[0] <= stop <= STOP[1] and TARGET[0] <= target <= TARGET[1] and kind in ('now', 'above') and (level is None or abs(level / seen[name]['price'] - 1) < 0.15) and name not in [x['ticker'] for x in out]
         except (KeyError, TypeError, ValueError):
             ok = False
         if ok:
-            out.append(dict(ticker=name, strategy=t['strategy'], stop=stop, target=target, level=level, size=FULL if plan['status'] == 'proven' else SMALL, price=seen[name]['price']))
+            out.append(dict(ticker=name, strategy=t['strategy'], stop=stop, target=target, level=level, cap=cap, size=FULL if plan['status'] == 'proven' else SMALL, price=seen[name]['price']))
         else:
             print('Pick not usable, skipped:', str(t)[:120])
     return out[:MAX_TRADES]
@@ -362,17 +363,22 @@ def trade(buy=True):
             print(s, 'is already used by the other bot, skipped')
             continue
         at, room = (fresh[s], CAP / 2) if s in fresh else (p['price'], CAP * 2)
-        top, body = at * (1 + room), {}
+        if p['cap'] and at > p['cap']:
+            print(s, 'is above the highest price the pick allows, skipped')
+            continue
+        most, top, body = p['cap'] or 1e9, at * (1 + room), {}
         if p['level'] and s in fresh and at >= p['level']:
             top = p['level'] * (1 + 2 * CAP)
             if at > top:
                 print(s, 'already ran past the entry price, skipped')
                 continue
+            top = min(top, most)
             body = dict(type='limit', limit_price=tick(top), time_in_force='ioc')
         elif p['level']:
-            top = p['level'] * (1 + CAP)
+            top = min(p['level'] * (1 + CAP), most)
             body = dict(type='stop_limit', stop_price=tick(p['level']), limit_price=tick(top))
         else:
+            top = min(top, most)
             body = dict(type='limit', limit_price=tick(top))
         q = int(p['size'] // top)
         if q < 1 or spent + q * top > budget:
