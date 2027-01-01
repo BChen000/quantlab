@@ -34,13 +34,7 @@ jobs:
             clean) python3 -u paper/clean.py --sell ;;
             look) python3 -u paper/clean.py ;;
             scan) if [ -f paper/CLEAN_ONCE ]; then python3 -u paper/clean.py --sell; fi; python3 -u paper/day_trader.py --scan ;;
-            trade)
-              python3 -u paper/day_trader.py --trade & BOT=$!
-              while kill -0 $BOT 2>/dev/null; do
-                sleep 30
-                [ -z "$(git status --porcelain paper/day/days)" ] || bash paper/save.sh "Day trades so far" paper/day/days || true
-              done
-              wait $BOT ;;
+            trade) bash paper/run_day.sh trade ;;
             *) python3 -u paper/day_trader.py --$MODE ;;
           esac
       - name: Save
@@ -54,7 +48,14 @@ jobs:
     timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
+      - name: Keep watching open trades, no new buys
+        continue-on-error: true
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+        run: bash paper/run_day.sh guard
       - name: Sell anything still open before the close
+        if: ${{ always() }}
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}

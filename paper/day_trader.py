@@ -320,12 +320,12 @@ def read_picks(today):
     return out[:MAX_TRADES]
 
 
-def trade():
+def trade(buy=True):
     is_open, now, close, *_ = clock()
     if not is_open:
         print('Market is closed. No orders sent.')
         return
-    if os.path.exists(g.path('STOP')):
+    if buy and os.path.exists(g.path('STOP')):
         print('STOP file found. No orders sent.')
         return
     acct = g.must(g.req('GET', g.TRADE + '/account'), 'account check')
@@ -333,11 +333,14 @@ def trade():
         sys.exit('Stopped: this is not a paper account.')
     today = now.strftime('%Y-%m-%d')
     picks = {p['ticker']: p for p in read_picks(today)}
-    if not picks:
+    if not buy and all(not x['open'] and not x['working'] for x in book(today).values()):
+        print('No day trades are open, nothing to watch.')
+        return
+    if buy and not picks:
         if load('picks.json', {}).get('date') == today:
             note(today, book(today))
         return
-    if not leftovers(today):
+    if buy and not leftovers(today):
         sys.exit('Stopped: day trades from an earlier day are still open. No new trades.')
     began, flat_at, b = now, close - dt.timedelta(minutes=FLAT_BEFORE), book(today)
     cutoff = min(now.replace(hour=LAST_ENTRY, minute=0, second=0), flat_at - dt.timedelta(minutes=60))
@@ -345,8 +348,8 @@ def trade():
     spent = sum(x['paid'] + x['asked'] for x in b.values())
     count = len(b)
     others = {o['symbol'] for o in all_orders(today) if not o['client_order_id'].startswith('DT-')} | set((g.load(g.BOOKS['ai'][0], None) or {}).get('held') or {}) | set(account()) | set(g.load('ai/reserved.json', {}).get('tickers', []))
-    fresh = quote(list(picks))
-    for s, p in picks.items():
+    fresh = quote(list(picks)) if buy else {}
+    for s, p in picks.items() if buy else ():
         if s in b:
             continue
         if now >= cutoff:
@@ -389,7 +392,7 @@ def trade():
         if now >= flat_at:
             clean = flatten(today)
             break
-        if rounds % 15 == 0 and stopped():
+        if (rounds % 15 == 0 and stopped()) or (rounds == 1 and os.path.exists(g.path('STOP'))):
             print('STOP file found. Selling every day trade.')
             clean = flatten(today)
             break
@@ -434,6 +437,10 @@ def trade():
     print('Trades today:', {s: 'open' if x['open'] else f"{x['got'] / x['paid'] - 1:+.2%}" if x['bought'] else 'not filled' for s, x in b.items()})
     if not clean:
         sys.exit('Some day trades are still open.')
+
+
+def guard():
+    trade(buy=False)
 
 
 def finish():
@@ -538,4 +545,4 @@ if __name__ == '__main__':
     if not os.environ.get('ALPACA_KEY') or not os.environ.get('ALPACA_SECRET'):
         print('No paper keys yet. Nothing was sent.')
     else:
-        {'--scan': scan, '--trade': trade, '--close': finish, '--grade': grade, '--rehearse': lambda: scan(True)}[sys.argv[1]]()
+        {'--scan': scan, '--trade': trade, '--guard': guard, '--close': finish, '--grade': grade, '--rehearse': lambda: scan(True)}[sys.argv[1]]()
